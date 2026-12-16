@@ -1,0 +1,50 @@
+ESPN uefa.champions  200 eventos=9 enc=9 de=2026-12-09T17:45Z a=2026-12-09T20:00Z
+ESPN eng.1  200 eventos=1 enc=1 de=2026-12-14T20:00Z a=2026-12-14T20:00Z
+ESPN uefa.champions ?dates=20261209 200 eventos=9 enc=9 de=2026-12-09T17:45Z a=2026-12-09T20:00Z
+ESPN eng.1 ?dates=20261209 200 eventos=0 enc=0 de=undefined a=undefined
+ESPN uefa.champions ?dates=20261201-20261231 400 eventos=0 enc=0 de=undefined a=undefined
+ESPN eng.1 ?dates=20261201-20261231 400 eventos=0 enc=0 de=undefined a=undefined
+ESPN uefa.champions ?dates=20261201-20261231&limit=300 400 eventos=0 enc=0 de=undefined a=undefined
+ESPN eng.1 ?dates=20261201-20261231&limit=300 400 eventos=0 enc=0 de=undefined a=undefined
+ESPN uefa.champions ?dates=202612 200 eventos=18 enc=18 de=2026-12-08T17:45Z a=2026-12-09T20:00Z
+ESPN eng.1 ?dates=202612 200 eventos=60 enc=30 de=2026-12-01T20:00Z a=2026-12-30T20:15Z
+ESPN uefa.champions ?dates=2026 200 eventos=100 enc=100 de=2026-01-20T15:30Z a=2026-10-13T16:45Z
+ESPN eng.1 ?dates=2026 200 eventos=100 enc=100 de=2026-01-01T17:30Z a=2026-03-04T19:30Z
+ESPN uefa.champions ?dates=20260901-20261231&limit=500 400 eventos=0 enc=0 de=undefined a=undefined
+ESPN eng.1 ?dates=20260901-20261231&limit=500 400 eventos=0 enc=0 de=undefined a=undefined
+ESPN esp.1 400 eventos=0 enc=0 liga=undefined cal=0
+ESPN ita.1 400 eventos=0 enc=0 liga=undefined cal=0
+ESPN ger.1 400 eventos=0 enc=0 liga=undefined cal=0
+ESPN fra.1 400 eventos=0 enc=0 liga=undefined cal=0
+ESPN por.1 400 eventos=0 enc=0 liga=undefined cal=0
+ESPN ned.1 400 eventos=0 enc=0 liga=undefined cal=0
+ESPN bel.1 400 eventos=0 enc=0 liga=undefined cal=0
+ESPN tur.1 400 eventos=0 enc=0 liga=undefined cal=0
+ESPN sco.1 400 eventos=0 enc=0 liga=undefined cal=0
+ESPN gre.1 400 eventos=0 enc=0 liga=undefined cal=0
+ESPN uefa.europa 400 eventos=0 enc=0 liga=undefined cal=0
+ESPN uefa.europa.conf 400 eventos=0 enc=0 liga=undefined cal=0
+ESPN uefa.champions_qual 400 eventos=0 enc=0 liga=undefined cal=0
+ESPN uefa.europa_qual 400 eventos=0 enc=0 liga=undefined cal=0
+ESPN uefa.europa.conf_qual 400 eventos=0 enc=0 liga=undefined cal=0
+ESPN eng.fa 400 eventos=0 enc=0 liga=undefined cal=0
+ESPN eng.league_cup 400 eventos=0 enc=0 liga=undefined cal=0
+ESPN esp.copa_del_rey 400 eventos=0 enc=0 liga=undefined cal=0
+ESPN ita.coppa_italia 400 eventos=0 enc=0 liga=undefined cal=0
+ESPN ger.dfb_pokal 400 eventos=0 enc=0 liga=undefined cal=0
+ESPN fra.coupe_de_france 400 eventos=0 enc=0 liga=undefined cal=0
+ESPN por.taca.portugal 400 eventos=0 enc=0 liga=undefined cal=0
+ESPN por.liga_cup 400 eventos=0 enc=0 liga=undefined cal=0
+ESPN ned.cup 400 eventos=0 enc=0 liga=undefined cal=0
+ESPN ned.knvb_beker 400 eventos=0 enc=0 liga=undefined cal=0
+ESPN bel.cup 400 eventos=0 enc=0 liga=undefined cal=0
+ESPN bel.coupe 400 eventos=0 enc=0 liga=undefined cal=0
+ESPN tur.cup 400 eventos=0 enc=0 liga=undefined cal=0
+ESPN tur.turkiye_kupasi 400 eventos=0 enc=0 liga=undefined cal=0
+ESPN sco.tennents 400 eventos=0 enc=0 liga=undefined cal=0
+ESPN sco.cis 400 eventos=0 enc=0 liga=undefined cal=0
+ESPN sco.league_cup 400 eventos=0 enc=0 liga=undefined cal=0
+ESPN gre.cup 400 eventos=0 enc=0 liga=undefined cal=0
+ESPN gre.greek_cup 400 eventos=0 enc=0 liga=undefined cal=0
+ESPN fifa.wwc 400 eventos=0 enc=0 liga=undefined cal=0
+uefa 200 415
