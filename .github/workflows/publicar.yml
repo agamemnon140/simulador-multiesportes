@@ -39,6 +39,9 @@ jobs:
       - name: Ingestão Copa Feminina (base de jogos de seleções femininas)
         continue-on-error: true
         run: node scripts/copa-feminina/ingerir.mjs
+      - name: Ingestão ATP (TennisMyLife e ESPN)
+        continue-on-error: true
+        run: node scripts/atp/ingerir.mjs
 
       - name: Ingestão futebol europeu (ESPN, football-data.co.uk, UEFA)
         continue-on-error: true
