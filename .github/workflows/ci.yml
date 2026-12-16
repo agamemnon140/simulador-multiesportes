@@ -35,5 +35,7 @@ jobs:
         run: node eval/f1_backtest.mjs --porteira
       - name: Porteira de calibração do xadrez
         run: node eval/xadrez_backtest.mjs --porteira
+      - name: Porteira do modelo de partida de AoE2
+        run: node eval/aoe2_ladder.mjs --porteira
       - name: A interface compila
         run: npm run build

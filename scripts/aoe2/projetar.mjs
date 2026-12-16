@@ -63,13 +63,13 @@ export function perfis(partidas, civs, quem) {
 
 export function projetar({ n = 4000, ate = null } = {}) {
   const mapas = tabelaDeMapas(csv('mapas.csv'));
-  const ranking = csv('ranking.csv');
-  const contas = csv('contas.csv');
-  const historicoLinhas = csv('historico.csv').filter((h) => !ate || h.semana < ate);
-  const partidas = partidasLadder(csv('partidas.csv').filter((p) => !ate || p.data < ate), mapas);
+  const ranking = csv('ladder/ranking.csv');
+  const contas = csv('ladder/contas.csv');
+  const historicoLinhas = csv('ladder/historico.csv').filter((h) => !ate || h.semana < ate);
+  const partidas = partidasLadder(csv('ladder/partidas.csv').filter((p) => !ate || p.data < ate), mapas);
 
   const atualizado = partidas.map((p) => p.data).sort().at(-1) ?? ate ?? '2026-12-16';
-  const temporada = new Date(new Date(`${atualizado}T12:00:00Z`).getTime() + 15 * 864e5).getUTCFullYear();
+  const temporada = new Date(new Date(`${atualizado}T12:00:00Z`).getTime() + 30 * 864e5).getUTCFullYear();
 
   // ---- contas e jogadores ----
   const contaPorPerfil = new Map(contas.map((c) => [String(c.perfil), c]));
@@ -122,6 +122,12 @@ export function projetar({ n = 4000, ate = null } = {}) {
     : [];
   const porId = new Map(contasLadder.map((c) => [c.id, c]));
   const ladder = projLadder.map((r) => ({ ...porId.get(r.id), ...r, nome: porId.get(r.id).nome }));
+  // Nas últimas semanas do ano, também a foto do ano que termina.
+  const anoAtual = Number(atualizado.slice(0, 4));
+  const fimAtual = anoAtual < temporada ? `${anoAtual}-12-31` : null;
+  const ladderAtual = fimAtual && contasLadder.length
+    ? projetarLadder(contasLadder, { semanas: Math.max(1, semanasAte(atualizado, fimAtual)), n, gap }).map((r) => ({ ...porId.get(r.id), ...r, nome: porId.get(r.id).nome }))
+    : null;
 
   // ---- jogadores para o confronto e o Elo ----
   const jogosPorJogador = {};
@@ -151,11 +157,13 @@ export function projetar({ n = 4000, ate = null } = {}) {
 
   return {
     esporte: 'aoe2', temporada, atualizado, n,
-    ladder: { fim: fimDoAno, gap, semanas: semanasAte(atualizado, fimDoAno), contas: ladder, ranking: ranking.slice(0, 100) },
+    ladder: { fim: fimDoAno, gap, semanas: semanasAte(atualizado, fimDoAno), contas: ladder, ranking: ranking.slice(0, 100),
+      ...(ladderAtual ? { atual: { fim: fimAtual, semanas: Math.max(1, semanasAte(atualizado, fimAtual)), contas: ladderAtual.slice(0, 15) } } : {}) },
     civs: { patch: civs.patch, tabela: civsSaida, partidas: partidas.length, porTipo: jogosPorTipo, geral: perfil.prefs.geral },
     mapas,
     jogadores,
     ...torneios,
+    backtest: json('backtest.json', null),
     previsoes: [],
     evolucao
   };

@@ -11,7 +11,7 @@
 //
 // A ladder do DE não tem temporada (season -1): o rating é contínuo.
 //
-// Uso: node scripts/aoe2/ladder.mjs [--topo 300] [--dias 400]
+// Uso: node scripts/aoe2/ladder.mjs [--topo 300] [--dias 400] [--perfis 80]
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { lerCsv, escreverCsv } from '../../engine/csv.mjs';
 
@@ -23,6 +23,7 @@ const args = process.argv.slice(2);
 const arg = (k, d) => (args.includes(k) ? Number(args[args.indexOf(k) + 1]) : d);
 const TOPO = arg('--topo', 300);
 const DIAS = arg('--dias', 400);
+const PERFIS = arg('--perfis', TOPO); // perfis (histórico de rating) baixados a cada rodada
 const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
 
 let pedidos = 0;
@@ -74,7 +75,9 @@ const acompanhar = new Set([
 const contas = new Map(contasAntigas.map((c) => [c.perfil, c]));
 const historico = new Map(ler('historico.csv').map((h) => [`${h.perfil}|${h.semana}`, h]));
 let comLiquipedia = 0;
+const comPerfil = new Set(ranking.slice(0, PERFIS).map((r) => String(r.perfil)));
 for (const perfil of acompanhar) {
+  if (!comPerfil.has(String(perfil)) && contas.has(String(perfil))) continue;
   const j = await buscar(`/profiles/${perfil}?extend=ratings`);
   if (!j) continue;
   const lp = j.socialLiquipedia ?? '';

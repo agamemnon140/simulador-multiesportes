@@ -6,7 +6,7 @@ name: AoE2 coleta (temporária)
 on:
   push:
     branches: [claude/project-thread-ucicc5]
-    paths: ['scripts/aoe2/**', '.github/workflows/aoe2-coleta.yml']
+    paths: ['scripts/aoe2/ladder.mjs', '.github/workflows/aoe2-coleta.yml']
   workflow_dispatch:
 
 permissions:
