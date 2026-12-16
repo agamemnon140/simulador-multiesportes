@@ -240,7 +240,20 @@ Tiradas numa sessão de perguntas em 16/12/2026. Documento de trabalho com o mes
   mostrada, não ganho de previsão.
 - A seção Corridas sorteia um fim de semana: Q1–Q3 e a corrida volta a volta (e a sprint), com
   posição por volta, diferença para o líder, pneu, paradas feitas/planejadas e os lances (`corridaVoltaAVolta` em `engine/f1/temporada.mjs`).
-- Estudos: nota de chuva por piloto, estratégia de pneus por composto, dimensões de pista aprendidas.
+- Incerteza dos carros na temporada (16/12, pergunta do Henrique): o backtest por GP não testa
+  o sorteio pré-temporada nem a deriva. `eval/f1_temporada_backtest.mjs` prevê o campeonato em 3
+  momentos de cada ano de 2016 a 2026 (antes do 1º GP, a 1/3 e a 2/3) e compara com o final.
+  Com a incerteza (sigma0 0,2%, deriva 0,035% por GP): campeão de construtores 0,415 contra
+  0,537 sem ela, RPS das equipes 0,0586 contra 0,0651; campeão de pilotos empata (0,75). Variar
+  sigma0, sigma0Regra e a deriva troca um pouco de uma medida por outra, sem ganho claro: ficam.
+  Porteira no CI.
+- Convergência dos carros: na quali, a diferença de cada equipe para a média encolhe do 1º ao
+  último terço do ano (inclinação 0,90 corrigida pela confiabilidade, ≈ 0,75% da distância por
+  GP; desvio do pelotão 0,89 → 0,84% da volta); de um ano para o outro a inclinação é 0,88 (0,92
+  do 1º para o 2º ano de regra). Ligada no simulador (`convergencia` 0,0075) o backtest de
+  temporada empata (0,751 contra 0,756 no campeão de pilotos, RPS igual): pela regra do projeto
+  fica desligada (`convergencia` 0), pronta para ligar.
+- Estudos: nota de chuva por piloto, dimensões de pista aprendidas, estratégia ótima por equipe.
 
 ## Copa do Mundo Feminina
 
