@@ -101,3 +101,11 @@ Tiradas numa sessão de perguntas em 16/12/2026. Documento de trabalho com o mes
   (K 10 no clássico, 20 no rápido e blitz). Força verdadeira = rating + desvio de 23 (clássico),
   27 (rápido) e 43 (blitz) pontos, medido como o excesso da variação de 12 meses do topo sobre a
   sorte das partidas. Nas últimas semanas do ano a projeção já é da temporada seguinte.
+- Corrida ao Candidates 2028 (pedido do Henrique, 16/12/2026): regulamento da FIDE de julho de
+  2026, oito vagas, duas por caminho (Grand Swiss, Total Chess Tour, Copa do Mundo, Circuit), sem
+  vaga por rating. Mostra a chance total de vaga, a de cada caminho e a de vencer o Candidates.
+  Sindarov, campeão desde 11/12/2026, fica fora; Carlsen joga o Total Chess mas não fica com vaga.
+  Simplificações: campos da Copa (128) e do Grand Swiss (100) pelos maiores ratings; Total Chess
+  com os 24 de maior rating médio nos três ritmos; Circuit = pontuação atual (Wikipedia, que
+  reproduz a FIDE) + média por evento mantida até 12 eventos, com sorte; vagas resolvidas na
+  ordem do regulamento.

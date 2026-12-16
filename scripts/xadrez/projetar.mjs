@@ -149,10 +149,19 @@ export function projetar({ n = 10000, nRanking = 3000, ate = null } = {}) {
     const mesesFaltam = dataCirc ? (Date.UTC(2027, 11, 31) - Date.parse(dataCirc)) / (30.44 * 864e5) : 12;
     const lista = new Map(jogadoresCsv.map((j) => [j.id, { id: j.id, nome: j.nome, federacao: j.federacao, classico: +j.classico || 0, rapido: +j.rapido || 0, blitz: +j.blitz || 0, circuito: 0, ritmoCircuito: 0, posicao_circuito: null }]));
     for (const c of circuito) {
-      const j = porChave.get(chaveNome(c.nome));
+      // nome igual; senão, o único jogador cujo nome contém todas as palavras deste
+      // ("Hans Niemann" → "Niemann, Hans Moke")
+      const k = chaveNome(c.nome).split(' ');
+      const contem = jogadoresCsv.filter((x) => { const t = chaveNome(x.nome).split(' '); return k.every((p) => t.includes(p)); });
+      const j = porChave.get(chaveNome(c.nome)) ?? (contem.length === 1 ? contem[0] : undefined);
       const id = j?.id ?? `circ:${chaveNome(c.nome)}`;
       if (!lista.has(id)) lista.set(id, { id, nome: c.nome, federacao: c.federacao, classico: 0, rapido: 0, blitz: 0 });
-      Object.assign(lista.get(id), { circuito: +c.pontos, ritmoCircuito: (+c.pontos / mesesFeitos) * mesesFaltam, posicao_circuito: +c.posicao });
+      // ganho até o fim de 2027: o jogador mantém o ritmo de eventos e a média de pontos por evento,
+      // mas só os 12 melhores resultados contam
+      const media = +c.pontos / Math.max(1, +c.eventos);
+      const eventosFim = +c.eventos * (mesesFeitos + mesesFaltam) / mesesFeitos;
+      const ganho = Math.max(0, media * Math.min(12, eventosFim) - +c.pontos);
+      Object.assign(lista.get(id), { circuito: +c.pontos, ritmoCircuito: ganho, posicao_circuito: +c.posicao, eventos_circuito: +c.eventos });
     }
     const js = [...lista.values()];
     const idDe = (n) => js.find((j) => chaveNome(j.nome) === chaveNome(n))?.id ?? null;
@@ -164,7 +173,7 @@ export function projetar({ n = 10000, nRanking = 3000, ate = null } = {}) {
     candidatos = {
       n: nCorrida, circuito_em: dataCirc, campeao: CAMPEAO, nao_disputam: NAO_DISPUTAM, parametros: PARAMETROS,
       jogadores: r.filter((x) => x.total >= 0.001 || (porId.get(x.id).posicao_circuito ?? 999) <= 10)
-        .map((x) => { const { ritmoCircuito, ...j } = porId.get(x.id); return { ...j, ...x }; })
+        .map((x) => { const { ritmoCircuito, circuito: pontos_circuito, ...j } = porId.get(x.id); return { ...j, pontos_circuito, ...x }; })
         .sort((a, b) => b.total - a.total || b.vence - a.vence)
     };
   }

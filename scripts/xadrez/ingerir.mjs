@@ -51,10 +51,6 @@ const ler = (f) => (existsSync(new URL(f, DIR)) ? lerCsv(readFileSync(new URL(f,
 try {
   const wiki = await buscar('https://en.wikipedia.org/w/index.php?title=2026%E2%80%932027_FIDE_Circuit&action=raw');
   const c = wiki && circuitoDoWikitexto(wiki);
-  if (!c || c.linhas.length < 20) {
-    // TEMPORÁRIO: guarda o trecho da tabela para ajustar o leitor
-    writeFileSync(new URL('circuito_falha.txt', DIR), wiki ?? 'sem resposta');
-  }
   if (!c || c.linhas.length < 20) throw new Error(`classificação do Circuit não encontrada (${c?.linhas.length ?? 0} linhas)`);
   writeFileSync(new URL('circuito.csv', DIR), escreverCsv(c.linhas.map((l) => ({ ...l, data: c.data })), ['data', 'posicao', 'nome', 'federacao', 'eventos', 'pontos']));
   console.log(`circuito.csv: ${c.linhas.length} jogadores, ${c.data}; 1º ${c.linhas[0].nome} ${c.linhas[0].pontos}`);

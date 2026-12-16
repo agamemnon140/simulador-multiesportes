@@ -442,20 +442,20 @@ function Candidatos() {
           <thead>
             <tr>
               <th className="fixa">Jogador</th>
-              <th className="num">Rating</th>
-              <th className="num">Circuit</th>
               {CAMINHOS.map(([k, r]) => (
                 <th key={k} className={`num clicavel ${ordem === k ? 'ordem' : ''}`} onClick={() => setOrdem(k)}>{r}</th>
               ))}
+              <th className="num">Rating</th>
+              <th className="num">Pontos no Circuit</th>
             </tr>
           </thead>
           <tbody>
             {lista.slice(0, mostrar).map((j) => (
               <tr key={j.id}>
                 <td className="fixa"><strong>{nome(j.nome)}</strong> <span className="discreto">{j.federacao}</span></td>
-                <td className="num">{j.classico || '–'}</td>
-                <td className="num">{j.circuito ? <>{j.circuito.toFixed(1)} <span className="discreto">{j.posicao_circuito}º</span></> : '–'}</td>
                 {CAMINHOS.map(([k]) => <CelProb key={k} p={j[k]} />)}
+                <td className="num">{j.classico || '–'}</td>
+                <td className="num">{j.pontos_circuito ? <>{j.pontos_circuito.toFixed(1)} <span className="discreto">{j.posicao_circuito}º</span></> : '–'}</td>
               </tr>
             ))}
           </tbody>

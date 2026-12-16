@@ -162,25 +162,11 @@ test('nomes escritos de jeitos diferentes casam', () => {
   assert.equal(chaveNome('Lê Quang Liêm'), chaveNome('Le Quang Liem'));
 });
 
-test('classificação do Circuit no wikitexto', () => {
-  const w = `== Standings ==
-{| class="wikitable"
-|+ Top 50 Standings as of 8 November 2026
-! No. !! Player !! Events !! Points
-|-
-| 1 || {{flagathlete|[[Javokhir Sindarov]]|UZB}} || 8 || 93.89
-|-
-| 2 || {{flagathlete|[[Wesley So]]|USA}} || 8 || 93.11
-|-
-| 3
-| {{flagathlete|[[Fabiano Caruana]]|USA}}
-| 9
-| 70.47
-|}`;
-  const c = circuitoDoWikitexto(w);
-  assert.equal(c.data, '2026-11-08');
+test('classificação do Circuit no wikitexto (amostra real da Wikipedia, 16/12/2026)', () => {
+  const c = circuitoDoWikitexto(amostra('circuito.wiki'));
+  assert.equal(c.data, '2026-12-15');
   assert.deepEqual(c.linhas.map((l) => [l.posicao, l.nome, l.federacao, l.eventos, l.pontos]), [
-    [1, 'Javokhir Sindarov', 'UZB', 8, 93.89], [2, 'Wesley So', 'USA', 8, 93.11], [3, 'Fabiano Caruana', 'USA', 9, 70.47]]);
+    [1, 'Javokhir Sindarov', 'UZB', 9, 93.89], [2, 'Wesley So', 'USA', 9, 93.11]]);
 });
 
 test('mata-mata: o mais forte vence mais e a ordem tem todos', () => {
