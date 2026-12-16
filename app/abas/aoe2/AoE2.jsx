@@ -82,23 +82,74 @@ function Torneios() {
 function SemTorneios() {
   const hist = projecao.historicoTorneios ?? [];
   return (
-    <section className="cartao aoe-vazio">
-      <div className="icone" aria-hidden="true">⚔</div>
-      {projecao.aviso ? (
-        <p>Os torneios entram quando chega a coleta da Liquipedia (chaves, grupos e cada jogo com mapa e civilização).</p>
-      ) : (
-        <p>Nenhum torneio S-Tier com chave publicada agora.</p>
-      )}
-      <p className="nota">
-        Cada torneio S-Tier vira uma subseção aqui assim que a chave ou os grupos saem: chance de título e de cada fase de cada jogador,
-        prêmio esperado e o "e se" de escolher quem vence cada série. Enquanto isso, veja a ladder em Chances e as civs.
-      </p>
+    <>
+      <Calendario />
+      <TemporadaS />
       {hist.length > 0 && (
-        <>
+        <section className="cartao">
           <h2>S-Tier já disputados</h2>
           <ul className="aoe-hist">{hist.slice(-12).reverse().map((h) => <li key={h.id}>{h.nome} <span className="nota">{dataCurta(h.inicio)}</span></li>)}</ul>
-        </>
+        </section>
       )}
+    </>
+  );
+}
+
+function Calendario() {
+  const cal = projecao.calendario ?? [];
+  if (!cal.length) return null;
+  return (
+    <section className="cartao">
+      <h2>Próximos S-Tier</h2>
+      <div className="rolagem">
+        <table className="tabela">
+          <thead><tr><th className="fixa">Torneio</th><th>Datas</th><th className="num">Prêmio</th><th>Local</th><th className="num">Jogadores</th></tr></thead>
+          <tbody>{cal.map((e) => (
+            <tr key={e.id}>
+              <td className="fixa">{e.nome}</td>
+              <td>{dataCurta(e.inicio)}{e.fim !== e.inicio ? ` a ${dataCurta(e.fim)}` : ''}</td>
+              <td className="num">{e.premio ? dolar(e.premio) : 'a anunciar'}</td>
+              <td>{e.local}</td>
+              <td className="num">{e.participantes ?? 'a anunciar'}</td>
+            </tr>
+          ))}</tbody>
+        </table>
+      </div>
+      <p className="nota">
+        Cada torneio vira uma subseção aqui, com chave, chances e "e se", quando a lista de jogadores e a chave saem. Até lá ele entra na
+        temporada abaixo com o campo estimado.
+      </p>
+    </section>
+  );
+}
+
+function TemporadaS() {
+  const lista = projecao.temporadaS ?? [];
+  const cal = projecao.calendario ?? [];
+  if (!lista.length) return null;
+  const curto = (nome) => nome.replace(/: .*$/, '').replace(/ \(.*\)$/, '').replace('T90 Titans League 6', 'TTL 6');
+  return (
+    <section className="cartao">
+      <h2>Temporada S-Tier {projecao.temporada}</h2>
+      <p className="nota">
+        Campo estimado: 3/4 das vagas para os mais fortes (com a forma variando), o resto de qualificatória; 16 jogadores quando o número
+        não saiu. Chave simples, melhor de 5 e final melhor de 7. Prêmio pela divisão típica (40% ao campeão, 20% ao vice, 10% e 5%) quando a
+        oficial não saiu. Por enquanto a força é a da ladder; o Elo de torneio entra com a coleta da Liquipedia.
+      </p>
+      <div className="rolagem">
+        <table className="tabela">
+          <thead><tr><th className="fixa">Jogador</th>{cal.map((e) => <th key={e.id} className="num">{curto(e.nome)}</th>)}<th className="num">Algum título</th><th className="num">Títulos esp.</th><th className="num">Prêmio esp.</th></tr></thead>
+          <tbody>{lista.slice(0, 25).map((j) => (
+            <tr key={j.id}>
+              <td className="fixa">{j.nome}</td>
+              {cal.map((e) => <CelProb key={e.id} p={j.porEvento?.[e.id] ?? 0} />)}
+              <CelProb p={j.algum} />
+              <td className="num">{j.titulos.toFixed(2).replace('.', ',')}</td>
+              <td className="num">{dolar(j.premio)}</td>
+            </tr>
+          ))}</tbody>
+        </table>
+      </div>
     </section>
   );
 }
@@ -189,6 +240,7 @@ function Chances() {
   const l = projecao.ladder;
   return (
     <>
+      <TemporadaS />
       <TabelaLadder l={l} ano={projecao.temporada} />
       {l.atual && <TabelaLadder l={l.atual} ano={Number(l.atual.fim.slice(0, 4))} curta />}
     </>

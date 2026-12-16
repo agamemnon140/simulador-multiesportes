@@ -342,3 +342,10 @@ Como ficou (16/12/2026):
   topo hoje.
 - Rótulos dos mapas por tipo (`data/aoe2/mapas.csv`) são estimativas a revisar, como as pistas
   da F1.
+- Calendário S-Tier de 2027 (lista do Henrique, 16/12/2026, tirada da Liquipedia):
+  `data/aoe2/calendario.csv` com T90 Titans League 6: Platinum League (1/2 a 28/3, US$ 100 mil,
+  24 jogadores), Royal Blood (15 a 18/4, Sucha, US$ 50 mil) e um evento da MembTV (26/4 a 6/6,
+  a anunciar). Enquanto não há chave, a temporada S-Tier é simulada com campo estimado (3/4 das
+  vagas aos mais fortes com a forma variando, o resto de qualificatória, 16 quando o número não
+  saiu), chave simples melhor de 5 e final melhor de 7, e a divisão típica do prêmio. A força é
+  a da ladder até chegar o Elo de torneio.
