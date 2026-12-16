@@ -208,6 +208,17 @@ Tiradas numa sessão de perguntas em 16/12/2026. Documento de trabalho com o mes
   safety car 51% contra 47%, abandonos 2,4 contra 2,4 por corrida). Backtest 2023–2026 (93 GPs):
   vencedor 1,564 contra 1,598 da corrida de uma tacada; pódio 0,0830 contra 0,0835. Atenção:
   os parâmetros das pistas saem desses mesmos anos.
+- Estratégia de pit (16/12, pedido do Henrique): cada carro sorteia 1, 2 ou 3 paradas no costume
+  da pista, medido nas corridas limpas desde 2023 (sem safety car, VSC, vermelha nem chuva;
+  paradas na volta 1–2 ou com mais de 60 s são reparo), com a fração da prova de cada parada e
+  espalhamento de 4 voltas (desvio robusto medido 3, desvio padrão 5,6), encolhido para a média
+  da F1 com 15 pilotos fictícios. Sob safety car quem está a até 30% do stint da parada antecipa
+  (custa metade) e refaz o plano; quem não tem parada pela frente troca pneu de graça em metade
+  das vezes; a bandeira vermelha vale como a próxima parada. No backtest fica dentro do ruído
+  (vencedor 1,559–1,581 conforme variações, contra 1,598 da corrida de uma tacada): é realismo da
+  corrida mostrada, não ganho de previsão.
+- A seção Corridas sorteia um GP volta a volta e mostra posição por volta, diferença para o
+  líder, paradas feitas/planejadas e os lances (`corridaVoltaAVolta` em `engine/f1/temporada.mjs`).
 - Estudos: nota de chuva por piloto, estratégia de pneus por composto, dimensões de pista aprendidas.
 
 ## Copa do Mundo Feminina

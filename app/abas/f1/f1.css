@@ -52,3 +52,37 @@
   .f1-destaque { padding: 8px; }
   .f1-destaque .v { font-size: 17px; }
 }
+
+/* estratégia de pit */
+.f1-estrategias { display: grid; gap: 8px; margin: 8px 0 4px; }
+.f1-estrategia .rot { display: flex; justify-content: space-between; font-size: 14px; }
+.f1-estrategia .voltas { font-size: 12px; }
+.f1-stints { position: relative; height: 10px; border-radius: 5px; background: color-mix(in srgb, var(--acento) 22%, transparent); margin: 4px 0 2px; }
+.f1-stints .pit { position: absolute; top: -2px; width: 3px; height: 14px; margin-left: -1.5px; background: var(--texto); border-radius: 2px; }
+
+/* corrida volta a volta */
+.f1-grafico-voltas { border: 1px solid var(--linha); border-radius: 12px; padding: 6px; margin-top: 10px; }
+.f1-grafico-voltas svg { width: 100%; height: auto; display: block; }
+.f1-grafico-voltas polyline { cursor: pointer; }
+.f1-grafico-voltas .faixa-sc { fill: #f5c518; opacity: .22; }
+.f1-grafico-voltas .faixa-vermelha { fill: #e10600; opacity: .35; }
+.f1-grafico-voltas .eixo { font-size: 11px; fill: var(--discreto); }
+.f1-grafico-voltas .abandono { font-size: 15px; font-weight: 800; }
+.f1-grafico-voltas .cursor { stroke: var(--texto); stroke-width: 1; opacity: .5; }
+.f1-volta-controle { display: flex; align-items: center; gap: 8px; margin: 10px 0 6px; }
+.f1-volta-controle input { flex: 1; accent-color: var(--acento); }
+.f1-volta-controle strong { min-width: 88px; text-align: right; font-variant-numeric: tabular-nums; }
+.f1-bandeira { border-radius: 8px; padding: 4px 10px; font-weight: 700; font-size: 13px; display: inline-block; margin-bottom: 6px; }
+.f1-bandeira.sc { background: #f5c518; color: #111; }
+.f1-bandeira.vermelha { background: #e10600; color: #fff; }
+.f1-tabela-volta tr { cursor: pointer; }
+.f1-tabela-volta tr.marcado td { background: color-mix(in srgb, var(--acento) 12%, transparent); }
+.f1-sobe { color: var(--pos); font-size: 11px; }
+.f1-desce { color: var(--neg); font-size: 11px; }
+.f1-lances { list-style: none; padding: 0; margin: 8px 0; max-height: 420px; overflow-y: auto; border: 1px solid var(--linha); border-radius: 12px; }
+.f1-lances li { display: flex; gap: 10px; align-items: baseline; padding: 7px 10px; border-bottom: 1px solid var(--linha); font-size: 14px; cursor: pointer; }
+.f1-lances li:last-child { border-bottom: 0; }
+.f1-lances li .v { min-width: 34px; color: var(--discreto); font-variant-numeric: tabular-nums; font-size: 12px; }
+.f1-lances li.atual { background: color-mix(in srgb, var(--acento) 10%, transparent); }
+.f1-lances li.sc, .f1-lances li.detrito, .f1-lances li.relargada { font-weight: 700; }
+.f1-lances li.vermelha, .f1-lances li.batida { color: var(--neg); }

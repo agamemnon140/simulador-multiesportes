@@ -73,3 +73,46 @@ export function paradaLentaPorEquipe(paradas, resultados) {
     return { _liga: total ? lentas / total : 0.05, ...Object.fromEntries(Object.entries(cont).map(([e, [l, n]]) => [e, (l + 20 * (lentas / total)) / (n + 20)])) };
   };
 }
+
+// Costume de paradas de UMA pista: de cada corrida limpa (sem safety car, VSC, bandeira
+// vermelha nem chuva, quando se sabe), quantas paradas fez cada piloto que terminou e em que
+// fração da prova parou. Paradas na volta 1–2 ou com mais de 60 s são reparo, não estratégia.
+// `corridas` = [{ voltas, chegaram: [piloto], paradas: [{ piloto, volta, duracao_ms }] }].
+// Devolve { contagem: { k: pilotos }, janelas: { k: [[frações da 1ª], [da 2ª], ...] } }.
+export function medirParadas(corridas) {
+  const contagem = {}, janelas = {};
+  for (const c of corridas) {
+    const porPiloto = {};
+    for (const p of c.paradas) {
+      if (p.volta <= 2 || p.duracao_ms > 60000) continue;
+      (porPiloto[p.piloto] ??= []).push(p.volta);
+    }
+    for (const pil of c.chegaram) {
+      const vs = (porPiloto[pil] ?? []).sort((a, b) => a - b);
+      const k = vs.length;
+      if (k < 1 || k > 4) continue; // 0 parada só com chuva/vermelha; 5+ é corrida atípica
+      contagem[k] = (contagem[k] ?? 0) + 1;
+      const j = (janelas[k] ??= Array.from({ length: k }, () => []));
+      vs.forEach((v, i) => j[i].push(v / c.voltas));
+    }
+  }
+  return { contagem, janelas };
+}
+
+// Estratégias de uma pista em texto ("k:chance:fração1/fração2|..."), encolhendo a contagem da
+// pista para a da liga com `kEncolhe` pilotos fictícios. Janela sem dado usa paradas iguais.
+export function estrategiasDe(m, liga, kEncolhe = 15) {
+  const total = Object.values(m.contagem).reduce((s, x) => s + x, 0);
+  const totalLiga = Object.values(liga.contagem).reduce((s, x) => s + x, 0);
+  const ks = [1, 2, 3];
+  const ch = ks.map((k) => ((m.contagem[k] ?? 0) + kEncolhe * ((liga.contagem[k] ?? 0) / totalLiga)) / (total + kEncolhe));
+  const soma = ch.reduce((s, x) => s + x, 0);
+  return ks.map((k, i) => {
+    const js = Array.from({ length: k }, (_, j) => {
+      const xs = m.janelas[k]?.[j] ?? [];
+      return xs.length >= 3 ? med(xs) : (j + 1) / (k + 1);
+    });
+    return `${k}:${(ch[i] / soma).toFixed(3)}:${js.map((x) => x.toFixed(2)).join('/')}`;
+  }).join('|');
+}
+
