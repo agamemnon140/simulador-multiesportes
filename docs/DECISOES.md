@@ -24,6 +24,9 @@ Tiradas numa sessão de perguntas em 16/12/2026. Documento de trabalho com o mes
   conferidos em 2018–2025: média do QB com peso 0,2 por jogo (0,1 no 538) e QB sem histórico
   25 pontos abaixo da média da liga. Mando de 60 não melhora fora da amostra; fica 48.
 - Descanso e viagem só entram se a porteira mostrar ganho (estudo).
+- Jogos futuros sem QB anunciado (todos depois do próximo, e os playoffs) usam o último titular
+  conhecido do time. Até 16/12/2026 usavam a média de QB do time, o que ignorava reserva que
+  assumiu (NE com DeVito no lugar de Maye ficava com 56% de playoffs; o mercado dava ~42%).
 - Tela: divisão, seed, playoffs, bye, Super Bowl e título; chance de cada jogo com a linha do
   Elo ao lado da de Las Vegas; tabela de QBs. "E se": fixar vencedores e trocar o QB titular.
 - Desempates oficiais, com duas simplificações: os critérios de pontos viram o saldo em todos
