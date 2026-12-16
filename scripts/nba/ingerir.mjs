@@ -149,7 +149,8 @@ for (const t of inj?.injuries ?? []) {
   for (const l of t.injuries ?? []) {
     lesoes.push({
       time: String(t.id), atleta: l.athlete?.links?.[0]?.href?.match(/\/id\/(\d+)/)?.[1] ?? '', nome: l.athlete?.displayName,
-      status: l.status, data: l.date?.slice(0, 10), nota: (l.shortComment ?? '').slice(0, 240)
+      status: l.status, data: l.date?.slice(0, 10), nota: (l.shortComment ?? '').slice(0, 240),
+      ...(l.details?.returnDate ? { volta: l.details.returnDate.slice(0, 10) } : {})
     });
   }
 }

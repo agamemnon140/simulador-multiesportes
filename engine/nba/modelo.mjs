@@ -14,10 +14,13 @@ export const PADRAO = {
   manter: 0.75,
   media: 1505,
   eloPorPonto: 28,     // 28 pontos de Elo ≈ 1 ponto de linha
-  pesoElo: 0.5,        // peso do Elo na diferença quando há força de jogadores
+  pesoElo: 0.3,        // peso do Elo na diferença quando há força de jogadores (0,5 até a entrada do ajuste por time)
   eloPorForca: 70,     // pontos de Elo por ponto de força dos jogadores
   // (os dois calibrados em 2017–2021 e conferidos em 2022–2026, backtest de 16/12/2026)
-  dpMargem: 12
+  dpMargem: 12,
+  kResiduo: 5,         // ajuste por time aprendido com o erro do modelo com jogadores
+  manterResiduo: 0.5   // quanto do ajuste passa de uma temporada para a outra
+  // (os três escolhidos em 2022–2024 e conferidos em 2025–2026 e 2027, backtest de 16/12/2026)
 };
 
 export const probElo = (d) => 1 / (1 + 10 ** (-d / 400));
@@ -35,6 +38,7 @@ export const eloDe = (e, t) => e.elo[t] ?? e.p.media;
 export function virarTemporadaElo(e, temporada) {
   if (e.temporada === temporada) return;
   if (e.temporada !== null) for (const t of Object.keys(e.elo)) e.elo[t] = e.elo[t] * e.p.manter + e.p.media * (1 - e.p.manter);
+  if (e.temporada !== null && e.res) for (const t of Object.keys(e.res)) e.res[t] *= e.p.manterResiduo;
   e.temporada = temporada;
 }
 
@@ -43,9 +47,22 @@ export function virarTemporadaElo(e, temporada) {
 export function diferenca(e, j, forca) {
   const p = e.p;
   let d = eloDe(e, j.casa) - eloDe(e, j.fora);
-  if (forca) d = p.pesoElo * d + p.eloPorForca * (forca.casa - forca.fora);
+  if (forca) d = p.pesoElo * d + p.eloPorForca * (forca.casa - forca.fora) + (e.res?.[j.casa] ?? 0) - (e.res?.[j.fora] ?? 0);
   if (!j.neutro) d += p.mando;
   return d;
+}
+
+// Ajuste por time: o que os resultados mostram além do Elo e dos jogadores (defesa que o box
+// score não vê, encaixe do elenco). Anda com o erro da previsão completa, como um Elo.
+export function atualizarResiduo(e, j, margemCasa, dCompleta) {
+  const p = e.p;
+  if (!p.kResiduo) return;
+  e.res ??= {};
+  const res = margemCasa > 0 ? 1 : 0;
+  const dv = margemCasa > 0 ? dCompleta : -dCompleta;
+  const delta = p.kResiduo * multMargem(margemCasa, dv) * (res - probElo(dCompleta));
+  e.res[j.casa] = (e.res[j.casa] ?? 0) + delta;
+  e.res[j.fora] = (e.res[j.fora] ?? 0) - delta;
 }
 
 export function atualizarElo(e, j, margemCasa) {

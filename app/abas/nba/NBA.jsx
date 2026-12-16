@@ -269,6 +269,13 @@ function Jogos({ escolhas, setEscolhas }) {
   );
 }
 
+// "Fora até 18/01", "Fora da temporada", "Dúvida".
+function situacao(l) {
+  if (l.volta_prevista === 'fim') return 'Fora da temporada';
+  if (l.status === 'Day-To-Day' && (!l.volta_prevista || l.volta_prevista <= (projecao.lesoes_em ?? '').slice(0, 10))) return 'Dúvida';
+  return l.volta_prevista ? `Fora até ${dataCurta(l.volta_prevista)}` : 'Fora';
+}
+
 function Elencos({ tirados, alternar }) {
   const ordenados = [...projecao.times].sort((a, b) => a.sigla.localeCompare(b.sigla));
   const [time, setTime] = useState(ordenados[0].time);
@@ -291,7 +298,7 @@ function Elencos({ tirados, alternar }) {
                   <td className="fixa"><strong>{r.nome}</strong></td>
                   <td className="num">{r.min.toFixed(0)}</td>
                   <td className={`num ${r.nota >= 0 ? 'pos' : 'neg'}`}>{sinal(r.nota)}</td>
-                  <td className="discreto" title={les?.nota}>{les ? `${les.status === 'Out' ? 'Fora' : les.status === 'Day-To-Day' ? 'Dúvida' : les.status}` : ''}</td>
+                  <td className="discreto" title={les?.nota}>{les ? situacao(les) : ''}</td>
                   <td><button className="mini" onClick={() => alternar(r.atleta)}>{fora ? 'Voltar' : 'Tirar'}</button></td>
                 </tr>
               );
@@ -301,12 +308,12 @@ function Elencos({ tirados, alternar }) {
       </div>
       {t.lesoes.length > 0 && (
         <ul className="nota">
-          {t.lesoes.map((l) => <li key={l.atleta}><strong>{l.nome}</strong> ({l.status}, {dataCurta(l.data)}): {l.nota}</li>)}
+          {t.lesoes.map((l) => <li key={l.atleta}><strong>{l.nome}</strong> ({situacao(l)}; nota de {dataCurta(l.data)}): {l.nota}</li>)}
         </ul>
       )}
       <p className="nota">
         Nota: saldo por 48 minutos que o jogador produz em quadra, tirado do box score. Minutos projetados: média recente no time.
-        "Tirar" deixa o jogador fora do resto da temporada no seu cenário. Lesões segundo a ESPN, em {dataCurta(projecao.lesoes_em?.slice(0, 10))}.
+        "Tirar" deixa o jogador fora do resto da temporada no seu cenário. A volta prevista sai do prazo escrito na nota da ESPN (reavaliação e "pelo menos" ganham 25% de folga; sem prazo, 7 dias; ruptura de Aquiles ou LCA, fim da temporada). Lesões segundo a ESPN, em {dataCurta(projecao.lesoes_em?.slice(0, 10))}.
       </p>
     </section>
   );
@@ -348,8 +355,12 @@ function Modelo() {
       <p>
         Por cima entra uma nota por jogador, no espírito do BPM: uma soma ponderada das estatísticas de box score por 48 minutos, com os
         pesos ajustados para prever o saldo do time enquanto o jogador está em quadra. A força do time é a média dessas notas ponderada
-        pelos minutos projetados, sem quem está fora pela lista de lesões. A diferença de força vale {p.eloPorPonto} pontos de Elo por
-        ponto de saldo e entra com peso {p.pesoJogadores} ao lado do Elo.
+        pelos minutos projetados, sem quem está fora pela lista de lesões (cada um volta na data prevista pela nota da ESPN). A diferença
+        do jogo é {p.pesoElo} × Elo + {p.eloPorForca} × força + mando.
+      </p>
+      <p>
+        Por fim, um ajuste por time aprende o que os resultados mostram além do Elo e dos jogadores, como uma defesa que o box score não
+        vê: ele anda com o erro da previsão completa (K = {p.kResiduo}) e {p.manterResiduo * 100}% dele passa para a temporada seguinte.
       </p>
       <p>
         A temporada é simulada {projecao.n.toLocaleString('pt-BR')} vezes, com o Elo andando dentro de cada simulação, o play-in do 7º ao

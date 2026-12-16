@@ -3,9 +3,9 @@
 // reclassificação, final com mando de quem fez mais vitórias).
 //
 // Força de cada jogo: Elo do time (que anda dentro da simulação) misturado à força dos
-// jogadores. Quem está "Out" na lista de lesões fica fora dos jogos dos próximos `diasLesao`
-// dias; depois volta (a lista não traz data de retorno). Jogadores tirados no "e se" ficam
-// fora da temporada inteira. Cada simulação sorteia um desvio de força por time (desvio
+// jogadores. Cada lesionado fica fora até a data prevista de volta (engine/nba/lesoes.mjs lê o
+// prazo da nota da ESPN) e volta com os minutos de quando jogava. Jogadores tirados no "e se"
+// e lesões de fim de temporada ficam fora da temporada inteira. Cada simulação sorteia um desvio de força por time (desvio
 // padrão de 0,8 ponto por 48 min), que vale a temporada toda.
 //
 // Desempate (simplificado): confronto direto entre os empatados, campanha na conferência,
@@ -41,23 +41,39 @@ export function simularTemporada(elo, jog, jogos, conf, opcoes = {}) {
   const feitos = reg.filter((j) => j.placar_casa !== null);
   const faltam = reg.filter((j) => j.placar_casa === null);
   const ref = hoje ?? feitos.at(-1)?.data ?? faltam[0]?.data;
-  const limiteLesao = dataMais(ref, diasLesao);
-
-  const foraTemporada = new Set(tirados);
-  const foraAgora = new Set([...tirados, ...lesionados]);
+  // lesionados: { atleta: data de volta | 'fim' } ou, no formato antigo, lista de quem fica
+  // fora pelos próximos `diasLesao` dias.
+  const volta = Array.isArray(lesionados)
+    ? Object.fromEntries(lesionados.map((a) => [a, dataMais(ref, diasLesao)]))
+    : lesionados;
+  const foraTemporada = new Set([...tirados, ...Object.keys(volta).filter((a) => volta[a] === 'fim')]);
+  const lesionadosDe = {};
+  for (const t of times) {
+    const doTime = new Set([...Object.keys(jog.minutos[t] ?? {}), ...Object.keys(voltam[t] ?? {})]);
+    lesionadosDe[t] = Object.keys(volta).filter((a) => volta[a] !== 'fim' && doTime.has(a));
+  }
+  // Força do time numa data: sem quem ainda não voltou. Guardada por conjunto de ausentes.
+  const cache = {};
+  const forcaEm = (t, data) => {
+    const fora = lesionadosDe[t].filter((a) => data === null || volta[a] > data);
+    const chave = `${t}|${fora.join(',')}`;
+    if (cache[chave] === undefined) cache[chave] = forcaTime(jog, t, { fora: new Set([...foraTemporada, ...fora]), volta: voltam[t] });
+    return cache[chave];
+  };
   const forca = { cheio: {}, desfalcado: {} };
   for (const t of times) {
-    forca.cheio[t] = forcaTime(jog, t, { fora: foraTemporada, volta: voltam[t] });
-    forca.desfalcado[t] = forcaTime(jog, t, { fora: foraAgora });
+    forca.cheio[t] = forcaEm(t, '9999');
+    forca.desfalcado[t] = forcaEm(t, ref);
   }
+  // Playoffs: começam uns dias depois do último jogo da temporada regular.
+  const inicioPlayoff = dataMais(reg.at(-1)?.data ?? ref, 4);
+  const forcaPlayoffTime = Object.fromEntries(times.map((t) => [t, forcaEm(t, inicioPlayoff)]));
   // Incerteza da força: em cada simulação cada time recebe um desvio que vale a temporada
   // inteira (troca, lesão longa, evolução de jovem), além da sorte de cada jogo.
   let desvio = {};
-  const forcaDoJogo = (j) => {
-    const f = j.data && j.data <= limiteLesao ? forca.desfalcado : forca.cheio;
-    return { casa: f[j.casa] + desvio[j.casa], fora: f[j.fora] + desvio[j.fora] };
-  };
-  const forcaPlayoff = (casa, fora) => ({ casa: forca.cheio[casa] + desvio[casa], fora: forca.cheio[fora] + desvio[fora] });
+  const base = Object.fromEntries(faltam.map((j) => [j.id, { casa: forcaEm(j.casa, j.data ?? null), fora: forcaEm(j.fora, j.data ?? null) }]));
+  const forcaDoJogo = (j) => ({ casa: base[j.id].casa + desvio[j.casa], fora: base[j.id].fora + desvio[j.fora] });
+  const forcaPlayoff = (casa, fora) => ({ casa: forcaPlayoffTime[casa] + desvio[casa], fora: forcaPlayoffTime[fora] + desvio[fora] });
 
   const res = Object.fromEntries(times.map((t) => [t, {
     vitorias: 0, top6: 0, playin: 0, playoffs: 0, seed1: 0, semis: 0, final_conf: 0, final: 0, titulo: 0, seeds: Array(15).fill(0)

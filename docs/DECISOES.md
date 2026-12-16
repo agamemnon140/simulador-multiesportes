@@ -24,6 +24,9 @@ Tiradas numa sessão de perguntas em 16/12/2026. Documento de trabalho com o mes
   conferidos em 2018–2025: média do QB com peso 0,2 por jogo (0,1 no 538) e QB sem histórico
   25 pontos abaixo da média da liga. Mando de 60 não melhora fora da amostra; fica 48.
 - Descanso e viagem só entram se a porteira mostrar ganho (estudo).
+- EPA testado e recusado (16/12/2026): rating de EPA de ataque por jogo (stats_team do nflverse,
+  2004+), somado ou misturado ao Elo + QB. Melhor versão: −0,001 de perda logarítmica em
+  2005–2017 e 2018–2025, +0,002 em 2026. Não paga a complexidade.
 - Jogos futuros sem QB anunciado (todos depois do próximo, e os playoffs) usam o último titular
   conhecido do time. Até 16/12/2026 usavam a média de QB do time, o que ignorava reserva que
   assumiu (NE com DeVito no lugar de Maye ficava com 56% de playoffs; o mercado dava ~42%).
@@ -44,12 +47,22 @@ Tiradas numa sessão de perguntas em 16/12/2026. Documento de trabalho com o mes
   minutos; quem não tem histórico parte de −2,5.
 - Força do time = média das notas ponderada pelos minutos projetados (média móvel no time; quem
   não entra em quadra vai sumindo), sem quem está "Out" nos jogos dos próximos 7 dias.
-- Quem está na lista de lesões volta depois desses 7 dias, até nos playoffs, com os minutos de
+- Tempo fora (16/12/2026): a data de volta sai da ESPN quando ela traz, senão do prazo escrito
+  na nota ("10-to-14 days", "at least two weeks", "six months"; reavaliação e "pelo menos"
+  ganham 25% de folga), com fim de temporada para "season-ending", ruptura de Aquiles ou LCA;
+  "out for Wednesday's game" = 2 dias; sem prazo = 30 dias; nada escrito = 7 dias. Quem segue
+  na lista depois do prazo perde ao menos o próximo jogo (`engine/nba/lesoes.mjs`).
+- Quem está na lista de lesões volta depois do prazo, até nos playoffs, com os minutos de
   quando jogava (média só dos jogos em que entrou), salvo nota de fim de temporada. Antes de
   16/12/2026 o lesionado longo sumia da rotação e não voltava (OKC sem Holmgren e Jalen
   Williams ficava com 1% de título; o mercado dava ~8%). Os 240 minutos vão primeiro a quem
   joga mais, então a volta de um titular tira minutos do fim do banco.
-- Diferença do jogo = 0,5 × Elo + 70 × força + mando de 60 (100 no 538). Calibrado em 2017–2021
+- Ajuste por time (16/12/2026): um Elo extra que anda com o erro da previsão completa (K 5, metade
+  passa de temporada), somado à diferença, e o peso do Elo cai para 0,3. Pega o que o box score
+  não vê (o Denver de 2026-27 rendia 3,4 vitórias abaixo do previsto). Escolhido em 2022–2024
+  (log 0,6210 → 0,6169) e conferido em 2025–2026 (0,6030 → 0,5952) e 2026-27 até 15/12 (0,6222 →
+  0,6173). Em 2017–2021 piora, mas ali as notas de jogador estão dentro da amostra dos pesos.
+- Diferença do jogo = 0,5 × Elo + 70 × força + mando de 60 (100 no 538) antes do ajuste por time. Calibrado em 2017–2021
   e conferido em 2022–2026 (6.605 jogos): perda logarítmica 0,6337 (Elo do 538 com mando 100),
   0,6230 (Elo com mando 60), 0,6138 (Elo + jogadores); acerto de 64,8%, 65,4% e 66,6%.
 - Na simulação, cada time sorteia um desvio de força de 0,8 ponto que vale a temporada (estimado,
