@@ -131,3 +131,120 @@ export function probPartidaRapida(pA, pB, melhorDe = 3) {
   const fx = x - i, fy = y - j;
   return t[i * n + j] * (1 - fx) * (1 - fy) + t[(i + 1) * n + j] * fx * (1 - fy) + t[i * n + j + 1] * (1 - fx) * fy + t[(i + 1) * n + j + 1] * fx * fy;
 }
+
+// ---------------------------------------------------------------------------------------------
+// A partir de um placar qualquer. Placar: { setsA, setsB, gamesA, gamesB, pontosA, pontosB,
+// sacaA } — pontos do game (ou do tie-break) corrente em contagem simples (0, 1, 2, 3, 4…:
+// 0, 15, 30, 40, vantagem) e quem saca este game (no tie-break, quem sacou o primeiro ponto).
+
+// Game de saque a partir de (a pontos do sacador, b do recebedor).
+export function probGameDe(p, a = 0, b = 0) {
+  const q = 1 - p;
+  const D = (p * p) / (p * p + q * q);
+  const f = (x, y) => {
+    if (x >= 4 && x - y >= 2) return 1;
+    if (y >= 4 && y - x >= 2) return 0;
+    if (x >= 3 && y >= 3) {
+      const d = x - y;
+      return d === 0 ? D : d === 1 ? p + q * D : p * D;
+    }
+    return p * f(x + 1, y) + q * f(x, y + 1);
+  };
+  return f(a, b);
+}
+
+// Tie-break a partir de (a, b), com A sacando o primeiro ponto do tie-break se `primeiroA`.
+export function probTiebreakDe(pA, pB, alvo = 7, a = 0, b = 0, primeiroA = true) {
+  const memo = new Map();
+  // ponto n (0, 1, 2, …): o primeiro sacador saca o 0, o outro saca 1 e 2, o primeiro 3 e 4…
+  const sacaA = (n) => (Math.floor((n + 1) / 2) % 2 === 0) === primeiroA;
+  const f = (x, y) => {
+    if (x >= alvo && x - y >= 2) return 1;
+    if (y >= alvo && y - x >= 2) return 0;
+    if (x >= alvo - 1 && y >= alvo - 1 && x === y && x > alvo + 4) {
+      const u = pA * (1 - pB), v = (1 - pA) * pB;
+      return u / (u + v);
+    }
+    const k = x * 1000 + y;
+    if (memo.has(k)) return memo.get(k);
+    const p = sacaA(x + y) ? pA : 1 - pB;
+    const r = p * f(x + 1, y) + (1 - p) * f(x, y + 1);
+    memo.set(k, r);
+    return r;
+  };
+  return f(a, b);
+}
+
+// Desfechos de um set a partir de (ga, gb), com A sacando o game corrente se `sacaA` e os
+// pontos (pa, pb) já jogados nele. Devolve Map "placar|proxSacaA" → probabilidade.
+function setDe(pA, pB, ga, gb, sacaA, pa, pb, tbAlvo) {
+  const out = new Map();
+  const somar = (k, v) => out.set(k, (out.get(k) ?? 0) + v);
+  const rec = (x, y, sA, a, b, pr) => {
+    if (pr < 1e-12) return;
+    if (x === 6 && y === 6) {
+      const t = probTiebreakDe(pA, pB, tbAlvo, a, b, sA);
+      somar(`7-6|${!sA}`, pr * t);
+      somar(`6-7|${!sA}`, pr * (1 - t));
+      return;
+    }
+    const g = sA ? probGameDe(pA, a, b) : 1 - probGameDe(pB, b, a);
+    for (const [nx, ny, v] of [[x + 1, y, g], [x, y + 1, 1 - g]]) {
+      const fim = (nx >= 6 && nx - ny >= 2) || (ny >= 6 && ny - nx >= 2) || nx === 7 || ny === 7;
+      if (fim) somar(`${nx}-${ny}|${!sA}`, pr * v);
+      else rec(nx, ny, !sA, 0, 0, pr * v);
+    }
+  };
+  rec(ga, gb, sacaA, pa, pb, 1);
+  return out;
+}
+
+export function partidaDe(pA, pB, placar = {}, { melhorDe = 3, tiebreakFinal = null } = {}) {
+  const { setsA = 0, setsB = 0, gamesA = 0, gamesB = 0, pontosA = 0, pontosB = 0, sacaA = true } = placar;
+  const alvo = (melhorDe + 1) / 2;
+  const tbFinal = tiebreakFinal ?? (melhorDe === 5 ? 10 : 7);
+  const cacheSet = new Map();
+  const setLimpo = (sA, final) => {
+    const k = `${sA}|${final}`;
+    if (!cacheSet.has(k)) cacheSet.set(k, setDe(pA, pB, 0, 0, sA, 0, 0, final ? tbFinal : 7));
+    return cacheSet.get(k);
+  };
+  const resultado = {};
+  let vence = 0, games = 0, tiebreaks = 0;
+  let setAtualA = 0, tbAtual = 0;
+  const rec = (sa, sb, desfechos, pr, gamesAte, primeiro) => {
+    for (const [k, v] of desfechos) {
+      const [plac, prox] = k.split('|');
+      const [x, y] = plac.split('-').map(Number);
+      const p2 = pr * v;
+      if (primeiro) { if (x > y) setAtualA += p2; if (x + y === 13) tbAtual += p2; }
+      if (x + y === 13) tiebreaks += p2;
+      const na = sa + (x > y ? 1 : 0), nb = sb + (y > x ? 1 : 0);
+      const g = gamesAte + x + y;
+      if (na === alvo || nb === alvo) {
+        resultado[`${na}-${nb}`] = (resultado[`${na}-${nb}`] ?? 0) + p2;
+        if (na === alvo) vence += p2;
+        games += p2 * g;
+        continue;
+      }
+      rec(na, nb, setLimpo(prox === 'true', na === alvo - 1 && nb === alvo - 1), p2, g, false);
+    }
+  };
+  const final = setsA === alvo - 1 && setsB === alvo - 1;
+  rec(setsA, setsB, setDe(pA, pB, gamesA, gamesB, sacaA, pontosA, pontosB, final ? tbFinal : 7), 1, 0, true);
+  return { vence, sets: resultado, games, tiebreaks, setAtual: setAtualA, tiebreakAtual: tbAtual,
+    // chance de quem saca manter o game corrente
+    manter: placar.gamesA === 6 && placar.gamesB === 6 ? null : sacaA ? probGameDe(pA, pontosA, pontosB) : probGameDe(pB, pontosB, pontosA) };
+}
+
+// Desloca as chances por ponto (A +δ, B −δ) até a partida dar a chance `alvoProb` (a da
+// mistura com o Elo), para os placares ficarem coerentes com a previsão publicada.
+export function ajustarPontos(pA, pB, alvoProb, melhorDe = 3) {
+  let lo = -0.2, hi = 0.2;
+  for (let i = 0; i < 40; i++) {
+    const d = (lo + hi) / 2;
+    if (probPartidaRapida(pA + d, pB - d, melhorDe) < alvoProb) lo = d; else hi = d;
+  }
+  const d = (lo + hi) / 2;
+  return [pA + d, pB - d];
+}

@@ -79,6 +79,11 @@ Tiradas numa sessão de perguntas em 16/12/2026. Documento de trabalho com o mes
   2010–2017); misturado em log-odds com peso 0,3 (escolhido em 2010–2017) melhora fora da
   amostra: 0,6237 → 0,6175 de 2018 em diante, 0,5623 → 0,5503 nos Slams. Porteira em
   `eval/atp_pontos.mjs`. A simulação usa a mistura (tabela pré-calculada da cadeia de Markov).
+- Confronto (16/12): dois jogadores quaisquer, superfície e melhor de 3 ou 5, opcionalmente a
+  partir de um placar parcial (sets, games, pontos, quem saca, tie-break). As chances por ponto
+  são deslocadas para a partida dar a chance publicada (mistura), e daí saem placar em sets,
+  chance de manter o saque, de ganhar o set e o game atual, games e tie-breaks esperados. Cada
+  jogo de chave publicada abre o confronto. Placar ao vivo ainda não (falta fonte ponto a ponto).
 - Seções (padrão comum): Chances, Classificação (ranking ATP de 52 semanas + corrida da
   temporada, selo nos 8 do Finals), Torneios (no lugar de Jogos: calendário, chaves e "e se" de
   escolher o campeão), Uma temporada (campeão de cada torneio, ATP Finals e ranking final de uma

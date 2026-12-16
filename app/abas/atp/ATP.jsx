@@ -4,6 +4,8 @@ import evolucao from '../../../data/atp/evolucao.json';
 import { CelProb, Segmentado } from '../../comum/Prob.jsx';
 import { pct, dataCurta } from '../../comum/formatos.js';
 import Evolucao from '../../comum/Evolucao.jsx';
+import { partidaDe, ajustarPontos, probGame } from '../../../engine/atp/pontos.mjs';
+import { probMista } from '../../../engine/atp/torneio.mjs';
 import './atp.css';
 
 const N_E_SE = 1500;
@@ -14,6 +16,7 @@ const nomeDe = Object.fromEntries(projecao.jogadores.map((j) => [j.id, j.nome]))
 
 export default function ATP() {
   const [vista, setVista] = useState('temporada');
+  const abrirConfronto = (c) => { setConfronto({ ...c, chave: Date.now() }); setVista('confronto'); };
   const escolherCampeao = (k, id) => setCampeoes((c) => {
     const n = { ...c };
     if (n[k] === id) delete n[k]; else n[k] = id;
@@ -21,6 +24,7 @@ export default function ATP() {
   });
   const [fora, setFora] = useState([]);
   const [campeoes, setCampeoes] = useState({}); // índice do torneio → id do jogador
+  const [confronto, setConfronto] = useState(null); // { a, b, sup, bo } vindo de uma chave publicada
   const [cenario, setCenario] = useState(null);
   const [calculando, setCalculando] = useState(false);
   const worker = useRef(null);
@@ -80,15 +84,16 @@ export default function ATP() {
 
       <Segmentado
         opcoes={[['temporada', 'Chances'], ['classificacao', 'Classificação'], ['torneios', 'Torneios'], ['uma', 'Uma temporada'],
-          ['elo', 'Elo'], ['saude', 'Lesões'], ['evolucao', 'Evolução'], ['modelo', 'Modelo']]}
+          ['confronto', 'Confronto'], ['elo', 'Elo'], ['saude', 'Lesões'], ['evolucao', 'Evolução'], ['modelo', 'Modelo']]}
         valor={vista}
         mudar={setVista}
       />
 
       {vista === 'temporada' && <Temporada jogadores={jogadores} cenario={!!cenario} fora={fora} alternar={alternar} />}
       {vista === 'classificacao' && <Classificacao />}
-      {vista === 'torneios' && <Torneios torneios={torneios} cenario={!!cenario} campeoes={campeoes} escolher={escolherCampeao} />}
+      {vista === 'torneios' && <Torneios torneios={torneios} cenario={!!cenario} campeoes={campeoes} escolher={escolherCampeao} abrir={abrirConfronto} />}
       {vista === 'uma' && <UmaTemporada fora={fora} campeoes={campeoes} />}
+      {vista === 'confronto' && <Confronto key={confronto?.chave ?? 0} inicial={confronto} />}
       {vista === 'elo' && <Elo />}
       {vista === 'saude' && <Saude />}
       {vista === 'evolucao' && <EvolucaoATP />}
@@ -161,7 +166,7 @@ function Temporada({ jogadores, cenario, fora, alternar }) {
   );
 }
 
-function Torneios({ torneios, cenario, campeoes, escolher }) {
+function Torneios({ torneios, cenario, campeoes, escolher, abrir }) {
   const proximo = torneios.findIndex((t) => !t.terminado);
   const publicadas = projecao.chaves.filter((c) => c.publicada);
   const [sel, setSel] = useState(publicadas.length ? `chave:${publicadas[0].id}` : `t:${Math.max(0, proximo)}`);
@@ -198,7 +203,7 @@ function Torneios({ torneios, cenario, campeoes, escolher }) {
         </div>
       </section>
       {atual && <Torneio t={atual} k={+sel.slice(2)} cenario={cenario} campeao={campeoes[+sel.slice(2)]} escolher={escolher} />}
-      {chave && <ChavePublicada c={chave} />}
+      {chave && <ChavePublicada c={chave} abrir={abrir} />}
     </div>
   );
 }
@@ -239,7 +244,7 @@ function Torneio({ t, k, cenario, campeao, escolher }) {
   );
 }
 
-function ChavePublicada({ c }) {
+function ChavePublicada({ c, abrir }) {
   const nomes = { R64: '2ª rodada', R32: '3ª rodada', R16: 'Oitavas', QF: 'Quartas', SF: 'Semi', F: 'Final', V: 'Título' };
   const n = Math.min(5, c.rodadas.length);
   const cols = c.rodadas.slice(-n);
@@ -261,6 +266,18 @@ function ChavePublicada({ c }) {
           </tbody>
         </table>
       </div>
+      <h2>Primeira rodada</h2>
+      {c.jogos.filter((j) => j.prob_a != null).map((j) => {
+        const ia = c.jogadores.find((x) => x.nome === j.a)?.id, ib = c.jogadores.find((x) => x.nome === j.b)?.id;
+        return (
+          <div key={j.id} className="jogo">
+            <span className="data">{dataCurta(j.data)}</span>
+            <span className="lado"><strong>{j.a}</strong> <span className="p">{pct(j.prob_a)}</span></span>
+            <span className="lado casa"><span className="p">{pct(1 - j.prob_a)}</span> <strong>{j.b}</strong></span>
+            {ia && ib ? <button className="mini" onClick={() => abrir({ a: ia, b: ib, sup: c.superficie, bo: c.rodadas.length >= 7 ? 5 : 3 })}>Placares</button> : null}
+          </div>
+        );
+      })}
     </section>
   );
 }
@@ -549,6 +566,135 @@ function UmaTemporada({ fora, campeoes }) {
           </div>
         </section>
       ))}
+    </>
+  );
+}
+
+const PONTOS = ['0', '15', '30', '40', 'AD'];
+const SUP_OP = [['duro', 'Duro'], ['saibro', 'Saibro'], ['grama', 'Grama']];
+
+function Contador({ rotulo, valor, mudar, max, nomes }) {
+  return (
+    <div className="atp-contador">
+      <span>{rotulo}</span>
+      <button className="mini" onClick={() => mudar(Math.max(0, valor - 1))} aria-label={`menos ${rotulo}`}>−</button>
+      <strong>{nomes ? nomes[valor] : valor}</strong>
+      <button className="mini" onClick={() => mudar(Math.min(max, valor + 1))} aria-label={`mais ${rotulo}`}>+</button>
+    </div>
+  );
+}
+
+function Confronto({ inicial }) {
+  const lista = projecao.modelo.jogadores;
+  const [a, setA] = useState(inicial?.a ?? lista[1]?.id);
+  const [b, setB] = useState(inicial?.b ?? lista[2]?.id);
+  const [sup, setSup] = useState(inicial?.sup === 'carpete' ? 'duro' : inicial?.sup ?? 'duro');
+  const [bo, setBo] = useState(inicial?.bo ?? 5);
+  const [placar, setPlacar] = useState({ setsA: 0, setsB: 0, gamesA: 0, gamesB: 0, pontosA: 0, pontosB: 0, sacaA: true });
+  const [parcial, setParcial] = useState(false);
+  const mudar = (k) => (v) => setPlacar((p) => ({ ...p, [k]: v }));
+  const tb = placar.gamesA === 6 && placar.gamesB === 6;
+
+  const r = useMemo(() => {
+    const ia = lista.findIndex((j) => j.id === a), ib = lista.findIndex((j) => j.id === b);
+    if (ia < 0 || ib < 0 || ia === ib) return null;
+    const sq = projecao.modelo.saque, ja = lista[ia], jb = lista[ib];
+    const pmix = probMista(ja.notas[sup] - jb.notas[sup], sq.jog[ia], sq.jog[ib],
+      { escala: projecao.modelo.p.escala, melhorDe: bo, media: sq.media[sup], encolher: sq.encolher, peso: sq.peso });
+    const lim = (x) => Math.min(0.9, Math.max(0.3, x));
+    const pA0 = lim(sq.media[sup] + sq.encolher * (sq.jog[ia].s - sq.jog[ib].r));
+    const pB0 = lim(sq.media[sup] + sq.encolher * (sq.jog[ib].s - sq.jog[ia].r));
+    const [pA, pB] = ajustarPontos(pA0, pB0, pmix, bo);
+    const alvo = (bo + 1) / 2;
+    const pl = parcial ? { ...placar, setsA: Math.min(placar.setsA, alvo - 1), setsB: Math.min(placar.setsB, alvo - 1) } : null;
+    let res;
+    if (pl) res = partidaDe(pA, pB, pl, { melhorDe: bo });
+    else {
+      const x = partidaDe(pA, pB, { sacaA: true }, { melhorDe: bo }), y = partidaDe(pA, pB, { sacaA: false }, { melhorDe: bo });
+      const sets = {};
+      for (const k of new Set([...Object.keys(x.sets), ...Object.keys(y.sets)])) sets[k] = ((x.sets[k] ?? 0) + (y.sets[k] ?? 0)) / 2;
+      res = { vence: (x.vence + y.vence) / 2, sets, games: (x.games + y.games) / 2, tiebreaks: (x.tiebreaks + y.tiebreaks) / 2, setAtual: null, manter: null };
+    }
+    return { ...res, pA, pB, pmix, holdA: probGame(pA), holdB: probGame(pB), nomeA: nomeDe[a], nomeB: nomeDe[b] };
+  }, [a, b, sup, bo, placar, parcial]);
+
+  const ordenados = [...lista].sort((x, y) => x.rank - y.rank);
+  const sel = (v, f) => (
+    <select className="atp-busca" value={v} onChange={(e) => f(e.target.value)}>
+      {ordenados.map((j) => <option key={j.id} value={j.id}>{j.rank}. {nomeDe[j.id]}</option>)}
+    </select>
+  );
+  const sA = r ? sobrenome(r.nomeA) : 'A', sB = r ? sobrenome(r.nomeB) : 'B';
+  const placares = r ? Object.entries(r.sets).sort((x, y) => {
+    const [a1, b1] = x[0].split('-').map(Number), [a2, b2] = y[0].split('-').map(Number);
+    return (b1 - a1) - (b2 - a2) || a2 - a1;
+  }) : [];
+
+  return (
+    <>
+      <section className="cartao">
+        <h2>Confronto</h2>
+        <div className="atp-g2b">
+          <label>Jogador A{sel(a, setA)}</label>
+          <label>Jogador B{sel(b, setB)}</label>
+        </div>
+        <Segmentado opcoes={SUP_OP} valor={sup} mudar={setSup} />
+        <Segmentado opcoes={[[3, 'Melhor de 3'], [5, 'Melhor de 5']]} valor={bo} mudar={setBo} />
+        <label className="atp-check"><input type="checkbox" checked={parcial} onChange={(e) => setParcial(e.target.checked)} /> Começar de um placar parcial</label>
+        {parcial && (
+          <div className="atp-placar">
+            <div><b>{sA}</b>
+              <Contador rotulo="Sets" valor={placar.setsA} mudar={mudar('setsA')} max={(bo - 1) / 2} />
+              <Contador rotulo="Games" valor={placar.gamesA} mudar={mudar('gamesA')} max={tb ? 6 : 6} />
+              <Contador rotulo="Pontos" valor={placar.pontosA} mudar={mudar('pontosA')} max={tb ? 20 : 4} nomes={tb ? null : PONTOS} />
+            </div>
+            <div><b>{sB}</b>
+              <Contador rotulo="Sets" valor={placar.setsB} mudar={mudar('setsB')} max={(bo - 1) / 2} />
+              <Contador rotulo="Games" valor={placar.gamesB} mudar={mudar('gamesB')} max={6} />
+              <Contador rotulo="Pontos" valor={placar.pontosB} mudar={mudar('pontosB')} max={tb ? 20 : 4} nomes={tb ? null : PONTOS} />
+            </div>
+            <Segmentado opcoes={[['a', `${sA} saca`], ['b', `${sB} saca`]]} valor={placar.sacaA ? 'a' : 'b'} mudar={(v) => mudar('sacaA')(v === 'a')} />
+            <p className="nota">{tb ? 'Tie-break: pontos em contagem simples; "saca" é quem sacou o primeiro ponto do tie-break.' : 'Pontos do game em andamento.'}</p>
+          </div>
+        )}
+      </section>
+      {r && (
+        <section className="cartao">
+          <div className="atp-destaques">
+            <div><span>{sA} vence</span><strong>{pct(r.vence, { casas: 1 })}</strong></div>
+            <div><span>{sB} vence</span><strong>{pct(1 - r.vence, { casas: 1 })}</strong></div>
+            <div><span>{parcial ? 'Games do set atual ao fim' : 'Games esperados'}</span><strong>{r.games.toFixed(1).replace('.', ',')}</strong></div>
+          </div>
+          <div className="rolagem">
+            <table className="tabela">
+              <thead><tr><th></th><th className="num">{sA}</th><th className="num">{sB}</th></tr></thead>
+              <tbody>
+                <tr><td>Pontos no saque</td><td className="num">{pctS(r.pA)}</td><td className="num">{pctS(r.pB)}</td></tr>
+                <tr><td>Mantém o saque</td><td className="num">{pctS(r.holdA)}</td><td className="num">{pctS(r.holdB)}</td></tr>
+                {r.setAtual != null && <tr><td>Ganha o set atual</td><td className="num">{pctS(r.setAtual)}</td><td className="num">{pctS(1 - r.setAtual)}</td></tr>}
+                {r.manter != null && <tr><td>Mantém o game atual</td><td className="num">{placar.sacaA ? pctS(r.manter) : ''}</td><td className="num">{placar.sacaA ? '' : pctS(r.manter)}</td></tr>}
+                <tr><td>Tie-breaks esperados</td><td className="num" colSpan="2">{r.tiebreaks.toFixed(2).replace('.', ',')}</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h2>Placar em sets</h2>
+          <div className="rolagem">
+            <table className="tabela">
+              <thead><tr><th>Placar</th><th className="num">Chance</th></tr></thead>
+              <tbody>
+                {placares.map(([k, v]) => {
+                  const [x, y] = k.split('-');
+                  return <tr key={k}><td>{+x > +y ? `${sA} ${x}–${y}` : `${sB} ${y}–${x}`}</td><CelProb p={v} casas={1} /></tr>;
+                })}
+              </tbody>
+            </table>
+          </div>
+          <p className="nota">
+            A chance de vitória é a da previsão publicada (Elo misturado aos pontos no saque). Os pontos no saque de cada um são ajustados
+            de leve para a conta ponto a ponto dar essa mesma chance, e daí saem os placares, os games e os tie-breaks.
+          </p>
+        </section>
+      )}
     </>
   );
 }
