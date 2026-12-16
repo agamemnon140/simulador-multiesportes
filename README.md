@@ -15,7 +15,7 @@ iPhone, Compartilhar → Adicionar à Tela de Início; no Android, Instalar app)
 | NFL | Com números. Elo do 538 com ajuste de QB, 20.000 simulações da temporada com desempates oficiais e playoffs, "e se" de vencedores e de QB titular. Backtest 2005–2025 na porteira |
 | NBA | Com números. Elo do 538 misturado a uma nota por jogador do box score, rotação projetada e lesões (ESPN), play-in e playoffs, "e se" de vencedores e de jogadores fora. Backtest 2022–2026 na porteira |
 | ATP | Com números. Elo do 538 por superfície (calibrado, com curva de idade) misturado ao modelo de pontos no saque, temporada 2027 inteira em 10.000 simulações: cada torneio, ranking de fim de ano, ATP Finals, chaves oficiais quando saem, lesões tiradas dos resultados e "e se" de tirar jogador. Backtest 2010–2026 na porteira |
-| F1 | Em construção |
+| F1 | Com números. Carro e piloto separados, ritmo de quali e de corrida em tempo, pistas em 4 dimensões, abandonos à parte; 10.000 simulações de 2027 (pilotos, construtores, cada GP), "e se" de resultado e de ritmo do carro. Backtest 2016–2026 na porteira |
 | Copa do Mundo Feminina | Com números. Motor do futebol (força única de ataque e defesa) sobre todos os jogos de seleções desde 1956, 20.000 simulações da repescagem, dos grupos e do mata-mata, "e se" de resultados. Backtest 2007–2025 na porteira |
 | Futebol europeu | Com números. Motor do Brasileirão sobre 39 mil jogos desde 2021-22 (11 ligas, segundas divisões, copas da UEFA e nacionais), 10.000 simulações das 11 ligas e da Champions, Europa League e Conference, ranking europeu, "e se" de resultados. Backtest contra o mercado na porteira. Falta: copas nacionais e cascata de vagas |
 | Xadrez | Em construção |
@@ -49,6 +49,9 @@ node scripts/atp/base.mjs                # refaz data/atp/elo_base.json a partir
 node eval/atp_backtest.mjs --porteira    # backtest da ATP (precisa do --historico)
 node eval/atp_idade.mjs                  # refaz a curva de idade da ATP
 node eval/atp_pontos.mjs --porteira      # backtest do modelo de pontos no saque contra o Elo
+node scripts/f1/ingerir.mjs              # F1: temporada corrente (Jolpica)
+node scripts/f1/ingerir.mjs --desde 2014 # F1: refaz o histórico (~250 pedidos, uns 10 min)
+node eval/f1_backtest.mjs --porteira     # backtest da F1 contra o modelo base
 python3 scripts/icone/gerar.py           # refaz o logo e os ícones (precisa de Pillow)
 ```
 

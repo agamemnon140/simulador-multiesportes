@@ -1,0 +1,53 @@
+/* Estilos só da aba da F1 (os comuns ficam em app/estilo.css). */
+.f1-piloto { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.f1-cor { width: 4px; height: 22px; border-radius: 2px; flex: none; }
+.f1-piloto .discreto { font-size: 12px; }
+.f1-curto { display: none; }
+.f1-gps { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 10px; scrollbar-width: none; }
+.f1-gps::-webkit-scrollbar { display: none; }
+.f1-gps button {
+  flex: none; border: 1px solid var(--linha); background: var(--cartao); border-radius: 10px; padding: 6px 9px;
+  font-size: 12px; line-height: 1.25; text-align: left; min-width: 64px;
+}
+.f1-gps button strong { display: block; font-size: 13px; }
+.f1-gps button.ativo { border-color: var(--acento); background: rgba(255,90,54,.1); }
+.f1-gps button.fixado { box-shadow: inset 0 -3px 0 var(--acento); }
+.f1-gp-topo { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.f1-gp-topo h2 { margin: 0; }
+.f1-selo-sprint { background: var(--marinho); color: #fff; border-radius: 6px; padding: 2px 7px; font-size: 11px; font-weight: 700; margin-left: 6px; vertical-align: middle; }
+.f1-dims { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; margin: 12px 0 4px; }
+.f1-dim { font-size: 12px; }
+.f1-dim .rot { display: flex; justify-content: space-between; color: var(--discreto); margin-bottom: 3px; }
+.f1-trilho { height: 7px; border-radius: 99px; background: var(--linha); overflow: hidden; }
+.f1-trilho span { display: block; height: 100%; background: var(--acento); border-radius: 99px; }
+.f1-barras { display: grid; gap: 6px; margin: 8px 0; }
+.f1-barra { display: grid; grid-template-columns: 112px 1fr 64px; align-items: center; gap: 8px; font-size: 13px; }
+.f1-barra .val { text-align: right; font-variant-numeric: tabular-nums; }
+.f1-barra .trilho { position: relative; height: 12px; }
+.f1-barra .trilho span { position: absolute; top: 0; height: 100%; border-radius: 4px; }
+.f1-barra .trilho .meio { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--discreto); opacity: .5; }
+.f1-fixos { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+.f1-fixos span { background: rgba(255,90,54,.12); border: 1px solid var(--acento); border-radius: 999px; padding: 3px 9px; font-size: 13px; }
+.f1-ajuste { display: grid; grid-template-columns: 112px 34px 1fr 34px 70px; gap: 6px; align-items: center; font-size: 13px; padding: 4px 0; border-bottom: 1px solid var(--linha); }
+.f1-ajuste button { border: 1px solid var(--linha); background: var(--cartao); border-radius: 8px; height: 30px; font-weight: 700; }
+.f1-ajuste .val { text-align: right; font-variant-numeric: tabular-nums; }
+.f1-tabela-gp td.clicavel { cursor: pointer; }
+.f1-tabela-gp tr.fixo td { background: rgba(255,90,54,.08); }
+.f1-pos { display: inline-block; min-width: 26px; text-align: center; border-radius: 6px; background: var(--acento); color: #fff; font-size: 11px; font-weight: 700; padding: 1px 4px; }
+.f1-destaques { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 2px; }
+.f1-destaque { border: 1px solid var(--linha); border-radius: 12px; padding: 10px; }
+.f1-destaque .r { font-size: 11px; color: var(--discreto); text-transform: uppercase; letter-spacing: .4px; }
+.f1-destaque .v { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.f1-destaque .n { font-size: 13px; }
+.f1-botao { background: var(--acento); color: #fff; border: 0; border-radius: 12px; padding: 12px 18px; font-weight: 700; font-size: 15px; width: 100%; margin: 4px 0 8px; }
+.f1-botao:disabled { opacity: .6; }
+@media (max-width: 640px) {
+  .f1-longo { display: none; }
+  .f1-curto { display: inline; }
+  .f1-dims { grid-template-columns: 1fr; }
+  .f1-barra { grid-template-columns: 92px 1fr 56px; }
+  .f1-ajuste { grid-template-columns: 92px 30px 1fr 30px 58px; }
+  .f1-destaques { grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+  .f1-destaque { padding: 8px; }
+  .f1-destaque .v { font-size: 17px; }
+}
