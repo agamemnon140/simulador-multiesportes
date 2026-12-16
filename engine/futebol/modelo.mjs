@@ -8,7 +8,7 @@ import { porId } from './competicoes.mjs';
 
 export const PADRAO = {
   alfa: { atk: 0.05, def: 0.08 }, // os alfas "conservador" do motor do Brasileirão
-  par: true,                      // normalização pelo par (forca.mjs, normalizadores)
+  par: false,                     // referência absoluta, como no Brasileirão (o par não melhorou aqui)
   pesoCasa: 0.56,                 // fatia dos gols esperados do mandante (o do Brasileirão)
   regressao: 0,                   // fração do ρ que volta à média da liga na virada da temporada
   // ρ de quem aparece pela primeira vez, pela competição em que aparece
@@ -43,11 +43,35 @@ export function golsPorCompeticao(jogos) {
   return out;
 }
 
-export const contextoDe = (p, gols) => (g) => {
+// norm (opcional): { comp: { Ka, Kd } }, os normalizadores de cada liga na temporada (a média
+// do ataque e da defesa dos participantes no começo dela), como no motor do Brasileirão.
+export const contextoDe = (p, gols, norm = null) => (g) => {
   const total = (gols[g.comp] ?? gols._geral).total;
   const pc = g.neutro ? 0.5 : p.pesoCasa;
-  return { mc: total * pc, mf: total * (1 - pc), par: p.par };
+  const k = norm?.[g.comp];
+  return { mc: total * pc, mf: total * (1 - pc), par: p.par, ...(k ? { Ka: k.Ka, Kd: k.Kd } : {}) };
 };
+
+// Normalizadores das ligas (e segundas divisões) de uma temporada: média geométrica do ataque
+// e da defesa dos clubes de cada uma. Quem ainda não tem força entra com a de estreia.
+export function normalizadoresDaTemporada(forca, ligas, temporada, novo) {
+  const porLiga = {};
+  for (const [k, liga] of ligas) {
+    const [t, clube] = k.split('|');
+    if (+t !== temporada) continue;
+    (porLiga[liga] ??= []).push(clube);
+  }
+  const out = {};
+  for (const [liga, clubes] of Object.entries(porLiga)) {
+    let la = 0, ld = 0;
+    for (const c of clubes) {
+      if (forca.atk[c] === undefined) semear(forca, c, novo(c, { comp: liga, temporada }));
+      la += Math.log(forca.atk[c]); ld += Math.log(forca.def[c]);
+    }
+    out[liga] = { Ka: Math.exp(la / clubes.length), Kd: Math.exp(ld / clubes.length) };
+  }
+  return out;
+}
 
 // Liga (ou segunda divisão) de cada clube em cada temporada: onde ele jogou mais jogos.
 export function ligaDosClubes(jogos) {
@@ -74,7 +98,7 @@ export function rodar(jogos, p = PADRAO, { ate, coeficiente } = {}) {
   const forca = novaForca();
   const gols = golsPorCompeticao(ate ? jogos.filter((j) => j.data < ate) : jogos);
   const ligas = ligaDosClubes(jogos);
-  const ctx = contextoDe(p, gols);
+  let ctx = contextoDe(p, gols);
   const novo = (t, g) => {
     const liga = ligas.get(`${g.temporada}|${t}`);
     const c = porId[liga ?? g.comp];
@@ -92,11 +116,12 @@ export function rodar(jogos, p = PADRAO, { ate, coeficiente } = {}) {
       descarregar();
       if (temporada !== null && p.regressao > 0) regredir(forca, ligas, temporada, p.regressao);
       temporada = j.temporada;
+      if (p.normLiga) ctx = contextoDe(p, gols, normalizadoresDaTemporada(forca, ligas, temporada, novo));
     }
     bloco.push(j);
   }
   descarregar();
-  return { forca, previsoes, gols, ligas };
+  return { forca, previsoes, gols, ligas, norm: p.normLiga && temporada !== null ? normalizadoresDaTemporada(forca, ligas, temporada, novo) : null };
 }
 
 // Virada de temporada: cada clube volta uma fração do caminho até a média da sua liga.

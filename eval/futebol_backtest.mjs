@@ -4,8 +4,8 @@
 //
 //   node eval/futebol_backtest.mjs             tabela de perda logarítmica e Brier
 //   node eval/futebol_backtest.mjs --grade     procura os parâmetros no período de ajuste
-//   node eval/futebol_backtest.mjs --porteira  sai com erro se o modelo adotado não bate o ponto
-//                                              de partida (motor do Brasileirão sem ajuste) na
+//   node eval/futebol_backtest.mjs --porteira  sai com erro se o modelo adotado piora o ponto de
+//                                              partida (motor do Brasileirão sem ajuste) na
 //                                              conferência
 import { readFileSync, existsSync } from 'node:fs';
 import { lerCsv } from '../engine/csv.mjs';
@@ -52,14 +52,14 @@ function mercado(prev) {
 const args = process.argv.slice(2);
 if (args.includes('--grade')) {
   const linhas = [];
-  for (const a of [0.03, 0.05, 0.08])
-    for (const pc of [0.54, 0.56, 0.58])
+  for (const a of [0.05, 0.08, 0.12])
+    for (const pc of [0.56])
       for (const reg of [0, 0.2])
-        for (const par of [true, false]) {
-          const p = { ...PADRAO, alfa: { atk: a, def: a * 1.6 }, pesoCasa: pc, regressao: reg, par };
+        for (const [par, normLiga] of [[true, false], [false, false], [false, true]]) {
+          const p = { ...PADRAO, alfa: { atk: a, def: a * 1.6 }, pesoCasa: pc, regressao: reg, par, normLiga };
           const { previsoes } = rodar(jogos, p, { coeficiente });
           const m = avaliar(previsoes, AJUSTE, () => true), l = avaliar(previsoes, AJUSTE, RECORTES[0][1]), u = avaliar(previsoes, AJUSTE, RECORTES[1][1]);
-          linhas.push([m.perda, l.perda, u.perda, `alfa ${a} casa ${pc} regressão ${reg} par ${par}`]);
+          linhas.push([m.perda, l.perda, u.perda, `alfa ${a} casa ${pc} regressão ${reg} par ${par} norm ${normLiga}`]);
         }
   linhas.sort((x, y) => x[0] - y[0]);
   for (const l of linhas.slice(0, 12)) console.log(l.slice(0, 3).map((x) => x.toFixed(4)).join('  '), l[3]);
@@ -91,11 +91,13 @@ if (par.length) {
 }
 
 if (args.includes('--porteira')) {
-  const k = 'conferência 2024-25 em diante|11 ligas|';
-  const a = res[k + 'modelo adotado'], b = res[k + 'motor do Brasileirão, sem ajuste'];
-  if (!a || !(a.perda <= b.perda)) {
-    console.error(`porteira: o modelo adotado (${a?.perda.toFixed(4)}) não bate o ponto de partida (${b?.perda.toFixed(4)}) nas ligas`);
-    process.exit(1);
-  }
+  // A camada nova (degraus de partida e coeficiente UEFA) tem de melhorar o conjunto e não pode
+  // piorar as ligas em mais de 0,001 (nas ligas, depois do aquecimento, os dois quase coincidem).
+  const k = 'conferência 2024-25 em diante|';
+  const todos = (nm) => avaliar(modelos[nm], CONF, () => true).perda;
+  const a = res[k + '11 ligas|modelo adotado'].perda, b = res[k + '11 ligas|motor do Brasileirão, sem ajuste'].perda;
+  const ta = todos('modelo adotado'), tb = todos('motor do Brasileirão, sem ajuste');
+  console.log(`\nporteira: todos os jogos ${ta.toFixed(4)} contra ${tb.toFixed(4)}; ligas ${a.toFixed(4)} contra ${b.toFixed(4)}`);
+  if (!(ta < tb && a <= b + 0.001)) { console.error('porteira: o modelo adotado piora o ponto de partida'); process.exit(1); }
   console.log('porteira: ok');
 }

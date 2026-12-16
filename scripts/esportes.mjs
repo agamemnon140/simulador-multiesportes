@@ -6,5 +6,6 @@
 //   ...                              o resto vai inteiro para data/<id>/projecao.json
 export const ESPORTES = {
   nfl: () => import('./nfl/projetar.mjs'),
-  'copa-feminina': () => import('./copa-feminina/projetar.mjs')
+  'copa-feminina': () => import('./copa-feminina/projetar.mjs'),
+  futebol: () => import('./futebol/projetar.mjs')
 };

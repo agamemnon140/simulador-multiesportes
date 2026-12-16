@@ -17,7 +17,7 @@ iPhone, Compartilhar → Adicionar à Tela de Início; no Android, Instalar app)
 | ATP | Em construção |
 | F1 | Em construção |
 | Copa do Mundo Feminina | Com números. Motor do futebol (força única de ataque e defesa) sobre todos os jogos de seleções desde 1956, 20.000 simulações da repescagem, dos grupos e do mata-mata, "e se" de resultados. Backtest 2007–2025 na porteira |
-| Futebol europeu | Em construção |
+| Futebol europeu | Com números. Motor do Brasileirão sobre 39 mil jogos desde 2021-22 (11 ligas, segundas divisões, copas da UEFA e nacionais), 10.000 simulações das 11 ligas e da Champions, Europa League e Conference, ranking europeu, "e se" de resultados. Backtest contra o mercado na porteira. Falta: copas nacionais e cascata de vagas |
 | Xadrez | Em construção |
 
 ## Rodar
@@ -37,6 +37,9 @@ node scripts/projetar.mjs --gravar       # grava projecao.json, previsoes.jsonl 
 node eval/nfl_backtest.mjs --porteira    # backtest da NFL contra Elo puro e Las Vegas
 node scripts/copa-feminina/ingerir.mjs   # jogos de seleções femininas (base de Mart Jürisoo)
 node eval/copa-feminina_backtest.mjs --porteira  # backtest das seleções femininas
+node scripts/futebol/ingerir.mjs         # futebol europeu da temporada corrente (ESPN, football-data.co.uk, UEFA)
+node scripts/futebol/ingerir.mjs --desde 2021  # refaz o histórico do futebol
+node eval/futebol_backtest.mjs --porteira  # backtest do futebol contra o motor sem ajuste e o mercado
 python3 scripts/icone/gerar.py           # refaz o logo e os ícones (precisa de Pillow)
 ```
 

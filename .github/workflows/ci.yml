@@ -20,5 +20,7 @@ jobs:
         run: node eval/nfl_backtest.mjs --porteira
       - name: Porteira de calibração da Copa Feminina
         run: node eval/copa-feminina_backtest.mjs --porteira
+      - name: Porteira de calibração do futebol europeu
+        run: node eval/futebol_backtest.mjs --porteira
       - name: A interface compila
         run: npm run build

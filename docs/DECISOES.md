@@ -47,6 +47,26 @@ Tiradas numa sessão de perguntas em 16/12/2026. Documento de trabalho com o mes
 - Motor do Brasileirão: força única por clube, todos os jogos alimentam a força, jogos
   europeus ligam as ligas. Clube de liga não simulada parte do coeficiente da UEFA.
 - Fontes: football-data.co.uk (ligas) e JSON públicos da ESPN (copas), conferidos.
+- Feito em 16/12/2026 (`engine/futebol/`). Como o football-data.co.uk não tem o calendário
+  futuro, a ESPN (`scoreboard?dates=AAAAMM`, um pedido por competição e mês) é a fonte de todos
+  os jogos e o id dela identifica os clubes; o football-data.co.uk confere cada placar das 11
+  ligas (placar diferente trava a liga) e traz as odds para o backtest contra o mercado.
+  Coeficiente de clubes da UEFA pela API pública da UEFA.
+- Replay desde 2021-22 com 11 ligas, segundas divisões das cinco grandes, as três copas da UEFA
+  com fases prévias e as copas nacionais que a ESPN tem (Bélgica, Turquia e Grécia ainda sem o
+  endereço certo). Alfas "conservador" e mando do Brasileirão; degrau de partida por país e
+  competição em 2021; clube de liga não simulada parte de ρ = −1,014 + 0,33 × ln(1 + pontos do
+  coeficiente), reta ajustada nos 347 clubes das 11 ligas que têm coeficiente.
+- Backtest (`eval/futebol_backtest.mjs`, ajuste 2022-23 e 2023-24, conferência desde 2024-25):
+  nas ligas, perda logarítmica 0,983, igual ao motor sem ajuste; nas copas da UEFA 0,948 contra
+  0,976; nas copas nacionais 0,943 contra 0,969. O mercado ainda é melhor nas ligas (0,966
+  contra 0,984 em 4.883 jogos). A normalização pelo par, que a Copa Feminina usa, não melhorou
+  aqui e ficou desligada.
+- Tela: 11 ligas (título, topo, rebaixamento, chance de cada posição), Champions, Europa
+  League e Conference (fase de liga de 36 e mata-mata com a árvore do regulamento), ranking
+  europeu, "e se" de resultados de liga. Escócia com a divisão depois da 33ª rodada; Bélgica e
+  Grécia só na fase de liga (os playoffs ainda não são simulados).
+- Falta: copas nacionais jogo a jogo e a cascata de vagas europeias de 2027-28.
 
 ## ATP
 
