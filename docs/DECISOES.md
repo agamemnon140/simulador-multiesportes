@@ -31,13 +31,23 @@ Tiradas numa sessão de perguntas em 16/12/2026. Documento de trabalho com o mes
 
 ## NBA
 
-- Nota por jogador estilo BPM (box score), com a temporada anterior como ponto de partida.
-- Força do time = soma das notas × minutos projetados (média recente, zerados para quem está
-  "out" no relatório oficial de lesões), misturada ao Elo de time do 538 pré-2019 no peso do
-  backtest. Correção manual só no "e se" (tirar jogador).
-- Fontes: box score do CDN da NBA e relatório oficial de lesões. Confirmar primeiro numa
-  Action que respondem (o stats.nba.com bloqueia nuvem).
-- Estudo: plus/minus ajustado por quinteto (RAPM).
+- Fontes: a NBA recusa servidores de nuvem (sonda de 16/12/2026: CDN e PDF de lesões com 403,
+  stats.nba.com sem resposta). A API pública da ESPN responde, com placares desde 2005, box
+  score com +/- e lista de lesões. Fica a ESPN, não oficial, com a mesma regra das copas de
+  futebol: fonte que muda de formato falha a ingestão.
+- Nota por jogador estilo BPM: pesos das estatísticas por 48 minutos ajustados (ridge,
+  ponderado por minutos) para prever o +/- em quadra, em 2016–2021
+  (`eval/nba_coeficientes.mjs`). Dentro da temporada, a nota pesa a anterior como 1.200
+  minutos; quem não tem histórico parte de −2,5.
+- Força do time = média das notas ponderada pelos minutos projetados (média móvel no time; quem
+  não entra em quadra vai sumindo), sem quem está "Out" nos jogos dos próximos 7 dias.
+- Diferença do jogo = 0,5 × Elo + 70 × força + mando de 60 (100 no 538). Calibrado em 2017–2021
+  e conferido em 2022–2026 (6.605 jogos): perda logarítmica 0,6337 (Elo do 538 com mando 100),
+  0,6230 (Elo com mando 60), 0,6138 (Elo + jogadores); acerto de 64,8%, 65,4% e 66,6%.
+- Na simulação, cada time sorteia um desvio de força de 0,8 ponto que vale a temporada (estimado,
+  não calibrado). Desempate simplificado: confronto direto, conferência, saldo, sorteio.
+- No backtest, a força usa quem de fato jogou (aproxima saber o relatório de lesões antes).
+- Estudo: plus/minus ajustado por quinteto (RAPM); calibrar o desvio de força da temporada.
 
 ## Futebol europeu
 

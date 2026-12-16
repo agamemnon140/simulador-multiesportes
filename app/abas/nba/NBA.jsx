@@ -97,7 +97,7 @@ function Chances({ times, cenario }) {
           <tbody>
             {lista.map((t) => (
               <tr key={t.time}>
-                <td className="fixa"><strong>{t.sigla}</strong> {t.lesoes.some((l) => /out/i.test(l.status)) && <span className="discreto" title="Tem jogador fora">✚</span>}</td>
+                <td className="fixa"><strong>{t.sigla}</strong></td>
                 <td>{t.recorde.v}-{t.recorde.d}</td>
                 <td className="num">{Math.round(t.elo)}</td>
                 <td className={`num ${t.forca >= 0 ? 'pos' : 'neg'}`}>{sinal(t.forca)}</td>

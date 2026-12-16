@@ -1,6 +1,6 @@
 // Backtest da NBA: probabilidade de antes do jogo contra o resultado, temporadas 2022 a 2026
 // (fora da amostra dos pesos da nota de jogador, que usa 2016–2021). Compara o Elo puro do 538
-// com o Elo misturado à força dos jogadores, em vários pesos.
+// com o Elo misturado à força dos jogadores, e variações dos pesos.
 //
 // Porteira: o publicado (Elo + jogadores) não pode ter perda logarítmica pior que o Elo puro.
 //
@@ -37,12 +37,13 @@ console.log('modelo'.padEnd(30), ' jogos', ' brier ', ' log  ', 'acerto');
 const base = janela(replay(jogos, linhas, coef).previsoes);
 const elo = medir(base, 'prob_elo');
 linha('Elo puro (538)', elo);
-let publicado = null;
-const pesos = process.argv.includes('--porteira') ? [PADRAO.pesoJogadores] : [0.25, 0.4, 0.5, 0.6, 0.75, 1];
-for (const w of pesos) {
-  const m = medir(janela(replay(jogos, linhas, coef, { p: { ...PADRAO, pesoJogadores: w } }).previsoes), 'prob');
-  linha(`Elo + jogadores, peso ${w}${w === PADRAO.pesoJogadores ? ' (publicado)' : ''}`, m);
-  if (w === PADRAO.pesoJogadores) publicado = m;
+const publicado = medir(base, 'prob');
+linha(`Elo + jogadores (publicado)`, publicado);
+if (!process.argv.includes('--porteira')) {
+  for (const [pesoElo, eloPorForca] of [[1, 0], [0.5, 40], [0.5, 100], [0, 70]]) {
+    const m = medir(janela(replay(jogos, linhas, coef, { p: { ...PADRAO, pesoElo, eloPorForca } }).previsoes), 'prob');
+    linha(`  Elo×${pesoElo} + força×${eloPorForca}`, m);
+  }
 }
 
 console.log('\ncalibração do publicado (mandante): faixa, jogos, previsto, ocorrido');

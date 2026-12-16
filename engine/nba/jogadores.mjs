@@ -10,7 +10,7 @@
 export const ESTATS = ['pts', 'fga', 'fta', 'tpm', 'oreb', 'dreb', 'ast', 'stl', 'blk', 'tov', 'pf'];
 
 export const PADRAO_JOG = {
-  minutosPrior: 700,   // quanto pesa a nota anterior, em minutos
+  minutosPrior: 1200,  // quanto pesa a nota anterior, em minutos (backtest de 16/12/2026)
   reposicao: -2.5,     // nota de quem não tem histórico (por 48 min)
   regressaoAnual: 0.8, // a nota anterior entra encolhida para a média
   alfaMinutos: 0.2     // peso do jogo novo nos minutos projetados
@@ -107,6 +107,19 @@ export function registrarLinha(e, l) {
   }
   const m = (e.minutos[l.time] ??= {});
   m[l.atleta] = m[l.atleta] === undefined ? l.min : m[l.atleta] + (l.min - m[l.atleta]) * e.p.alfaMinutos;
+}
+
+// Depois de cada jogo do time: quem não entrou em quadra tem a média de minutos puxada para
+// zero, como se tivesse jogado 0 minutos. Assim quem foi dispensado, rebaixado ao G-League ou
+// está parado há semanas some da rotação projetada aos poucos.
+export function registrarAusencias(e, time, presentes) {
+  const m = e.minutos[time];
+  if (!m) return;
+  for (const a of Object.keys(m)) {
+    if (presentes.has(a)) continue;
+    m[a] -= m[a] * e.p.alfaMinutos;
+    if (m[a] < 0.5) delete m[a];
+  }
 }
 
 // Saldo esperado por 48 minutos do time com quem está disponível. `fora` = atletas fora;

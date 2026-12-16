@@ -5,7 +5,7 @@
 // minutos projetados de antes do jogo). É a aproximação de saber o relatório de lesões antes
 // da partida; o modelo publicado usa a lista de lesões de verdade.
 import { novoEstadoElo, virarTemporadaElo, diferenca, probElo, atualizarElo, PADRAO } from './modelo.mjs';
-import { novoEstadoJog, virarTemporadaJog, registrarLinha, forcaTime, PADRAO_JOG } from './jogadores.mjs';
+import { novoEstadoJog, virarTemporadaJog, registrarLinha, registrarAusencias, forcaTime, PADRAO_JOG } from './jogadores.mjs';
 
 export const ehFinalDaCopa = (j) => /cup/i.test(j.nota ?? '') && /(championship|final)/i.test(j.nota ?? '');
 
@@ -32,7 +32,10 @@ export function replay(jogos, linhasPorJogo, coef, { p = PADRAO, pj = PADRAO_JOG
       res: j.placar_casa > j.placar_fora ? 1 : 0, margem: j.placar_casa - j.placar_fora
     });
     atualizarElo(elo, j, j.placar_casa - j.placar_fora);
-    if (linhas) for (const l of linhas) registrarLinha(jog, l);
+    if (linhas) {
+      for (const l of linhas) registrarLinha(jog, l);
+      for (const t of [j.casa, j.fora]) registrarAusencias(jog, t, new Set(linhas.filter((l) => l.time === t).map((l) => l.atleta)));
+    }
   }
   return { elo, jog, previsoes };
 }

@@ -5,7 +5,8 @@
 // Força de cada jogo: Elo do time (que anda dentro da simulação) misturado à força dos
 // jogadores. Quem está "Out" na lista de lesões fica fora dos jogos dos próximos `diasLesao`
 // dias; depois volta (a lista não traz data de retorno). Jogadores tirados no "e se" ficam
-// fora da temporada inteira.
+// fora da temporada inteira. Cada simulação sorteia um desvio de força por time (desvio
+// padrão de 0,8 ponto por 48 min), que vale a temporada toda.
 //
 // Desempate (simplificado): confronto direto entre os empatados, campanha na conferência,
 // saldo de pontos, sorteio.
@@ -32,7 +33,7 @@ function sortearMargem(e, d, rnd) {
 
 // conf: { idTime: 'Leste' | 'Oeste' }
 export function simularTemporada(elo, jog, jogos, conf, opcoes = {}) {
-  const { n = 10000, semente = 2027, escolhas = {}, lesionados = [], tirados = [], hoje, diasLesao = 7 } = opcoes;
+  const { n = 10000, semente = 2027, escolhas = {}, lesionados = [], tirados = [], hoje, diasLesao = 7, dpForca = 0.8 } = opcoes;
   const rnd = mulberry32(semente);
   const times = Object.keys(conf);
   const reg = jogos.filter((j) => j.tipo === 'REG' && !ehFinalDaCopa(j));
@@ -48,11 +49,14 @@ export function simularTemporada(elo, jog, jogos, conf, opcoes = {}) {
     forca.cheio[t] = forcaTime(jog, t, { fora: foraTemporada });
     forca.desfalcado[t] = forcaTime(jog, t, { fora: foraAgora });
   }
+  // Incerteza da força: em cada simulação cada time recebe um desvio que vale a temporada
+  // inteira (troca, lesão longa, evolução de jovem), além da sorte de cada jogo.
+  let desvio = {};
   const forcaDoJogo = (j) => {
     const f = j.data && j.data <= limiteLesao ? forca.desfalcado : forca.cheio;
-    return { casa: f[j.casa], fora: f[j.fora] };
+    return { casa: f[j.casa] + desvio[j.casa], fora: f[j.fora] + desvio[j.fora] };
   };
-  const forcaPlayoff = (casa, fora) => ({ casa: forca.cheio[casa], fora: forca.cheio[fora] });
+  const forcaPlayoff = (casa, fora) => ({ casa: forca.cheio[casa] + desvio[casa], fora: forca.cheio[fora] + desvio[fora] });
 
   const res = Object.fromEntries(times.map((t) => [t, {
     vitorias: 0, top6: 0, playin: 0, playoffs: 0, seed1: 0, semis: 0, final_conf: 0, final: 0, titulo: 0, seeds: Array(15).fill(0)
@@ -60,6 +64,7 @@ export function simularTemporada(elo, jog, jogos, conf, opcoes = {}) {
   const probJogo = Object.fromEntries(faltam.map((j) => [j.id, 0]));
 
   for (let i = 0; i < n; i++) {
+    desvio = Object.fromEntries(times.map((t) => [t, dpForca * normal(rnd)]));
     const e = { ...elo, elo: { ...elo.elo } };
     const v = Object.fromEntries(times.map((t) => [t, 0]));
     const vConf = Object.fromEntries(times.map((t) => [t, 0]));

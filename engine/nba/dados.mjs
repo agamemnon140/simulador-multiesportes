@@ -2,8 +2,11 @@
 import { lerCsv } from '../csv.mjs';
 import { ESTATS } from './jogadores.mjs';
 
+// Só as 30 franquias (a ESPN mistura amistosos com clubes de fora e o All-Star).
+const franquia = (id) => +id >= 1 && +id <= 30;
+
 export function prepararJogos(texto) {
-  return lerCsv(texto).map((j) => ({
+  return lerCsv(texto).filter((j) => franquia(j.casa) && franquia(j.fora)).map((j) => ({
     ...j,
     temporada: +j.temporada,
     neutro: j.neutro === '1',

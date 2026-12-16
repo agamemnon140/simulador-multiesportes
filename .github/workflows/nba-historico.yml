@@ -1,11 +1,7 @@
 name: NBA histórico
 
-# Baixa o histórico da NBA (ESPN) uma vez e grava no próprio branch. Dispara quando o
-# ingestor muda num branch aba/nba ou à mão.
+# Refaz o histórico da NBA (ESPN) desde 2005 e grava no branch em que rodou. Só à mão.
 on:
-  push:
-    branches: ['aba/nba']
-    paths: ['scripts/nba/ingerir.mjs']
   workflow_dispatch:
 
 permissions:
