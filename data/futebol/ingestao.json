@@ -3,8 +3,8 @@
  "competicoes": {
   "premier": {
    "slug": "eng.1",
-   "eventos": 2280,
-   "encerrados": 2050,
+   "eventos": 380,
+   "encerrados": 150,
    "sem_placar": [],
    "travado": false,
    "erro": null,
@@ -13,8 +13,8 @@
   },
   "laliga": {
    "slug": "esp.1",
-   "eventos": 2280,
-   "encerrados": 2057,
+   "eventos": 380,
+   "encerrados": 162,
    "sem_placar": [],
    "travado": false,
    "erro": null,
@@ -25,8 +25,8 @@
   },
   "serie-a": {
    "slug": "ita.1",
-   "eventos": 2281,
-   "encerrados": 2051,
+   "eventos": 380,
+   "encerrados": 150,
    "sem_placar": [],
    "travado": false,
    "erro": null,
@@ -35,8 +35,8 @@
   },
   "bundesliga": {
    "slug": "ger.1",
-   "eventos": 1836,
-   "encerrados": 1647,
+   "eventos": 306,
+   "encerrados": 117,
    "sem_placar": [],
    "travado": false,
    "erro": null,
@@ -45,8 +45,8 @@
   },
   "ligue-1": {
    "slug": "fra.1",
-   "eventos": 1984,
-   "encerrados": 1803,
+   "eventos": 306,
+   "encerrados": 126,
    "sem_placar": [],
    "travado": false,
    "erro": null,
@@ -55,8 +55,8 @@
   },
   "portugal": {
    "slug": "por.1",
-   "eventos": 1836,
-   "encerrados": 1649,
+   "eventos": 306,
+   "encerrados": 125,
    "sem_placar": [],
    "travado": false,
    "erro": null,
@@ -65,8 +65,8 @@
   },
   "holanda": {
    "slug": "ned.1",
-   "eventos": 1857,
-   "encerrados": 1693,
+   "eventos": 306,
+   "encerrados": 142,
    "sem_placar": [],
    "travado": false,
    "erro": null,
@@ -75,8 +75,8 @@
   },
   "belgica": {
    "slug": "bel.1",
-   "eventos": 1905,
-   "encerrados": 1724,
+   "eventos": 306,
+   "encerrados": 126,
    "sem_placar": [],
    "travado": false,
    "erro": null,
@@ -85,8 +85,8 @@
   },
   "turquia": {
    "slug": "tur.1",
-   "eventos": 2056,
-   "encerrados": 1885,
+   "eventos": 306,
+   "encerrados": 135,
    "sem_placar": [],
    "travado": false,
    "erro": null,
@@ -95,8 +95,8 @@
   },
   "escocia": {
    "slug": "sco.1",
-   "eventos": 1162,
-   "encerrados": 1069,
+   "eventos": 198,
+   "encerrados": 105,
    "sem_placar": [],
    "travado": false,
    "erro": null,
@@ -105,8 +105,8 @@
   },
   "grecia": {
    "slug": "gre.1",
-   "eventos": 1374,
-   "encerrados": 1288,
+   "eventos": 182,
+   "encerrados": 96,
    "sem_placar": [],
    "travado": false,
    "erro": null,
@@ -115,152 +115,152 @@
   },
   "eng2": {
    "slug": "eng.2",
-   "eventos": 3337,
-   "encerrados": 3025,
+   "eventos": 552,
+   "encerrados": 252,
    "sem_placar": [],
    "travado": false,
    "erro": null
   },
   "esp2": {
    "slug": "esp.2",
-   "eventos": 2802,
-   "encerrados": 2538,
+   "eventos": 462,
+   "encerrados": 198,
    "sem_placar": [],
    "travado": false,
    "erro": null
   },
   "ita2": {
    "slug": "ita.2",
-   "eventos": 2330,
-   "encerrados": 2120,
+   "eventos": 380,
+   "encerrados": 170,
    "sem_placar": [],
    "travado": false,
    "erro": null
   },
   "ger2": {
    "slug": "ger.2",
-   "eventos": 1656,
-   "encerrados": 1485,
+   "eventos": 306,
+   "encerrados": 135,
    "sem_placar": [],
    "travado": false,
    "erro": null
   },
   "fra2": {
    "slug": "fra.2",
-   "eventos": 2058,
-   "encerrados": 1886,
+   "eventos": 306,
+   "encerrados": 135,
    "sem_placar": [],
    "travado": false,
    "erro": null
   },
   "champions": {
    "slug": "uefa.champions",
-   "eventos": 897,
-   "encerrados": 861,
+   "eventos": 144,
+   "encerrados": 108,
    "sem_placar": [],
    "travado": false,
    "erro": null
   },
   "europa": {
    "slug": "uefa.europa",
-   "eventos": 945,
-   "encerrados": 907,
+   "eventos": 144,
+   "encerrados": 108,
    "sem_placar": [],
    "travado": false,
    "erro": null
   },
   "conference": {
    "slug": "uefa.europa.conf",
-   "eventos": 837,
-   "encerrados": 819,
+   "eventos": 108,
+   "encerrados": 90,
    "sem_placar": [],
    "travado": false,
    "erro": null
   },
   "champions-q": {
    "slug": "uefa.champions_qual",
-   "eventos": 540,
-   "encerrados": 540,
+   "eventos": 90,
+   "encerrados": 90,
    "sem_placar": [],
    "travado": false,
    "erro": null
   },
   "europa-q": {
    "slug": "uefa.europa_qual",
-   "eventos": 346,
-   "encerrados": 346,
+   "eventos": 80,
+   "encerrados": 80,
    "sem_placar": [],
    "travado": false,
    "erro": null
   },
   "conference-q": {
    "slug": "uefa.europa.conf_qual",
-   "eventos": 1200,
-   "encerrados": 1200,
+   "eventos": 200,
+   "encerrados": 200,
    "sem_placar": [],
    "travado": false,
    "erro": null
   },
   "fa-cup": {
    "slug": "eng.fa",
-   "eventos": 767,
-   "encerrados": 735,
+   "eventos": 92,
+   "encerrados": 60,
    "sem_placar": [],
    "travado": false,
    "erro": null
   },
   "copa-liga-ing": {
    "slug": "eng.league_cup",
-   "eventos": 553,
-   "encerrados": 549,
+   "eventos": 88,
+   "encerrados": 85,
    "sem_placar": [],
    "travado": false,
    "erro": null
   },
   "copa-do-rei": {
    "slug": "esp.copa_del_rey",
-   "eventos": 762,
-   "encerrados": 751,
+   "eventos": 120,
+   "encerrados": 109,
    "sem_placar": [],
    "travado": false,
    "erro": null
   },
   "coppa-italia": {
    "slug": "ita.coppa_italia",
-   "eventos": 270,
-   "encerrados": 255,
+   "eventos": 45,
+   "encerrados": 32,
    "sem_placar": [],
    "travado": false,
    "erro": null
   },
   "dfb-pokal": {
    "slug": "ger.dfb_pokal",
-   "eventos": 375,
-   "encerrados": 371,
+   "eventos": 60,
+   "encerrados": 56,
    "sem_placar": [],
    "travado": false,
    "erro": null
   },
   "copa-franca": {
    "slug": "fra.coupe_de_france",
-   "eventos": 447,
-   "encerrados": 413,
+   "eventos": 132,
+   "encerrados": 100,
    "sem_placar": [],
    "travado": false,
    "erro": null
   },
   "taca-portugal": {
    "slug": "por.taca.portugal",
-   "eventos": 463,
-   "encerrados": 455,
+   "eventos": 138,
+   "encerrados": 130,
    "sem_placar": [],
    "travado": false,
    "erro": null
   },
   "copa-holanda": {
    "slug": "ned.cup",
-   "eventos": 382,
-   "encerrados": 378,
+   "eventos": 94,
+   "encerrados": 90,
    "sem_placar": [],
    "travado": false,
    "erro": null
@@ -283,8 +283,8 @@
   },
   "copa-escocia": {
    "slug": "sco.tennents",
-   "eventos": 605,
-   "encerrados": 588,
+   "eventos": 86,
+   "encerrados": 70,
    "sem_placar": [],
    "travado": false,
    "erro": null

@@ -16,9 +16,12 @@
     "projetar": "node scripts/projetar.mjs",
     "backtest:nfl": "node eval/nfl_backtest.mjs",
     "ingerir:atp": "node scripts/atp/ingerir.mjs",
-    "backtest:atp": "node eval/atp_backtest.mjs"
+    "backtest:atp": "node eval/atp_backtest.mjs",
+    "ingerir:xadrez": "node scripts/xadrez/ingerir.mjs",
+    "backtest:xadrez": "node eval/xadrez_backtest.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

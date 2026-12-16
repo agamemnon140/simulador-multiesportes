@@ -1,0 +1,33 @@
+/* Estilos só da aba de xadrez */
+.xz-torneio-cab { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; margin-bottom: 6px; }
+.xz-torneio-cab h2 { margin: 0; }
+.xz-meta { color: var(--discreto); font-size: 13px; }
+.xz-partida { display: grid; grid-template-columns: 1fr minmax(120px, 1.2fr) 1fr; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--linha); font-size: 14px; }
+.xz-partida .xz-lado { display: flex; flex-direction: column; min-width: 0; }
+.xz-partida .xz-lado.pretas { text-align: right; align-items: flex-end; }
+.xz-partida .xz-nome { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.xz-peca { display: inline-block; width: 10px; height: 10px; border-radius: 3px; border: 1px solid var(--discreto); margin-right: 5px; vertical-align: 0; }
+.xz-peca.b { background: #fff; }
+.xz-peca.p { background: #1b2430; }
+.xz-meio { display: flex; flex-direction: column; gap: 4px; }
+.xz-meio .xz-barra-emp { margin: 0; height: 8px; }
+.xz-tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+.xz-tres button { border: 1px solid var(--linha); background: transparent; border-radius: 7px; padding: 4px 0; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.xz-tres .xz-curto { color: var(--discreto); font-weight: 600; font-size: 10px; display: block; line-height: 1.1; }
+.xz-tres button.fixo { border-color: var(--acento); background: color-mix(in srgb, var(--acento) 12%, transparent); }
+.xz-tres.travado button:not(.fixo) { opacity: .4; }
+.xz-res { text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+.xz-faixa { font-size: 12px; color: var(--discreto); }
+.xz-curva { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+@media (max-width: 640px) { .xz-curva { grid-template-columns: 1fr; } .xz-partida { grid-template-columns: 1fr 1.1fr 1fr; font-size: 13px; } }
+.xz-curva .cartao { margin: 0; box-shadow: none; border: 1px solid var(--linha); }
+.xz-barra-emp { display: flex; height: 14px; border-radius: 4px; overflow: hidden; margin: 3px 0 8px; }
+.xz-barra-emp span:nth-child(1) { background: #f1f3f6; border: 1px solid var(--linha); }
+.xz-barra-emp span:nth-child(2) { background: #b8c2d0; }
+.xz-barra-emp span:nth-child(3) { background: #1b2430; }
+.xz-vazio { text-align: center; padding: 26px 14px; }
+.xz-vazio .icone { font-size: 34px; }
+.xz-mais { margin: 10px auto 0; display: block; }
+.tabela tr.xz-corte td { border-bottom: 2px solid var(--acento); }
+.xz-final { margin: 0; padding-left: 22px; line-height: 1.8; font-size: 14px; }
+.cartao > .segmentado + h2 { margin-top: 12px; }

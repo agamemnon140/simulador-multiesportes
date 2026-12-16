@@ -1,0 +1,28 @@
+.aj-abas { list-style: none; margin: 0; padding: 0; }
+.aj-abas li { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--linha); }
+.aj-abas li:last-child { border-bottom: 0; }
+.aj-abas li.oculta .aj-nome, .aj-abas li.oculta .aj-icone { opacity: .45; }
+.aj-icone { font-size: 20px; width: 28px; text-align: center; }
+.aj-nome { flex: 1; font-weight: 600; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.aj-abas button { border: 1px solid var(--linha); background: var(--fundo); border-radius: 8px; min-width: 36px; height: 34px; }
+.aj-abas button:disabled { opacity: .35; cursor: default; }
+.aj-abas .aj-ver { min-width: 76px; font-size: 13px; font-weight: 600; }
+.aj-abas .aj-ver[aria-pressed="true"] { background: var(--acento); border-color: var(--acento); color: var(--sobre-acento); }
+
+.aj-esquemas { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.aj-esquema { border: 2px solid var(--linha); border-radius: 12px; background: var(--cartao); padding: 0; overflow: hidden; text-align: left; }
+.aj-esquema[aria-pressed='true'] { border-color: var(--texto); box-shadow: 0 0 0 2px var(--texto); }
+.aj-esquema .amostra { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; height: 40px; }
+.aj-esquema .nome { display: block; padding: 7px 9px 9px; font-weight: 700; font-size: 14px; }
+.aj-esquema .nome small { display: block; font-weight: 500; color: var(--discreto); font-size: 12px; }
+
+.aj-fontes { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.aj-fontes button { display: flex; flex-direction: column; gap: 2px; text-align: left; border: 1px solid var(--linha); background: var(--fundo); border-radius: 10px; padding: 10px; font-weight: 600; }
+.aj-fontes button .discreto { font-weight: 400; font-size: 13px; }
+.aj-fontes button.ativo { border-color: var(--texto); box-shadow: 0 0 0 1px var(--texto); }
+
+.aj-chave { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 6px 10px; line-height: 1.4; }
+.aj-chave .aj-exemplo { grid-column: 2; }
+.aj-chave input { width: 20px; height: 20px; accent-color: var(--acento); }
+.aj-exemplo { display: inline-flex; gap: 4px; }
+.aj-exemplo .escudo { width: 28px; height: 28px; }

@@ -4,6 +4,7 @@ import evolucao from '../../../data/nba/evolucao.json';
 import { CelProb, BarraJogo, Segmentado } from '../../comum/Prob.jsx';
 import { pct, dataCurta, sinal } from '../../comum/formatos.js';
 import Evolucao from '../../comum/Evolucao.jsx';
+import Escudo, { logoNBA } from '../../comum/Escudo.jsx';
 
 const N_E_SE = 3000;
 const sigla = Object.fromEntries(projecao.times.map((t) => [t.time, t.sigla]));
@@ -97,7 +98,7 @@ function Classificacao() {
             {linhas.map((r, i) => (
               <tr key={r.time} className={i < 6 ? 'zona-boa' : i < 10 ? 'zona-media' : ''}>
                 <td className="num">{i + 1}</td>
-                <td className="fixa"><strong>{r.sigla}</strong> <span className="discreto">{r.nome}</span></td>
+                <td className="fixa"><Escudo src={logoNBA(r.sigla)} /><strong>{r.sigla}</strong> <span className="discreto">{r.nome}</span></td>
                 <td className="num">{r.v}</td><td className="num">{r.d}</td>
                 <td className="num">{r.pct.toFixed(3).replace(/^0/, '')}</td>
                 <td className="num">{r.atras ? r.atras.toFixed(1) : '–'}</td>
@@ -133,22 +134,22 @@ function UmaTemporada({ escolhas, tirados }) {
       <button className="botao" onClick={() => setSemente(Math.floor(Math.random() * 1e9))}>Sortear outra temporada</button>
       {r && (
         <>
-          <div className="campeao">🏆 Campeão: <strong>{nome(r.campeao)}</strong></div>
+          <div className="campeao">🏆 Campeão: <Escudo src={logoNBA(sigla[r.campeao])} tam={24} /><strong>{nome(r.campeao)}</strong></div>
           <div className="chave chave-nba">
             {fases.map((f) => (
               <div key={f} className="fase">
                 <h3>{f}</h3>
                 {r.mata_mata.filter((x) => x.fase === f).map((x, i) => x.serie ? (
                   <div key={i} className="confronto">
-                    <span className={x.vencedor === x.alto ? 'venceu' : ''}>{sigla[x.alto]}</span>
+                    <span className={x.vencedor === x.alto ? 'venceu' : ''}><Escudo src={logoNBA(sigla[x.alto])} tam={16} />{sigla[x.alto]}</span>
                     <span className="discreto">{x.placar}</span>
-                    <span className={x.vencedor === x.baixo ? 'venceu' : ''}>{sigla[x.baixo]}</span>
+                    <span className={x.vencedor === x.baixo ? 'venceu' : ''}><Escudo src={logoNBA(sigla[x.baixo])} tam={16} />{sigla[x.baixo]}</span>
                   </div>
                 ) : (
                   <div key={i} className="confronto">
-                    <span className={x.vencedor === x.fora ? 'venceu' : ''}>{sigla[x.fora]}</span>
+                    <span className={x.vencedor === x.fora ? 'venceu' : ''}><Escudo src={logoNBA(sigla[x.fora])} tam={16} />{sigla[x.fora]}</span>
                     <span className="discreto">{Math.abs(x.margem)} pts</span>
-                    <span className={x.vencedor === x.casa ? 'venceu' : ''}>{sigla[x.casa]}</span>
+                    <span className={x.vencedor === x.casa ? 'venceu' : ''}><Escudo src={logoNBA(sigla[x.casa])} tam={16} />{sigla[x.casa]}</span>
                   </div>
                 ))}
               </div>
@@ -162,7 +163,7 @@ function UmaTemporada({ escolhas, tirados }) {
                 <tbody>
                   {r.ordens[c].map((t, i) => (
                     <tr key={t} className={i < 6 ? 'zona-boa' : i < 10 ? 'zona-media' : ''}>
-                      <td className="num">{i + 1}</td><td><strong>{sigla[t]}</strong></td>
+                      <td className="num">{i + 1}</td><td><Escudo src={logoNBA(sigla[t])} tam={16} /><strong>{sigla[t]}</strong></td>
                       <td className="num">{r.tabela[t].v}-{82 - r.tabela[t].v}</td>
                     </tr>
                   ))}
@@ -196,7 +197,7 @@ function Chances({ times, cenario }) {
           <tbody>
             {lista.map((t) => (
               <tr key={t.time}>
-                <td className="fixa"><strong>{t.sigla}</strong></td>
+                <td className="fixa"><Escudo src={logoNBA(t.sigla)} /><strong>{t.sigla}</strong></td>
                 <td>{t.recorde.v}-{t.recorde.d}</td>
                 <td className="num">{Math.round(t.elo)}</td>
                 <td className={`num ${t.forca >= 0 ? 'pos' : 'neg'}`}>{sinal(t.forca)}</td>
@@ -242,11 +243,11 @@ function Jogos({ escolhas, setEscolhas }) {
               <div key={j.id} className="jogo">
                 <span className="data">{j.nota ? <span title={j.nota}>Copa</span> : ''}</span>
                 <button className={`lado ${escolhas[j.id] === 'fora' ? 'fixo' : ''}`} onClick={() => escolher(j.id, 'fora')}>
-                  <strong>{sigla[j.fora]}</strong><span className="p">{pct(pFora)}</span>
+                  <Escudo src={logoNBA(sigla[j.fora])} /><strong>{sigla[j.fora]}</strong><span className="p">{pct(pFora)}</span>
                 </button>
                 <BarraJogo pFora={pFora} />
                 <button className={`lado casa ${escolhas[j.id] === 'casa' ? 'fixo' : ''}`} onClick={() => escolher(j.id, 'casa')}>
-                  <span className="p">{pct(j.prob)}</span><strong>{sigla[j.casa]}</strong>
+                  <span className="p">{pct(j.prob)}</span><Escudo src={logoNBA(sigla[j.casa])} /><strong>{sigla[j.casa]}</strong>
                 </button>
                 <span className="linha">{j.linha > 0 ? sigla[j.casa] : sigla[j.fora]} {sinal(-Math.abs(j.linha))}</span>
               </div>
@@ -259,14 +260,21 @@ function Jogos({ escolhas, setEscolhas }) {
         {projecao.resultados.slice(-15).reverse().map((r) => (
           <div key={r.id} className="jogo resultado">
             <span className="data">{dataCurta(r.data)}</span>
-            <span className={r.placar_fora > r.placar_casa ? 'venceu' : ''}>{sigla[r.fora]} {r.placar_fora}</span>
+            <span className={r.placar_fora > r.placar_casa ? 'venceu' : ''}><Escudo src={logoNBA(sigla[r.fora])} tam={16} />{sigla[r.fora]} {r.placar_fora}</span>
             <span className="discreto">@</span>
-            <span className={r.placar_casa > r.placar_fora ? 'venceu' : ''}>{sigla[r.casa]} {r.placar_casa}</span>
+            <span className={r.placar_casa > r.placar_fora ? 'venceu' : ''}><Escudo src={logoNBA(sigla[r.casa])} tam={16} />{sigla[r.casa]} {r.placar_casa}</span>
           </div>
         ))}
       </div>
     </section>
   );
+}
+
+// "Fora até 18/01", "Fora da temporada", "Dúvida".
+function situacao(l) {
+  if (l.volta_prevista === 'fim') return 'Fora da temporada';
+  if (l.status === 'Day-To-Day' && (!l.volta_prevista || l.volta_prevista <= (projecao.lesoes_em ?? '').slice(0, 10))) return 'Dúvida';
+  return l.volta_prevista ? `Fora até ${dataCurta(l.volta_prevista)}` : 'Fora';
 }
 
 function Elencos({ tirados, alternar }) {
@@ -278,7 +286,7 @@ function Elencos({ tirados, alternar }) {
       <div className="fichas">
         {ordenados.map((x) => <button key={x.time} className={x.time === time ? 'ativo' : ''} onClick={() => setTime(x.time)}>{x.sigla}</button>)}
       </div>
-      <h2 style={{ marginTop: 14 }}>{t.nome}</h2>
+      <h2 style={{ marginTop: 14 }}><Escudo src={logoNBA(t.sigla)} tam={28} />{t.nome}</h2>
       <div className="rolagem">
         <table className="tabela">
           <thead><tr><th className="fixa">Jogador</th><th className="num">Min. proj.</th><th className="num">Nota</th><th>Situação</th><th>E se</th></tr></thead>
@@ -291,7 +299,7 @@ function Elencos({ tirados, alternar }) {
                   <td className="fixa"><strong>{r.nome}</strong></td>
                   <td className="num">{r.min.toFixed(0)}</td>
                   <td className={`num ${r.nota >= 0 ? 'pos' : 'neg'}`}>{sinal(r.nota)}</td>
-                  <td className="discreto" title={les?.nota}>{les ? `${les.status === 'Out' ? 'Fora' : les.status === 'Day-To-Day' ? 'Dúvida' : les.status}` : ''}</td>
+                  <td className="discreto" title={les?.nota}>{les ? situacao(les) : ''}</td>
                   <td><button className="mini" onClick={() => alternar(r.atleta)}>{fora ? 'Voltar' : 'Tirar'}</button></td>
                 </tr>
               );
@@ -301,12 +309,12 @@ function Elencos({ tirados, alternar }) {
       </div>
       {t.lesoes.length > 0 && (
         <ul className="nota">
-          {t.lesoes.map((l) => <li key={l.atleta}><strong>{l.nome}</strong> ({l.status}, {dataCurta(l.data)}): {l.nota}</li>)}
+          {t.lesoes.map((l) => <li key={l.atleta}><strong>{l.nome}</strong> ({situacao(l)}; nota de {dataCurta(l.data)}): {l.nota}</li>)}
         </ul>
       )}
       <p className="nota">
         Nota: saldo por 48 minutos que o jogador produz em quadra, tirado do box score. Minutos projetados: média recente no time.
-        "Tirar" deixa o jogador fora do resto da temporada no seu cenário. Lesões segundo a ESPN, em {dataCurta(projecao.lesoes_em?.slice(0, 10))}.
+        "Tirar" deixa o jogador fora do resto da temporada no seu cenário. A volta prevista sai do prazo escrito na nota da ESPN (reavaliação e "pelo menos" ganham 25% de folga; sem prazo, 7 dias; ruptura de Aquiles ou LCA, fim da temporada). Lesões segundo a ESPN, em {dataCurta(projecao.lesoes_em?.slice(0, 10))}.
       </p>
     </section>
   );
@@ -348,8 +356,12 @@ function Modelo() {
       <p>
         Por cima entra uma nota por jogador, no espírito do BPM: uma soma ponderada das estatísticas de box score por 48 minutos, com os
         pesos ajustados para prever o saldo do time enquanto o jogador está em quadra. A força do time é a média dessas notas ponderada
-        pelos minutos projetados, sem quem está fora pela lista de lesões. A diferença de força vale {p.eloPorPonto} pontos de Elo por
-        ponto de saldo e entra com peso {p.pesoJogadores} ao lado do Elo.
+        pelos minutos projetados, sem quem está fora pela lista de lesões (cada um volta na data prevista pela nota da ESPN). A diferença
+        do jogo é {p.pesoElo} × Elo + {p.eloPorForca} × força + mando.
+      </p>
+      <p>
+        Por fim, um ajuste por time aprende o que os resultados mostram além do Elo e dos jogadores, como uma defesa que o box score não
+        vê: ele anda com o erro da previsão completa (K = {p.kResiduo}) e {p.manterResiduo * 100}% dele passa para a temporada seguinte.
       </p>
       <p>
         A temporada é simulada {projecao.n.toLocaleString('pt-BR')} vezes, com o Elo andando dentro de cada simulação, o play-in do 7º ao

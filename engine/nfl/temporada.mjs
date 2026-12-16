@@ -62,6 +62,22 @@ function playoffs(e, seeds, rnd, escolhas, qbs, res, rastro) {
   return sb;
 }
 
+// Só os playoffs, a partir de seeds escolhidos ({ AFC: [7 siglas], NFC: [7 siglas] }), com o Elo
+// de agora: o simulador de chave da aba. escolhas fixa vencedores pelo id do jogo de playoff
+// (PO_<fase>_<casa>_<fora>); qbs = QB titular de cada time.
+export function simularPlayoffs(estado, seeds, { n = 20000, semente = 2027, escolhas = {}, qbs = {} } = {}) {
+  const rnd = mulberry32(semente);
+  const times = [...seeds.AFC, ...seeds.NFC];
+  const res = Object.fromEntries(times.map((t) => [t, { divisional: 0, final_conf: 0, super_bowl: 0, titulo: 0 }]));
+  for (let i = 0; i < n; i++) playoffs(copiaElo(estado), seeds, rnd, escolhas, qbs, res, null);
+  return Object.fromEntries(times.map((t) => [t, Object.fromEntries(Object.entries(res[t]).map(([k, v]) => [k, v / n]))]));
+}
+
+// Chance do mandante num jogo de playoff, com o Elo de agora.
+export function probPlayoff(estado, casa, fora, tipo, qbs = {}) {
+  return probElo(diferenca(estado, { casa, fora, tipo, neutro: tipo === 'SB' }, { casa: qbs[casa], fora: qbs[fora] }));
+}
+
 // jogos: todos os jogos da temporada corrente (disputados e não). opcoes.escolhas fixa
 // vencedores ({ id: 'casa' | 'fora' | 'empate' }); opcoes.qbs troca o QB titular por time.
 // Com `rastro: true` devolve também a última temporada sorteada inteira (jogos, tabela final,

@@ -24,6 +24,9 @@ Tiradas numa sessão de perguntas em 16/12/2026. Documento de trabalho com o mes
   conferidos em 2018–2025: média do QB com peso 0,2 por jogo (0,1 no 538) e QB sem histórico
   25 pontos abaixo da média da liga. Mando de 60 não melhora fora da amostra; fica 48.
 - Descanso e viagem só entram se a porteira mostrar ganho (estudo).
+- EPA testado e recusado (16/12/2026): rating de EPA de ataque por jogo (stats_team do nflverse,
+  2004+), somado ou misturado ao Elo + QB. Melhor versão: −0,001 de perda logarítmica em
+  2005–2017 e 2018–2025, +0,002 em 2026. Não paga a complexidade.
 - Jogos futuros sem QB anunciado (todos depois do próximo, e os playoffs) usam o último titular
   conhecido do time. Até 16/12/2026 usavam a média de QB do time, o que ignorava reserva que
   assumiu (NE com DeVito no lugar de Maye ficava com 56% de playoffs; o mercado dava ~42%).
@@ -44,18 +47,34 @@ Tiradas numa sessão de perguntas em 16/12/2026. Documento de trabalho com o mes
   minutos; quem não tem histórico parte de −2,5.
 - Força do time = média das notas ponderada pelos minutos projetados (média móvel no time; quem
   não entra em quadra vai sumindo), sem quem está "Out" nos jogos dos próximos 7 dias.
-- Quem está na lista de lesões volta depois desses 7 dias, até nos playoffs, com os minutos de
+- Tempo fora (16/12/2026): a data de volta sai da ESPN quando ela traz, senão do prazo escrito
+  na nota ("10-to-14 days", "at least two weeks", "six months"; reavaliação e "pelo menos"
+  ganham 25% de folga), com fim de temporada para "season-ending", ruptura de Aquiles ou LCA;
+  "out for Wednesday's game" = 2 dias; sem prazo = 30 dias; nada escrito = 7 dias. Quem segue
+  na lista depois do prazo perde ao menos o próximo jogo (`engine/nba/lesoes.mjs`).
+- Quem está na lista de lesões volta depois do prazo, até nos playoffs, com os minutos de
   quando jogava (média só dos jogos em que entrou), salvo nota de fim de temporada. Antes de
   16/12/2026 o lesionado longo sumia da rotação e não voltava (OKC sem Holmgren e Jalen
   Williams ficava com 1% de título; o mercado dava ~8%). Os 240 minutos vão primeiro a quem
   joga mais, então a volta de um titular tira minutos do fim do banco.
-- Diferença do jogo = 0,5 × Elo + 70 × força + mando de 60 (100 no 538). Calibrado em 2017–2021
+- Ajuste por time (16/12/2026): um Elo extra que anda com o erro da previsão completa (K 5, metade
+  passa de temporada), somado à diferença, e o peso do Elo cai para 0,3. Pega o que o box score
+  não vê (o Denver de 2026-27 rendia 3,4 vitórias abaixo do previsto). Escolhido em 2022–2024
+  (log 0,6210 → 0,6169) e conferido em 2025–2026 (0,6030 → 0,5952) e 2026-27 até 15/12 (0,6222 →
+  0,6173). Em 2017–2021 piora, mas ali as notas de jogador estão dentro da amostra dos pesos.
+- Diferença do jogo = 0,5 × Elo + 70 × força + mando de 60 (100 no 538) antes do ajuste por time. Calibrado em 2017–2021
   e conferido em 2022–2026 (6.605 jogos): perda logarítmica 0,6337 (Elo do 538 com mando 100),
   0,6230 (Elo com mando 60), 0,6138 (Elo + jogadores); acerto de 64,8%, 65,4% e 66,6%.
 - Na simulação, cada time sorteia um desvio de força de 0,8 ponto que vale a temporada (estimado,
   não calibrado). Desempate simplificado: confronto direto, conferência, saldo, sorteio.
 - No backtest, a força usa quem de fato jogou (aproxima saber o relatório de lesões antes).
-- Estudo: plus/minus ajustado por quinteto (RAPM); calibrar o desvio de força da temporada.
+- RAPM por formação testado (16/12/2026), fica como estudo, desligado: trechos de formação das
+  jogadas da ESPN desde 2016 (`engine/nba/trechos.mjs`, `data/nba/trechos/`, 5 MB), ridge com a
+  nota do box score como prior, refeito a cada 14 dias no replay. Com lambda baixo exagera
+  (log 0,75); com lambda 100–150 empata com o box score (0,6084–0,6087 contra 0,6082 em
+  2022–2026) e piora a temporada atual (0,621–0,624 contra 0,617). O ajuste por time já capta
+  boa parte do que a formação traria. Ligar com `replay(..., { rapm: { trechos, lambda } })`.
+- Estudo: calibrar o desvio de força da temporada.
 
 ## Futebol europeu
 
@@ -202,3 +221,107 @@ Tiradas numa sessão de perguntas em 16/12/2026. Documento de trabalho com o mes
   rápido e blitz.
 - Rating FIDE como força; modelo de empate por diferença de rating, cor e ritmo.
 - Fontes: lista mensal da FIDE e transmissões do Lichess (API).
+- Implementado em 16/12/2026. A lista oficial (ratings.fide.com) não responde dos servidores do
+  GitHub; os ratings vêm do espelho da lista FIDE que a Lichess mantém (`/api/fide/player/{id}`).
+  Partidas da base mensal de transmissões da Lichess desde 2023 (só cabeçalhos; ritmo pela regra
+  da FIDE a partir do controle de tempo).
+- Modelo: logit ordenado em pontos de rating, P(brancas) = σ(a(dif + b) − c),
+  P(pretas) = σ(−a(dif + b) − c), limiar c = c0 + c1 · (média − 2600)/100, ajustado por máxima
+  verossimilhança por ritmo em partidas de média 2500+. Backtest de 16/12/2026
+  (`eval/xadrez_backtest.mjs`, ajuste até nov/2025, teste dez/2025–nov/2026), perda logarítmica
+  de três resultados: clássico 0,933 contra 1,137 do Elo puro com taxa média de empates; rápido
+  1,035 contra 1,140; blitz 1,035 contra 1,069. Vantagem das brancas de 48 (clássico), 56
+  (rápido) e 26 (blitz) pontos. O nível médio quase não mexe no empate do clássico entre 2500+
+  (c1 ≈ 0); no rápido e no blitz a elite empata mais.
+- Torneios: transmissões oficiais da Lichess (tier alto) com média do topo 2650+, em todos contra
+  todos, suíço (emparelhamento holandês simplificado a cada simulação) e match. Empate no 1º lugar
+  vai a playoff (rápidas, blitz, Armagedom). Mata-mata e por equipes ficam de fora.
+- Ranking: top 100 ativo de cada ritmo; agenda = partidas transmitidas nos últimos 12 meses,
+  trocadas pelas partidas emparelhadas dos torneios acompanhados; rating anda pela regra da FIDE
+  (K 10 no clássico, 20 no rápido e blitz). Força verdadeira = rating + desvio de 23 (clássico),
+  27 (rápido) e 43 (blitz) pontos, medido como o excesso da variação de 12 meses do topo sobre a
+  sorte das partidas. Nas últimas semanas do ano a projeção já é da temporada seguinte.
+- Corrida ao Candidates 2028 (pedido do Henrique, 16/12/2026): regulamento da FIDE de julho de
+  2026, oito vagas, duas por caminho (Grand Swiss, Total Chess Tour, Copa do Mundo, Circuit), sem
+  vaga por rating. Mostra a chance total de vaga, a de cada caminho e a de vencer o Candidates.
+  Sindarov, campeão desde 11/12/2026, fica fora; Carlsen joga o Total Chess mas não fica com vaga.
+  Simplificações: campos da Copa (128) e do Grand Swiss (100) pelos maiores ratings; Total Chess
+  com os 24 de maior rating médio nos três ritmos; Circuit = pontuação atual (Wikipedia, que
+  reproduz a FIDE) + média por evento mantida até 12 eventos, com sorte; vagas resolvidas na
+  ordem do regulamento.
+- Quem joga pouco (pedido do Henrique, 16/12/2026): (1) a incerteza da força de cada jogador
+  escala com √((1 + mediana/partidas)/2), entre 0,8× e 1,8× o desvio do ritmo (premissa: o
+  histórico não consegue medir isso, porque o rating de quem joga pouco quase não se mexe);
+  (2) chance de parar de jogar medida no histórico das transmissões (top 150, ano seguinte sem
+  partida): no clássico 30% com até 5 partidas no ano, 23% com 6–15, 8% com 16–30, 4% acima;
+  quem termina a temporada sem partida sai do ranking; (3) na corrida ao Candidates, só entra na
+  Copa e no Grand Swiss quem jogou 10 clássicas transmitidas no último ano (Total Chess: 10 nos
+  três ritmos), quem para fica fora de tudo, e pelo Circuit só se classifica quem chega a 8
+  eventos no ciclo (regulamento). A seção Chances abre com o resumo da corrida ao Candidates.
+
+## Age of Empires II
+
+Decididas numa sessão de perguntas em 16/12/2026.
+
+- O que simula: cada torneio S-Tier quando a chave ou os grupos saem, e a temporada inteira
+  (ranking de força projetado para o ano). 1v1 e também torneios por equipes.
+- Força: Elo de partidas de torneio, contado jogo a jogo dentro de cada série melhor de N,
+  misturado ao rating da ladder 1v1 (termômetro de forma) com o peso que o backtest escolher.
+  As contas da ladder ligam-se aos jogadores pelos ids que a Liquipedia lista.
+- Mapa como dimensões por jogador (aberto, fechado, água, híbrido), como as pistas da F1, só
+  onde o torneio anuncia o pool.
+- Draft de civilizações: quando o draft de um jogo é conhecido, a chance usa a força da civ
+  naquele tipo de mapa (ladder de alto nível, por patch, puxada para o patch anterior enquanto o
+  atual tem poucos jogos) e a afinidade do jogador com a civ (histórico em torneio, encolhido
+  para a média). Antes do draft, a média das civs que cada um costuma pegar no mapa. "E se" de
+  escolher as civs.
+- Times: força de cada partida = média dos Elos de times de quem joga (Elo de times separado do
+  1v1), mais um ajuste de entrosamento só se o backtest aprovar.
+- Ranking do ano (AoE2 não tem ranking oficial com pontos): chance de terminar o ano como nº 1
+  do nosso Elo, títulos S-Tier esperados, prêmio esperado e chance de terminar em 1º da ladder
+  1v1 Random Map (foto de 31/12, conta principal, partidas no ritmo recente com resultado pela
+  força verdadeira). Torneios A-Tier alimentam o Elo, mas não aparecem na tela.
+- Séries jogo a jogo com a regra do torneio quando a Liquipedia traz (quem escolhe o mapa, civ
+  sem repetir); sem regra, mapa do pool.
+- Torneios futuros sem chave: calendário da Liquipedia, convidados pelos critérios do torneio e
+  vagas de qualificatória sorteadas entre os jogadores do Elo.
+- Seções: **Torneios primeiro**, com uma subseção por torneio (chave, grupos, chances, "e se");
+  depois as padrão (Chances, Classificação com nosso Elo e a ladder lado a lado, Jogos, Uma
+  temporada, Evolução, Modelo) e Confronto (dois jogadores, mapa, civs, melhor de N e placar
+  parcial da série).
+- Histórico: Elo desde 2015 como aquecimento, ajuste em 2020–2023 (DE), conferência em
+  2024–2026 por jogo e por série, comparado ao aoe-elo e a seguir a ladder.
+- Evolução: o ranking do ano começa em 2027; cada torneio tem a sua, jogo a jogo, e os S-Tier
+  de 2026 já disputados são preenchidos de trás para a frente.
+- Fontes: Liquipedia (CC-BY-SA, chaves e resultados jogo a jogo com mapa e civ), ladder
+  (aoe2companion ou API da Relic), estatísticas de civ do aoestats. Coleta na Action; o
+  User-Agent leva só o nome do simulador, sem contato pessoal.
+
+Como ficou (16/12/2026):
+
+- A Liquipedia recusou a Action no primeiro pedido (página de "Rate Limited"; os termos pedem
+  contato no User-Agent, que o Henrique preferiu não dar). Decisão: a coleta da Liquipedia roda
+  no computador dele (`node scripts/aoe2/liquipedia.mjs`, um pedido a cada 2,6 s, só baixa o que
+  mudou) e o texto cru vai para `data/aoe2/liquipedia/paginas.json`. Até lá, Torneios, Jogos e o
+  Elo de torneio ficam vazios na tela; o motor (`engine/aoe2/montar.mjs`, `torneio.mjs`,
+  `elo.mjs`) e a leitura do wikitexto estão prontos e testados em amostras, a conferir com as
+  páginas reais.
+- O aoe2companion responde da Action e liga cada conta ao jogador da Liquipedia e às contas
+  secundárias. A ladder do DE não tem temporada (rating contínuo). A coleta guarda o top 1.000,
+  o histórico semanal de rating e as partidas 1v1 RM das 200 contas do topo (12 páginas de 20 por
+  conta na primeira coleta; depois só as novas). O aoestats não tem API (só HTML), por isso a
+  força das civs é medida nas nossas partidas.
+- Backtest de 16/12/2026 (`eval/aoe2_ladder.mjs`, 36.445 partidas de nov/2025 a dez/2026, ajuste
+  nas 70% mais antigas, conferência nas 10.934 mais novas): perda logarítmica 0,5247 só com o
+  rating, 0,5234 com as civs por tipo de mapa, 0,5235 com a afinidade jogador × civ (não ajuda na
+  ladder) e 0,5219 com o desvio de cada jogador por tipo de mapa; acerto 73,7% → 73,9%. As civs
+  e os mapas ajudam pouco mas de forma consistente; a afinidade fica, encolhida, porque é o que
+  o draft de torneio precisa, e volta a ser medida com os jogos de torneio.
+- Projeção da ladder: força = média dos ratings das últimas 12 semanas com jogo; passo semanal
+  da força de 10 pontos (medido no histórico: desvio de ~60 na mudança de 26 semanas das contas
+  acima de 2500, com viés de sobrevivência); adversário em média 232 pontos abaixo (diferença
+  média nas partidas do topo); K 32. Em dezembro mostra também a foto de 31/12 do ano que
+  termina. Evolução preenchida semana a semana desde janeiro de 2026 com as contas que estão no
+  topo hoje.
+- Rótulos dos mapas por tipo (`data/aoe2/mapas.csv`) são estimativas a revisar, como as pistas
+  da F1.

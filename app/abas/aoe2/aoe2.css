@@ -1,0 +1,32 @@
+/* Estilos só da aba de AoE2 */
+.aoe-subabas { margin: 4px 0 2px; }
+.aoe-torneio-cab { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.aoe-torneio-cab h2 { margin: 0; }
+.aoe-fase h3 { font-size: 14px; margin: 12px 0 6px; color: var(--discreto); }
+.aoe-serie { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 6px 0 10px; }
+.aoe-serie .aoe-bo { grid-column: 1 / -1; margin: 0 2px; font-size: 11px; }
+.aoe-lado { display: flex; justify-content: space-between; gap: 6px; border: 1px solid var(--linha); background: transparent; border-radius: 8px; padding: 7px 9px; font-size: 14px; text-align: left; min-width: 0; }
+.aoe-lado span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.aoe-lado .num { font-variant-numeric: tabular-nums; }
+.aoe-lado.ganhou { border-color: var(--acento); background: color-mix(in srgb, var(--acento) 12%, transparent); }
+.aoe-serie.feita .aoe-lado:not(.ganhou) { opacity: .55; }
+.aoe-vazio { text-align: center; padding: 24px 14px; }
+.aoe-vazio .icone { font-size: 32px; }
+.aoe-hist { text-align: left; margin: 0; padding-left: 20px; line-height: 1.7; font-size: 14px; }
+.aoe-nome { font-weight: 600; }
+.aoe-conta { display: block; font-size: 11px; margin: 0; }
+.tabela th.ordenado { color: var(--acento); }
+.tabela th.num { cursor: pointer; }
+.aoe-caminho { margin: 0; padding-left: 22px; line-height: 1.7; font-size: 14px; }
+.aoe-lados { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; }
+.aoe-lados label { min-width: 0; display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--discreto); }
+.aoe-lados select { width: 100%; min-width: 0; font-size: 15px; padding: 6px; border-radius: 8px; border: 1px solid var(--linha); background: var(--cartao); color: var(--texto); }
+.aoe-placar-grande { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; text-align: center; margin: 14px 0 8px; }
+.aoe-placar-grande strong { display: block; font-size: 30px; font-variant-numeric: tabular-nums; }
+.aoe-placar-grande span { font-size: 13px; color: var(--discreto); }
+.aoe-parcial { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 14px; margin: 6px 0; }
+.aoe-contador { display: inline-flex; align-items: center; gap: 6px; }
+.aoe-contador button { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--linha); background: transparent; font-size: 16px; }
+.aoe-modelo p { line-height: 1.5; }
+@media (max-width: 640px) { .aoe-lados { grid-template-columns: 1fr 1fr; } .aoe-placar-grande strong { font-size: 26px; } }
+.aoe-torneio-cab + .nota .link, button.link { border: 0; background: none; color: var(--acento); padding: 0; font: inherit; text-decoration: underline; }

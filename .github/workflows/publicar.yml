@@ -59,6 +59,14 @@ jobs:
         continue-on-error: true
         run: node scripts/f1/ingerir_openf1.mjs
 
+      - name: Ingestão xadrez (Lichess)
+        continue-on-error: true
+        run: node scripts/xadrez/ingerir.mjs
+
+      - name: Ingestão AoE2 (ladder do aoe2companion)
+        continue-on-error: true
+        run: node scripts/aoe2/ladder.mjs --perfis 80
+
       - name: Projeções
         run: node scripts/projetar.mjs --gravar
       - run: npm test
