@@ -19,7 +19,7 @@ export const PADRAO_VOLTAS = {
   erroPorBatida: 4,        // erros (sem abandono) para cada batida
   perdaErro: [1.5, 6],     // s: faixa do tempo perdido num erro
   scPorBatida: 0.3,        // chance de uma batida chamar safety car
-  vermelhaPorBatida: 0.08, // chance de uma batida virar bandeira vermelha
+  vermelhaPorBatida: 0.05, // chance de uma batida virar bandeira vermelha
   scPorQuebra: 0.08,
   voltasSc: [3, 6],
   tempoSc: 1.4,            // volta de safety car = 1,4× a volta normal
