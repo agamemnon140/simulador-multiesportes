@@ -5,9 +5,9 @@ import { lazy } from 'react';
 export const ABAS = [
   { id: 'nfl', nome: 'NFL', pronto: true, Componente: lazy(() => import('./abas/nfl/NFL.jsx')) },
   { id: 'nba', nome: 'NBA', pronto: true, Componente: lazy(() => import('./abas/nba/NBA.jsx')) },
-  { id: 'atp', nome: 'ATP', pronto: false },
+  { id: 'atp', nome: 'ATP', pronto: true, Componente: lazy(() => import('./abas/atp/ATP.jsx')) },
   { id: 'f1', nome: 'F1', pronto: false },
-  { id: 'copa-feminina', nome: 'Copa Feminina', pronto: false },
-  { id: 'futebol', nome: 'Futebol europeu', pronto: false },
+  { id: 'copa-feminina', nome: 'Copa Feminina', pronto: true, Componente: lazy(() => import('./abas/copa-feminina/CopaFeminina.jsx')) },
+  { id: 'futebol', nome: 'Futebol europeu', pronto: true, Componente: lazy(() => import('./abas/futebol/Futebol.jsx')) },
   { id: 'xadrez', nome: 'Xadrez', pronto: false }
 ];

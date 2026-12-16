@@ -1,0 +1,301 @@
+{
+ "temporada": 2026,
+ "competicoes": {
+  "premier": {
+   "slug": "eng.1",
+   "eventos": 2280,
+   "encerrados": 2050,
+   "sem_placar": [],
+   "travado": false,
+   "erro": null,
+   "football_data": 150,
+   "conferencia": []
+  },
+  "laliga": {
+   "slug": "esp.1",
+   "eventos": 2280,
+   "encerrados": 2057,
+   "sem_placar": [],
+   "travado": false,
+   "erro": null,
+   "football_data": 162,
+   "conferencia": [
+    "2026-10-10 Vallecano 0-5 Ath Bilbao: não achado na ESPN"
+   ]
+  },
+  "serie-a": {
+   "slug": "ita.1",
+   "eventos": 2281,
+   "encerrados": 2051,
+   "sem_placar": [],
+   "travado": false,
+   "erro": null,
+   "football_data": 150,
+   "conferencia": []
+  },
+  "bundesliga": {
+   "slug": "ger.1",
+   "eventos": 1836,
+   "encerrados": 1647,
+   "sem_placar": [],
+   "travado": false,
+   "erro": null,
+   "football_data": 117,
+   "conferencia": []
+  },
+  "ligue-1": {
+   "slug": "fra.1",
+   "eventos": 1984,
+   "encerrados": 1803,
+   "sem_placar": [],
+   "travado": false,
+   "erro": null,
+   "football_data": 126,
+   "conferencia": []
+  },
+  "portugal": {
+   "slug": "por.1",
+   "eventos": 1836,
+   "encerrados": 1649,
+   "sem_placar": [],
+   "travado": false,
+   "erro": null,
+   "football_data": 125,
+   "conferencia": []
+  },
+  "holanda": {
+   "slug": "ned.1",
+   "eventos": 1857,
+   "encerrados": 1693,
+   "sem_placar": [],
+   "travado": false,
+   "erro": null,
+   "football_data": 142,
+   "conferencia": []
+  },
+  "belgica": {
+   "slug": "bel.1",
+   "eventos": 1905,
+   "encerrados": 1724,
+   "sem_placar": [],
+   "travado": false,
+   "erro": null,
+   "football_data": 126,
+   "conferencia": []
+  },
+  "turquia": {
+   "slug": "tur.1",
+   "eventos": 2056,
+   "encerrados": 1885,
+   "sem_placar": [],
+   "travado": false,
+   "erro": null,
+   "football_data": 135,
+   "conferencia": []
+  },
+  "escocia": {
+   "slug": "sco.1",
+   "eventos": 1162,
+   "encerrados": 1069,
+   "sem_placar": [],
+   "travado": false,
+   "erro": null,
+   "football_data": 105,
+   "conferencia": []
+  },
+  "grecia": {
+   "slug": "gre.1",
+   "eventos": 1374,
+   "encerrados": 1288,
+   "sem_placar": [],
+   "travado": false,
+   "erro": null,
+   "football_data": 96,
+   "conferencia": []
+  },
+  "eng2": {
+   "slug": "eng.2",
+   "eventos": 3337,
+   "encerrados": 3025,
+   "sem_placar": [],
+   "travado": false,
+   "erro": null
+  },
+  "esp2": {
+   "slug": "esp.2",
+   "eventos": 2802,
+   "encerrados": 2538,
+   "sem_placar": [],
+   "travado": false,
+   "erro": null
+  },
+  "ita2": {
+   "slug": "ita.2",
+   "eventos": 2330,
+   "encerrados": 2120,
+   "sem_placar": [],
+   "travado": false,
+   "erro": null
+  },
+  "ger2": {
+   "slug": "ger.2",
+   "eventos": 1656,
+   "encerrados": 1485,
+   "sem_placar": [],
+   "travado": false,
+   "erro": null
+  },
+  "fra2": {
+   "slug": "fra.2",
+   "eventos": 2058,
+   "encerrados": 1886,
+   "sem_placar": [],
+   "travado": false,
+   "erro": null
+  },
+  "champions": {
+   "slug": "uefa.champions",
+   "eventos": 897,
+   "encerrados": 861,
+   "sem_placar": [],
+   "travado": false,
+   "erro": null
+  },
+  "europa": {
+   "slug": "uefa.europa",
+   "eventos": 945,
+   "encerrados": 907,
+   "sem_placar": [],
+   "travado": false,
+   "erro": null
+  },
+  "conference": {
+   "slug": "uefa.europa.conf",
+   "eventos": 837,
+   "encerrados": 819,
+   "sem_placar": [],
+   "travado": false,
+   "erro": null
+  },
+  "champions-q": {
+   "slug": "uefa.champions_qual",
+   "eventos": 540,
+   "encerrados": 540,
+   "sem_placar": [],
+   "travado": false,
+   "erro": null
+  },
+  "europa-q": {
+   "slug": "uefa.europa_qual",
+   "eventos": 346,
+   "encerrados": 346,
+   "sem_placar": [],
+   "travado": false,
+   "erro": null
+  },
+  "conference-q": {
+   "slug": "uefa.europa.conf_qual",
+   "eventos": 1200,
+   "encerrados": 1200,
+   "sem_placar": [],
+   "travado": false,
+   "erro": null
+  },
+  "fa-cup": {
+   "slug": "eng.fa",
+   "eventos": 767,
+   "encerrados": 735,
+   "sem_placar": [],
+   "travado": false,
+   "erro": null
+  },
+  "copa-liga-ing": {
+   "slug": "eng.league_cup",
+   "eventos": 553,
+   "encerrados": 549,
+   "sem_placar": [],
+   "travado": false,
+   "erro": null
+  },
+  "copa-do-rei": {
+   "slug": "esp.copa_del_rey",
+   "eventos": 762,
+   "encerrados": 751,
+   "sem_placar": [],
+   "travado": false,
+   "erro": null
+  },
+  "coppa-italia": {
+   "slug": "ita.coppa_italia",
+   "eventos": 270,
+   "encerrados": 255,
+   "sem_placar": [],
+   "travado": false,
+   "erro": null
+  },
+  "dfb-pokal": {
+   "slug": "ger.dfb_pokal",
+   "eventos": 375,
+   "encerrados": 371,
+   "sem_placar": [],
+   "travado": false,
+   "erro": null
+  },
+  "copa-franca": {
+   "slug": "fra.coupe_de_france",
+   "eventos": 447,
+   "encerrados": 413,
+   "sem_placar": [],
+   "travado": false,
+   "erro": null
+  },
+  "taca-portugal": {
+   "slug": "por.taca.portugal",
+   "eventos": 463,
+   "encerrados": 455,
+   "sem_placar": [],
+   "travado": false,
+   "erro": null
+  },
+  "copa-holanda": {
+   "slug": "ned.cup",
+   "eventos": 382,
+   "encerrados": 378,
+   "sem_placar": [],
+   "travado": false,
+   "erro": null
+  },
+  "copa-belgica": {
+   "slug": "bel.cup",
+   "eventos": 0,
+   "encerrados": 0,
+   "sem_placar": [],
+   "travado": false,
+   "erro": "sem resposta em 202706"
+  },
+  "copa-turquia": {
+   "slug": "tur.cup",
+   "eventos": 0,
+   "encerrados": 0,
+   "sem_placar": [],
+   "travado": false,
+   "erro": "sem resposta em 202706"
+  },
+  "copa-escocia": {
+   "slug": "sco.tennents",
+   "eventos": 605,
+   "encerrados": 588,
+   "sem_placar": [],
+   "travado": false,
+   "erro": null
+  },
+  "copa-grecia": {
+   "slug": "gre.cup",
+   "eventos": 0,
+   "encerrados": 0,
+   "sem_placar": [],
+   "travado": false,
+   "erro": "sem resposta em 202706"
+  }
+ }
+}

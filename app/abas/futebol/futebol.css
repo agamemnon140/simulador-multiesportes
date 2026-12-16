@@ -1,0 +1,46 @@
+/* Estilos só da aba do futebol europeu. */
+.futebol .bandeira { font-size: 1.05em; }
+.futebol .destaques h2 { margin: 6px 0 8px; }
+.futebol .fichas-ucl { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-bottom: 14px; }
+.futebol .ficha-ucl { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px; border-radius: 12px; background: var(--fundo); text-align: center; min-width: 0; }
+.futebol .ficha-ucl:first-child { background: rgba(255, 90, 54, .12); }
+.futebol .ficha-ucl strong { font-size: 13px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.futebol .ficha-ucl .bandeira { font-size: 22px; }
+.futebol .p-grande { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.4px; }
+.futebol .lideres { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px 12px; }
+.futebol .lider { display: flex; gap: 6px; align-items: center; font-size: 14px; padding: 3px 0; min-width: 0; }
+.futebol .lider-nome { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.futebol .lider-p { font-weight: 700; font-variant-numeric: tabular-nums; }
+.futebol .seletor-comp { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.futebol .seletor-comp::-webkit-scrollbar { display: none; }
+.futebol .seletor-comp button { flex: none; border: 1px solid var(--linha); background: var(--cartao); border-radius: 999px; padding: 7px 12px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.futebol .seletor-comp button.ativo { background: var(--texto); color: var(--cartao); border-color: var(--texto); }
+.futebol tr.clicavel { cursor: pointer; }
+.futebol tr.zona-topo td:first-child { box-shadow: inset 3px 0 0 var(--pos); }
+.futebol tr.zona-queda td:first-child { box-shadow: inset 3px 0 0 var(--neg); }
+.futebol tr.detalhe td { background: var(--fundo); }
+.futebol .posicoes { display: flex; gap: 2px; align-items: flex-end; height: 66px; }
+.futebol .pos-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; flex: 1; min-width: 12px; }
+.futebol .pos-barra { display: block; width: 100%; background: var(--acento); border-radius: 3px 3px 0 0; }
+.futebol .pos-n { font-size: 9px; color: var(--discreto); }
+.futebol .jogo-fut { display: grid; grid-template-columns: minmax(0, 1fr) 52px minmax(0, 1fr); gap: 4px; align-items: center; padding: 5px 0; border-bottom: 1px solid var(--linha); font-size: 14px; }
+.futebol .res { border: 1px solid var(--linha); background: transparent; border-radius: 9px; padding: 6px 8px; display: flex; gap: 6px; align-items: baseline; min-width: 0; }
+.futebol .res.casa { justify-content: space-between; }
+.futebol .res.fora { justify-content: space-between; }
+.futebol .res.empate { justify-content: center; }
+.futebol span.res { border-color: transparent; }
+.futebol .res .nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.futebol .res .p { font-weight: 700; font-variant-numeric: tabular-nums; }
+.futebol .res.fixo { border-color: var(--acento); background: rgba(255, 90, 54, .12); }
+.futebol .jogo-fut .gols { grid-column: 1 / -1; font-size: 11px; padding-left: 8px; }
+.futebol .resultado-fut { display: grid; grid-template-columns: 48px 1fr auto 1fr; gap: 8px; align-items: center; padding: 5px 0; border-bottom: 1px solid var(--linha); font-size: 14px; }
+.futebol .resultado-fut span:nth-child(2) { text-align: right; }
+.futebol .venceu { font-weight: 700; }
+@media (max-width: 640px) {
+  .futebol .fichas-ucl { grid-template-columns: repeat(3, 1fr); }
+}
+.futebol tr.zona-meio td:first-child { box-shadow: inset 3px 0 0 #e0a100; }
+.futebol .chave-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.futebol .confronto span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.futebol details.nota { margin-top: 10px; font-size: 13px; line-height: 1.6; }
+@media (max-width: 640px) { .futebol .chave-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
