@@ -281,3 +281,32 @@ Decididas numa sessão de perguntas em 16/12/2026.
 - Fontes: Liquipedia (CC-BY-SA, chaves e resultados jogo a jogo com mapa e civ), ladder
   (aoe2companion ou API da Relic), estatísticas de civ do aoestats. Coleta na Action; o
   User-Agent leva só o nome do simulador, sem contato pessoal.
+
+Como ficou (16/12/2026):
+
+- A Liquipedia recusou a Action no primeiro pedido (página de "Rate Limited"; os termos pedem
+  contato no User-Agent, que o Henrique preferiu não dar). Decisão: a coleta da Liquipedia roda
+  no computador dele (`node scripts/aoe2/liquipedia.mjs`, um pedido a cada 2,6 s, só baixa o que
+  mudou) e o texto cru vai para `data/aoe2/liquipedia/paginas.json`. Até lá, Torneios, Jogos e o
+  Elo de torneio ficam vazios na tela; o motor (`engine/aoe2/montar.mjs`, `torneio.mjs`,
+  `elo.mjs`) e a leitura do wikitexto estão prontos e testados em amostras, a conferir com as
+  páginas reais.
+- O aoe2companion responde da Action e liga cada conta ao jogador da Liquipedia e às contas
+  secundárias. A ladder do DE não tem temporada (rating contínuo). A coleta guarda o top 1.000,
+  o histórico semanal de rating e as partidas 1v1 RM das 200 contas do topo (12 páginas de 20 por
+  conta na primeira coleta; depois só as novas). O aoestats não tem API (só HTML), por isso a
+  força das civs é medida nas nossas partidas.
+- Backtest de 16/12/2026 (`eval/aoe2_ladder.mjs`, 36.445 partidas de nov/2025 a dez/2026, ajuste
+  nas 70% mais antigas, conferência nas 10.934 mais novas): perda logarítmica 0,5247 só com o
+  rating, 0,5234 com as civs por tipo de mapa, 0,5235 com a afinidade jogador × civ (não ajuda na
+  ladder) e 0,5219 com o desvio de cada jogador por tipo de mapa; acerto 73,7% → 73,9%. As civs
+  e os mapas ajudam pouco mas de forma consistente; a afinidade fica, encolhida, porque é o que
+  o draft de torneio precisa, e volta a ser medida com os jogos de torneio.
+- Projeção da ladder: força = média dos ratings das últimas 12 semanas com jogo; passo semanal
+  da força de 10 pontos (medido no histórico: desvio de ~60 na mudança de 26 semanas das contas
+  acima de 2500, com viés de sobrevivência); adversário em média 232 pontos abaixo (diferença
+  média nas partidas do topo); K 32. Em dezembro mostra também a foto de 31/12 do ano que
+  termina. Evolução preenchida semana a semana desde janeiro de 2026 com as contas que estão no
+  topo hoje.
+- Rótulos dos mapas por tipo (`data/aoe2/mapas.csv`) são estimativas a revisar, como as pistas
+  da F1.

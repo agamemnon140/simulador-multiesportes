@@ -204,7 +204,7 @@ function TabelaLadder({ l, ano, curta = false }) {
     <section className="cartao">
       <h2>Quem termina {ano} em 1º da ladder 1v1</h2>
       {curta ? <p className="nota">Faltam {l.semanas} semana{l.semanas > 1 ? 's' : ''} para a foto de {dataCurta(l.fim)}.</p> : <p className="nota">
-        Foto da ladder 1v1 Random Map em {dataCurta(l.fim)} ({l.semanas} semanas). Só a conta principal de cada jogador. A força é a média
+        Foto da ladder 1v1 Random Map em {dataCurta(l.fim)} de {l.fim.slice(0, 4)} ({l.semanas} semanas). Só a conta principal de cada jogador. A força é a média
         dos ratings das últimas semanas; o ritmo, as partidas por semana recentes. Toque no cabeçalho para ordenar.
       </p>}
       <div className="rolagem">
@@ -312,7 +312,7 @@ function UmaTemporada() {
               <ol className="aoe-caminho">{t.series.map((s) => <li key={s.id}>{s.fase}: {s.a} {s.placar.join('–')} {s.b}</li>)}</ol>
             </div>
           ))}
-          <h3>Ladder em {dataCurta(projecao.ladder.fim)}</h3>
+          <h3>Ladder em {dataCurta(projecao.ladder.fim)} de {projecao.ladder.fim.slice(0, 4)}</h3>
           <ol className="aoe-caminho">{r.ladder.slice(0, 10).map((c) => <li key={c.id}>{c.nome} <span className="nota">{c.final}</span></li>)}</ol>
         </>
       )}
@@ -437,7 +437,7 @@ function EvolucaoAoe() {
   return (
     <>
       <p className="nota">Chance de terminar o ano em curso em 1º (ou no top 5) da ladder 1v1, semana a semana. A partir de janeiro, a corrida do novo ano.</p>
-      <Evolucao serie={evolucao} chaves={chaves} campos={[['ladder1', '1º da ladder'], ['top5', 'Top 5 da ladder']]} />
+      <Evolucao serie={evolucao} chaves={chaves} campos={[['ladder1', '1º da ladder'], ['top5', 'Top 5 da ladder']]} rotulo={(k) => k} />
     </>
   );
 }

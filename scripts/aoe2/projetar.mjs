@@ -15,7 +15,10 @@ const csv = (f) => (existsSync(arq(f)) ? lerCsv(readFileSync(arq(f), 'utf8')) : 
 const json = (f, d) => (existsSync(arq(f)) ? JSON.parse(readFileSync(arq(f), 'utf8')) : d);
 
 export const TOPO_LADDER = 60;     // contas simuladas na projeção da ladder
-export const MIN_JOGOS_PERFIL = 30; // partidas na ladder para entrar na lista de jogadores
+export const MIN_JOGOS_PERFIL = 30;
+// Passo semanal da força verdadeira: o desvio da mudança de 26 semanas da média de 12 semanas
+// das contas acima de 2500 é ~60 pontos (34 contas, 2025-26); tirado o ruído da média, ~10/semana.
+export const PASSO = 10; // partidas na ladder para entrar na lista de jogadores
 const semanasAte = (de, ate) => Math.max(0, Math.round((new Date(ate) - new Date(de)) / (7 * 864e5)));
 
 // Partidas da ladder já com tipo de mapa e diferença de rating.
@@ -126,7 +129,7 @@ export function projetar({ n = 4000, ate = null } = {}) {
   const gap = gaps.length ? Math.round(gaps.reduce((a, b) => a + b, 0) / gaps.length) : 60;
   const fimDoAno = `${temporada}-12-31`;
   const projLadder = contasLadder.length
-    ? projetarLadder(contasLadder, { semanas: semanasAte(atualizado, fimDoAno), n, gap })
+    ? projetarLadder(contasLadder, { semanas: semanasAte(atualizado, fimDoAno), n, gap, passo: PASSO })
     : [];
   const porId = new Map(contasLadder.map((c) => [c.id, c]));
   const ladder = projLadder.map((r) => ({ ...porId.get(r.id), ...r, nome: porId.get(r.id).nome }));
@@ -134,7 +137,7 @@ export function projetar({ n = 4000, ate = null } = {}) {
   const anoAtual = Number(atualizado.slice(0, 4));
   const fimAtual = anoAtual < temporada ? `${anoAtual}-12-31` : null;
   const ladderAtual = fimAtual && contasLadder.length
-    ? projetarLadder(contasLadder, { semanas: Math.max(1, semanasAte(atualizado, fimAtual)), n, gap }).map((r) => ({ ...porId.get(r.id), ...r, nome: porId.get(r.id).nome }))
+    ? projetarLadder(contasLadder, { semanas: Math.max(1, semanasAte(atualizado, fimAtual)), n, gap, passo: PASSO }).map((r) => ({ ...porId.get(r.id), ...r, nome: porId.get(r.id).nome }))
     : null;
 
   // ---- jogadores para o confronto e o Elo ----
