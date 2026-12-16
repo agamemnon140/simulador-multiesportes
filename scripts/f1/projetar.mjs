@@ -22,7 +22,7 @@ const CORES_EQUIPE = {
 
 // `ate` (AAAA-MM-DD): trata como não disputado todo GP dessa data em diante (evolução retroativa).
 export function projetar({ n = 10000, ate = null } = {}) {
-  const eventos = prepararEventos({ corridas: ler('corridas.csv'), resultados: ler('resultados.csv'), quali: ler('quali.csv') });
+  const eventos = prepararEventos({ corridas: ler('corridas.csv'), resultados: ler('resultados.csv'), quali: ler('quali.csv'), perturbacoes: existsSync(arq('perturbacoes.csv')) ? ler('perturbacoes.csv') : '' });
   if (ate) for (const e of eventos) if (e.data >= ate) { e.corrida = null; e.quali = null; e.sprint_res = null; }
   const pistasBrutas = lerCsv(ler('pistas.csv'));
   const pistas = prepararPistas(pistasBrutas);

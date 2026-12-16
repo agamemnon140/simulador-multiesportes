@@ -71,7 +71,9 @@ export function gapsCorrida(linhas) {
   });
 }
 
-export function prepararEventos({ corridas, resultados, quali }) {
+// `perturbacoes` (opcional): texto de data/f1/perturbacoes.csv (OpenF1, 2023+). Onde houver,
+// o peso da sessão sai do que aconteceu de fato; antes disso, dos tempos.
+export function prepararEventos({ corridas, resultados, quali, perturbacoes = '' }) {
   const cs = lerCsv(corridas);
   const porCorrida = (linhas) => {
     const m = new Map();
@@ -91,6 +93,7 @@ export function prepararEventos({ corridas, resultados, quali }) {
     nomes: Object.fromEntries((rC.get(c.id) ?? []).map((r) => [r.piloto, { nome: r.nome, codigo: r.codigo, equipe_nome: r.equipe_nome }]))
   })).sort((a, b) => (a.id < b.id ? -1 : 1));
   marcarPerturbacoes(eventos);
+  if (perturbacoes) aplicarPerturbacoes(eventos, lerCsv(perturbacoes));
   return eventos;
 }
 
@@ -136,4 +139,23 @@ function pesoPorPerturbacao(x, de, ate, minimo = 0.3) {
   if (x <= de) return 1;
   if (x >= ate) return minimo;
   return 1 - ((x - de) / (ate - de)) * (1 - minimo);
+}
+
+export function aplicarPerturbacoes(eventos, linhas) {
+  const por = {};
+  for (const l of linhas) por[`${l.corrida}|${l.sessao}`] = {
+    sc: +l.safety_car || 0, vsc: +l.vsc || 0, vermelha: +l.bandeira_vermelha || 0, chuva: l.chuva === '' ? 0 : +l.chuva
+  };
+  for (const ev of eventos) {
+    const c = por[`${ev.id}|corrida`], q = por[`${ev.id}|quali`];
+    if (c) {
+      ev.fatos_corrida = c;
+      ev.caotica = c.sc > 0 || c.vermelha > 0 || c.chuva >= 0.1;
+      ev.peso_corrida = Math.max(0.3, 1 - 0.2 * c.sc - 0.07 * c.vsc - 0.4 * c.vermelha - 0.6 * c.chuva);
+    }
+    if (q) {
+      ev.fatos_quali = q;
+      ev.peso_quali = Math.max(0.3, 1 - 0.7 * Math.min(1, q.chuva * 2) - 0.1 * q.vermelha);
+    }
+  }
 }

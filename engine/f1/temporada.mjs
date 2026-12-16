@@ -1,7 +1,7 @@
 // Monte Carlo da F1: cada GP (quali, sprint e corrida) e a temporada inteira, com o carro
 // evoluindo durante o ano. Roda no Node (projeção) e no navegador (worker do "e se").
 import { mulberry32, normal } from '../rng.mjs';
-import { prever, carroDe, pilotoDe, linhagem } from './modelo.mjs';
+import { prever, carroDe, pilotoDe, linhagem, chanceCaos } from './modelo.mjs';
 
 export const PONTOS_CORRIDA = [25, 18, 15, 12, 10, 8, 6, 4, 2, 1];
 export const PONTOS_SPRINT = [8, 7, 6, 5, 4, 3, 2, 1];
@@ -10,8 +10,14 @@ export const PONTOS_SPRINT = [8, 7, 6, 5, 4, 3, 2, 1];
 // (evolução sorteada da temporada e ajustes do "e se"). `fixo` = pilotos nas primeiras
 // posições da corrida, na ordem (o "e se" de resultado).
 export function simularGP(estado, entrantes, circ, rnd, { desvio = {}, fixo = null, sprint = false } = {}) {
-  const { sigmaQ, sigmaC, rho } = estado.p;
+  const { sigmaQ, rho } = estado.p;
   const n = entrantes.length;
+  // corrida caótica (chuva, safety car, bandeira vermelha), na chance histórica da pista
+  // (o sorteio acontece sempre, para a sequência aleatória não depender dos parâmetros)
+  const pc = estado.caos ? chanceCaos(estado, circ) : 0;
+  const caos = rnd() < pc;
+  const sigmaC = estado.p.sigmaC * (caos ? estado.p.caosRuido : 1);
+  const fAband = caos ? estado.p.caosAbandono : 1;
   const base = entrantes.map((e) => {
     const dv = desvio[linhagem(e.equipe)] ?? 0;
     return {
@@ -24,7 +30,7 @@ export function simularGP(estado, entrantes, circ, rnd, { desvio = {}, fixo = nu
     const quali = base.map((b, i) => b.mq + sigmaQ * eq[i]);
     const ordemQ = [...Array(n).keys()].sort((a, b) => quali[a] - quali[b]);
     const ritmo = base.map((b, i) => b.mc + sigmaC * (rho * eq[i] + Math.sqrt(1 - rho * rho) * normal(rnd)));
-    const fora = base.map((b) => rnd() < b.pAband * (comQuali ? 1 : 0.4));
+    const fora = base.map((b) => rnd() < b.pAband * fAband * (comQuali ? 1 : 0.4));
     const chegam = [...Array(n).keys()].filter((i) => !fora[i]).sort((a, b) => ritmo[a] - ritmo[b]);
     const abandonos = [...Array(n).keys()].filter((i) => fora[i]);
     return { ordemQ, ordem: [...chegam, ...abandonos], chegaram: chegam.length };
@@ -36,7 +42,7 @@ export function simularGP(estado, entrantes, circ, rnd, { desvio = {}, fixo = nu
     corrida.chegaram = Math.max(corrida.chegaram, idx.length);
   }
   const sp = sprint ? sessao(false) : null;
-  return { pole: corrida.ordemQ[0], corrida, sprint: sp };
+  return { pole: corrida.ordemQ[0], corrida, sprint: sp, caos };
 }
 
 const zeros = (n) => new Array(n).fill(0);

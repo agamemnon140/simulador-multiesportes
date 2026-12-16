@@ -38,6 +38,9 @@ export const PADRAO = {
   sigmaQ: 0.42, sigmaC: 0.5, rho: 0.25, // ruído de fim de semana (ajustado no backtest)
   sigma0: 0.2,          // incerteza da nota do carro antes da temporada
   sigmaDeriva: 0.035,  // passeio aleatório do carro por GP (desenvolvimento)
+  caosRuido: 1,         // corrida caótica sorteada: ruído de corrida ×caosRuido
+  caosAbandono: 1,      // e chance de abandono ×caosAbandono (1 = sem efeito)
+  caosLimiar: 0.03,     // perturbação a partir da qual a corrida conta como caótica
   aAbandono: 0.03,      // média móvel das taxas de quebra e de batida, por largada
   quebraLiga: 0.06, batidaLiga: 0.035
 };
@@ -55,7 +58,7 @@ export const LINHAGEM = {
 export const linhagem = (t) => LINHAGEM[t] ?? t;
 
 export function novoEstado(p = PADRAO, pistas = {}) {
-  return { p, carro: {}, piloto: {}, pistas, temporada: null, residuos: { q: [], c: [], par: [] } };
+  return { p, carro: {}, piloto: {}, pistas, temporada: null, residuos: { q: [], c: [], par: [] }, caos: {} };
 }
 
 const vetorPista = (estado, circ) => estado.pistas[circ] ?? [0, 0, 0, 0];
@@ -157,9 +160,24 @@ export function atualizarAbandonos(estado, corrida) {
   }
 }
 
+// Corrida caótica (chuva, safety car, bandeira vermelha): contagem por circuito, para a
+// chance de caos de cada pista na simulação.
+export function chanceCaos(estado, circ) {
+  const tudo = Object.values(estado.caos);
+  const n = tudo.reduce((s, x) => s + x.n, 0), k = tudo.reduce((s, x) => s + x.k, 0);
+  const liga = n ? k / n : 0.3;
+  const c = estado.caos[circ] ?? { n: 0, k: 0 };
+  return (c.k + 4 * liga) / (c.n + 4);
+}
+
 // Processa um GP já disputado (quali, sprint e corrida).
 export function processarEvento(estado, ev, registrar = false) {
   virarTemporada(estado, ev.temporada);
+  if (ev.corrida) {
+    const c = (estado.caos[ev.circuito] ??= { n: 0, k: 0 });
+    c.n++;
+    if (ev.caotica ?? ev.perturbacao_corrida > estado.p.caosLimiar) c.k++;
+  }
   if (ev.quali) atualizarSessao(estado, ev.quali, ev.circuito, 'q', ev.peso_quali, registrar);
   if (ev.sprint_res) atualizarSessao(estado, ev.sprint_res, ev.circuito, 'c', ev.peso_corrida * 0.5);
   if (ev.corrida) {

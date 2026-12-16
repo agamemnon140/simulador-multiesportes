@@ -10,7 +10,7 @@
 //
 //   node eval/f1_backtest.mjs             tabela por modelo e calibração
 //   node eval/f1_backtest.mjs --porteira  sai com erro se a porteira não fechar
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { lerCsv } from '../engine/csv.mjs';
 import { mulberry32 } from '../engine/rng.mjs';
 import { prepararEventos } from '../engine/f1/dados.mjs';
@@ -19,7 +19,7 @@ import { PADRAO } from '../engine/f1/modelo.mjs';
 import { simularGP } from '../engine/f1/temporada.mjs';
 
 const ler = (f) => readFileSync(new URL(`../data/f1/${f}`, import.meta.url), 'utf8');
-const eventos = prepararEventos({ corridas: ler('corridas.csv'), resultados: ler('resultados.csv'), quali: ler('quali.csv') });
+const eventos = prepararEventos({ corridas: ler('corridas.csv'), resultados: ler('resultados.csv'), quali: ler('quali.csv'), perturbacoes: existsSync(new URL('../data/f1/perturbacoes.csv', import.meta.url)) ? ler('perturbacoes.csv') : '' });
 const pistas = prepararPistas(lerCsv(ler('pistas.csv')));
 const DE = 2016, N = 3000;
 
