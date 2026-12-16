@@ -127,8 +127,9 @@ export function lerData(v) {
 }
 
 export function lerSerie(m, chave = null) {
+  // Série futura da chave pode não ter oponentes ainda (vêm das séries anteriores).
   const a = lerOponente(m.par.opponent1), b = lerOponente(m.par.opponent2);
-  if (!a || !b) return null;
+  if ((!a || !b) && !chave) return null;
   const jogos = [];
   for (let k = 1; k <= 15; k++) {
     if (!m.par[`map${k}`]) continue;

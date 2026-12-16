@@ -139,3 +139,24 @@ test('mapas: nomes da ladder e da Liquipedia batem', () => {
   const t = tabelaDeMapas([{ mapa: 'Coastal', aberto: 1, fechado: 0, agua: 1, hibrido: 2 }]);
   assert.equal(t.coastal.hibrido, 0.5);
 });
+
+test('montagem: coleta da Liquipedia vira Elo e torneio simulável', async () => {
+  const { montarTorneios } = await import('../../engine/aoe2/montar.mjs');
+  const antigo = `{{Infobox league|name=Antigo|liquipediatier=1|game=aoe2|sdate=2025-05-01|edate=2025-05-03}}
+{{Bracket|Bracket/2|id=x|R1M1={{Match|bestof=5|opponent1={{1Opponent|Hera}}|opponent2={{1Opponent|MbL}}|date=2025-05-02
+|map1={{Map|map=Arabia|winner=1}}|map2={{Map|map=Arena|winner=1}}|map3={{Map|map=Nomad|winner=1}}}}}}`;
+  const atual = `{{Infobox league|name=Atual|liquipediatier=1|game=aoe2|sdate=2026-12-10|edate=2026-12-20|prizepoolusd=1000}}
+{{Slot|place=1|usdprize=600}}{{Slot|place=2|usdprize=400}}
+{{Bracket|Bracket/4|id=y
+|R1M1={{Match|bestof=5|opponent1={{1Opponent|Hera}}|opponent2={{1Opponent|MbL}}|date=2026-12-12|map1={{Map|map=Arabia|winner=1}}}}
+|R1M2={{Match|bestof=5|opponent1={{1Opponent|TheViper}}|opponent2={{1Opponent|Liereyy}}}}
+|R2M1={{Match|bestof=7}}}}`;
+  const coleta = { paginas: { Antigo: { texto: antigo }, Atual: { texto: atual } } };
+  const r = montarTorneios(coleta, { n: 500, hoje: '2026-12-13' });
+  assert.equal(r.historicoTorneios.length, 2);
+  assert.equal(r.torneios.length, 1);
+  const t = r.torneios[0];
+  assert.ok(Math.abs(t.jogadores.reduce((s, j) => s + j.titulo, 0) - 1) < 1e-9);
+  assert.ok(t.jogadores.find((j) => j.id === 'Hera').titulo > t.jogadores.find((j) => j.id === 'MbL').titulo);
+  assert.ok(Math.abs(t.jogadores.reduce((s, j) => s + j.premio, 0) - 1000) < 1e-6);
+});
