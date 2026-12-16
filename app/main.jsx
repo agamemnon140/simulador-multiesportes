@@ -1,5 +1,6 @@
 import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
+import '@fontsource-variable/archivo/wdth.css';
 import './estilo.css';
 import { ler, aplicar } from './ajustes/ajustes.js';
 
