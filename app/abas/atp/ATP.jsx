@@ -334,7 +334,8 @@ function Modelo() {
         Na virada de cada ano, a nota de cada jogador anda o que a idade dele costuma render no ano seguinte. A curva abaixo foi medida na
         base de 1990 a 2016 (variação média do Elo de 1º de janeiro a 1º de janeiro, por idade) e entra com {Math.round(p.fatorIdade * 100)}% do
         tamanho, a fração que melhor previu 2010–2017. Fora da amostra (2018 em diante), ela melhora a previsão mais que qualquer outro
-        ajuste do modelo. Jovens sobem rápido até uns 23 anos; o auge fica entre 24 e 25; depois dos 26 a nota cai uns 10 a 25 pontos por ano.
+        ajuste do modelo. Já com os 75%, quem tem 18 a 20 anos ganha de 20 a 60 pontos, o auge fica entre 24 e 25, e a partir dos 26 a
+        nota cai de 5 a 20 pontos por ano.
       </p>
       <CurvaIdade curva={projecao.curva_idade} fator={p.fatorIdade} />
       <p>

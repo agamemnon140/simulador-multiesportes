@@ -57,10 +57,13 @@ Tiradas numa sessão de perguntas em 16/12/2026. Documento de trabalho com o mes
   Etapa 2: modelo de pontos no saque.
 - Calibração: o Elo puro é confiante demais (favorito de 85% vencia 77%). A diferença de notas
   é multiplicada por 0,8 na previsão; medido em 2010–2017 e conferido em 2018–2026.
+- Idade (pedido do Henrique em 16/12): na virada do ano a nota anda o que a idade costuma
+  render, pela curva medida em 1990–2016 (`eval/atp_idade.mjs`: +83 aos 18, ~0 aos 24–25,
+  −15 a −25 dos 27 aos 32), aplicada com 75% (fração escolhida em 2010–2017).
 - Backtest de 16/12/2026 (`eval/atp_backtest.mjs`, 47.899 partidas do circuito 2010–2026):
-  perda logarítmica 0,6046 (publicado), 0,6102 (só nota geral), 0,6140 (538 sem calibração);
-  acerto 66,6%, contra 65,5% de seguir o ranking. Nos Slams o ajuste de melhor de 5 melhora
-  (0,5370 contra 0,5393).
+  perda logarítmica 0,6009 (publicado), 0,6046 (sem idade), 0,6068 (só nota geral), 0,6086
+  (538 sem calibração); acerto 67,0%, contra 65,5% de seguir o ranking. Fora da amostra
+  (2018+), a idade leva de 0,6260 a 0,6210. Nos Slams o ajuste de melhor de 5 melhora.
 - Temporada: calendário do ano anterior 52 semanas depois. Cada jogador do ranking da ESPN
   escolhe os torneios pela própria agenda do ano anterior (Slams 97%, Masters ~93% para o
   top 70), um por semana; desiste com 4% + 3% por abandono ou W.O. nos últimos 12 meses.
