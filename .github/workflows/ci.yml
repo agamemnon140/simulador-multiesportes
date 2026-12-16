@@ -18,6 +18,21 @@ jobs:
       - run: npm test
       - name: Porteira de calibração da NFL
         run: node eval/nfl_backtest.mjs --porteira
+      - name: Porteira de calibração da NBA
+        run: node eval/nba_backtest.mjs --porteira
+      - name: Porteira de calibração da Copa Feminina
+        run: node eval/copa-feminina_backtest.mjs --porteira
+      - name: Porteira de calibração do futebol europeu
+        run: node eval/futebol_backtest.mjs --porteira
+      - name: Base histórica da ATP (cache)
+        uses: actions/cache@v4
+        with:
+          path: data/atp/cache
+          key: atp-historico-ate-2025
+      - name: Porteira de calibração da ATP
+        run: node scripts/atp/ingerir.mjs --historico && node eval/atp_backtest.mjs --porteira && node eval/atp_pontos.mjs --porteira
+      - name: Porteira de calibração da F1
+        run: node eval/f1_backtest.mjs --porteira
       - name: Porteira de calibração do xadrez
         run: node eval/xadrez_backtest.mjs --porteira
       - name: A interface compila

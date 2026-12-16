@@ -15,6 +15,8 @@
     "ingerir:nfl": "node scripts/nfl/ingerir.mjs",
     "projetar": "node scripts/projetar.mjs",
     "backtest:nfl": "node eval/nfl_backtest.mjs",
+    "ingerir:atp": "node scripts/atp/ingerir.mjs",
+    "backtest:atp": "node eval/atp_backtest.mjs",
     "ingerir:xadrez": "node scripts/xadrez/ingerir.mjs",
     "backtest:xadrez": "node eval/xadrez_backtest.mjs"
   },

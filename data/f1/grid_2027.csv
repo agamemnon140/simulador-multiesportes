@@ -1,0 +1,23 @@
+piloto,nome,codigo,equipe,equipe_nome
+russell,George Russell,RUS,mercedes,Mercedes
+antonelli,Andrea Kimi Antonelli,ANT,mercedes,Mercedes
+leclerc,Charles Leclerc,LEC,ferrari,Ferrari
+hamilton,Lewis Hamilton,HAM,ferrari,Ferrari
+max_verstappen,Max Verstappen,VER,red_bull,Red Bull
+hadjar,Isack Hadjar,HAD,red_bull,Red Bull
+norris,Lando Norris,NOR,mclaren,McLaren
+piastri,Oscar Piastri,PIA,mclaren,McLaren
+lawson,Liam Lawson,LAW,rb,Racing Bulls
+arvid_lindblad,Arvid Lindblad,LIN,rb,Racing Bulls
+gasly,Pierre Gasly,GAS,alpine,Alpine
+colapinto,Franco Colapinto,COL,alpine,Alpine
+bearman,Oliver Bearman,BEA,haas,Haas
+rafael_camara,Rafael Câmara,CAM,haas,Haas
+hulkenberg,Nico Hülkenberg,HUL,audi,Audi
+bortoleto,Gabriel Bortoleto,BOR,audi,Audi
+sainz,Carlos Sainz,SAI,williams,Williams
+albon,Alexander Albon,ALB,williams,Williams
+alonso,Fernando Alonso,ALO,aston_martin,Aston Martin
+stroll,Lance Stroll,STR,aston_martin,Aston Martin
+perez,Sergio Pérez,PER,cadillac,Cadillac
+bottas,Valtteri Bottas,BOT,cadillac,Cadillac

@@ -1,0 +1,34 @@
+circuito,nome,aceleracao,lentas,rapidas,rua
+albert_park,Albert Park (Melbourne),70,0.40,0.50,0.5
+bahrain,Sakhir,64,0.60,0.30,0
+jeddah,Jeddah,80,0.15,0.85,1
+suzuka,Suzuka,68,0.30,0.95,0
+shanghai,Xangai,58,0.60,0.40,0
+miami,Miami,64,0.55,0.40,0.5
+villeneuve,Montreal,62,0.70,0.10,0.5
+monaco,Mônaco,45,1.00,0.05,1
+portimao,Portimão,62,0.40,0.60,0
+silverstone,Silverstone,70,0.20,1.00,0
+red_bull_ring,Red Bull Ring,70,0.50,0.50,0
+spa,Spa-Francorchamps,72,0.35,0.85,0
+hungaroring,Hungaroring,55,0.75,0.40,0
+monza,Monza,78,0.50,0.30,0
+madring,Madring (Madri),60,0.60,0.40,0.5
+catalunya,Barcelona,62,0.45,0.75,0
+baku,Baku,68,0.85,0.10,1
+istanbul,Istanbul Park,62,0.50,0.70,0
+marina_bay,Marina Bay,52,0.95,0.10,1
+americas,Austin (COTA),62,0.55,0.65,0
+rodriguez,Cidade do México,64,0.60,0.30,0
+interlagos,Interlagos,64,0.45,0.55,0
+vegas,Las Vegas,77,0.65,0.15,1
+losail,Losail,70,0.15,0.90,0
+yas_marina,Yas Marina,62,0.65,0.30,0
+sepang,Sepang,62,0.50,0.60,0
+sochi,Sochi,63,0.70,0.30,0.5
+hockenheimring,Hockenheim,64,0.60,0.40,0
+ricard,Paul Ricard,64,0.40,0.60,0
+nurburgring,Nürburgring,58,0.60,0.50,0
+mugello,Mugello,72,0.15,1.00,0
+imola,Imola,64,0.45,0.60,0
+zandvoort,Zandvoort,62,0.40,0.75,0
