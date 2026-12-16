@@ -61,19 +61,118 @@ export default function NBA() {
       )}
 
       <Segmentado
-        opcoes={[['chances', 'Chances'], ['jogos', 'Jogos'], ['elencos', 'Elencos'], ['jogadores', 'Jogadores'], ['evolucao', 'Evolução'], ['modelo', 'Modelo']]}
+        opcoes={[['chances', 'Chances'], ['classificacao', 'Classificação'], ['jogos', 'Jogos'], ['temporada', 'Uma temporada'], ['elencos', 'Elencos'], ['jogadores', 'Jogadores'], ['evolucao', 'Evolução'], ['modelo', 'Modelo']]}
         valor={vista}
         mudar={setVista}
       />
       {vista === 'chances' && <Chances times={times} cenario={!!cenario} />}
+      {vista === 'classificacao' && <Classificacao />}
+      {vista === 'temporada' && <UmaTemporada escolhas={escolhas} tirados={tirados} />}
       {vista === 'jogos' && <Jogos escolhas={escolhas} setEscolhas={setEscolhas} />}
       {vista === 'elencos' && <Elencos tirados={tirados} alternar={alternarJogador} />}
       {vista === 'jogadores' && <Jogadores />}
       {vista === 'evolucao' && (
-        <Evolucao serie={evolucao} chaves={projecao.times.map((t) => t.sigla)} campo="titulo" titulo="Chance de título" rotulo={(k) => k} />
+        <Evolucao serie={evolucao} chaves={projecao.times.map((t) => t.sigla)} campos={[['titulo', 'Título'], ['playoffs', 'Playoffs']]} rotulo={(k) => k} />
       )}
       {vista === 'modelo' && <Modelo />}
     </div>
+  );
+}
+
+const vd = (a) => `${a[0]}-${a[1]}`;
+
+function Classificacao() {
+  const [conf, setConf] = useState('Leste');
+  const linhas = projecao.classificacao[conf];
+  return (
+    <section className="cartao">
+      <Segmentado opcoes={[['Leste', 'Leste'], ['Oeste', 'Oeste']]} valor={conf} mudar={setConf} />
+      <div className="rolagem">
+        <table className="tabela">
+          <thead>
+            <tr><th className="num">#</th><th className="fixa">Time</th><th className="num">V</th><th className="num">D</th><th className="num">%</th><th className="num">JA</th>
+              <th>Casa</th><th>Fora</th><th>Conf.</th><th>Últ. 10</th><th>Seq.</th><th className="num">Saldo</th></tr>
+          </thead>
+          <tbody>
+            {linhas.map((r, i) => (
+              <tr key={r.time} className={i < 6 ? 'zona-boa' : i < 10 ? 'zona-media' : ''}>
+                <td className="num">{i + 1}</td>
+                <td className="fixa"><strong>{r.sigla}</strong> <span className="discreto">{r.nome}</span></td>
+                <td className="num">{r.v}</td><td className="num">{r.d}</td>
+                <td className="num">{r.pct.toFixed(3).replace(/^0/, '')}</td>
+                <td className="num">{r.atras ? r.atras.toFixed(1) : '–'}</td>
+                <td>{vd(r.casa)}</td><td>{vd(r.fora)}</td><td>{vd(r.conf)}</td><td>{vd(r.u10)}</td><td>{r.seq}</td>
+                <td className={`num ${r.pp - r.pc >= 0 ? 'pos' : 'neg'}`}>{sinal((r.pp - r.pc) / Math.max(1, r.v + r.d))}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="nota">Só jogos disputados. JA: jogos atrás do líder. Saldo por jogo. Faixa laranja: 1º a 6º (playoffs direto); cinza: 7º a 10º (play-in). A final da Copa da NBA não conta.</p>
+    </section>
+  );
+}
+
+function UmaTemporada({ escolhas, tirados }) {
+  const [semente, setSemente] = useState(() => Math.floor(Math.random() * 1e9));
+  const [r, setR] = useState(null);
+  const worker = useRef(null);
+  useEffect(() => {
+    worker.current ??= new Worker(new URL('./sim.worker.js', import.meta.url), { type: 'module' });
+    worker.current.onmessage = ({ data }) => setR(data.rastro);
+    worker.current.postMessage({ estado: projecao.estado, jogos: projecao.jogos_temporada, escolhas, tirados, n: 1, rastro: true, semente });
+  }, [semente]);
+  const nome = (t) => projecao.times.find((x) => x.time === t)?.nome ?? t;
+  const fases = r ? [...new Set(r.mata_mata.map((x) => x.fase))] : [];
+  return (
+    <section className="cartao">
+      <p className="nota">
+        Uma temporada sorteada, do próximo jogo às Finais. É um dos futuros possíveis, não o mais provável: as chances saem de
+        {' '}{projecao.n.toLocaleString('pt-BR')} destas. Respeita o seu cenário de "e se".
+      </p>
+      <button className="botao" onClick={() => setSemente(Math.floor(Math.random() * 1e9))}>Sortear outra temporada</button>
+      {r && (
+        <>
+          <div className="campeao">🏆 Campeão: <strong>{nome(r.campeao)}</strong></div>
+          <div className="chave chave-nba">
+            {fases.map((f) => (
+              <div key={f} className="fase">
+                <h3>{f}</h3>
+                {r.mata_mata.filter((x) => x.fase === f).map((x, i) => x.serie ? (
+                  <div key={i} className="confronto">
+                    <span className={x.vencedor === x.alto ? 'venceu' : ''}>{sigla[x.alto]}</span>
+                    <span className="discreto">{x.placar}</span>
+                    <span className={x.vencedor === x.baixo ? 'venceu' : ''}>{sigla[x.baixo]}</span>
+                  </div>
+                ) : (
+                  <div key={i} className="confronto">
+                    <span className={x.vencedor === x.fora ? 'venceu' : ''}>{sigla[x.fora]}</span>
+                    <span className="discreto">{Math.abs(x.margem)} pts</span>
+                    <span className={x.vencedor === x.casa ? 'venceu' : ''}>{sigla[x.casa]}</span>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+          <h2>Classificação final</h2>
+          <div className="grade-divisoes">
+            {['Leste', 'Oeste'].map((c) => (
+              <table key={c} className="tabela">
+                <thead><tr><th className="num">#</th><th>{c}</th><th className="num">V-D</th></tr></thead>
+                <tbody>
+                  {r.ordens[c].map((t, i) => (
+                    <tr key={t} className={i < 6 ? 'zona-boa' : i < 10 ? 'zona-media' : ''}>
+                      <td className="num">{i + 1}</td><td><strong>{sigla[t]}</strong></td>
+                      <td className="num">{r.tabela[t].v}-{82 - r.tabela[t].v}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ))}
+          </div>
+        </>
+      )}
+    </section>
   );
 }
 

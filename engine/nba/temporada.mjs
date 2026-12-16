@@ -33,7 +33,8 @@ function sortearMargem(e, d, rnd) {
 
 // conf: { idTime: 'Leste' | 'Oeste' }
 export function simularTemporada(elo, jog, jogos, conf, opcoes = {}) {
-  const { n = 10000, semente = 2027, escolhas = {}, lesionados = [], tirados = [], hoje, diasLesao = 7, dpForca = 0.8 } = opcoes;
+  const { n = 10000, semente = 2027, escolhas = {}, lesionados = [], tirados = [], hoje, diasLesao = 7, dpForca = 0.8, rastro: querRastro = false } = opcoes;
+  let rastro = null;
   const rnd = mulberry32(semente);
   const times = Object.keys(conf);
   const reg = jogos.filter((j) => j.tipo === 'REG' && !ehFinalDaCopa(j));
@@ -101,10 +102,13 @@ export function simularTemporada(elo, jog, jogos, conf, opcoes = {}) {
       });
     };
 
-    const jogoUnico = (casa, fora) => {
+    const mm = querRastro ? [] : null;
+    let fase = '';
+    const jogoUnico = (casa, fora, registrar = false) => {
       const j = { casa, fora, neutro: false };
       const m = sortearMargem(e, diferenca(e, j, forcaPlayoff(casa, fora)), rnd);
       atualizarElo(e, j, m);
+      if (mm && registrar) mm.push({ fase, casa, fora, margem: m, vencedor: m > 0 ? casa : fora });
       return m > 0 ? casa : fora;
     };
     const serie = (alto, baixo) => {
@@ -115,36 +119,47 @@ export function simularTemporada(elo, jog, jogos, conf, opcoes = {}) {
         const venc = jogoUnico(casa, casa === alto ? baixo : alto);
         if (venc === alto) va++; else vb++;
       }
-      return va === 4 ? alto : baixo;
+      const venc = va === 4 ? alto : baixo;
+      if (mm) mm.push({ fase, serie: true, alto, baixo, placar: `${Math.max(va, vb)}-${Math.min(va, vb)}`, vencedor: venc });
+      return venc;
     };
 
     const campeoes = {};
+    const ordens = {};
     for (const c of ['Leste', 'Oeste']) {
       const ord = ordenar(times.filter((t) => conf[t] === c));
+      ordens[c] = ord;
       ord.forEach((t, k) => { res[t].seeds[k]++; });
       for (const t of ord.slice(0, 6)) res[t].top6++;
       for (const t of ord.slice(6, 10)) res[t].playin++;
       res[ord[0]].seed1++;
       // play-in
-      const v78 = jogoUnico(ord[6], ord[7]);
+      fase = `Play-in ${c}`;
+      const v78 = jogoUnico(ord[6], ord[7], true);
       const p78 = v78 === ord[6] ? ord[7] : ord[6];
-      const v910 = jogoUnico(ord[8], ord[9]);
-      const oitavo = jogoUnico(p78, v910);
+      const v910 = jogoUnico(ord[8], ord[9], true);
+      const oitavo = jogoUnico(p78, v910, true);
       const seeds = [...ord.slice(0, 6), v78, oitavo];
       for (const t of seeds) res[t].playoffs++;
       const sd = (t) => seeds.indexOf(t);
       const par = (a, b) => (sd(a) < sd(b) ? serie(a, b) : serie(b, a));
+      fase = `1ª rodada ${c}`;
       const r1 = [par(seeds[0], seeds[7]), par(seeds[3], seeds[4]), par(seeds[2], seeds[5]), par(seeds[1], seeds[6])];
       for (const t of r1) res[t].semis++;
+      fase = `Semifinal ${c}`;
       const r2 = [par(r1[0], r1[1]), par(r1[2], r1[3])];
       for (const t of r2) res[t].final_conf++;
+      fase = `Final ${c}`;
       campeoes[c] = par(r2[0], r2[1]);
       res[campeoes[c]].final++;
     }
     const [a, b] = [campeoes.Leste, campeoes.Oeste];
     const melhor = v[a] > v[b] || (v[a] === v[b] && sorteio[a] > sorteio[b]) ? a : b;
-    res[serie(melhor, melhor === a ? b : a)].titulo++;
+    fase = 'Finais da NBA';
+    const campeao = serie(melhor, melhor === a ? b : a);
+    res[campeao].titulo++;
     for (const t of times) res[t].vitorias += v[t];
+    if (querRastro) rastro = { campeao, mata_mata: mm, ordens, tabela: Object.fromEntries(times.map((t) => [t, { v: v[t], saldo: saldo[t] }])) };
   }
 
   return {
@@ -155,6 +170,7 @@ export function simularTemporada(elo, jog, jogos, conf, opcoes = {}) {
         seed1: r.seed1 / n, semis: r.semis / n, final_conf: r.final_conf / n, final: r.final / n, titulo: r.titulo / n,
         seeds: r.seeds.map((x) => x / n), forca: forca.desfalcado[t], forca_cheio: forca.cheio[t] };
     }),
-    proximos: faltam.map((j) => ({ id: j.id, prob_casa: probJogo[j.id] / n }))
+    proximos: faltam.map((j) => ({ id: j.id, prob_casa: probJogo[j.id] / n })),
+    rastro
   };
 }
