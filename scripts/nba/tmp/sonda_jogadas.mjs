@@ -8,6 +8,7 @@ for (const id of ['401910077', '400899380', '401585183']) {
   log('==', id, r.status);
   if (!r.ok) continue;
   const s = await r.json();
+  writeFileSync(`data/nba/tmp_${id}.json`, JSON.stringify({ plays: s.plays, boxscore: s.boxscore, header: s.header }));
   log('chaves', Object.keys(s).join(','));
   const plays = s.plays ?? [];
   log('jogadas', plays.length);
