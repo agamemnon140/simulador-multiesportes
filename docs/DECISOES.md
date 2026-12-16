@@ -243,3 +243,41 @@ Tiradas numa sessão de perguntas em 16/12/2026. Documento de trabalho com o mes
   com os 24 de maior rating médio nos três ritmos; Circuit = pontuação atual (Wikipedia, que
   reproduz a FIDE) + média por evento mantida até 12 eventos, com sorte; vagas resolvidas na
   ordem do regulamento.
+
+## Age of Empires II
+
+Decididas numa sessão de perguntas em 16/12/2026.
+
+- O que simula: cada torneio S-Tier quando a chave ou os grupos saem, e a temporada inteira
+  (ranking de força projetado para o ano). 1v1 e também torneios por equipes.
+- Força: Elo de partidas de torneio, contado jogo a jogo dentro de cada série melhor de N,
+  misturado ao rating da ladder 1v1 (termômetro de forma) com o peso que o backtest escolher.
+  As contas da ladder ligam-se aos jogadores pelos ids que a Liquipedia lista.
+- Mapa como dimensões por jogador (aberto, fechado, água, híbrido), como as pistas da F1, só
+  onde o torneio anuncia o pool.
+- Draft de civilizações: quando o draft de um jogo é conhecido, a chance usa a força da civ
+  naquele tipo de mapa (ladder de alto nível, por patch, puxada para o patch anterior enquanto o
+  atual tem poucos jogos) e a afinidade do jogador com a civ (histórico em torneio, encolhido
+  para a média). Antes do draft, a média das civs que cada um costuma pegar no mapa. "E se" de
+  escolher as civs.
+- Times: força de cada partida = média dos Elos de times de quem joga (Elo de times separado do
+  1v1), mais um ajuste de entrosamento só se o backtest aprovar.
+- Ranking do ano (AoE2 não tem ranking oficial com pontos): chance de terminar o ano como nº 1
+  do nosso Elo, títulos S-Tier esperados, prêmio esperado e chance de terminar em 1º da ladder
+  1v1 Random Map (foto de 31/12, conta principal, partidas no ritmo recente com resultado pela
+  força verdadeira). Torneios A-Tier alimentam o Elo, mas não aparecem na tela.
+- Séries jogo a jogo com a regra do torneio quando a Liquipedia traz (quem escolhe o mapa, civ
+  sem repetir); sem regra, mapa do pool.
+- Torneios futuros sem chave: calendário da Liquipedia, convidados pelos critérios do torneio e
+  vagas de qualificatória sorteadas entre os jogadores do Elo.
+- Seções: **Torneios primeiro**, com uma subseção por torneio (chave, grupos, chances, "e se");
+  depois as padrão (Chances, Classificação com nosso Elo e a ladder lado a lado, Jogos, Uma
+  temporada, Evolução, Modelo) e Confronto (dois jogadores, mapa, civs, melhor de N e placar
+  parcial da série).
+- Histórico: Elo desde 2015 como aquecimento, ajuste em 2020–2023 (DE), conferência em
+  2024–2026 por jogo e por série, comparado ao aoe-elo e a seguir a ladder.
+- Evolução: o ranking do ano começa em 2027; cada torneio tem a sua, jogo a jogo, e os S-Tier
+  de 2026 já disputados são preenchidos de trás para a frente.
+- Fontes: Liquipedia (CC-BY-SA, chaves e resultados jogo a jogo com mapa e civ), ladder
+  (aoe2companion ou API da Relic), estatísticas de civ do aoestats. Coleta na Action; o
+  User-Agent leva só o nome do simulador, sem contato pessoal.

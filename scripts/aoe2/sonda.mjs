@@ -5,25 +5,15 @@ import { mkdir, writeFile } from 'node:fs/promises';
 const UA = 'SimuladorMultiesportes/0.1';
 const LP = 'https://liquipedia.net/ageofempires/api.php?format=json&';
 const alvos = [
-  ['lp_site', LP + 'action=query&meta=siteinfo'],
-  ['lp_cat_s', LP + 'action=query&list=categorymembers&cmtitle=Category:S-Tier_Tournaments&cmlimit=500'],
-  ['lp_cat_aoe2_s', LP + 'action=query&list=categorymembers&cmtitle=Category:Age_of_Empires_II_S-Tier_Tournaments&cmlimit=500'],
-  ['lp_cats', LP + 'action=query&list=allcategories&acprefix=S-Tier&aclimit=100'],
-  ['lp_busca_wololo', LP + 'action=query&list=search&srsearch=Red%20Bull%20Wololo&srlimit=50'],
-  ['lp_s_tier', LP + 'action=query&prop=revisions&rvprop=content&rvslots=main&titles=S-Tier_Tournaments'],
-  ['lp_portal', LP + 'action=query&prop=revisions&rvprop=content&rvslots=main&titles=Age_of_Empires_II/S-Tier_Tournaments'],
-  ['lp_londinium', LP + 'action=query&prop=revisions&rvprop=content&rvslots=main&titles=Red_Bull_Wololo/Londinium'],
-  ['lp_warlords', LP + 'action=query&list=search&srsearch=Warlords&srlimit=50'],
-  ['lp_ttl', LP + 'action=query&list=search&srsearch=Titans%20League&srlimit=50'],
-  ['lp_jogador', LP + 'action=query&prop=revisions&rvprop=content&rvslots=main&titles=Hera'],
-  ['aoeelo_torneios', 'https://aoe-elo.com/api/v1/tournaments'],
-  ['aoeelo_jogadores', 'https://aoe-elo.com/api/v1/players'],
-  ['aoeelo_sets', 'https://aoe-elo.com/api/v1/sets'],
-  ['companion_lb', 'https://data.aoe2companion.com/api/leaderboards/rm_1v1?page=1'],
-  ['companion_lbs', 'https://data.aoe2companion.com/api/leaderboards'],
-  ['relic_lb', 'https://aoe-api.worldsedgelink.com/community/leaderboard/getLeaderBoard2?title=age2&leaderboard_id=3&start=1&count=100&sortBy=1'],
-  ['aoestats_dumps', 'https://aoestats.io/api/db_dumps'],
-  ['aoestats_home', 'https://aoestats.io/']
+  // A Liquipedia bloqueou a Action no primeiro pedido (16/12/2026): fora da sonda até haver chave.
+  ['companion_partidas', 'https://data.aoe2companion.com/api/matches?profile_ids=9423131&leaderboard_ids=rm_1v1&page=1'],
+  ['companion_partidas2', 'https://data.aoe2companion.com/api/matches?profile_ids=9423131&page=2'],
+  ['companion_perfil', 'https://data.aoe2companion.com/api/profiles/9423131'],
+  ['companion_perfil_hist', 'https://data.aoe2companion.com/api/profiles/9423131?extend=stats,ratings'],
+  ['companion_lb_p5', 'https://data.aoe2companion.com/api/leaderboards/rm_1v1?page=5'],
+  ['companion_mapas', 'https://data.aoe2companion.com/api/maps'],
+  ['aoestats_data', 'https://aoestats.io/data'],
+  ['aoestats_dumps2', 'https://aoestats.io/api/db_dumps/']
 ];
 
 await mkdir('data/aoe2/sonda', { recursive: true });
