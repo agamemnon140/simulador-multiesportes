@@ -1,0 +1,2000 @@
+{{Infobox sports season
+| name = 2026–2027 FIDE Circuit
+| logo = Javokhir Sindarov (cropped).jpg
+| caption = FIDE Circuit leader [[Javokhir Sindarov]]
+| sport = [[Chess]]
+| prev_season_year = 2025
+| duration = 5 January 2026 – December 2027
+| season_champ_name = Winner
+| season_champs = 
+| first_record = 
+| prev_season_link = 2025 FIDE Circuit
+| next_season_link = 
+| next_season_year = 
+}}The '''2026–2027 FIDE Circuit''' is a system comprising the top [[Chess tournament|chess tournaments]] in 2026 and 2027, which will serve as a qualification path for the [[Candidates Tournament 2028]]. Players receive points based on their performance and the strength of the tournament. A player's final Circuit score will be the sum of their twelve best results of the years.<ref name=":0" />
+
+It also includes a sub-ranking list which consists scores of only tournaments with more than 50 participants, serving as a qualification path for [[Total Chess World Championship Tour]] events.
+
+Unlike every year before 2026, this FIDE Circuit will be combined of tournaments played in 2026 and 2027. All Circuits till [[2025 FIDE Circuit|2025]] included events of the year itself only.
+
+This is an open category equivalent to [[2026-2027 FIDE Women's Circuit]] (as in women category).
+
+== Eligible tournaments ==
+As per regulation 2.1 of FIDE Circuit 2026–2027 Regulations,<ref name=":0">{{Cite web |title=Regulations for FIDE Circuit 2026-2027|url=https://handbook.fide.com/files/handbook/Regulations_for_FIDE_Circuit_2026.pdf |website=[[FIDE]]}}</ref> eligible tournaments are :-
+
+* FIDE‐rated individual over‐the‐board standard tournaments
+* [[World Rapid Chess Championship|World Rapid Championships]], 2026 and 2027
+* [[World Blitz Chess Championship|World Blitz Championships]], 2026 and 2027
+* Continental over‐the‐board Rapid and Blitz Championships 2026 and 2027
+* Other over‐the‐board FIDE‐rated Rapid & Blitz tournaments
+* Other pre‐approved FIDE‐rated tournaments
+
+None of those mentioned above (except [[World Chess Championship 2026]] and World Rapid and Blitz Championships, 2026 and 2027) are eligible tournaments if they do not follow any of the conditions mentioned below. World Chess Championship 2026 and World Rapid and Blitz Championships, 2026 and 2027 shall be considered irrespective of the conditions below.
+
+* The tournaments must finish between
+** 1 January 2026 and 21 December 2026 or 1 January 2027 and 21 December 2027 (for National Championships, zonal and continental tournaments and traditional open tournaments with at least 50 players).
+** 1 January 2026 and 15 December 2026 or 1 January 2027 and 15 December 2027 (for all other tournaments).
+* The tournament must have at least
+** 6 players with TAR of at least 2700 (for double [[Round-robin tournament|round robin tournaments]])
+** 8 players (for all other formats)
+* The number of rounds in the tournament must be at least
+** 4 (for [[Knockout tournament|knockout tournaments]])
+** 7 (for all other formats)
+* TAR of the rated tournaments not pre-approved by FIDE must not be less than
+** 2550 (for FIDE Rated Individual standard tournaments, World Rapid and Blitz Championships and Continental Rapid and Blitz Championships.)
+** 2650 (for other over‐the‐board FIDE‐rated Rapid & Blitz tournaments.)
+* The TAR is the average rating of top 12 players in the tournament (If less than 12 players in the tournament, then the average rating of all the players in the tournament).
+* Players must represent at least 3 different Member Federations or Affiliated Members.
+* Not more than 50% of the 20 highest‐rated players (or all players if fewer than 20 players) shall represent one federation.
+
+== Points system ==
+
+=== Event points ===
+Circuit points obtained by a player from a tournament are calculated as follows:
+
+: <math>P = B \times k \times w</math>
+
+where:
+
+* <math>P</math> - Points obtained by player from the tournament
+* <math>B</math> - Basic points
+* <math>k</math> - Tournament strength factor, calculated as <math>k = (TAR-2500) / 100</math>
+* <math>w</math> - Tournament weighting
+** 1.5 - [[World Chess Championship 2026]]
+** 1.0 - Standard (classical) tournaments with at most 1 'multi game-day', a day on which multiple games are played
+** 0.9 - Double Round Robin Tournaments with 6-7 players and classical tournaments with 2 multi-game days
+** 0.85 - Standard tournaments with 3 multi-game days
+** 0.8 - [[Total Chess World Championship Tour]], [[World Rapid Chess Championship|World Rapid Championship]], Knockout Tournaments with fewer than 6 rounds and standard tournaments with 4 multi-game days
+** 0.75 - Standard tournaments with 5 multi-game days
+** 0.7 - Standard tournaments with 6 or more multi-game days
+** 0.6 - [[World Blitz Chess Championship|World Blitz Championship]], Continental Rapid Championships, and other eligible rapid tournaments
+** 0.5 - Mixed Rapid & Blitz tournaments
+** 0.4 - Continental Blitz Championships and other eligible blitz tournaments
+
+If multiple weighting coefficients apply, these are multiplied together.
+
+=== Basic points ===
+Basic points for a tournament are awarded depending on the tournament format:
+
+* Swiss-system: Top 8 (within top half of ranking), ties included.
+* Double round-robins 6-7 players: Top 2 with ties.
+* Round-robins 8-10 players: Top 3 with ties.
+* Round-robins 11-13 players: Top 4 with ties.
+* Round-robins 14 players: Top 5 with ties.
+* Knockout: Third round or later, up to 8 players.
+
+Points are awarded as follows:
+{| class="wikitable" style="text-align:center"
+!1st
+!2nd
+!3rd
+!4th
+!5th
+!6th
+!7th
+!8th
+|-
+|11/10
+|8
+|7
+|6
+|5
+|4
+|3
+|2
+|}
+
+* 11 points for an outright winner with no tie-break criteria applied (in Knockout tournaments, victory in the Final after only the games with the longest time control have been played). Otherwise, 10 basic points will be used for calculation.
+* For tied positions, basic points are calculated as 50% of points for final ranking as determined by tournament's tie-break rules, plus 50% of the sum of basic points assigned for the tied places divided by the number of tied players. If no tie-break rule is applied, basic points are shared equally among all tied players.
+
+===Candidates Tournament Points===
+
+For the [[Candidates Tournament 2026]], Top five with ties will earn the points.
+
+===World Championship 2026===
+
+For the [[World Chess Championship 2026|World Championship 2026]], runner-up will receive points in the Circuit equal to the basic points for 2nd place multiplied by the k-factor and multiplied by 1.5. The TPR for this event will calculated as the player's performance rating.
+
+===Total World Championship Tour===
+
+For [[Total Chess World Championship Tour]], Top 5 finishers in each stage, including the [[Total Chess World Championship 2026|Pilot tournament]] will be given points in the Circuit by the k-factor and multiplied by 0.8 . Also, each stage of the tour is deemed as a Standard Tournament.
+
+=== Player's total and ranking ===
+A player's point total for the ranking is the sum of their best 12 tournaments with the following criteria:
+{| class="wikitable"
+!Tournaments
+!Standard events with under 50 players allowed
+!Rapid/Blitz allowed
+|-
+|8–10
+|6
+|3
+|-
+|11
+|7
+|4
+|-
+|12
+|8
+|4
+|}
+
+* If player has 11 or 12 tournaments to count:
+** No more than 7 or 8 respectively standard tournaments with the participation of less than 50 players can be counted.
+** No more than 4 rapid/blitz tournaments can be counted.
+* If player has 10 tournaments or less:
+** No more than 6 standard tournaments with participation of less than 50 players can be counted.
+** No more than 3 rapid/blitz tournament can be counted.
+
+Tournaments that could be included in player's results are as follows:
+
+* Official FIDE tournaments.
+* National Championships.
+* Other eligible tournaments, counting all tournaments with minimum TAR of 2650 and up to two lower tournaments per host country with TAR below 2650.
+
+== Tournaments ==
+"(M)" denotes the Masters section while "(Ch)" denotes the Challengers section.
+"Open" refers to classical tournaments with 50 or more participants.
+
+* {{colorbox|#98ff98}}: Ongoing events
+* {{colorbox|#cfcfff}}: [[Candidates Tournament 2028|Candidates Tournament]] qualifying event
+
+{| class="wikitable sortable"
+|+2026–2027 FIDE Circuit – Eligible Tournaments<ref name=":1" />
+! Tournament
+! Location
+! Date
+! Type
+! {{Tooltip|P#|Number of players}}
+! TAR
+! Winner
+|-
+|[[Rilton Cup]]<ref>{{Cite web |title=53rd Rilton Cup {{!}} Rilton Cup - All the Information |url=https://www.chess.com/events/53rd-rilton-cup-rilton-cup |access-date=2026-01-06 |website=Chess.com |language=en-US}}</ref>
+|{{flagicon|Sweden}} [[Stockholm]]
+| data-sort-value="2025-12-27" |{{Date range|2025|December|27|2026|January|5|df=y}}
+| align="center" |Open
+| align="center" |170
+| align="center" data-sort-value="2551.083" | {{fraction|2551|1|12}}
+|{{flagicon|CHN}} [[Xu Xiangyu]]
+|-
+|Floripa Open 2026
+|{{flagicon|BRA}} [[Florianópolis]]
+| data-sort-value="2026-01-17" |{{Date range|2026|January|17|2026|January|25|df=y}}
+| align="center" |Open
+| align="center" |542
+| align="center" data-sort-value="2561.083" |{{fraction|2561|1|12}}
+|{{flagicon|Brazil}} [[André Diamant]]
+|-
+|[[Tata Steel Chess Tournament 2026#Masters|Tata Steel 2026]] (M)<ref name=":2">{{Cite web |title=Participants announced for Tata Steel Challengers 2026 {{!}} Tata Steel Chess |url=https://tatasteelchess.com/en/news-media/participants-announced-tata-steel-challengers-2026 |access-date=2026-01-06 |website=tatasteelchess.com |language=en}}</ref>
+|rowspan=2 |{{flagicon|NED}} [[Wijk aan Zee]]
+|rowspan=2 data-sort-value="2026-01-17" |{{Date range|2026|January|17|2026|February|1|df=y}}
+|rowspan=2 align="center" |Round robin
+| align="center" |14
+| align="center" data-sort-value="2734.333" | {{fraction|2734|1|3}}
+|{{flagicon|UZB}} [[Nodirbek Abdusattorov]]
+|-
+|[[Tata Steel Chess Tournament 2026#Challengers|Tata Steel 2026]] (Ch)
+| align="center" |14
+| align="center" data-sort-value="2567.833" | {{fraction|2567|5|6}}
+|{{flagicon|USA}} [[Andy Woodward (chess player)|Andy Woodward]]
+|-
+|Al-Beruniy Masters
+|{{flagicon|UZB}} [[Tashkent]]
+| data-sort-value="2026-02-12" |{{Date range|2026|February|12|2026|February|22|df=y}}
+| align="center" |Round robin
+| align="center" |10
+| align="center" data-sort-value="2602.000" |2602
+|{{flagicon|Armenia}} [[Aram Hakobyan (chess player)|Aram Hakobyan]]
+|-
+|[[Prague Chess Festival#2026|Prague]] (M)
+|rowspan=2 |{{flagicon|Czech}} [[Prague]]
+|rowspan=2 data-sort-value="2026-02-24" |{{Date range|2026|February|24|2026|March|6|df=y}}
+|rowspan=2 align="center" |Round robin
+| align="center" |10
+| align="center" data-sort-value="2710.400" |{{fraction|2710|2|5}}
+|{{flagicon|UZB}} [[Nodirbek Abdusattorov]]
+|-
+|[[Prague Chess Festival#2026|Prague]] (Ch)
+| align="center" |10
+| align="center" data-sort-value="2552.000" | 2552
+|{{flagicon|CZE}} [[Václav Finěk]]
+|-
+| Saint Louis Masters
+| {{flagicon|USA}} [[St. Louis]]
+| data-sort-value="2026-02-25" |{{Date range|2026|February|25|2026|March|1|df=y}}
+| align="center" | Open
+| align="center" | 70
+| align="center" data-sort-value="2628.167" |{{fraction|2628|1|6}} 
+| {{flagicon|USA}} [[Mikhail Antipov]]
+|-
+| [[Aeroflot Open#2026|Aeroflot Open]]
+| {{flagicon|RUS}} [[Moscow]]
+| data-sort-value="2026-02-27" |{{Date range|2026|February|27|2026|March|6|df=y}}
+| align="center" | Open
+| align="center" | 169
+| align="center" data-sort-value="2645.167" | {{fraction|2645|1|6}}
+| {{flagicon|FIDE}} [[Ian Nepomniachtchi]]
+|-
+| Tashkent Open – Agzamov Memorial
+| {{flagicon|UZB}} [[Tashkent]]
+| data-sort-value="2026-03-17" |{{Date range|2026|March|17|2026|March|26|df=y}}
+| align="center" | Open
+| align="center" | 101
+| align="center" data-sort-value="2586.167" | {{fraction|2586|1|6}}
+| {{flagicon|Armenia}} [[Haik M. Martirosyan]]
+|-
+| [[Reykjavik Open]]
+| {{flagicon|ISL}} [[Reykjavík]]
+| data-sort-value="2026-03-25" |{{Date range|2026|March|25|2026|March|31|df=y}}
+| align="center" | Open
+| align="center" |422
+| align="center" data-sort-value="2609.000" | 2609
+| {{flagicon|IRI}} [[Amin Tabatabaei]]
+|-
+|[[Candidates Tournament 2026|Candidates Tournament]]
+|{{flagicon|Cyprus}} [[Pegeia]]
+| data-sort-value="2026-03-28" |{{Date range|2026|March|28|2026|April|16|df=y}}
+| align="center" |FIDE
+| align="center" |8
+| align="center" data-sort-value="2749.250" |{{fraction|2749|1|4}}
+|{{flagicon|UZB}} [[Javokhir Sindarov]]
+|-
+| 10th Open Internacional Alicante
+| {{flagicon|ESP}} [[Alicante]]
+| data-sort-value="2026-04-01" |{{Date range|2026|April|1|2026|April|6|df=y}}
+| align="center" | Open
+| align="center" |520
+| align="center" data-sort-value="2574.750" | {{fraction|2574|3|4}}
+| {{flagicon|UKR}} [[Igor Kovalenko]]
+|-
+| [[Grenke Chess Festival#2026|Grenke Open]]
+| {{flagicon|GER}} [[Karlsruhe]]
+| data-sort-value="2026-04-02" |{{Date range|2026|April|2|2026|April|6|df=y}}
+| align="center" | Open
+| align="center" |1098
+| align="center" data-sort-value="2590.750" | {{fraction|2590|3|4}}
+| {{flagicon|UZB}} [[Mukhammadzokhid Suyarov]]
+|-
+|[[European Individual Chess Championship|European Individual Championship]]
+|{{flagicon|POL}} [[Katowice]]
+| data-sort-value="2026-04-06" |{{Date range|2026|April|7|2026|April|19|df=y}}
+| align="center" |Continental
+| align="center" |521
+| align="center" data-sort-value="2644.083" |{{fraction|2644|1|12}}
+|{{flagicon|UKR}} [[Roman Dehtiarov]]
+|-
+|Menorca Masters
+| rowspan="2" |{{flagicon|ESP}} [[Menorca]]
+| rowspan="2"  data-sort-value="2026-04-07" |{{Date range|2026|April|7|2026|April|12|df=y}}
+| align="center" |Rapid
+| align="center" |6
+| align="center" data-sort-value="2704.667" |{{fraction|2704|2|3}}
+|{{flagicon|IND}} [[Nihal Sarin]]
+|-
+|Menorca Open
+| align="center" |Open
+| align="center" |420
+| align="center" data-sort-value="2606.250" |{{fraction|2606|1|4}}
+|{{flagicon|USA}} [[Abhimanyu Mishra]]
+|-
+|Karpov International Tournament
+|{{flagicon|RUS}} [[Khanty-Mansiysk]]
+| data-sort-value="2026-04-10" |{{Date range|2026|April|10|2026|April|17|df=y}}
+| align="center" |Round robin
+| align="center" |10
+| align="center" data-sort-value="2610.700" |{{fraction|2610|7|10}}
+|{{flagicon|BLR}} [[Denis Lazavik]]
+|-
+| Bangkok Chess Club Open
+| {{flagicon|THA}} [[Bangkok]]
+| data-sort-value="2026-04-11" |{{Date range|2026|April|11|2026|April|19|df=y}}
+| align="center" | Open
+| align="center" |241
+| align="center" data-sort-value="2551.333" | {{fraction|2551|1|3}}
+| {{flagicon|VIE}} [[Đầu Khương Duy]]
+|-
+| Baku Open
+| {{flagicon|AZE}} [[Baku]]
+| data-sort-value="2026-04-28" |{{Date range|2026|April|28|2026|May|6|df=y}}
+| align="center" | Open
+| align="center" |100
+| align="center" data-sort-value="2557.583" | {{fraction|2557|7|12}}
+| {{flagicon|IRI}} [[Sina Movahed]]
+|-
+|[[TePe Sigeman & Co chess tournament#2026|TePe Sigeman]]
+|{{flagicon|SWE}} [[Malmö]]
+| data-sort-value="2026-05-01" |{{Date range|2026|May|1|2026|May|7|df=y}}
+| align="center" |Round robin
+| align="center" |8
+| align="center" data-sort-value="2707.125"|{{fraction|2707|1|8}}
+|{{flagicon|NOR}} [[Magnus Carlsen]]
+|-
+| Sardinia World Chess Festival
+| {{flagicon|ITA}} [[Orosei]]
+| data-sort-value="2026-05-03" |{{Date range|2026|May|3|2026|May|10|df=y}}
+| align="center" | Open
+| align="center" |163
+| align="center" data-sort-value="2637.833"| {{fraction|2637|5|6}}
+| {{flagicon|Germany}} [[Frederik Svane]]
+|-
+| [[Grand Chess Tour 2026#Super Rapid & Blitz Poland|GCT]] Super Rapid & Blitz Poland
+| {{flagicon|POL}} [[Warsaw]]
+| data-sort-value="2026-05-05" | {{Date range|2026|May|5|2026|May|9|df=y}}
+| align="center" | Rapid & Blitz
+| align="center" |10
+| align="center" data-sort-value="2735.700"|{{fraction|2735|7|10}}
+|{{flagicon|USA}} [[Hans Niemann]]
+|-
+|[[Grand Chess Tour 2026#Super Chess Classic Romania|GCT]] Super Chess Classic Romania
+|{{flagicon|ROM}} [[Bucharest]]
+| data-sort-value="2026-05-14" |{{Date range|2026|May|14|2026|May|23|df=y}}
+| align="center" |Round robin
+| align="center" |10
+| align="center" data-sort-value="2743.800"|{{fraction|2743|4|5}}
+|{{flagicon|GER}} [[Vincent Keymer]]
+|-
+|[[Norway Chess 2026|Norway Chess]]
+|{{flagicon|NOR}} [[Oslo]]
+| data-sort-value="2026-05-25" |{{Date range|2026|May|25|2026|June|5|df=y}}
+| align="center" |Double round robin
+| align="center" |6
+| align="center" data-sort-value="2762.833"|{{fraction|2762|5|6}}
+|{{flagicon|IND}} [[R Praggnanandhaa]]
+|-
+|[[Stepan Avagyan Memorial 2026|Stepan Avagyan Memorial]]
+|{{flagicon|ARM}} [[Jermuk]]
+| data-sort-value="2026-05-28" |{{Date range|2026|May|28|2026|June|6|df=y}}
+| align="center" |Round robin
+| align="center" |10
+| align="center" data-sort-value="2657.100"|{{fraction|2657|1|10}}
+|{{flagicon|USA}} [[Samuel Sevian]]
+|-
+|[[Asian Chess Championship|Asian Individual Championship]]
+|{{flagicon|Mongolia}} [[Ulaanbaatar]]
+| data-sort-value="2026-05-28" |{{Date range|2026|May|28|2026|June|7|df=y}}
+| align="center" |Continental
+| align="center" |143
+| align="center" data-sort-value="2609.083"|{{fraction|2609|1|12}}
+|{{flagicon|CHN}} [[Kong Xiangrui (chess player)|Kong Xiangrui]]
+|-
+|Aktobe Open – Vladimir Dvorkovich Memorial
+|{{flagicon|KAZ}} [[Aktobe]]
+| data-sort-value="2026-06-03" |{{Date range|2026|June|3|2026|June|11|df=y}}
+|align="center" | Open
+|align="center" |81
+| align="center" data-sort-value="2614.167"|{{fraction|2614|1|6}}
+|{{flagicon|USA}} [[Andrew Hong]]
+|-
+|[[UzChess Cup#2026|UzChess Cup]] (M)
+| rowspan="2" |{{flagicon|UZB}} [[Tashkent]]
+| data-sort-value="2026-06-07" |{{Date range|2026|June|7|2026|June|15|df=y}}
+| rowspan="2" align="center" |Round robin
+| align="center" |10
+| align="center" data-sort-value="2698.400"|{{fraction|2698|2|5}}
+|{{flagicon|UZB}} [[Mukhiddin Madaminov]]
+|-
+|[[UzChess Cup#2026|UzChess Cup]] (Ch)
+| data-sort-value="2026-06-08" |{{Date range|2026|June|8|2026|June|15|df=y}}
+| align="center" |10
+| align="center" data-sort-value="2580.000"|2580
+|{{flagicon|AZE}} [[Mahammad Muradli]]
+|-
+|[[Grand Chess Tour 2026#Super Rapid & Blitz Croatia|GCT]] Super Rapid & Blitz Croatia
+|{{flagicon|Croatia}} [[Zagreb]]
+| data-sort-value="2026-07-01" |{{Date range|2026|July|1|2026|July|5|df=y}}
+| align="center" |Rapid & Blitz
+| align="center" |10
+| align="center" data-sort-value="2722.800"|{{fraction|2722|4|5}}
+|{{flagicon|FRA}} [[Alireza Firouzja]] 
+|-
+| [[Naroditsky Memorial 2026#Rapid tournament results|Naroditsky Memorial 2026 – Rapid]]
+| rowspan="2" | {{flagicon|USA}} [[Charlotte, North Carolina|Charlotte]]
+| data-sort-value="2026-07-03" | 3 July 2026
+| align="center" | Rapid<br>Open
+| align="center" | 93
+| align="center" data-sort-value="2698.167"|{{fraction|2698|1|6}}
+|{{flagicon|UZB}} [[Javokhir Sindarov]]
+|-
+| [[Naroditsky Memorial 2026#Blitz tournament results|Naroditsky Memorial 2026 – Blitz]]
+| data-sort-value="2026-07-04" |{{Date range|2026|July|4|2026|July|5|df=y}}
+| align="center" | Blitz<br>Open
+| align="center" | 93
+| align="center" data-sort-value="2711.000"|2711
+|{{flagicon|UZB}} [[Javokhir Sindarov]]
+|-
+|[[Chennai Grand Masters#2026|Chennai Grand Masters]]
+|{{flagicon|IND}} [[Chennai]]
+| data-sort-value="2026-07-15" |{{Date range|2026|July|15|2026|July|23|df=y}}
+| align="center" |Round robin
+| align="center" |8
+| align="center" data-sort-value="2726.500"|{{fraction|2726|1|2}}
+|{{flagicon|FRA}} [[Alireza Firouzja]]
+|-
+| Dole Open
+| {{flagicon|FRA}} [[Aix-en-Provence]]
+| data-sort-value="2026-07-18" |{{Date range|2026|July|18|2026|July|26|df=y}}
+| align="center" |Open
+| align="center" |306
+| align="center" data-sort-value="2647.416"| {{fraction|2647|5|12}}
+| style="text-align: left;" | {{flagicon|Armenia}} [[Robert Hovhannisyan]]
+|-
+|Oskemen Open
+|{{flagicon|KAZ}} [[Oskemen]]
+| data-sort-value="2026-07-20" |{{Date range|2026|July|20|2026|July|30|df=y}}
+| align="center" |Open
+| align="center" |79
+| align="center" data-sort-value="2596.833"| {{fraction|2596|5|6}}
+|{{flagicon|FIDE}} [[Andrey Esipenko]]
+|-
+|Asian Rapid Championship 2026
+| rowspan="2" |{{flagicon|HK}} [[Hong Kong]]
+| data-sort-value="2026-07-28" |{{Date range|2026|July|28|2026|July|29|df=y}}
+| align="center" |Rapid<br>Continental
+| align="center" |128
+|align="center" data-sort-value="2578.667"| {{fraction|2578|2|3}}
+|{{flagicon|FIDE}} [[Aleksey Grebnev]]
+|-
+|Asian Blitz Championship 2026
+| data-sort-value="2026-07-30" |30 July 2026
+| align="center" |Blitz<br>Continental
+| align="center" |114
+|align="center" data-sort-value="2578.667"| {{fraction|2578|2|3}}
+|{{flagicon|VIE}} [[Lê Tuấn Minh]]
+|-
+| [[Dortmund Sparkassen Chess Meeting#2026|Dortmund Sparkassen Chess Trophy 2026]]
+| {{flagicon|GER}} [[Dortmund]]
+| data-sort-value="2026-08-01" |{{Date range|2026|August|1|2026|August|9|df=y}}
+| align="center" |Open
+| align="center" |208
+| align="center" data-sort-value="2567.667"|{{fraction|2567|2|3}}
+|{{flagicon|NOR}} [[Elham Amar]]
+|-
+|[[Grand Chess Tour 2026#Saint Louis Rapid & Blitz|GCT]] St. Louis Rapid & Blitz
+|{{flagicon|USA}} [[St. Louis]]
+| data-sort-value="2026-08-02" |{{Date range|2026|August|2|2026|August|6|df=y}}
+| align="center" |Rapid & Blitz
+| align="center" |10
+| align="center" data-sort-value="2748.600"|{{fraction|2748|3|5}}
+|{{flagicon|IND}} [[R Praggnanandhaa]]
+|-
+|Spilimbergo International Chess Festival
+|{{flagicon|ITA}} [[Spilimbergo]]
+| data-sort-value="2026-08-08" |{{Date range|2026|August|8|2026|August|15|df=y}}
+| align="center" |Open
+| align="center" |241
+| align="center" data-sort-value="2570.000"|2570
+|{{flagicon|BEL}} [[Daniel Dardha]]
+|-
+|[[Grand Chess Tour 2026|GCT]] [[Sinquefield Cup#2026|Sinquefield Cup]]
+|{{flagicon|USA}} [[St. Louis]]
+| data-sort-value="2026-08-10" |{{Date range|2026|August|10|2026|August|20|df=y}}
+| align="center" |Round robin
+| align="center" |10
+| align="center" data-sort-value="2747.800"|{{fraction|2747|4|5}}
+|{{flagicon|USA}} [[Wesley So]]
+|-
+| Kanizsa Open and Hungarian Individual Open Championship
+| {{flagicon|HUN}} [[Nagykanizsa]]
+| data-sort-value="2026-08-15" |{{Date range|2026|August|15|2026|August|23|df=y}}
+| align="center" | Open
+| align="center" |226
+| align="center" data-sort-value="2605.083"|{{fraction|2605|1|12}}
+| {{flagicon|IND}} [[Pranesh M]]
+|-
+|[[Rubinstein Memorial#2026|Rubinstein Memorial]]
+|{{flagicon|POL}} [[Polanica-Zdrój]]
+| data-sort-value="2026-08-15" |{{Date range|2026|August|15|2026|August|23|df=y}}
+| align="center" |Round robin
+| align="center" |10
+| align="center" data-sort-value="2641.800"|{{fraction|2641|4|5}}
+|{{flagicon|USA}} [[Awonder Liang]]
+|-
+| Abu Dhabi Masters
+| {{flagicon|UAE}} [[Abu Dhabi]]
+| data-sort-value="2026-08-15" |{{Date range|2026|August|15|2026|August|24|df=y}}
+| align="center" | Open
+| align="center" |109
+| align="center" data-sort-value="2576.667"|{{fraction|2576|2|3}}
+| {{flagicon|UZB}} [[Jakhongir Vakhidov]]
+|-
+| Chess Slovak Open
+| {{flagicon|SVK}} [[Skalica]]
+| data-sort-value="2026-08-22" |{{Date range|2026|August|22|2026|August|30|df=y}}
+| align="center" |Round robin
+| align="center" |10
+| align="center" data-sort-value="2603.400"|{{fraction|2603|2|5}}
+| {{flagicon|IND}} [[Aditya Mittal (chess player)|Aditya Mittal]]<br>{{flagicon|USA}} [[Abhimanyu Mishra]]
+|-
+| [[Russian Chess Championship|Russian Championship Superfinal]]
+| {{flagicon|RUS}} [[Rostov-on-Don]]
+| data-sort-value="2026-10-01" |{{Date range|2026|October|1|2026|October|12|df=y}}
+| align="center" |National
+| align="center" |12
+| align="center" data-sort-value="2576.417"|{{fraction|2576|5|12}}
+|{{flagicon|FIDE}} [[Andrey Esipenko]]
+|-
+| [[2026 United States Chess Championship|U.S. Championship]]
+| {{flagicon|USA}} [[St. Louis]]
+| data-sort-value="2026-10-09" |{{Date range|2026|October|9|2026|October|22|df=y}}
+| align="center" |National
+| align="center" |12
+| align="center" data-sort-value="2686.916"|{{fraction|2686|11|12}}
+|{{flagicon|USA}} [[Wesley So]]
+|-
+| Atyrau Open
+| {{flagicon|KAZ}} [[Atyrau]]
+| data-sort-value="2026-10-12" |{{Date range|2026|October|12|2026|October|20|df=y}}
+| align="center" |Open
+| align="center" |109
+| align="center" data-sort-value="2591.000"|2591
+|{{flagicon|Armenia}} [[Emin Ohanyan]]
+|-
+| KazChess Masters
+| {{flagicon|KAZ}} [[Almaty]]
+| data-sort-value="2026-10-25" |{{Date range|2026|October|25|2026|November|4|df=y}}
+| align="center" |Round Robin
+| align="center" |10
+| align="center" data-sort-value="2573.100"|{{fraction|2573|1|10}}
+|{{flagicon|BLR}} [[Denis Lazavik]]
+|-
+|Open Bavarian Chess Championship
+|{{flagicon|GER}} [[Gmund am Tegernsee]]
+| data-sort-value="2026-10-31" |{{Date range|2026|October|31|2026|November|8|df=y}}
+| align="center" |Open
+| align="center" |548
+| align="center" |{{fraction|2568|11|12}}
+|{{flagicon|IND}} [[Krishnan Sasikiran]]
+|-
+|[[Total Chess World Championship 2026|Total Chess 2026 Pilot]]
+|{{flagicon|HUN}} [[Budapest]]
+| data-sort-value="2026-11-10" |{{Date range|2026|November|10|2026|November|21|df=y}}
+| align="center" |FIDE
+| align="center" |24
+| align="center" align="center" data-sort-value="2759.583"|{{fraction|2759|7|12}}
+|{{flagicon|FRA}} [[Alireza Firouzja]]
+|-
+|'''[[World Chess Championship 2026]]'''<ref>{{Cite tweet |number=2082075720281460944 |user=FIDE_chess |title=Geneva to host FIDE World Championship Match 2026|date=2026-07-28 |access-date=2026-07-28}}</ref>
+|{{flagicon|CH}} [[Geneva]]
+| data-sort-value="2026-11-24" |{{Date range|2026|November|24|2026|December|12|df=y}}
+| align="center" |FIDE
+| align="center" |2
+| align="center" data-sort-value="2746.000"|2746{{efn|For World Chess Championship, instead of TAR, the Tournament Performance Rating of runner-up is used for calculating Circuit points.}}
+|'''{{flagicon|UZB}} [[Javokhir Sindarov]]'''
+|-
+| [[U.S. Masters Chess Championship|U.S. Masters]]
+| {{flagicon|USA}} [[Charlotte, North Carolina|Charlotte]]
+| data-sort-value="2026-11-25" |{{Date range|2026|November|25|2026|November|29|df=y}}
+| align="center" | Open
+| align="center" | 241 
+| align="center" | {{fraction|2586|5|12}}
+|{{flagicon|ITA}} [[Francesco Sonis]]
+|-
+|[[London Chess Classic#2026|London Chess Classic – Masters]]
+| rowspan="2" |{{flagicon|GBR}} [[London]]
+| data-sort-value="2026-11-25" |{{Date range|2026|November|25|2026|December|4|df=y}}
+| align="center" |Round Robin
+| align="center" |10
+| align="center" data-sort-value="2646.100"|{{fraction|2646|1|10}}
+|{{flagicon|UZB}} [[Nodirbek Abdusattorov]]
+|-
+|[[London Chess Classic#Subsidiary events 16|London Chess Classic – Swiss]]
+| data-sort-value="2026-11-27" |{{Date range|2026|November|27|2026|December|4|df=y}}
+| align="center" |Open
+| align="center" |158
+| align="center" |{{fraction|2565|1|2}}
+|{{flagicon|FRA}} [[Marc'Andria Maurizzi]]<br>{{flagicon|FRA}} [[Jules Moussard]]<br>{{flagicon|USA}} [[Brandon Jacobson]]<br>{{flagicon|UKR}} Svyatoslav Bazakutsa
+|-
+|President Cup – Masters
+|{{flagicon|UZB}} [[Tashkent]]
+| data-sort-value="2026-11-28" |{{Date range|2026|November|28|2026|December|6|df=y}}
+| align="center" |Round robin
+| align="center" |10
+| align="center" data-sort-value="2598.300"|{{fraction|2598|3|10}}
+|{{flagicon|GER}} [[Frederik Svane]]
+|-
+|Kazakhstan Chess Cup
+|{{flagicon|KAZ}} [[Almaty]]
+| data-sort-value="2026-12-01" |{{Date range|2026|December|1|2026|December|11|df=y}}
+| align="center" |Round Robin
+| align="center" |12
+| align="center" data-sort-value="2576.000"|2576
+|{{flagicon|IND}} [[Karthikeyan Murali]]
+|-
+|[[London Chess Classic#Subsidiary events 16|London Chess Classic – Super Rapid]]
+|{{flagicon|GBR}} [[London]]
+| data-sort-value="2026-12-05" |{{Date range|2026|December|5|2026|December|6|df=y}}
+| align="center" |Rapid<br>Open
+| align="center" |785
+| align="center" data-sort-value="2694.833"|{{fraction|2694|5|6}}
+|{{flagicon|NOR}} [[Magnus Carlsen]]
+{{flagicon|FR}} [[Maxime Vachier-Lagrave]]
+
+{{flagicon|IND}} [[Nihal Sarin]]
+|-
+|European Rapid Championship 2026
+| rowspan="2" |{{flagicon|PRT}} [[Portimão]]
+| data-sort-value="2026-12-05" |{{Date range|2026|December|5|2026|December|6|df=y}}
+| align="center" |Rapid<br>Continental
+| align="center" |689
+| align="center" |{{fraction|2635|7|12}}
+|{{flagicon|BLR}} [[Denis Lazavik]]
+|-
+|European Blitz Championship 2026
+| data-sort-value="2026-12-07" |7 December 2026
+| align="center" |Blitz<br>Continental
+| align="center" |583
+| align="center" |{{fraction|2635|7|12}}
+|{{flagicon|DE}} [[Dmitrij Kollars]]
+|-
+|[[World Rapid Chess Championship|World Rapid Championship 2026]]
+| rowspan="2" | {{flagicon|TUR}} [[Istanbul]]
+| data-sort-value="2026-12-26" |{{Date range|2026|December|26|2026|December|28|df=y}}
+| align="center" | Rapid<br>FIDE
+| align="center" |205
+| align="center" |{{fraction|2738|2|3}}
+|
+|- 
+|[[World Blitz Chess Championship|World Blitz Championship 2026]]
+| data-sort-value="2026-12-29" |{{Date range|2026|December|29|2026|December|30|df=y}}
+| align="center" | Blitz<br>FIDE
+| align="center" |207
+| align="center" |{{fraction|2738|2|3}}
+|
+|-
+| [[Tata Steel India Chess Tournament#2027|Tata Steel Chess India Rapid 2027]]
+| rowspan="2" | {{flagicon|IND}} [[Kolkata]]
+| data-sort-value="2027-01-07" |{{Date range|2027|January|7|2027|January|8|df=y}}
+| align="center" | Rapid
+| align="center" | 10
+| align="center" |
+|
+|-
+| [[Tata Steel India Chess Tournament#2027|Tata Steel Chess India Blitz 2027]]
+| data-sort-value="2027-01-09" |{{Date range|2027|January|9|2027|January|10|df=y}}
+| align="center" | Blitz
+| align="center" | 10
+| align="center" |
+|
+|-
+|[[Tata Steel Chess Tournament 2027#Masters|Tata Steel 2027]] (M)
+| rowspan="2" |{{flagicon|NED}} [[Wijk aan Zee]]
+| rowspan="2" data-sort-value="2027-01-15" |{{Date range|2027|January|15|2027|January|31|df=y}}
+| rowspan="2" align="center" |Round robin
+| align="center" |14
+| align="center" |
+|
+|-
+|[[Tata Steel Chess Tournament 2027#Challengers|Tata Steel 2027]] (Ch)
+| align="center" |14
+| align="center" |
+|
+|-
+|Floripa Open 2027
+|{{flagicon|BRA}} [[Florianópolis]]
+| data-sort-value="2027-01-23" |{{Date range|2027|January|23|2027|January|31|df=y}}
+| align="center" |Open
+| align="center" |
+| align="center" |
+|
+|-
+|[[Prague Chess Festival#2027|Prague 2027]] (M)
+| rowspan="2" |{{flagicon|Czech}} [[Prague]]
+| rowspan="2"  data-sort-value="2027-02-16" |{{Date range|2027|February|16|2027|February|26|df=y}}
+| rowspan="2" align="center" |Round robin
+| align="center" |10
+| align="center" |
+|
+|-
+|[[Prague Chess Festival#2027|Prague 2027]] (Ch)
+| align="center" |10
+| align="center" |
+|
+|-
+|11th Open Internacional Alicante
+|{{flagicon|ESP}} [[Alicante]]
+| data-sort-value="2027-07-24" |{{Date range|2027|March|24|2027|March|29|df=y}}
+| align="center" |Open
+| align="center" |
+| align="center" |
+|
+|-style="background-color:#cfcfff"
+|[[FIDE Grand Swiss Tournament 2027|FIDE Grand Swiss 2027]]<ref>{{Cite web |title=FIDE Grand Swiss 2027 on Isle of Man announced – International Chess Federation |url=https://www.fide.com/fide-grand-swiss-2027-on-isle-of-man-announced/ |access-date=2026-12-01 |language=en-US}}</ref>
+|{{flagicon|IOM}} [[Douglas, Isle of Man|Douglas]]
+| data-sort-value="2027-05-10" |{{Date range|2027|May|10|2027|May|25|df=y}}
+| align="center" |FIDE
+| align="center" |
+| align="center" |
+|
+|-
+|Naroditsky Memorial 2027 – Rapid
+| rowspan="2" |{{flagicon|USA}} [[Charlotte, North Carolina|Charlotte]]
+| data-sort-value="2027-07-03" |3 July 2027
+| align="center" |Rapid<br>Open
+|
+|
+|
+|-
+|Naroditsky Memorial 2027 – Blitz
+| data-sort-value="2027-07-04" |{{Date range|2027|July|4|2027|July|5|df=y}}
+| align="center" |Blitz<br>Open
+|
+|
+|
+|-
+|[[Dortmund Sparkassen Chess Meeting#2027|Dortmund Sparkassen Chess Trophy 2027]]
+|{{flagicon|GER}} [[Dortmund]]
+| data-sort-value="2027-08-08" |{{Date range|2027|August|8|2027|August|15|df=y}}
+| align="center" |Open
+|
+|
+|
+|-
+|}
+
+== Ranking ==
+===2026–2027 FIDE Circuit Standings===
+At the end of 2027, the top two finishers in the Circuit will qualify for the [[Candidates Tournament 2028]],<ref>{{Cite web |title=FIDE Council approves qualification paths for 2028 Candidates Tournaments – International Chess Federation |url=https://www.fide.com/fide-council-approves-qualification-paths-for-2028-candidates-tournaments/ |access-date=2026-07-14 |language=en-US}}</ref> provided that they play in at least 8 tournaments (including at least 5 in standard time controls) and play at least 4 standard tournaments with participation of more than 50 players (if they played in 11 or 12 tournaments) or at least 3 standard tournament with participation of more than 50 players (if they played in 10 tournaments).<ref name=":1">{{Cite web |title=FIDE Circuit 2026 – 2027 – International Chess Federation |url=https://www.fide.com/fide-circuit-2026-2027/ |access-date=2026-01-06 |language=en-US}}</ref>
+
+Tournament results which can't be counted for qualification for the Candidates Tournament 2028 are marked in {{colorbox|#ffb6c1}} pink.
+
+"(M)" denotes the Masters section of tournaments while "(Ch)" denotes the Challengers section.
+* {{colorbox|#ccffcc}}: Current leaders – set to qualify for [[Candidates Tournament|Candidates Tournament 2028]] (Next top leader if the current top player has already qualified through another route)
+* {{colorbox|gold}}: [[World Chess Championship 2026|Current World Champion]] – ineligible for [[Candidates Tournament|Candidates Tournament 2028]] qualification
+* {{colorbox|#cfcfff}}: Player qualified for [[Candidates Tournament 2028]] via another path
+* {{colorbox|#ffb6c1}}: Player ineligible for [[Candidates Tournament 2028]] qualification
+{| class="wikitable" style="text-align:center"
+|+[https://www.fide.com/fide-circuit-2026-2027/ Top 50 Standings] as of 15 December 2026
+! No.
+! Player
+! Points
+! Events
+! 1
+! 2
+! 3
+! 4
+! 5
+! 6
+! 7
+! 8
+! 9
+! 10
+! 11
+! 12
+|-
+!1
+| style="text-align:left;background:gold" |{{flagicon|UZB}} [[Javokhir Sindarov]]
+!93.89
+!9
+|{{flagicon|NED}} [[Tata Steel Chess Tournament 2026#Masters|Tata Steel]] (M)
+<span style="font-size:85%">{{nowrap|2nd – 18.75}}</span>
+| {{flagicon|FIDE}} [[Candidates Tournament 2026|Candidates]]
+<span style="font-size:85%">{{nowrap|1st – 27.42}}</span>
+|{{flagicon|POL}} [[Grand Chess Tour 2026#Super Rapid & Blitz Poland|GCT Poland]]
+<span style="font-size:85%">{{nowrap|T 7th-9th – 0.00}}</span>
+|{{flagicon|ROU}} [[Grand Chess Tour 2026#Super Chess Classic Romania|GCT Romania]]
+<span style="font-size:85%">{{nowrap|T 3rd-4th – 8.53}}</span>
+|{{flagicon|USA}} [[Naroditsky Memorial 2026#Rapid tournament results|Naroditsky Memorial – Rapid]]
+<span style="font-size:85%">{{nowrap|1st – 11.30}}</span>
+|{{flagicon|USA}} [[Naroditsky Memorial 2026#Blitz tournament results|Naroditsky Memorial – Blitz]]
+<span style="font-size:85%">{{nowrap|1st – 9.28}}</span>
+|{{flagicon|USA}} [[Grand Chess Tour 2026#Saint Louis Rapid & Blitz|GCT St. Louis]]
+<span style="font-size:85%">{{nowrap|2nd – 9.94}}</span>
+|{{flagicon|USA}} [[Sinquefield Cup#2026|Sinquefield Cup]]
+<span style="font-size:85%">{{nowrap|T 3rd-4th – 8.67}}</span>
+| style="background:gold" | {{flagicon|FIDE}} [[World Chess Championship 2026]]
+<span style="font-size:85%">{{nowrap|1st – 0.00}}</span>
+| colspan="3" |Optional
+|-
+!2
+| style="text-align:left;background:#ccffcc" |{{flagicon|USA}} [[Wesley So]]
+!93.11
+!9
+|{{flagicon|POL}} [[Grand Chess Tour 2026#Super Rapid & Blitz Poland|GCT Poland]]
+<span style="font-size:85%">{{nowrap|3rd – 8.25}}</span>
+|{{flagicon|ROU}} [[Grand Chess Tour 2026#Super Chess Classic Romania|GCT Romania]]
+<span style="font-size:85%">{{nowrap|T 3rd-4th – 8.53}}</span>
+|{{flagicon|NOR}} [[Norway Chess 2026|Norway Chess]]
+<span style="font-size:85%">{{nowrap|2nd – 18.92}}</span>
+|{{flagicon|USA}} [[Naroditsky Memorial 2026#Rapid tournament results|Naroditsky Memorial – Rapid]]
+<span style="font-size:85%">{{nowrap|T 7th-15th – 0.66}}</span>
+|{{flagicon|USA}} [[Naroditsky Memorial 2026#Blitz tournament results|Naroditsky Memorial – Blitz]]
+<span style="font-size:85%">{{nowrap|2nd – 6.75}}</span>
+|{{flagicon|USA}} [[Grand Chess Tour 2026#Saint Louis Rapid & Blitz|GCT St. Louis]]
+<span style="font-size:85%">{{nowrap|3rd – 8.70}}</span>
+|{{flagicon|USA}} [[Sinquefield Cup#2026|Sinquefield Cup]]
+<span style="font-size:85%">{{nowrap|1st – 23.54}}</span>
+| {{flagicon|USA}} [[2026 United States Chess Championship|U.S. Championship]]
+<span style="font-size:85%">{{nowrap|1st – 17.76}}</span>
+|{{flagicon|FIDE}} [[Total Chess World Championship 2026|Total Chess 2026 Pilot]]
+<span style="font-size:85%">{{nowrap|13th – 0.00}}</span>
+| colspan="3" |Optional
+|-
+!3
+| style="text-align:left;background:#ccffcc" |{{flagicon|USA}} [[Fabiano Caruana]]
+!85.01
+!10
+|{{flagicon|USA}} St. Louis Masters
+<span style="font-size:85%">{{nowrap|2nd – 8.20}}</span>
+|{{flagicon|FIDE}} [[Candidates Tournament 2026|Candidates]]
+<span style="font-size:85%">{{nowrap|3rd – 17.45}}</span>
+|{{flagicon|POL}} [[Grand Chess Tour 2026#Super Rapid & Blitz Poland|GCT Poland]]
+<span style="font-size:85%">{{nowrap|2nd – 9.43}}</span>
+|{{flagicon|ROU}} [[Grand Chess Tour 2026#Super Chess Classic Romania|GCT Romania]]
+<span style="font-size:85%">{{nowrap|2nd – 19.50}}</span>
+|{{flagicon|USA}} [[Naroditsky Memorial 2026#Rapid tournament results|Naroditsky Memorial – Rapid]]
+<span style="font-size:85%">{{nowrap|T 17th-26th – 0.00}}</span>
+|{{flagicon|USA}} [[Naroditsky Memorial 2026#Blitz tournament results|Naroditsky Memorial – Blitz]]
+<span style="font-size:85%">{{nowrap|T 20th-30th – 0.00}}</span>
+|{{flagicon|USA}} [[Grand Chess Tour 2026#Saint Louis Rapid & Blitz|GCT St. Louis]]
+<span style="font-size:85%">{{nowrap|T 5th-7th – 0.00}}</span>
+|{{flagicon|USA}} [[Sinquefield Cup#2026|Sinquefield Cup]]
+<span style="font-size:85%">{{nowrap|T 5th-8th – 0.00}}</span>
+|{{flagicon|USA}} [[2026 United States Chess Championship|U.S. Championship]]
+<span style="font-size:85%">{{nowrap|2nd – 15.89}}</span>
+|{{flagicon|FIDE}} [[Total Chess World Championship 2026|Total Chess 2026 Pilot]]
+<span style="font-size:85%">{{nowrap|3rd – 14.54}}</span>
+| colspan="2" |Optional
+|-
+!4
+| style="text-align: left;" |{{flagicon|UZB}} [[Nodirbek Abdusattorov]]
+!82.24
+!9
+|{{flagicon|NED}} [[Tata Steel Chess Tournament 2026#Masters|Tata Steel]] (M)
+<span style="font-size:85%">{{nowrap|1st – 25.78}}</span>
+|{{flagicon|Czech}} [[Prague Chess Festival#2026|Prague]] (M)
+<span style="font-size:85%">{{nowrap|1st – 23.14}}</span>
+|{{flagicon|SWE}} [[TePe Sigeman & Co chess tournament#2026|TePe Sigeman]]
+<span style="font-size:85%">{{nowrap|T 3rd-4th – 7.25}}</span>
+|{{flagicon|UZB}} [[UzChess Cup#2026|UzChess Cup]] (M)
+<span style="font-size:85%">{{nowrap|6th – 0.00}}</span>
+|{{flagicon|Croatia}} [[Grand Chess Tour 2026#Super Rapid & Blitz Croatia|GCT Croatia]]
+<span style="font-size:85%">{{nowrap|2nd – 9.47}}</span>
+|{{flagicon|IND}} [[Chennai Grand Masters]]
+<span style="font-size:85%">{{nowrap|T 4th-6th – 0.00}}</span>
+|{{flagicon|FIDE}} [[Total Chess World Championship 2026|Total Chess 2026 Pilot]]
+<span style="font-size:85%">{{nowrap|23rd – 0.00}}</span>
+|{{flagicon|UK}} [[London Chess Classic#2026|London Chess Classic – Masters]]
+<span style="font-size:85%">{{nowrap|1st – 16.07}}</span>
+|{{flagicon|GBR}} [[London Chess Classic#Subsidiary events 16|London Chess Classic – Super Rapidplay]]
+<span style="font-size:85%">{{nowrap|T 6th-25th – 0.53}}</span>
+| colspan="3" |Optional
+|-
+!5
+| style="text-align: left;" |{{flagicon|IND}} [[R Praggnanandhaa]]
+!64.65
+!8
+|{{flagicon|NED}} [[Tata Steel Chess Tournament 2026#Masters|Tata Steel]] (M)
+<span style="font-size:85%">{{nowrap|T 12th-13th – 0.00}}</span>
+|{{flagicon|FIDE}} [[Candidates Tournament 2026|Candidates]]
+<span style="font-size:85%">{{nowrap|7th – 0.00}}</span>
+|{{flagicon|ROU}} [[Grand Chess Tour 2026#Super Chess Classic Romania|GCT Romania]]
+<span style="font-size:85%">{{nowrap|T 5th-9th – 0.00}}</span>
+|{{flagicon|NOR}} [[Norway Chess 2026|Norway Chess]]
+<span style="font-size:85%">{{nowrap|1st – 26.02}}</span>
+|{{flagicon|Croatia}} [[Grand Chess Tour 2026#Super Rapid & Blitz Croatia|GCT Croatia]]
+<span style="font-size:85%">{{nowrap|T 3rd-4th – 3.90}}</span>
+|{{flagicon|USA}} [[Grand Chess Tour 2026#Saint Louis Rapid & Blitz|GCT St. Louis]]
+<span style="font-size:85%">{{nowrap|1st – 13.67}}</span>
+|{{flagicon|USA}} [[Sinquefield Cup#2026|Sinquefield Cup]]
+<span style="font-size:85%">{{nowrap|2nd – 21.06}}</span>
+| {{flagicon|FIDE}} [[Total Chess World Championship 2026|Total Chess 2026 Pilot]]
+<span style="font-size:85%">{{nowrap|21st – 0.00}}</span>
+| colspan="4" |Optional
+|-
+!6
+| style="text-align:left" |{{flagicon|FR}} [[Alireza Firouzja]]
+!58.34
+!5
+|{{flagicon|POL}} [[Grand Chess Tour 2026#Super Rapid & Blitz Poland|GCT Poland]]
+<span style="font-size:85%">{{nowrap|5th – 0.00}}</span>
+| style="background:#ffb6c1" |{{flagicon|ROU}} [[Grand Chess Tour 2026#Super Chess Classic Romania|GCT Romania]]
+<span style="font-size:85%">{{nowrap|10th – 0.00}}</span>
+|{{flagicon|NOR}} [[Norway Chess 2026|Norway Chess]]
+<span style="font-size:85%">{{nowrap|3rd – 0.00}}</span>
+|{{flagicon|Croatia}} [[Grand Chess Tour 2026#Super Rapid & Blitz Croatia|GCT Croatia]]
+<span style="font-size:85%">{{nowrap|1st – 10.58}}</span>
+|{{flagicon|IND}} [[Chennai Grand Masters]]
+<span style="font-size:85%">{{nowrap|1st – 24.92}}</span>
+|{{flagicon|FIDE}} [[Total Chess World Championship 2026|Total Chess 2026 Pilot]]
+<span style="font-size:85%">{{nowrap|1st – 22.84}}</span>
+| colspan="3" |Required
+| colspan="3" |Optional
+|-
+!7
+| style="text-align: left;" |{{flagicon|GER}} [[Vincent Keymer]]
+!49.55
+!8
+|{{flagicon|NED}} [[Tata Steel Chess Tournament 2026#Masters|Tata Steel]] (M)
+<span style="font-size:85%">{{nowrap|T 3rd-5th – 14.06}}</span>
+|{{flagicon|Czech}} [[Prague Chess Festival#2026|Prague]] (M)
+<span style="font-size:85%">{{nowrap|T 7th-8th – 0.00}}</span>
+|{{flagicon|ROU}} [[Grand Chess Tour 2026#Super Chess Classic Romania|GCT Romania]]
+<span style="font-size:85%">{{nowrap|1st – 26.82}}</span>
+|{{flagicon|NOR}} [[Norway Chess 2026|Norway Chess]]
+<span style="font-size:85%">{{nowrap|5th – 0.00}}</span>
+|{{flagicon|Croatia}} [[Grand Chess Tour 2026#Super Rapid & Blitz Croatia|GCT Croatia]]
+<span style="font-size:85%">{{nowrap|5th – 0.00}}</span>
+|{{flagicon|USA}} [[Grand Chess Tour 2026#Saint Louis Rapid & Blitz|GCT St. Louis]]
+<span style="font-size:85%">{{nowrap|9th – 0.00}}</span>
+|{{flagicon|USA}} [[Sinquefield Cup#2026|Sinquefield Cup]]
+<span style="font-size:85%">{{nowrap|T 3rd-4th – 8.67}}</span>
+| {{flagicon|FIDE}} [[Total Chess World Championship 2026|Total Chess 2026 Pilot]]
+<span style="font-size:85%">{{nowrap|15th – 0.00}}</span>
+| colspan="4" |Optional
+|-
+!8
+| style="text-align: left;" |{{flagicon|Armenia}} [[Haik M. Martirosyan]]
+!43.95
+!8
+|{{flagicon|RUS}} [[Aeroflot Open#2026|Aeroflot Open]]
+<span style="font-size:85%">{{nowrap|4th – 5.14}}</span>
+|{{flagicon|UZB}} Tashkent Open
+<span style="font-size:85%">{{nowrap|1st – 8.19}}</span>
+|{{flagicon|FIDE}} [[European Individual Chess Championship|European Individual Championship]]
+<span style="font-size:85%">{{nowrap|T 9th-23rd – 0.53}}</span>
+|{{flagicon|ITA}} Sardinia
+<span style="font-size:85%">{{nowrap|2nd – 10.34}}</span>
+|{{flagicon|FRA}} Dole Open
+<span style="font-size:85%">{{nowrap|2nd – 12.53}}</span>
+|{{flagicon|POL}} [[Rubinstein Memorial#2026|Rubinstein Memorial]]
+<span style="font-size:85%">{{nowrap|T 3rd-4th – 2.66}}</span>
+|{{flagicon|FIDE}} [[Total Chess World Championship 2026|Total Chess 2026 Pilot]]
+<span style="font-size:85%">{{nowrap|9th – 0.00}}</span>
+|{{flagicon|KAZ}} Kazakhstan Chess Cup Final
+<span style="font-size:85%">{{nowrap|4th – 4.56}}<br></span>
+| colspan="4" |Optional
+|-
+!9
+| style="text-align: left;" |{{flagicon|NED}} [[Anish Giri]]
+!42.98
+!8
+|{{flagicon|NED}} [[Tata Steel Chess Tournament 2026#Masters|Tata Steel]] (M)
+<span style="font-size:85%">{{nowrap|T 8th-10th – 0.00}}</span>
+|{{flagicon|FIDE}} [[Candidates Tournament 2026|Candidates]]
+<span style="font-size:85%">{{nowrap|2nd – 19.94}}</span>
+|{{flagicon|ROU}} [[Grand Chess Tour 2026#Super Chess Classic Romania|GCT Romania]]
+<span style="font-size:85%">{{nowrap|T 5th-9th – 0.00}}</span>
+|{{flagicon|Croatia}} [[Grand Chess Tour 2026#Super Rapid & Blitz Croatia|GCT Croatia]]
+<span style="font-size:85%">{{nowrap|7th – 0.00}}</span>
+|{{flagicon|USA}} [[Grand Chess Tour 2026#Saint Louis Rapid & Blitz|GCT St. Louis]]
+<span style="font-size:85%">{{nowrap|8th – 0.00}}</span>
+|{{flagicon|USA}} [[Sinquefield Cup#2026|Sinquefield Cup]]
+<span style="font-size:85%">{{nowrap|9th – 0.00}}</span>
+|{{flagicon|FIDE}} [[Total Chess World Championship 2026|Total Chess 2026 Pilot]]
+<span style="font-size:85%">{{nowrap|2nd – 16.61}}</span>
+|{{flagicon|GBR}} [[London Chess Classic#Subsidiary events 16|London Chess Classic – Super Rapidplay]]
+<span style="font-size:85%">{{nowrap|T 4th-5th – 6.43}}</span>
+| colspan="4" |Optional
+|-
+!10
+| style="text-align: left;" |{{flagicon|USA}} [[Hans Niemann]]
+!37.93
+!7
+|{{flagicon|NED}} [[Tata Steel Chess Tournament 2026#Masters|Tata Steel]] (M)
+<span style="font-size:85%">{{nowrap|T 3rd-5th – 14.06}}</span>
+|{{flagicon|Czech}} [[Prague Chess Festival#2026|Prague]] (M)
+<span style="font-size:85%">{{nowrap|T 7th-8th – 0.00}}</span>
+|{{flagicon|POL}} [[Grand Chess Tour 2026#Super Rapid & Blitz Poland|GCT Poland]]
+<span style="font-size:85%">{{nowrap|1st – 12.96}}</span>
+|{{flagicon|UZB}} [[UzChess Cup#2026|UzChess Cup]] (M)
+<span style="font-size:85%">{{nowrap|T 7th-8th – 0.00}}</span>
+|{{flagicon|IND}} [[Chennai Grand Masters]]
+<span style="font-size:85%">{{nowrap|7th – 0.00}}</span>
+|{{flagicon|USA}} [[2026 United States Chess Championship|U.S. Championship]]
+<span style="font-size:85%">{{nowrap|T 10th-11th – 0.00}}</span>
+|{{flagicon|FIDE}} [[Total Chess World Championship 2026|Total Chess 2026 Pilot]]
+<span style="font-size:85%">{{nowrap|5th – 10.38}}</span>
+|{{flagicon|GBR}} [[London Chess Classic#Subsidiary events 16|London Chess Classic – Super Rapidplay]]
+<span style="font-size:85%">{{nowrap|T 6th-25th – 0.53}}</span>
+| colspan="4" |Optional
+|-
+!11
+| style="text-align: left;" |{{flagicon|IND}} [[Arjun Erigaisi]]
+!36.34
+!5
+|{{flagicon|NED}} [[Tata Steel Chess Tournament 2026#Masters|Tata Steel]] (M)
+<span style="font-size:85%">{{nowrap|T 12th-13th – 0.00}}</span>
+|{{flagicon|SWE}} [[TePe Sigeman & Co chess tournament#2026|TePe Sigeman]]
+<span style="font-size:85%">{{nowrap|2nd – 17.61}}</span>
+|{{flagicon|UZB}} [[UzChess Cup#2026|UzChess Cup]] (M)
+<span style="font-size:85%">{{nowrap|T 4th-5th – 2.31}}</span>
+|{{flagicon|IND}} [[Chennai Grand Masters]]
+<span style="font-size:85%">{{nowrap|3rd – 16.42}}</span>
+|{{flagicon|FIDE}} [[Total Chess World Championship 2026|Total Chess 2026 Pilot]]
+<span style="font-size:85%">{{nowrap|10th – 0.00}}</span>
+| colspan="3" |Required
+| colspan="4" |Optional
+|-
+!12
+| style="text-align: left;" |{{flagicon|FIDE}} [[Ian Nepomniachtchi]]
+!32.48
+!5
+|{{flagicon|RUS}} [[Aeroflot Open#2026|Aeroflot Open]]
+<span style="font-size:85%">{{nowrap|1st – 13.57}}</span>
+|{{flagicon|ITA}} Sardinia
+<span style="font-size:85%">{{nowrap|3rd – 9.65}}</span>
+|{{flagicon|UZB}} [[UzChess Cup#2026|UzChess Cup]] (M)
+<span style="font-size:85%">{{nowrap|3rd – 9.26}}</span>
+|{{flagicon|FRA}} Dole Open
+<span style="font-size:85%">{{nowrap|T 21st-43rd – 0.00}}</span>
+|{{flagicon|FIDE}} [[Total Chess World Championship 2026|Total Chess 2026 Pilot]]
+<span style="font-size:85%">{{nowrap|7th – 0.00}}</span>
+| colspan="3" |Required
+| colspan="4" |Optional
+|-
+!13
+| style="text-align: left;" |{{flagicon|IND}} [[Nihal Sarin]]
+!31.50
+!5
+|{{flagicon|ESP}} Menorca Masters
+<span style="font-size:85%">{{nowrap|1st – 13.51}}</span>
+|{{flagicon|ARM}} [[Stepan Avagyan Memorial 2026|Stepan Avagyan Memorial]]
+<span style="font-size:85%">{{nowrap|3rd – 8.25}}</span>
+|{{flagicon|IND}} [[Chennai Grand Masters]]
+<span style="font-size:85%">{{nowrap|T 4th-6th – 0.00}}</span>
+|{{flagicon|GBR}} [[London Chess Classic#2026|London Chess Classic – Masters]]
+<span style="font-size:85%">{{nowrap|4th – 0.00}}</span>
+|{{flagicon|GBR}} [[London Chess Classic#Subsidiary events 16|London Chess Classic – Super Rapidplay]]
+<span style="font-size:85%">{{nowrap|T 1st-3rd – 9.74}}</span>
+| colspan="3" |Required
+| colspan="4" |Optional
+|-
+!14
+| style="text-align: left;" |{{flagicon|USA}} [[Andrew Hong]]
+!31.47
+!10
+|{{flagicon|USA}} St. Louis Masters
+<span style="font-size:85%">{{nowrap|T 4th-8th – 4.10}}</span>
+|{{flagicon|GER}} [[Grenke Chess Festival|Grenke Open]]
+<span style="font-size:85%">{{nowrap|4th – 3.39}}</span>
+|{{flagicon|ESP}} Menorca Open
+<span style="font-size:85%">{{nowrap|64th – 0.00}}</span>
+|{{flagicon|KAZ}} Aktobe Open
+<span style="font-size:85%">{{nowrap|1st – 12.56}}</span>
+|{{flagicon|USA}} [[Naroditsky Memorial 2026#Rapid tournament results|Naroditsky Memorial – Rapid]]
+<span style="font-size:85%">{{nowrap|T 3rd-6th – 6.54}}</span>
+|{{flagicon|USA}} [[Naroditsky Memorial 2026#Blitz tournament results|Naroditsky Memorial – Blitz]]
+<span style="font-size:85%">{{nowrap|T 14th-19th – 0.00}}</span>
+|{{flagicon|FRA}} Dole Open
+<span style="font-size:85%">{{nowrap|T 9th-20th – 0.00}}</span>
+| style="background:#ffb6c1" |{{flagicon|GER}} [[Dortmund Sparkassen Chess Meeting#2026|Dortmund]]
+<span style="font-size:85%">{{nowrap|T 84th-93rd – 0.00}}</span>
+|{{flagicon|HUN}} Kanizsa Open
+<span style="font-size:85%">{{nowrap|5th – 3.44}}</span>
+|{{flagicon|FIDE}} [[Total Chess World Championship 2026|Total Chess 2026 Pilot]]
+<span style="font-size:85%">{{nowrap|19th – 0.00}}</span>
+|{{flagicon|USA}} [[U.S. Masters Chess Championship|U.S. Masters]]
+<span style="font-size:85%">{{nowrap|7th – 1.44}}</span>
+|Optional
+|-
+!15
+| style="text-align: left;" |{{flagicon|Germany}} [[Frederik Svane]]
+!31.40
+!3
+|{{flagicon|ITA}} Sardinia
+<span style="font-size:85%">{{nowrap|1st – 15.16}}</span>
+|{{flagicon|GER}} Bavarian Chess Championship
+<span style="font-size:85%">{{nowrap|2nd – 5.43}}</span>
+|{{flagicon|UZB}} President's Cup
+<span style="font-size:85%">{{nowrap|1st – 10.81}}</span>
+| colspan="5" |Required
+| colspan="4" |Optional
+|-
+!16
+| style="text-align: left;" |{{flagicon|NOR}} [[Magnus Carlsen]]
+!29.42
+!4
+|{{flagicon|SWE}} [[TePe Sigeman & Co chess tournament#2026|TePe Sigeman]]
+<span style="font-size:85%">{{nowrap|1st – 19.68}}</span>
+|{{flagicon|NOR}} [[Norway Chess 2026|Norway Chess]]
+<span style="font-size:85%">{{nowrap|4th – 0.00}}</span>
+|{{flagicon|FIDE}} [[Total Chess World Championship 2026|Total Chess 2026 Pilot]]
+<span style="font-size:85%">{{nowrap|17th – 0.00}}</span>
+|{{flagicon|GBR}} [[London Chess Classic#Subsidiary events 16|London Chess Classic – Super Rapidplay]]
+<span style="font-size:85%">{{nowrap|T 1st-3rd – 9.74}}</span>
+| colspan="4" |Required
+| colspan="4" |Optional
+|-
+!17
+| style="text-align: left;" |{{flagicon|FIDE}} [[Andrey Esipenko]]
+!28.36
+!6
+|{{flagicon|RUS}} [[Aeroflot Open#2026|Aeroflot Open]]
+<span style="font-size:85%">{{nowrap|T 9th-16th – 1.44}}</span>
+|{{flagicon|FIDE}} [[Candidates Tournament 2026|Candidates]]
+<span style="font-size:85%">{{nowrap|8th – 0.00}}</span>
+|{{flagicon|KAZ}} Aktobe Open
+<span style="font-size:85%">{{nowrap|7th – 2.35}}</span>
+|{{flagicon|KAZ}} Oskemen Open
+<span style="font-size:85%">{{nowrap|1st – 10.65}}</span>
+|{{flagicon|RUS}} [[Russian Chess Championship|Russian Championship]]
+<span style="font-size:85%">{{nowrap|1st – 8.41}}<br></span>
+|{{flagicon|KAZ}} Kazakhstan Chess Cup Final
+<span style="font-size:85%">{{nowrap|3rd – 5.51}}<br></span>
+| colspan="2" |Required
+| colspan="4" |Optional
+|-
+!18
+| style="text-align: left;" |{{flagicon|IND}} [[Gukesh Dommaraju]]
+!27.00
+!8
+|{{flagicon|NED}} [[Tata Steel Chess Tournament 2026#Masters|Tata Steel]] (M)
+<span style="font-size:85%">{{nowrap|T 8th-10th – 0.00}}</span>
+|{{flagicon|Czech}} [[Prague Chess Festival#2026|Prague]] (M)
+<span style="font-size:85%">{{nowrap|T 9th-10th – 0.00}}</span>
+|{{flagicon|ESP}} Menorca Masters
+<span style="font-size:85%">{{nowrap|T 4th-5th – 0.00}}</span>
+|{{flagicon|POL}} [[Grand Chess Tour 2026#Super Rapid & Blitz Poland|GCT Poland]]
+<span style="font-size:85%">{{nowrap|6th – 0.00}}</span>
+|{{flagicon|NOR}} [[Norway Chess 2026|Norway Chess]]
+<span style="font-size:85%">{{nowrap|6th – 0.00}}</span>
+|{{flagicon|Croatia}} [[Grand Chess Tour 2026#Super Rapid & Blitz Croatia|GCT Croatia]]
+<span style="font-size:85%">{{nowrap|6th – 0.00}}</span>
+|{{flagicon|IND}} [[Chennai Grand Masters]]
+<span style="font-size:85%">{{nowrap|8th – 0.00}}</span>
+|'''{{flagicon|FIDE}} [[World Chess Championship 2026]]'''
+<span style="font-size:85%">'''{{nowrap|2nd – 27.00}}'''</span>
+| colspan="4" |Optional
+|-
+!19
+| style="text-align: left;" |{{flagicon|BLR}} [[Denis Lazavik]]
+!26.82
+!4
+|{{flagicon|RUS}} Karpov International
+<span style="font-size:85%">{{nowrap|1st – 9.74}}</span>
+|{{flagicon|KAZ}} KazChess Masters
+<span style="font-size:85%">{{nowrap|1st – 8.04}}</span>
+|{{flagicon|FIDE}} European Rapid Championship
+<span style="font-size:85%">{{nowrap|1st – 8.95}}</span>
+|{{flagicon|FIDE}} European Blitz Championship
+<span style="font-size:85%">{{nowrap|T 9th-13th – 0.09}}</span>
+| colspan="4" |Required
+| colspan="4" |Optional
+|-
+!20
+| style="text-align: left;" |{{flagicon|FR}} [[Maxime Vachier-Lagrave]]
+!26.10
+!6
+|{{flagicon|POL}} [[Grand Chess Tour 2026#Super Rapid & Blitz Poland|GCT Poland]]
+<span style="font-size:85%">{{nowrap|T 7th-9th – 0.00}}</span>
+|{{flagicon|ROU}} [[Grand Chess Tour 2026#Super Chess Classic Romania|GCT Romania]]
+<span style="font-size:85%">{{nowrap|T 5th-9th – 0.00}}</span>
+|{{flagicon|Croatia}} [[Grand Chess Tour 2026#Super Rapid & Blitz Croatia|GCT Croatia]]
+<span style="font-size:85%">{{nowrap|T 3rd-4th – 3.90}}</span>
+|{{flagicon|USA}} [[Sinquefield Cup#2026|Sinquefield Cup]]
+<span style="font-size:85%">{{nowrap|T 5th-8th – 0.00}}</span>
+|{{flagicon|FIDE}} [[Total Chess World Championship 2026|Total Chess 2026 Pilot]]
+<span style="font-size:85%">{{nowrap|4th – 12.46}}</span>
+|{{flagicon|GBR}} [[London Chess Classic#Subsidiary events 16|London Chess Classic – Super Rapidplay]]
+<span style="font-size:85%">{{nowrap|T 1st-3rd – 9.74}}</span>
+| colspan="2" |Required
+| colspan="4" |Optional
+|-
+!21
+| style="text-align: left;" |{{flagicon|NED}} [[Jorden van Foreest]]
+!24.58
+!8
+|{{flagicon|NED}} [[Tata Steel Chess Tournament 2026#Masters|Tata Steel]] (M)
+<span style="font-size:85%">{{nowrap|T 3rd-5th – 14.06}}</span>
+|{{flagicon|Czech}} [[Prague Chess Festival#2026|Prague]] (M)
+<span style="font-size:85%">{{nowrap|T 2nd-4th – 10.52}}</span>
+|{{flagicon|SWE}} [[TePe Sigeman & Co chess tournament#2026|TePe Sigeman]]
+<span style="font-size:85%">{{nowrap|5th – 0.00}}</span>
+|{{flagicon|ROU}} [[Grand Chess Tour 2026#Super Chess Classic Romania|GCT Romania]]
+<span style="font-size:85%">{{nowrap|T 5th-9th – 0.00}}</span>
+|{{flagicon|Croatia}} [[Grand Chess Tour 2026#Super Rapid & Blitz Croatia|GCT Croatia]]
+<span style="font-size:85%">{{nowrap|9th – 0.00}}</span>
+|{{flagicon|USA}} [[Grand Chess Tour 2026#Saint Louis Rapid & Blitz|GCT St. Louis]]
+<span style="font-size:85%">{{nowrap|T 5th-7th – 0.00}}</span>
+|{{flagicon|USA}} [[Sinquefield Cup#2026|Sinquefield Cup]]
+<span style="font-size:85%">{{nowrap|10th – 0.00}}</span>
+|{{flagicon|FIDE}} [[Total Chess World Championship 2026|Total Chess 2026 Pilot]]
+<span style="font-size:85%">{{nowrap|12th – 0.00}}</span>
+| colspan="4" |Optional
+|-
+!22
+| style="text-align: left;" |{{flagicon|Armenia}} [[Aram Hakobyan (chess player)|Aram Hakobyan]]
+!24.02
+!6
+|{{flagicon|UZB}} Al-Beruniy Masters
+<span style="font-size:85%">{{nowrap|1st – 11.22}}</span>
+|{{flagicon|RUS}} [[Aeroflot Open#2026|Aeroflot Open]]
+<span style="font-size:85%">{{nowrap|T 9th-16th – 1.44}}</span>
+|{{flagicon|RUS}} Karpov International
+<span style="font-size:85%">{{nowrap|3rd – 6.20}}</span>
+|{{flagicon|ARM}} [[Stepan Avagyan Memorial 2026|Stepan Avagyan Memorial]]
+<span style="font-size:85%">{{nowrap|T 5th-6th – 0.00}}</span>
+|{{flagicon|KAZ}} KazChess Masters
+<span style="font-size:85%">{{nowrap|T 5th-7th – 0.00}}</span>
+|{{flagicon|UZB}} President's Cup
+<span style="font-size:85%">{{nowrap|3rd – 5.16}}</span>
+| colspan="2" |Required
+| colspan="4" |Optional
+|-
+!23
+| style="text-align: left;" |{{flagicon|IND}} [[Aravindh Chithambaram]]
+!22.35
+!5
+|{{flagicon|NED}} [[Tata Steel Chess Tournament 2026#Masters|Tata Steel]] (M)
+<span style="font-size:85%">{{nowrap|T 12th-13th – 0.00}}</span>
+|{{flagicon|Czech}} [[Prague Chess Festival#2026|Prague]] (M)
+<span style="font-size:85%">{{nowrap|T 2nd-4th – 10.52}}</span>
+|{{flagicon|ARM}} [[Stepan Avagyan Memorial 2026|Stepan Avagyan Memorial]]
+<span style="font-size:85%">{{nowrap|T 9th-10th – 0.00}}</span>
+|{{flagicon|USA}} [[Naroditsky Memorial 2026#Rapid tournament results|Naroditsky Memorial – Rapid]]
+<span style="font-size:85%">{{nowrap|2nd – 10.11}}</span>
+|{{flagicon|USA}} [[Naroditsky Memorial 2026#Blitz tournament results|Naroditsky Memorial – Blitz]]
+<span style="font-size:85%">{{nowrap|T 14th-19th – 0.00}}</span>
+|{{flagicon|UZB}} President's Cup
+<span style="font-size:85%">{{nowrap|4th – 1.72}}</span>
+| colspan="2" |Required
+| colspan="4" |Optional
+|-
+!24
+| style="text-align:left" |{{flagicon|UZB}} [[Mukhiddin Madaminov]]
+!22.23
+!4
+|{{flagicon|UZB}} Al-Beruniy Masters
+<span style="font-size:85%">{{nowrap|T 8th-9th – 0.00}}</span>
+|{{flagicon|UZB}} [[UzChess Cup#2026|UzChess Cup]] (M)
+<span style="font-size:85%">{{nowrap|1st – 18.85}}</span>
+|{{flagicon|USA}} [[Naroditsky Memorial 2026#Rapid tournament results|Naroditsky Memorial – Rapid]]
+<span style="font-size:85%">{{nowrap|T 54th-72nd – 0.00}}</span>
+|{{flagicon|USA}} [[Naroditsky Memorial 2026#Blitz tournament results|Naroditsky Memorial – Blitz]]
+<span style="font-size:85%">{{nowrap|6th – 3.38}}</span>
+| colspan="4" |Required
+| colspan="4" |Optional
+|-
+!25
+| style="text-align: left;" |{{flagicon|USA}} [[Abhimanyu Mishra]]
+!22.17
+!6
+|{{flagicon|USA}} St. Louis Masters
+<span style="font-size:85%">{{nowrap|T 9th-18th – 0.00}}</span>
+|{{flagicon|ESP}} Alicante
+<span style="font-size:85%">{{nowrap|2nd – 5.19}}</span>
+|{{flagicon|ESP}} Menorca Open
+<span style="font-size:85%">{{nowrap|1st – 8.02}}</span>
+|{{flagicon|SVK}} Chess Slovak Open
+<span style="font-size:85%">{{nowrap|T 1st-2nd – 8.96}}</span>
+|{{flagicon|USA}} [[2026 United States Chess Championship|U.S. Championship]]
+<span style="font-size:85%">{{nowrap|T 6th-8th – 0.00}}</span>
+|{{flagicon|FIDE}} [[Total Chess World Championship 2026|Total Chess 2026 Pilot]]
+<span style="font-size:85%">{{nowrap|22nd – 0.00}}</span>
+| colspan="2" |Required
+| colspan="4" |Optional
+|-
+!26
+| style="text-align: left;" |{{flagicon|FIDE}} [[Daniil Dubov]]
+!21.81
+!5
+|{{flagicon|RUS}} [[Aeroflot Open#2026|Aeroflot Open]]
+<span style="font-size:85%">{{nowrap|T 23rd-46th – 0.00}}</span>
+|{{flagicon|AZE}} Baku Open
+<span style="font-size:85%">{{nowrap|5th – 2.88}}</span>
+|{{flagicon|KAZ}} Aktobe Open
+<span style="font-size:85%">{{nowrap|3rd – 7.71}}</span>
+| {{flagicon|UAE}} Abu Dhabi Masters
+<span style="font-size:85%">2nd – 5.37</span>
+|{{flagicon|KAZ}} KazChess Masters
+<span style="font-size:85%">{{nowrap|2nd – 5.85}}</span>
+| colspan="3" |Required
+| colspan="4" |Optional
+|-
+!27
+| style="text-align: left;" |{{flagicon|UZB}} [[Mukhammadzokhid Suyarov]]
+!21.47
+!8
+|{{flagicon|RUS}} [[Aeroflot Open#2026|Aeroflot Open]]
+<span style="font-size:85%">{{nowrap|7th – 3.29}}</span>
+|{{flagicon|UZB}} Tashkent Open
+<span style="font-size:85%">{{nowrap|6th – 3.66}}</span>
+|{{flagicon|GER}} [[Grenke Chess Festival|Grenke Open]]
+<span style="font-size:85%">{{nowrap|1st – 6.66}}</span>
+|{{flagicon|ITA}} Sardinia
+<span style="font-size:85%">{{nowrap|T 26th-47th – 0.00}}</span>
+|{{flagicon|UZB}} [[UzChess Cup#Challengers 3|UzChess Cup]] (Ch)
+<span style="font-size:85%">{{nowrap|T 4th-6th – 0.00}}</span>
+|{{flagicon|FRA}} Dole Open
+<span style="font-size:85%">{{nowrap|T 21st-43rd – 0.00}}</span>
+| {{flagicon|UAE}} Abu Dhabi Masters
+<span style="font-size:85%">{{nowrap|T 32nd-43rd – 0.00}}</span>
+| {{flagicon|UZB}} President's Cup
+<span style="font-size:85%">{{nowrap|2nd – 7.86}}</span>
+| colspan="4" |Optional
+|-
+!28
+| style="text-align: left;" |{{flagicon|UZB}} [[Shamsiddin Vokhidov]]
+!20.70
+!5
+|{{flagicon|UZB}} Al-Beruniy Masters
+<span style="font-size:85%">{{nowrap|T 6th-7th – 0.00}}</span>
+|{{flagicon|RUS}} Karpov International
+<span style="font-size:85%">{{nowrap|T 4th-7th – 0.00}}</span>
+|{{flagicon|UZB}} [[UzChess Cup#2026|UzChess Cup]] (M)
+<span style="font-size:85%">{{nowrap|2nd – 16.86}}</span>
+|{{flagicon|KAZ}} Atyrau Open
+<span style="font-size:85%">{{nowrap|T 22nd-32nd – 0.00}}</span>
+|{{flagicon|KAZ}} KazChess Masters
+<span style="font-size:85%">{{nowrap|3rd – 3.84}}</span>
+| colspan="3" |Required
+| colspan="4" |Optional
+|-
+!29
+| style="text-align:left" |{{flagicon|AZE}} [[Mahammad Muradli]]
+!19.61
+!4
+|{{flagicon|RUS}} [[Aeroflot Open#2026|Aeroflot Open]]
+<span style="font-size:85%">{{nowrap|T 9th-16th – 1.44}}</span>
+|{{flagicon|FIDE}} [[European Individual Chess Championship|European Individual Championship]]
+<span style="font-size:85%">{{nowrap|4th – 9.37}}</span>
+|{{flagicon|UZB}} [[UzChess Cup#2026|UzChess Cup]] (Ch)
+<span style="font-size:85%">{{nowrap|1st – 8.80}}</span>
+|{{flagicon|KAZ}} KazChess Masters
+<span style="font-size:85%">{{nowrap|8th – 0.00}}</span>
+| colspan="4" |Required
+| colspan="4" |Optional
+|-
+!30
+| style="text-align: left;" |{{flagicon|USA}} [[Andy Woodward (chess player)|Andy Woodward]]
+!19.59
+!7
+|{{flagicon|NED}} [[Tata Steel Chess Tournament 2026#Challengers|Tata Steel]] (Ch)
+<span style="font-size:85%">{{nowrap|1st – 7.46}}</span>
+|{{flagicon|USA}} St. Louis Masters
+<span style="font-size:85%">{{nowrap|T 9th-18th – 0.00}}</span>
+|{{flagicon|SWE}} [[TePe Sigeman & Co chess tournament#2026|TePe Sigeman]]
+<span style="font-size:85%">{{nowrap|6th – 0.00}}</span>
+|{{flagicon|USA}} [[Naroditsky Memorial 2026#Rapid tournament results|Naroditsky Memorial – Rapid]]
+<span style="font-size:85%">{{nowrap|T 3rd-6th – 6.54}}</span>
+|{{flagicon|USA}} [[Naroditsky Memorial 2026#Blitz tournament results|Naroditsky Memorial – Blitz]]
+<span style="font-size:85%">{{nowrap|4th – 5.06}}</span>
+|{{flagicon|USA}} [[2026 United States Chess Championship|U.S. Championship]]
+<span style="font-size:85%">{{nowrap|5th – 0.00}}</span>
+|{{flagicon|GBR}} [[London Chess Classic#2026|London Chess Classic – Masters]]
+<span style="font-size:85%">{{nowrap|T 5th-6th – 0.00}}</span>
+|{{flagicon|GBR}} [[London Chess Classic#Subsidiary events 16|London Chess Classic – Super Rapidplay]]
+<span style="font-size:85%">{{nowrap|T 6th-25th – 0.53}}</span>
+| colspan="4" |Optional
+|-
+!31
+| style="text-align: left;" |{{flagicon|FIDE}} [[David Paravyan]]
+!18.51
+!4
+|{{flagicon|RUS}} [[Aeroflot Open#2026|Aeroflot Open]]
+<span style="font-size:85%">{{nowrap|2nd – 6.38}}</span>
+|{{flagicon|FIDE}} [[Asian Chess Championship|Asian Individual Championship]]
+<span style="font-size:85%">{{nowrap|T 25th-38th – 0.00}}</span>
+|{{flagicon|KAZ}} Aktobe Open
+<span style="font-size:85%">{{nowrap|3rd – 6.78}}</span>
+| {{flagicon|RUS}} [[Russian Chess Championship|Russian Championship]]
+<span style="font-size:85%">{{nowrap|3rd – 5.35}}<br></span>
+| colspan="4" |Required
+| colspan="4" |Optional
+|-
+!32
+| style="text-align: left;" |{{flagicon|USA}} [[Awonder Liang]]
+!17.73
+!5
+|{{flagicon|USA}} [[Naroditsky Memorial 2026#Rapid tournament results|Naroditsky Memorial – Rapid]]
+<span style="font-size:85%">{{nowrap|T 17th-26th – 0.00}}</span>
+|{{flagicon|USA}} [[Naroditsky Memorial 2026#Blitz tournament results|Naroditsky Memorial – Blitz]]
+<span style="font-size:85%">{{nowrap|T 20th-30th – 0.00}}</span>
+|{{flagicon|POL}} [[Rubinstein Memorial#2026|Rubinstein Memorial]]
+<span style="font-size:85%">{{nowrap|1st – 15.60}}</span>
+|{{flagicon|USA}} [[2026 United States Chess Championship|U.S. Championship]]
+<span style="font-size:85%">{{nowrap|T 6th-8th – 0.00}}</span>
+|{{flagicon|USA}} [[U.S. Masters Chess Championship|U.S. Masters]]
+<span style="font-size:85%">{{nowrap|5th – 2.13}}</span>
+| colspan="3" |Required
+| colspan="4" |Optional
+|-
+!33
+| style="text-align: left;" |{{flagicon|FIDE}} [[Dmitry Andreikin]]
+!17.55
+!1
+|{{flagicon|IND}} [[Chennai Grand Masters]]
+<span style="font-size:85%">{{nowrap|2nd – 17.55}}</span>
+| colspan="7" |Required
+| colspan="4" |Optional
+|-
+!34
+| style="text-align: left;" |{{flagicon|BEL}} [[Daniel Dardha]]
+!17.09
+!6
+|{{flagicon|ITA}} Sardinia
+<span style="font-size:85%">{{nowrap|T 26th-47th – 0.00}}</span>
+|{{flagicon|FIDE}} [[European Individual Chess Championship|European Individual Championship]]
+<span style="font-size:85%">{{nowrap|T 9th-23rd – 0.53}}</span>
+|{{flagicon|ITA}} Spilimbergo
+<span style="font-size:85%">{{nowrap|1st – 5.65}}</span>
+|{{flagicon|SVK}} Chess Slovak Open
+<span style="font-size:85%">{{nowrap|3rd – 7.93}}</span>
+|{{flagicon|FIDE}} European Rapid Championship
+<span style="font-size:85%">{{nowrap|T 24th-45th – 0.00}}</span>
+|{{flagicon|FIDE}} European Blitz Championship
+<span style="font-size:85%">{{nowrap|4th – 2.98}}</span>
+| colspan="2" |Required
+| colspan="4" |Optional
+|-
+!35
+| style="text-align:left" |{{flagicon|IRI}} [[Amin Tabatabaei]]
+!17.06
+!2
+|{{flagicon|ISL}} [[Reykjavik Open]]
+<span style="font-size:85%">{{nowrap|1st – 10.79}}</span>
+|{{flagicon|FRA}} Dole Open
+<span style="font-size:85%">{{nowrap|6th – 6.27}}</span>
+| colspan="6" |Required
+| colspan="4" |Optional
+|-
+!36
+| style="text-align: left;" |{{flagicon|USA}} [[Samuel Sevian]]
+!17.03
+!5
+|{{flagicon|ARM}} [[Stepan Avagyan Memorial 2026|Stepan Avagyan Memorial]]
+<span style="font-size:85%">{{nowrap|1st – 14.92}}</span>
+|{{flagicon|USA}} [[Naroditsky Memorial 2026#Rapid tournament results|Naroditsky Memorial – Rapid]]
+<span style="font-size:85%">{{nowrap|T 17th-26th – 0.00}}</span>
+|{{flagicon|USA}} [[Naroditsky Memorial 2026#Blitz tournament results|Naroditsky Memorial – Blitz]]
+<span style="font-size:85%">{{nowrap|T 7th-8th – 2.11}}</span>
+|{{flagicon|USA}} [[Sinquefield Cup#2026|Sinquefield Cup]]
+<span style="font-size:85%">{{nowrap|T 5th-8th – 0.00}}</span>
+|{{flagicon|USA}} [[2026 United States Chess Championship|U.S. Championship]]
+<span style="font-size:85%">{{nowrap|12th – 0.00}}</span>
+| colspan="3" |Required
+| colspan="4" |Optional
+|-
+!37
+| style="text-align: left;" |{{flagicon|USA}} [[Hikaru Nakamura]]
+!16.68
+!2
+|{{flagicon|FIDE}} [[Candidates Tournament 2026|Candidates]]
+<span style="font-size:85%">{{nowrap|5th – 12.46}}</span>
+|{{flagicon|USA}} [[Naroditsky Memorial 2026#Blitz tournament results|Naroditsky Memorial – Blitz]]
+<span style="font-size:85%">{{nowrap|5th – 4.22}}</span>
+| colspan="6" |Required
+| colspan="4" |Optional
+|-
+!38
+| style="text-align: left;" |{{flagicon|Armenia}} [[Shant Sargsyan]]
+!16.41
+!7
+|{{flagicon|UZB}} Al-Beruniy Masters
+<span style="font-size:85%">{{nowrap|3rd – 5.48}}</span>
+|{{flagicon|RUS}} [[Aeroflot Open#2026|Aeroflot Open]]
+<span style="font-size:85%">{{nowrap|T 17th-22nd – 0.00}}</span>
+|{{flagicon|FIDE}} [[European Individual Chess Championship|European Individual Championship]]
+<span style="font-size:85%">{{nowrap|T 24th-50th – 0.00}}</span>
+|{{flagicon|ARM}} [[Stepan Avagyan Memorial 2026|Stepan Avagyan Memorial]]
+<span style="font-size:85%">{{nowrap|T 5th-6th – 0.00}}</span>
+|{{flagicon|KAZ}} Oskemen Open
+<span style="font-size:85%">{{nowrap|6th – 3.07}}</span>
+|{{flagicon|FIDE}} European Rapid Championship
+<span style="font-size:85%">{{nowrap|2nd – 5.69}}</span>
+|{{flagicon|FIDE}} European Blitz Championship
+<span style="font-size:85%">{{nowrap|7th – 2.17}}</span>
+|Required
+| colspan="4" |Optional
+|-
+!39
+| style="text-align: left;" |{{flagicon|UKR}} [[Ruslan Ponomariov]]
+!15.93
+!4
+|{{flagicon|ESP}} Menorca Masters
+<span style="font-size:85%">{{nowrap|2nd – 7.37}}</span>
+|{{flagicon|AZE}} Baku Open
+<span style="font-size:85%">{{nowrap|8th – 2.02}}</span>
+|{{flagicon|USA}} [[Naroditsky Memorial 2026#Rapid tournament results|Naroditsky Memorial – Rapid]]
+<span style="font-size:85%">{{nowrap|T 3rd-6th – 6.54}}</span>
+|{{flagicon|USA}} [[Naroditsky Memorial 2026#Blitz tournament results|Naroditsky Memorial – Blitz]]
+<span style="font-size:85%">{{nowrap|T 14th-19th – 0.00}}</span>
+| colspan="4" |Required
+| colspan="4" |Optional
+|-
+!40
+| style="text-align: left;" |{{flagicon|UKR}} [[Roman Dehtiarov]]
+!15.85
+!1
+|{{flagicon|FIDE}} [[European Individual Chess Championship|European Individual Championship]]
+<span style="font-size:85%">{{nowrap|1st – 15.85}}</span>
+| colspan="7" |Required
+| colspan="4" |Optional
+|-
+!41
+| style="text-align: left;" |{{flagicon|UKR}} [[Vasyl Ivanchuk]]
+!15.75
+!9
+|{{flagicon|NED}} [[Tata Steel Chess Tournament 2026#Challengers|Tata Steel]] (Ch)
+<span style="font-size:85%">{{nowrap|2nd – 5.43}}</span>
+|{{flagicon|ISL}} [[Reykjavik Open]]
+<span style="font-size:85%">{{nowrap|3rd – 5.33}}</span>
+|{{flagicon|ESP}} Alicante
+<span style="font-size:85%">{{nowrap|3rd – 4.87}}</span>
+|{{flagicon|FIDE}} [[European Individual Chess Championship|European Individual Championship]]
+<span style="font-size:85%">{{nowrap|T 24th-50th – 0.00}}</span>
+|{{flagicon|USA}} [[Naroditsky Memorial 2026#Rapid tournament results|Naroditsky Memorial – Rapid]]
+<span style="font-size:85%">{{nowrap|T 27th-39th – 0.00}}</span>
+|{{flagicon|USA}} [[Naroditsky Memorial 2026#Blitz tournament results|Naroditsky Memorial – Blitz]]
+<span style="font-size:85%">{{nowrap|T 14th-19th – 0.00}}</span>
+|{{flagicon|UK}} [[London Chess Classic#2026|London Chess Classic – Masters]]
+<span style="font-size:85%">{{nowrap|10th – 0.00}}</span>
+|{{flagicon|FIDE}} European Rapid Championship
+<span style="font-size:85%">{{nowrap|T 9th-23rd – 0.12}}</span>
+|{{flagicon|FIDE}} European Blitz Championship
+<span style="font-size:85%">{{nowrap|T 14th-27rd – 0.00}}</span>
+| colspan="3" |Optional
+|-
+!42
+| style="text-align:left" |{{flagicon|USA}} [[Brandon Jacobson]]
+!15.71
+!10
+|{{flagicon|ISL}} [[Reykjavik Open]]
+<span style="font-size:85%">{{nowrap|T 28th-59th – 0.00}}</span>
+|{{flagicon|GER}} [[Grenke Chess Festival|Grenke Open]]
+<span style="font-size:85%">{{nowrap|9th – 1.21}}</span>
+|{{flagicon|FIDE}} [[European Individual Chess Championship|European Individual Championship]]
+<span style="font-size:85%">{{nowrap|T 9th-23rd – 0.53}}</span>
+|{{flagicon|ITA}} Sardinia
+<span style="font-size:85%">{{nowrap|T 48th-66th – 0.00}}</span>
+|{{flagicon|KAZ}} Aktobe Open
+<span style="font-size:85%">{{nowrap|T 35th-48th – 0.00}}</span>
+|{{flagicon|FRA}} Dole Open
+<span style="font-size:85%">{{nowrap|T 9th-20th – 0.00}}</span>
+|{{flagicon|GER}} [[Dortmund Sparkassen Chess Meeting#2026|Dortmund]]
+<span style="font-size:85%">{{nowrap|1st – 7.44}}</span>
+|{{flagicon|GER}} Bavarian Chess Championship
+<span style="font-size:85%">{{nowrap|7th – 1.72}}</span>
+|{{flagicon|UK}} [[London Chess Classic#Subsidiary events 16|London Chess Classic – Swiss]]
+<span style="font-size:85%">{{nowrap|2nd – 5.16}}</span>
+|{{flagicon|GBR}} [[London Chess Classic#Subsidiary events 16|London Chess Classic – Super Rapidplay]]
+<span style="font-size:85%">{{nowrap|T 45th-92nd – 0.00}}</span>
+| colspan="2" |Optional
+|-
+!43
+| style="text-align:left" |{{flagicon|IND}} [[Aditya Mittal (chess player)|Aditya Mittal]]
+!15.62
+!6
+|{{flagicon|ITA}} Sardinia
+<span style="font-size:85%">{{nowrap|T 16th-25th – 0.00}}</span>
+|{{flagicon|FIDE}} [[Asian Chess Championship|Asian Individual Championship]]
+<span style="font-size:85%">{{nowrap|T 9th-24th – 0.00}}</span>
+|{{flagicon|UZB}} [[UzChess Cup#Challengers 3|UzChess Cup]] (Ch)
+<span style="font-size:85%">{{nowrap|2nd – 6.40}}</span>
+|{{flagicon|KAZ}} Oskemen Open
+<span style="font-size:85%">{{nowrap|T 11th-23rd – 0.00}}</span>
+|{{flagicon|SVK}} Chess Slovak Open
+<span style="font-size:85%">{{nowrap|T 1st-2nd – 8.96}}</span>
+|{{flagicon|KAZ}} Atyrau Open
+<span style="font-size:85%">{{nowrap|T 9th-21st – 0.26}}</span>
+| colspan="2" |Required
+| colspan="4" |Optional
+|-
+!45
+| style="text-align: left;" |{{flagicon|IND}} [[Leon Luke Mendonca]]
+!15.59
+!5
+|{{flagicon|ESP}} Menorca Open
+<span style="font-size:85%">{{nowrap|2nd – 7.11}}</span>
+|{{flagicon|ITA}} Sardinia
+<span style="font-size:85%">{{nowrap|T 48th-66th – 0.00}}</span>
+|{{flagicon|FRA}} Dole Open
+<span style="font-size:85%">{{nowrap|3rd – 8.48}}</span>
+|{{flagicon|SVK}} Chess Slovak Open
+<span style="font-size:85%">{{nowrap|5th – 0.00}}</span>
+|{{flagicon|KAZ}} Atyrau Open
+<span style="font-size:85%">{{nowrap|T 22nd-32nd – 0.00}}</span>
+| colspan="3" |Required
+| colspan="4" |Optional
+|-
+!45
+| style="text-align: left;" |{{flagicon|FRA}} [[Marc'Andria Maurizzi]]
+!15.51
+!7
+|{{flagicon|NED}} [[Tata Steel Chess Tournament 2026#Challengers|Tata Steel]] (Ch)
+<span style="font-size:85%">{{nowrap|4th – 4.07}}</span>
+|{{flagicon|ISL}} [[Reykjavik Open]]
+<span style="font-size:85%">{{nowrap|T 28th-59th – 0.00}}</span>
+|{{flagicon|FIDE}} [[European Individual Chess Championship|European Individual Championship]]
+<span style="font-size:85%">{{nowrap|T 9th-23rd – 0.53}}</span>
+|{{flagicon|FRA}} Dole Open
+<span style="font-size:85%">{{nowrap|T 21st-43rd – 0.00}}</span>
+|{{flagicon|UK}} [[London Chess Classic#Subsidiary events 16|London Chess Classic – Swiss]]
+<span style="font-size:85%">{{nowrap|1st – 5.81}}</span>
+|{{flagicon|FIDE}} European Rapid Championship
+<span style="font-size:85%">{{nowrap|5th – 4.47}}</span>
+|{{flagicon|FIDE}} European Blitz Championship
+<span style="font-size:85%">{{nowrap|8th – 0.63}}</span>
+|Required
+| colspan="4" |Optional
+|-
+!46
+| style="text-align: left;" |{{flagicon|AZE}} [[Aydin Suleymanli]]
+!15.50
+!4
+|{{flagicon|NED}} [[Tata Steel Chess Tournament 2026#Challengers|Tata Steel]] (Ch)
+<span style="font-size:85%">{{nowrap|3rd – 4.75}}</span>
+|{{flagicon|FIDE}} [[European Individual Chess Championship|European Individual Championship]]
+<span style="font-size:85%">{{nowrap|3rd – 10.09}}</span>
+|{{flagicon|USA}} [[Naroditsky Memorial 2026#Rapid tournament results|Naroditsky Memorial – Rapid]]
+<span style="font-size:85%">{{nowrap|T 7th-15th – 0.66}}</span>
+|{{flagicon|USA}} [[Naroditsky Memorial 2026#Blitz tournament results|Naroditsky Memorial – Blitz]]
+<span style="font-size:85%">{{nowrap|T 20th-30th – 0.00}}</span>
+| colspan="4" |Required
+| colspan="4" |Optional
+|-
+!47
+| style="text-align: left;" |{{flagicon|CHN}} [[Wei Yi]]
+!14.96
+!1
+|{{flagicon|FIDE}} [[Candidates Tournament 2026|Candidates]]
+<span style="font-size:85%">{{nowrap|4th – 14.96}}</span>
+| colspan="7" |Required
+| colspan="4" |Optional
+|-
+!48
+| style="text-align: left;" |{{Flag icon|United States}} [[Grigoriy Oparin]]
+!14.60
+!5
+|{{flagicon|USA}} St. Louis Masters
+<span style="font-size:85%">{{nowrap|T 19th-30th – 0.00}}</span>
+|{{flagicon|USA}} [[Naroditsky Memorial 2026#Rapid tournament results|Naroditsky Memorial – Rapid]]
+<span style="font-size:85%">{{nowrap|T 7th-15th – 0.66}}</span>
+|{{flagicon|USA}} [[Naroditsky Memorial 2026#Blitz tournament results|Naroditsky Memorial – Blitz]]
+<span style="font-size:85%">{{nowrap|T 20th-30th – 0.00}}</span>
+|{{flagicon|USA}} [[2026 United States Chess Championship|U.S. Championship]]
+<span style="font-size:85%">{{nowrap|T 3rd-4th – 12.15}}</span>
+|{{flagicon|USA}} [[U.S. Masters Chess Championship|U.S. Masters]]
+<span style="font-size:85%">{{nowrap|6th – 1.79}}</span>
+| colspan="3" |Required
+| colspan="4" |Optional
+|-
+!49
+| style="text-align: left;" |{{flagicon|Armenia}} [[Robert Hovhannisyan]]
+!14.53
+!2
+|{{flagicon|FIDE}} [[European Individual Chess Championship|European Individual Championship]]
+<span style="font-size:85%">{{nowrap|T 9th-23rd – 0.53}}</span>
+|{{flagicon|FRA}} Dole Open
+<span style="font-size:85%">{{nowrap|1st – 14.00}}</span>
+| colspan="6" |Required
+| colspan="4" |Optional
+|-
+!50
+| style="text-align:left" |{{flagicon|FIDE}} [[Vladislav Artemiev]]
+!13.35
+!2
+|{{flagicon|ARM}} [[Stepan Avagyan Memorial 2026|Stepan Avagyan Memorial]]
+<span style="font-size:85%">{{nowrap|2nd – 13.35}}</span>
+|{{flagicon|FIDE}} [[Total Chess World Championship 2026|Total Chess 2026 Pilot]]
+<span style="font-size:85%">{{nowrap|18th – 0.00}}</span>
+| colspan="6" |Required
+| colspan="4" |Optional
+|-
+|}
+
+=== 2026 FIDE Open Circuit Standings ===
+The top three finishers in the Open Circuit as of September 1, 2026 qualified for the [[Total Chess World Championship 2026|Pilot tournament]] of [[Total Chess World Championship Tour]], and the top two finishers as of January 1, 2027 will qualify for the first leg of the full tour.<ref>{{Cite web |title=FIDE introduces updated Circuit format for 2026-2027 |url=https://www.fide.com/fide-introduces-updated-circuit-format-for-2026-2027/ |access-date=2026-03-26 |language=en-US}}</ref>
+* {{colorbox|#ccffcc}}: Current leaders – set to qualify for the [[Total Chess World Championship Tour|First Leg]] of [[Total Chess World Championship Tour]] (Next top leader(s) if any current top player(s) has/have already qualified through other route(s).)
+* {{colorbox|#cfcfff}}: Player(s) qualified for the [[Total Chess World Championship Tour|First Leg]] via another path.
+{| class="wikitable" style="text-align:center"
+|+[https://www.fide.com/fide-circuit-2026-2027/ Top 20 Standings]  of 7 December 2026
+! No.
+! Player
+! Points
+! Events
+! 1
+! 2
+! 3
+! 4
+! 5
+! 6
+! 7
+! 8
+! 9
+! 10
+! 11
+! 12
+|-
+!1
+| style="text-align:left;background:#ccffcc" |{{flagicon|Armenia}} [[Haik M. Martirosyan]]
+!36.73
+!5
+|{{flagicon|RUS}} [[Aeroflot Open#2026|Aeroflot Open]]
+<span style="font-size:85%">{{nowrap|4th – 5.14}}</span>
+|{{flagicon|UZB}} Tashkent Open
+<span style="font-size:85%">{{nowrap|1st – 8.19}}</span>
+|{{flagicon|FIDE}} [[European Individual Chess Championship|European Individual Championship]]
+<span style="font-size:85%">{{nowrap|T 9th-23rd – 0.53}}</span>
+|{{flagicon|ITA}} Sardinia
+<span style="font-size:85%">{{nowrap|2nd – 10.34}}</span>
+|{{flagicon|FRA}} Dole Open
+<span style="font-size:85%">{{nowrap|2nd – 12.53}}</span>
+| colspan="7" |
+|-
+!2
+| style="text-align:left;background:#ccffcc" |{{flagicon|USA}} [[Andrew Hong]]
+!31.47
+!9
+|{{flagicon|USA}} St. Louis Masters
+<span style="font-size:85%">{{nowrap|T 4th-8th – 4.10}}</span>
+|{{flagicon|GER}} [[Grenke Chess Festival|Grenke Open]]
+<span style="font-size:85%">{{nowrap|4th – 3.39}}</span>
+|{{flagicon|ESP}} Menorca Open
+<span style="font-size:85%">{{nowrap|64th – 0.00}}</span>
+|{{flagicon|KAZ}} Aktobe Open
+<span style="font-size:85%">{{nowrap|1st – 12.56}}</span>
+|{{flagicon|USA}} [[Naroditsky Memorial 2026#Rapid tournament results|Naroditsky Memorial – Rapid]]
+<span style="font-size:85%">{{nowrap|T 3rd-6th – 6.54}}</span>
+|{{flagicon|USA}} [[Naroditsky Memorial 2026#Blitz tournament results|Naroditsky Memorial – Blitz]]
+<span style="font-size:85%">{{nowrap|T 14th-19th – 0.00}}</span>
+|{{flagicon|FRA}} Dole Open
+<span style="font-size:85%">{{nowrap|T 9th-20th – 0.00}}</span>
+|{{flagicon|HUN}} Kanizsa Open
+<span style="font-size:85%">{{nowrap|5th – 3.44}}</span>
+|{{flagicon|USA}} [[U.S. Masters Chess Championship|U.S. Masters]]
+<span style="font-size:85%">{{nowrap|7th – 1.44}}</span>
+| colspan="3" |
+|-
+!3
+| style="text-align: left;" |{{flagicon|FIDE}} [[Ian Nepomniachtchi]]
+!23.22
+!3
+|{{flagicon|RUS}} [[Aeroflot Open#2026|Aeroflot Open]]
+<span style="font-size:85%">{{nowrap|1st – 13.57}}</span>
+|{{flagicon|ITA}} Sardinia
+<span style="font-size:85%">{{nowrap|3rd – 9.65}}</span>
+|{{flagicon|FRA}} Dole Open
+<span style="font-size:85%">{{nowrap|T 21st-43rd – 0.00}}</span>
+| colspan="9" |
+|-
+!4
+| style="text-align: left;" |{{flagicon|Germany}} [[Frederik Svane]]
+!20.59
+!2
+|{{flagicon|ITA}} Sardinia
+<span style="font-size:85%">{{nowrap|1st – 15.16}}</span>
+|{{flagicon|GER}} Bavarian Chess Championship
+<span style="font-size:85%">{{nowrap|2nd – 5.43}}</span>
+| colspan="10" |
+|-
+!5
+| style="text-align: left;background:#cfcfff" |{{flagicon|UZB}} [[Javokhir Sindarov]]
+!20.58
+!2
+|{{flagicon|USA}} [[Naroditsky Memorial 2026#Rapid tournament results|Naroditsky Memorial – Rapid]]
+<span style="font-size:85%">{{nowrap|1st – 11.30}}</span>
+|{{flagicon|USA}} [[Naroditsky Memorial 2026#Blitz tournament results|Naroditsky Memorial – Blitz]]
+<span style="font-size:85%">{{nowrap|1st – 9.28}}</span>
+| colspan="10" |
+|-
+!6
+| style="text-align: left;" |{{flagicon|IRI}} [[Amin Tabatabaei]]
+!17.06
+!2
+|{{flagicon|ISL}} [[Reykjavik Open]]
+<span style="font-size:85%">{{nowrap|1st – 10.79}}</span>
+|{{flagicon|FRA}} Dole Open
+<span style="font-size:85%">{{nowrap|6th – 6.27}}</span>
+| colspan="10" |
+|-
+!7
+| style="text-align: left;" |{{flagicon|FIDE}} [[Daniil Dubov]]
+!15.96
+!4
+|{{flagicon|RUS}} [[Aeroflot Open#2026|Aeroflot Open]]
+<span style="font-size:85%">{{nowrap|T 23rd-46th – 0.00}}</span>
+|{{flagicon|AZE}} Baku Open
+<span style="font-size:85%">{{nowrap|5th – 2.88}}</span>
+|{{flagicon|KAZ}} Aktobe Open
+<span style="font-size:85%">{{nowrap|3rd – 7.71}}</span>
+| {{flagicon|UAE}} Abu Dhabi Masters
+<span style="font-size:85%">2nd – 5.37</span>
+| colspan="8" |
+|-
+!8
+| style="text-align: left;" |{{flagicon|UKR}} [[Roman Dehtiarov]]
+!15.85
+!1
+|{{flagicon|FIDE}} [[European Individual Chess Championship|European Individual Championship]]
+<span style="font-size:85%">{{nowrap|1st – 15.85}}</span>
+| colspan="11" |
+|-
+!9
+| style="text-align: left;" |{{flagicon|USA}} [[Brandon Jacobson]]
+!15.71
+!10
+|{{flagicon|ISL}} [[Reykjavik Open]]
+<span style="font-size:85%">{{nowrap|T 28th-59th – 0.00}}</span>
+|{{flagicon|GER}} [[Grenke Chess Festival|Grenke Open]]
+<span style="font-size:85%">{{nowrap|9th – 1.21}}</span>
+|{{flagicon|FIDE}} [[European Individual Chess Championship|European Individual Championship]]
+<span style="font-size:85%">{{nowrap|T 9th-23rd – 0.53}}</span>
+|{{flagicon|ITA}} Sardinia
+<span style="font-size:85%">{{nowrap|T 48th-66th – 0.00}}</span>
+|{{flagicon|KAZ}} Aktobe Open
+<span style="font-size:85%">{{nowrap|T 35th-48th – 0.00}}</span>
+|{{flagicon|FRA}} Dole Open
+<span style="font-size:85%">{{nowrap|T 9th-20th – 0.00}}</span>
+|{{flagicon|GER}} [[Dortmund Sparkassen Chess Meeting#2026|Dortmund]]
+<span style="font-size:85%">{{nowrap|1st – 7.44}}</span>
+|{{flagicon|GER}} Bavarian Chess Championship
+<span style="font-size:85%">{{nowrap|7th – 1.72}}</span>
+|{{flagicon|UK}} [[London Chess Classic#Subsidiary events 16|London Chess Classic – Swiss]]
+<span style="font-size:85%">{{nowrap|2nd – 5.16}}</span>
+|{{flagicon|GBR}} [[London Chess Classic#Subsidiary events 16|London Chess Classic – Super Rapidplay]]
+<span style="font-size:85%">{{nowrap|T 45th-92nd – 0.00}}</span>
+| colspan="2" |
+|-
+!10
+| style="text-align: left;" |{{flagicon|IND}} [[Leon Luke Mendonca]]
+!15.59
+!4
+|{{flagicon|ESP}} Menorca Open
+<span style="font-size:85%">{{nowrap|2nd – 7.11}}</span>
+|{{flagicon|ITA}} Sardinia
+<span style="font-size:85%">{{nowrap|T 48th-66th – 0.00}}</span>
+|{{flagicon|FRA}} Dole Open
+<span style="font-size:85%">{{nowrap|3rd – 8.48}}</span>
+|{{flagicon|KAZ}} Atyrau Open
+<span style="font-size:85%">{{nowrap|T 22nd-32nd – 0.00}}</span>
+| colspan="8" |
+|-
+!11
+| style="text-align: left;" |{{flagicon|Armenia}} [[Robert Hovhannisyan]]
+!14.53
+!2
+|{{flagicon|FIDE}} [[European Individual Chess Championship|European Individual Championship]]
+<span style="font-size:85%">{{nowrap|T 9th-23rd – 0.53}}</span>
+|{{flagicon|FRA}} Dole Open
+<span style="font-size:85%">{{nowrap|1st – 14.00}}</span>
+| colspan="10" |
+|-
+!12
+| style="text-align: left;" |{{flagicon|FIDE}} [[Andrey Esipenko]]
+!14.44
+!3
+|{{flagicon|RUS}} [[Aeroflot Open#2026|Aeroflot Open]]
+<span style="font-size:85%">{{nowrap|T 9th-16th – 1.44}}</span>
+|{{flagicon|KAZ}} Aktobe Open
+<span style="font-size:85%">{{nowrap|7th – 2.35}}</span>
+|{{flagicon|KAZ}} Oskemen Open
+<span style="font-size:85%">{{nowrap|1st – 10.65}}</span>
+| colspan="9" |
+|-
+!13
+| style="text-align: left;" |{{flagicon|UZB}} [[Mukhammadzokhid Suyarov]]
+!13.61
+!6
+|{{flagicon|RUS}} [[Aeroflot Open#2026|Aeroflot Open]]
+<span style="font-size:85%">{{nowrap|7th – 3.29}}</span>
+|{{flagicon|UZB}} Tashkent Open
+<span style="font-size:85%">{{nowrap|6th – 3.66}}</span>
+|{{flagicon|GER}} [[Grenke Chess Festival|Grenke Open]]
+<span style="font-size:85%">{{nowrap|1st – 6.66}}</span>
+|{{flagicon|ITA}} Sardinia
+<span style="font-size:85%">{{nowrap|T 26th-46th – 0.00}}</span>
+|{{flagicon|FRA}} Dole Open
+<span style="font-size:85%">{{nowrap|T 21st-43rd – 0.00}}</span>
+| {{flagicon|UAE}} Abu Dhabi Masters
+<span style="font-size:85%">{{nowrap|T 32nd-43rd – 0.00}}</span>
+| colspan="6" |
+|-
+!14
+| style="text-align: left;" |{{flagicon|USA}} [[Abhimanyu Mishra]]
+!13.21
+!3
+|{{flagicon|USA}} St. Louis Masters
+<span style="font-size:85%">{{nowrap|T 9th-18th – 0.00}}</span>
+|{{flagicon|ESP}} Alicante
+<span style="font-size:85%">{{nowrap|2nd – 5.19}}</span>
+|{{flagicon|ESP}} Menorca Open
+<span style="font-size:85%">{{nowrap|1st – 8.02}}</span>
+| colspan="9" |
+|-
+!15
+| style="text-align: left;" |{{flagicon|FIDE}} [[David Paravyan]]
+!13.16
+!3
+|{{flagicon|RUS}} [[Aeroflot Open#2026|Aeroflot Open]]
+<span style="font-size:85%">{{nowrap|2nd – 6.38}}</span>
+|{{flagicon|FIDE}} [[Asian Chess Championship|Asian Individual Championship]]
+<span style="font-size:85%">{{nowrap|T 25th-38th – 0.00}}</span>
+|{{flagicon|KAZ}} Oskemen Open
+<span style="font-size:85%">{{nowrap|3rd  – 6.78}}</span>
+| colspan="9" |
+|-
+!16
+| style="text-align: left;" |{{flagicon|USA}} [[Andy Woodward (chess player)|Andy Woodward]]
+!12.13
+!4
+|{{flagicon|USA}} St. Louis Masters
+<span style="font-size:85%">{{nowrap|T 9th-18th – 0.00}}</span>
+|{{flagicon|USA}} [[Naroditsky Memorial 2026#Rapid tournament results|Naroditsky Memorial – Rapid]]
+<span style="font-size:85%">{{nowrap|T 3rd-6th – 6.54}}</span>
+|{{flagicon|USA}} [[Naroditsky Memorial 2026#Blitz tournament results|Naroditsky Memorial – Blitz]]
+<span style="font-size:85%">{{nowrap|4th – 5.06}}</span>
+|{{flagicon|GBR}} [[London Chess Classic#Subsidiary events 16|London Chess Classic – Super Rapidplay]]
+<span style="font-size:85%">{{nowrap|T 6th-25th – 0.53}}</span>
+| colspan="8" |
+|-
+!17
+| style="text-align: left;" |{{flagicon|KAZ}} Daniyal Sapenov
+!12.11
+!2
+| {{flagicon|KAZ}} Oskemen Open
+<span style="font-size:85%">2nd – 8.28</span>
+| {{flagicon|UAE}} Abu Dhabi Masters
+<span style="font-size:85%">6th – 3.83</span>
+| colspan="10" |
+|-
+!18
+| style="text-align: left;" |{{flagicon|CHN}} [[Xiao Tong (chess player)|Xiao Tong]]
+!11.95
+!3
+|{{flagicon|ISL}} [[Reykjavik Open]]
+<span style="font-size:85%">{{nowrap|7th – 3.36}}</span>
+|{{flagicon|ESP}} Menorca Open
+<span style="font-size:85%">{{nowrap|T 12th-28th – 0.00}}</span>
+|{{flagicon|FIDE}} [[Asian Chess Championship|Asian Individual Championship]]
+<span style="font-size:85%">{{nowrap|2nd – 8.59}}</span>
+| colspan="9" |
+|-
+!19
+| style="text-align: left;" |{{flagicon|FRA}} [[Marc'Andria Maurizzi]]
+!11.44
+!6
+|{{flagicon|ISL}} [[Reykjavik Open]]
+<span style="font-size:85%">{{nowrap|T 28th-59th – 0.00}}</span>
+|{{flagicon|FIDE}} [[European Individual Chess Championship|European Individual Championship]]
+<span style="font-size:85%">{{nowrap|T 9th-23rd – 0.53}}</span>
+|{{flagicon|FRA}} Dole Open
+<span style="font-size:85%">{{nowrap|T 21st-43rd – 0.00}}</span>
+|{{flagicon|UK}} [[London Chess Classic#Subsidiary events 16|London Chess Classic – Swiss]]
+<span style="font-size:85%">{{nowrap|1st – 5.81}}</span>
+|{{flagicon|FIDE}} European Rapid Championship
+<span style="font-size:85%">{{nowrap|5th – 4.47}}</span>
+|{{flagicon|FIDE}} European Blitz Championship
+<span style="font-size:85%">{{nowrap|8th – 0.63}}</span>
+| colspan="6" |
+|-
+!20
+| style="text-align: left;" |{{flagicon|USA}} [[Mikhail Antipov]]
+!11.28
+!1
+|{{flagicon|USA}} St. Louis Masters
+<span style="font-size:85%">{{nowrap|1st – 11.28}}</span>
+| colspan="11" |
+|-
+|}
+
+==Notes==
+{{notelist}}
+
+== References ==
+{{reflist}}
+
+{{DEFAULTSORT:2026-2027 FIDE Circuit}}
+[[Category:2026 in chess|FIDE]]
+[[Category:FIDE Circuit]]
+[[Category:Current chess seasons|FIDE]]
