@@ -24,6 +24,9 @@ Tiradas numa sessão de perguntas em 16/12/2026. Documento de trabalho com o mes
   conferidos em 2018–2025: média do QB com peso 0,2 por jogo (0,1 no 538) e QB sem histórico
   25 pontos abaixo da média da liga. Mando de 60 não melhora fora da amostra; fica 48.
 - Descanso e viagem só entram se a porteira mostrar ganho (estudo).
+- Jogos futuros sem QB anunciado (todos depois do próximo, e os playoffs) usam o último titular
+  conhecido do time. Até 16/12/2026 usavam a média de QB do time, o que ignorava reserva que
+  assumiu (NE com DeVito no lugar de Maye ficava com 56% de playoffs; o mercado dava ~42%).
 - Tela: divisão, seed, playoffs, bye, Super Bowl e título; chance de cada jogo com a linha do
   Elo ao lado da de Las Vegas; tabela de QBs. "E se": fixar vencedores e trocar o QB titular.
 - Desempates oficiais, com duas simplificações: os critérios de pontos viram o saldo em todos
@@ -31,13 +34,28 @@ Tiradas numa sessão de perguntas em 16/12/2026. Documento de trabalho com o mes
 
 ## NBA
 
-- Nota por jogador estilo BPM (box score), com a temporada anterior como ponto de partida.
-- Força do time = soma das notas × minutos projetados (média recente, zerados para quem está
-  "out" no relatório oficial de lesões), misturada ao Elo de time do 538 pré-2019 no peso do
-  backtest. Correção manual só no "e se" (tirar jogador).
-- Fontes: box score do CDN da NBA e relatório oficial de lesões. Confirmar primeiro numa
-  Action que respondem (o stats.nba.com bloqueia nuvem).
-- Estudo: plus/minus ajustado por quinteto (RAPM).
+- Fontes: a NBA recusa servidores de nuvem (sonda de 16/12/2026: CDN e PDF de lesões com 403,
+  stats.nba.com sem resposta). A API pública da ESPN responde, com placares desde 2005, box
+  score com +/- e lista de lesões. Fica a ESPN, não oficial, com a mesma regra das copas de
+  futebol: fonte que muda de formato falha a ingestão.
+- Nota por jogador estilo BPM: pesos das estatísticas por 48 minutos ajustados (ridge,
+  ponderado por minutos) para prever o +/- em quadra, em 2016–2021
+  (`eval/nba_coeficientes.mjs`). Dentro da temporada, a nota pesa a anterior como 1.200
+  minutos; quem não tem histórico parte de −2,5.
+- Força do time = média das notas ponderada pelos minutos projetados (média móvel no time; quem
+  não entra em quadra vai sumindo), sem quem está "Out" nos jogos dos próximos 7 dias.
+- Quem está na lista de lesões volta depois desses 7 dias, até nos playoffs, com os minutos de
+  quando jogava (média só dos jogos em que entrou), salvo nota de fim de temporada. Antes de
+  16/12/2026 o lesionado longo sumia da rotação e não voltava (OKC sem Holmgren e Jalen
+  Williams ficava com 1% de título; o mercado dava ~8%). Os 240 minutos vão primeiro a quem
+  joga mais, então a volta de um titular tira minutos do fim do banco.
+- Diferença do jogo = 0,5 × Elo + 70 × força + mando de 60 (100 no 538). Calibrado em 2017–2021
+  e conferido em 2022–2026 (6.605 jogos): perda logarítmica 0,6337 (Elo do 538 com mando 100),
+  0,6230 (Elo com mando 60), 0,6138 (Elo + jogadores); acerto de 64,8%, 65,4% e 66,6%.
+- Na simulação, cada time sorteia um desvio de força de 0,8 ponto que vale a temporada (estimado,
+  não calibrado). Desempate simplificado: confronto direto, conferência, saldo, sorteio.
+- No backtest, a força usa quem de fato jogou (aproxima saber o relatório de lesões antes).
+- Estudo: plus/minus ajustado por quinteto (RAPM); calibrar o desvio de força da temporada.
 
 ## Futebol europeu
 
@@ -47,17 +65,85 @@ Tiradas numa sessão de perguntas em 16/12/2026. Documento de trabalho com o mes
 - Motor do Brasileirão: força única por clube, todos os jogos alimentam a força, jogos
   europeus ligam as ligas. Clube de liga não simulada parte do coeficiente da UEFA.
 - Fontes: football-data.co.uk (ligas) e JSON públicos da ESPN (copas), conferidos.
+- Feito em 16/12/2026 (`engine/futebol/`). Como o football-data.co.uk não tem o calendário
+  futuro, a ESPN (`scoreboard?dates=AAAAMM`, um pedido por competição e mês) é a fonte de todos
+  os jogos e o id dela identifica os clubes; o football-data.co.uk confere cada placar das 11
+  ligas (placar diferente trava a liga) e traz as odds para o backtest contra o mercado.
+  Coeficiente de clubes da UEFA pela API pública da UEFA.
+- Replay desde 2021-22 com 11 ligas, segundas divisões das cinco grandes, as três copas da UEFA
+  com fases prévias e as copas nacionais que a ESPN tem (Bélgica, Turquia e Grécia ainda sem o
+  endereço certo). Alfas "conservador" e mando do Brasileirão; degrau de partida por país e
+  competição em 2021; clube de liga não simulada parte de ρ = −1,014 + 0,33 × ln(1 + pontos do
+  coeficiente), reta ajustada nos 347 clubes das 11 ligas que têm coeficiente.
+- Backtest (`eval/futebol_backtest.mjs`, ajuste 2022-23 e 2023-24, conferência desde 2024-25):
+  nas ligas, perda logarítmica 0,983, igual ao motor sem ajuste; nas copas da UEFA 0,948 contra
+  0,976; nas copas nacionais 0,943 contra 0,969. O mercado ainda é melhor nas ligas (0,966
+  contra 0,984 em 4.883 jogos). A normalização pelo par, que a Copa Feminina usa, não melhorou
+  aqui e ficou desligada.
+- Tela: 11 ligas (título, topo, rebaixamento, chance de cada posição), Champions, Europa
+  League e Conference (fase de liga de 36 e mata-mata com a árvore do regulamento), ranking
+  europeu, "e se" de resultados de liga. Escócia com a divisão depois da 33ª rodada; Bélgica e
+  Grécia só na fase de liga (os playoffs ainda não são simulados).
+- Falta: copas nacionais jogo a jogo e a cascata de vagas europeias de 2027-28.
+- Vaga extra na Champions (European Performance Spots): o coeficiente de cada país na temporada
+  é somado dentro de cada simulação das três copas da UEFA (vitória 2, empate 1, prévias pela
+  metade, bônus de participação, de colocação na fase de liga e de cada rodada do mata-mata,
+  regras de 2024-25 a 2026-27), dividido pelos clubes do país. Refeito dos jogos, o de
+  2025-26 dá Inglaterra 28,681 (UEFA: 28,680) e Espanha 21,969 (UEFA: 22,093).
+- Mundial de Clubes 2029: ranking da FIFA refeito dos jogos da Champions de 2024-25 em diante
+  (vitória 3, empate 1, 3 por fase alcançada, 12 para quem vai direto às oitavas), com o limite
+  de dois por país. Mostrado como se fechasse no fim de 2026-27, guardando a vaga do campeão de
+  2027-28. Arsenal soma 105 em 2024-25 e 2025-26 aqui; a FIFA mostrava 103 em abril de 2026.
+- Seções padrão: classificação real, uma temporada sorteada (`rastro`) e evolução preenchida
+  semana a semana desde agosto (`datasDeCorte`, `projetar({ ate })`). Na evolução do passado o
+  calendário da fase de liga já é o sorteado, mesmo em datas anteriores ao sorteio.
 
 ## ATP
 
 - Cada torneio quando a chave sai, e a temporada inteira: ranking de fim de ano e corrida ao
   ATP Finals.
-- Etapa 1: Elo do 538 (K decrescente, geral + superfície, ajuste de melhor de 5 nos Slams).
+- Etapa 1: Elo do 538 (K = 250/(partidas+5)^0,4, nota geral + nota por superfície com peso
+  1/2, K ×1,1 nos Slams, conversão de melhor de 3 para melhor de 5 pela chance por set).
   Etapa 2: modelo de pontos no saque.
-- Agenda sorteada pelo ano anterior, trocada pela lista de inscritos. Visão de lesionados
-  tirada dos resultados (abandonos, W.O., semanas sem jogar).
-- Fontes: espelho arquivado da base do Sackmann (o repositório saiu do ar) para o histórico e
-  o site da ATP para a temporada.
+- Calibração: o Elo puro é confiante demais (favorito de 85% vencia 77%). A diferença de notas
+  é multiplicada por 0,8 na previsão; medido em 2010–2017 e conferido em 2018–2026.
+- Idade (pedido do Henrique em 16/12): na virada do ano a nota anda o que a idade costuma
+  render, pela curva medida em 1990–2016 (`eval/atp_idade.mjs`: +83 aos 18, ~0 aos 24–25,
+  −15 a −25 dos 27 aos 32), aplicada com 75% (fração escolhida em 2010–2017).
+- Backtest de 16/12/2026 (`eval/atp_backtest.mjs`, 47.899 partidas do circuito 2010–2026):
+  perda logarítmica 0,6009 (publicado), 0,6046 (sem idade), 0,6068 (só nota geral), 0,6086
+  (538 sem calibração); acerto 67,0%, contra 65,5% de seguir o ranking. Fora da amostra
+  (2018+), a idade leva de 0,6260 a 0,6210. Nos Slams o ajuste de melhor de 5 melhora.
+- Temporada: calendário do ano anterior 52 semanas depois. Cada jogador do ranking da ESPN
+  escolhe os torneios pela própria agenda do ano anterior (Slams 97%, Masters ~93% para o
+  top 70), um por semana; desiste com 4% + 3% por abandono ou W.O. nos últimos 12 meses.
+  Quem não joga há mais de 10 semanas ao fim do circuito fica "afastado": metade da chance de
+  jogar até fevereiro. As vagas que sobram (20% da chave) vão para um entrante genérico (média
+  dos 100–150 do ranking, menos 40). Sorteio com cabeças de chave e byes da ATP, pontos da
+  tabela de 2024, ATP Finals com os 8 primeiros. A forma de cada jogador varia ±60 pontos de
+  Elo entre simulações.
+- Etapa 2 (16/12): modelo de pontos no saque. Notas de saque e devolução por jogador (excesso
+  sobre a média da superfície, passo decrescente com a experiência, peso pelos pontos jogados),
+  cadeia de Markov ponto → game → set → partida (tie-break de 10 no set decisivo dos Slams),
+  excessos × 0,75 na previsão. Sozinho prevê pior que o Elo (0,5896 contra 0,5801 em
+  2010–2017); misturado em log-odds com peso 0,3 (escolhido em 2010–2017) melhora fora da
+  amostra: 0,6237 → 0,6175 de 2018 em diante, 0,5623 → 0,5503 nos Slams. Porteira em
+  `eval/atp_pontos.mjs`. A simulação usa a mistura (tabela pré-calculada da cadeia de Markov).
+- Confronto (16/12): dois jogadores quaisquer, superfície e melhor de 3 ou 5, opcionalmente a
+  partir de um placar parcial (sets, games, pontos, quem saca, tie-break). As chances por ponto
+  são deslocadas para a partida dar a chance publicada (mistura), e daí saem placar em sets,
+  chance de manter o saque, de ganhar o set e o game atual, games e tie-breaks esperados. Cada
+  jogo de chave publicada abre o confronto. Placar ao vivo ainda não (falta fonte ponto a ponto).
+- Seções (padrão comum): Chances, Classificação (ranking ATP de 52 semanas + corrida da
+  temporada, selo nos 8 do Finals), Torneios (no lugar de Jogos: calendário, chaves e "e se" de
+  escolher o campeão), Uma temporada (campeão de cada torneio, ATP Finals e ranking final de uma
+  temporada sorteada), Elo, Lesões, Evolução (Finals, nº 1, Slams), Modelo. "E se" também tira
+  jogador do ano. Evolução começa em 16/12/2026: a temporada 2027 ainda não tem passado.
+- Fontes: TennisMyLife (base no formato do Sackmann, com ids da ATP, atualizada na temporada;
+  o espelho no GitHub parou em jan/2026 e só serve para anos fechados) e ESPN (ranking e
+  chaves). A base bruta é de uso não comercial e não é redistribuída: o histórico fica em
+  cache fora do git e o repositório guarda só o Elo ao fim de 2025 e as partidas desde 2026.
+  O site da ATP recusa a nuvem (403).
 
 ## F1
 
@@ -92,6 +178,23 @@ Tiradas numa sessão de perguntas em 16/12/2026. Documento de trabalho com o mes
 
 - Só o torneio de 2027, a partir do sorteio, com o motor do futebol e força por seleção
   partindo do ranking da FIFA.
+- Feito em 16/12/2026 (`engine/copa-feminina/`, sobre `engine/futebol/`). Fonte: base aberta de
+  jogos de seleções femininas de Mart Jürisoo (`martj42/womens-international-results`, CC0),
+  11.910 jogos desde 1956, atualizada a cada data FIFA.
+- O ranking da FIFA feminino não sai em formato aberto e não responde da Action. Como ele é um
+  Elo dos mesmos resultados, a força parte do zero em 1956 e é construída jogo a jogo, amistosos
+  inclusive; faz o papel do ranking. **Para o Henrique confirmar.**
+- Uma mudança no motor, medida: entre seleções a distância entre a melhor e a pior é muito
+  maior que entre clubes, e com a média geral como referência as melhores ficavam presas no
+  teto do núcleo (ataque 3, defesa 0,3). Cada jogo passa a ser normalizado pelo par (a média
+  geométrica dos dois lados). Alfas "base" do motor (0,10 e 0,16), mando de 0,56 só para o
+  Brasil, 2,4 gols num jogo equilibrado.
+- Backtest (`eval/copa-feminina_backtest.mjs`, ajuste 2007–2017, conferência 2018–2026): nos
+  torneios finais da conferência, perda logarítmica 0,791 contra 0,805 do motor do Brasileirão
+  sem ajuste e 1,012 da climatologia; nas Copas de 2019 e 2023, 0,835 contra 0,869 e 0,983.
+- Sorteio de 11/12/2026; as três vagas da repescagem intercontinental (fevereiro de 2027) são
+  simuladas em jogo único, campo neutro, prorrogação e pênaltis. Grupos com o desempate da FIFA
+  (sem fair play); oitavas 1A×2B, 1C×2D, 1B×2A, 1D×2C, 1E×2F, 1G×2H, 1F×2E, 1H×2G.
 
 ## Xadrez
 

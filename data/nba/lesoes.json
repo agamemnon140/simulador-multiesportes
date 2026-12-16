@@ -1,0 +1,805 @@
+{
+ "atualizado": "2026-12-16T02:40:14Z",
+ "lesoes": [
+  {
+   "time": "1",
+   "atleta": "2490149",
+   "nome": "CJ McCollum",
+   "status": "Out",
+   "data": "2026-12-15",
+   "nota": "The Hawks announced Tuesday that McCollum (calf) has progressed to basketball activities and will be re-evaluated in approximately 10-to-14 days."
+  },
+  {
+   "time": "1",
+   "atleta": "4701230",
+   "nome": "Jalen Johnson",
+   "status": "Out",
+   "data": "2026-12-14",
+   "nota": "Johnson will be re-evaluated in approximately 10-14 days due to a sprained left ankle, Kevin Chouinard of the Hawks' official site reports."
+  },
+  {
+   "time": "1",
+   "atleta": "4712863",
+   "nome": "Mouhamed Gueye",
+   "status": "Out",
+   "data": "2026-12-11",
+   "nota": "Gueye (foot) is continuing to progress in his on-court activities and will be re-evaluated in approximately three-to-four weeks, Kevin Chouinard of the Hawks' official site reports."
+  },
+  {
+   "time": "1",
+   "atleta": "4873201",
+   "nome": "Asa Newell",
+   "status": "Out",
+   "data": "2026-11-17",
+   "nota": "Newell underwent surgery Tuesday for a plantar plate tear in his left great toe, and he will be re-evaluated in approximately four months, Brad Rowland of the Locked On Podcast Network reports."
+  },
+  {
+   "time": "1",
+   "atleta": "5105571",
+   "nome": "Henri Veesaar",
+   "status": "Out",
+   "data": "2026-09-21",
+   "nota": "Veesaar was diagnosed with a torn right ACL and is expected to miss the 2026-27 season, the Hawks announced Monday."
+  },
+  {
+   "time": "2",
+   "atleta": "4066354",
+   "nome": "Payton Pritchard",
+   "status": "Day-To-Day",
+   "data": "2026-12-15",
+   "nota": "Pritchard (personal) is listed as probable for Wednesday's game against Washington, per Zack Cox of the Boston Herald."
+  },
+  {
+   "time": "2",
+   "atleta": "3078576",
+   "nome": "Derrick White",
+   "status": "Day-To-Day",
+   "data": "2026-12-15",
+   "nota": "White (rest) is listed as doubtful for Wednesday's game against Washington, per Justin Turpin of WEEI.com."
+  },
+  {
+   "time": "17",
+   "atleta": "4432194",
+   "nome": "Day'Ron Sharpe",
+   "status": "Day-To-Day",
+   "data": "2026-12-15",
+   "nota": "Sharpe is probable to play Wednesday against the Mavs due to soreness in his left knee, Erik Slater of ClutchPoints.com reports."
+  },
+  {
+   "time": "17",
+   "atleta": "3150844",
+   "nome": "Moritz Wagner",
+   "status": "Out",
+   "data": "2026-12-09",
+   "nota": "Wagner (knee) has been ruled out for Thursday's game against the Pelicans."
+  },
+  {
+   "time": "17",
+   "atleta": "5279130",
+   "nome": "Nolan Traore",
+   "status": "Out",
+   "data": "2026-11-23",
+   "nota": "Traore will be re-evaluated in approximately 8-10 weeks due to a right hamstring strain, Michael Scotto of HoopsHype.com reports."
+  },
+  {
+   "time": "30",
+   "atleta": "5061575",
+   "nome": "Kon Knueppel",
+   "status": "Out",
+   "data": "2026-12-10",
+   "nota": "Knueppel (hamstring) remains without a timetable for a return, Owen O'Connor of SI.com reports."
+  },
+  {
+   "time": "4",
+   "atleta": "5044385",
+   "nome": "Leonard Miller",
+   "status": "Out",
+   "data": "2026-12-15",
+   "nota": "Miller (illness) is questionable for Wednesday's game against the Jazz."
+  },
+  {
+   "time": "4",
+   "atleta": "5095151",
+   "nome": "Caleb Wilson",
+   "status": "Out",
+   "data": "2026-12-10",
+   "nota": "Wilson (hand) has been dribbling, shooting and doing conditioning work for over a week, though he has yet to be cleared for contact or practice, K.C. Johnson of Chicago Sports Network reports."
+  },
+  {
+   "time": "5",
+   "atleta": "5106268",
+   "nome": "Nae'Qwan Tomlin",
+   "status": "Out",
+   "data": "2026-12-14",
+   "nota": "Tomlin (back) has been ruled out for Tuesday's game against the Spurs."
+  },
+  {
+   "time": "6",
+   "atleta": "5279129",
+   "nome": "Sergio de Larrea",
+   "status": "Out",
+   "data": "2026-12-15",
+   "nota": "De Larrea (knee) is doubtful to play Wednesday in Brooklyn."
+  },
+  {
+   "time": "6",
+   "atleta": "4278078",
+   "nome": "P.J. Washington",
+   "status": "Day-To-Day",
+   "data": "2026-12-15",
+   "nota": "Washington (finger) is doubtful for Wednesday's game against the Nets."
+  },
+  {
+   "time": "6",
+   "atleta": "6442",
+   "nome": "Kyrie Irving",
+   "status": "Day-To-Day",
+   "data": "2026-12-15",
+   "nota": "Irving (thumb) is questionable for Wednesday's game against the Nets."
+  },
+  {
+   "time": "6",
+   "atleta": "5105806",
+   "nome": "Jett Howard",
+   "status": "Day-To-Day",
+   "data": "2026-12-13",
+   "nota": "Howard (calf) is available for Saturday's game against the Spurs."
+  },
+  {
+   "time": "6",
+   "atleta": "4683688",
+   "nome": "Dereck Lively II",
+   "status": "Out",
+   "data": "2026-12-07",
+   "nota": "Lively (foot) has progressed to non-contact work in team practices and will be re-evaluated in approximately two weeks."
+  },
+  {
+   "time": "6",
+   "atleta": "5148538",
+   "nome": "Tarik Biberovic",
+   "status": "Out",
+   "data": "2026-12-01",
+   "nota": "Biberovic (heel) will remain on the inactive list for Wednesday's game against the Magic."
+  },
+  {
+   "time": "7",
+   "atleta": "4592427",
+   "nome": "Spencer Jones",
+   "status": "Out",
+   "data": "2026-12-02",
+   "nota": "Jones (thumb) is scheduled to visit a specialist next week, per Vic Lombardi of Altitude Sports."
+  },
+  {
+   "time": "8",
+   "atleta": "4278562",
+   "nome": "Paul Reed",
+   "status": "Out",
+   "data": "2026-12-15",
+   "nota": "Reed (ankle) won't play in Wednesday's game against the Suns."
+  },
+  {
+   "time": "8",
+   "atleta": "2596112",
+   "nome": "Javonte Green",
+   "status": "Out",
+   "data": "2026-12-15",
+   "nota": "Green (adductor) is out for Wednesday's game versus the Suns."
+  },
+  {
+   "time": "8",
+   "atleta": "4433621",
+   "nome": "Jalen Duren",
+   "status": "Out",
+   "data": "2026-12-15",
+   "nota": "Duren (ankle/hamstring) is listed as questionable for Wednesday's game against the Suns."
+  },
+  {
+   "time": "8",
+   "atleta": "4432166",
+   "nome": "Cade Cunningham",
+   "status": "Out",
+   "data": "2026-12-10",
+   "nota": "Cunningham (knee) will miss at least two more weeks, per Shams Charania of ESPN."
+  },
+  {
+   "time": "8",
+   "atleta": "2990962",
+   "nome": "Taurean Prince",
+   "status": "Out",
+   "data": "2026-11-24",
+   "nota": "Prince underwent arthroscopic right knee surgery Nov. 18 and will be re-evaluated in four weeks, Eric Vincent of ClutchPoints.com reports."
+  },
+  {
+   "time": "9",
+   "atleta": "6589",
+   "nome": "Draymond Green",
+   "status": "Day-To-Day",
+   "data": "2026-12-15",
+   "nota": "Green (shoulder) is listed as questionable for Wednesday's game against the Pacers."
+  },
+  {
+   "time": "9",
+   "atleta": "4432171",
+   "nome": "Moses Moody",
+   "status": "Out",
+   "data": "2026-12-11",
+   "nota": "Moody (knee) participated in parts of Wednesday's practice and will continue to increase his on-court workload during practice in the coming weeks."
+  },
+  {
+   "time": "9",
+   "atleta": "6430",
+   "nome": "Jimmy Butler III",
+   "status": "Out",
+   "data": "2026-12-11",
+   "nota": "Butler (knee) has been gradually increasing the intensity of his on-court workouts and could be cleared for certain periods of team practice within the next few weeks."
+  },
+  {
+   "time": "9",
+   "atleta": "3102531",
+   "nome": "Kristaps Porzingis",
+   "status": "Out",
+   "data": "2026-11-06",
+   "nota": "Porzingis announced on his social media that he's stepping away from basketball."
+  },
+  {
+   "time": "10",
+   "atleta": "4871144",
+   "nome": "Alperen Sengun",
+   "status": "Day-To-Day",
+   "data": "2026-12-15",
+   "nota": "Sengun (illness) is questionable to play in Wednesday's game against the Bucks."
+  },
+  {
+   "time": "11",
+   "atleta": "5157066",
+   "nome": "Johnny Furphy",
+   "status": "Out",
+   "data": "2026-12-15",
+   "nota": "Furphy (knee) will remain on the inactive list for Wednesday's game against the Warriors."
+  },
+  {
+   "time": "11",
+   "atleta": "4396993",
+   "nome": "Tyrese Haliburton",
+   "status": "Day-To-Day",
+   "data": "2026-12-15",
+   "nota": "Haliburton (calf) is questionable for Wednesday's game against the Warriors."
+  },
+  {
+   "time": "11",
+   "atleta": "4592829",
+   "nome": "Quenton Jackson",
+   "status": "Out",
+   "data": "2026-12-04",
+   "nota": "Jackson (foot) is expected to miss 10-to-12 weeks, per Dustin Dopirak of The Indianapolis Star."
+  },
+  {
+   "time": "11",
+   "atleta": "4433076",
+   "nome": "Ben Sheppard",
+   "status": "Out",
+   "data": "2026-10-28",
+   "nota": "Head coach Rick Carlise confirmed Sheppard will miss \"months\" after undergoing surgery to repair a torn meniscus in his left knee, Tony East of Forbes.com reports."
+  },
+  {
+   "time": "12",
+   "atleta": "5108024",
+   "nome": "Yanic Konan Niederhauser",
+   "status": "Out",
+   "data": "2026-12-15",
+   "nota": "Niederhauser (toe) has been ruled out for Thursday's game against the Rockets, Tomer Azarly of ClutchPoints.com reports."
+  },
+  {
+   "time": "12",
+   "atleta": "6580",
+   "nome": "Bradley Beal",
+   "status": "Out",
+   "data": "2026-10-15",
+   "nota": "Beal (knee) will not be ready for the start of the regular season, NBA writer Justin Russo reports."
+  },
+  {
+   "time": "12",
+   "atleta": "4396818",
+   "nome": "Jordan Miller",
+   "status": "Out",
+   "data": "2026-08-26",
+   "nota": "Miller underwent surgery Wednesday to repair a torn left rotator cuff and will be re-evaluated in six months, per Law Murray of The Athletic."
+  },
+  {
+   "time": "13",
+   "atleta": "4683774",
+   "nome": "Bronny James",
+   "status": "Out",
+   "data": "2026-12-15",
+   "nota": "James (illness) is out for Wednesday's game in Minnesota."
+  },
+  {
+   "time": "13",
+   "atleta": "3945274",
+   "nome": "Luka Doncic",
+   "status": "Day-To-Day",
+   "data": "2026-12-15",
+   "nota": "Doncic (calf) is questionable for Wednesday's game in Minnesota."
+  },
+  {
+   "time": "29",
+   "atleta": "5231919",
+   "nome": "Karim Lopez",
+   "status": "Out",
+   "data": "2026-12-15",
+   "nota": "Lopez (hamstring) has been ruled out for Wednesday's game against the Heat."
+  },
+  {
+   "time": "29",
+   "atleta": "4596528",
+   "nome": "Lawson Lovering",
+   "status": "Day-To-Day",
+   "data": "2026-12-15",
+   "nota": "Lovering will come off the bench in Tuesday's tilt with the 76ers."
+  },
+  {
+   "time": "29",
+   "atleta": "4065733",
+   "nome": "Ty Jerome",
+   "status": "Out",
+   "data": "2026-12-10",
+   "nota": "Jerome will miss at least three weeks due to a moderate right hamstring strain, NBA reporter Marc Stein reports."
+  },
+  {
+   "time": "29",
+   "atleta": "5041935",
+   "nome": "Cameron Boozer",
+   "status": "Out",
+   "data": "2026-11-23",
+   "nota": "Boozer (ankle) will be re-evaluated in four weeks, Brett Siegel of ClutchPoints.com reports."
+  },
+  {
+   "time": "29",
+   "atleta": "5105550",
+   "nome": "GG Jackson",
+   "status": "Out",
+   "data": "2026-11-17",
+   "nota": "Jackson underwent a procedure Wednesday to repair a broken fifth metatarsal in his left foot. He is expected to recover fully and will be re-evaluated in approximately three months."
+  },
+  {
+   "time": "29",
+   "atleta": "5105462",
+   "nome": "Richie Saunders",
+   "status": "Out",
+   "data": "2026-11-07",
+   "nota": "Saunders signed a two-way contract with the Grizzlies on Saturday, Shams Charania of ESPN reports."
+  },
+  {
+   "time": "14",
+   "atleta": "4997528",
+   "nome": "Nikola Jovic",
+   "status": "Day-To-Day",
+   "data": "2026-12-15",
+   "nota": "Jovic (elbow) is listed as questionable for Wednesday's game against the Grizzlies."
+  },
+  {
+   "time": "15",
+   "atleta": "5164559",
+   "nome": "Nate Ament",
+   "status": "Day-To-Day",
+   "data": "2026-12-15",
+   "nota": "Ament (back) is listed as questionable for Wednesday's game against the Rockets."
+  },
+  {
+   "time": "15",
+   "atleta": "4432848",
+   "nome": "Jaime Jaquez Jr.",
+   "status": "Out",
+   "data": "2026-12-15",
+   "nota": "Jaquez (left ankle inflammation) is out for Wednesday's game against the Rockets."
+  },
+  {
+   "time": "15",
+   "atleta": "3134907",
+   "nome": "Kyle Kuzma",
+   "status": "Day-To-Day",
+   "data": "2026-12-15",
+   "nota": "Kuzma (right adductor injury management) is probable for Wednesday's game against the Rockets."
+  },
+  {
+   "time": "15",
+   "atleta": "3133628",
+   "nome": "Myles Turner",
+   "status": "Out",
+   "data": "2026-11-30",
+   "nota": "The Bucks announced Monday that Turner sustained a sprained right MCL sprain according to Marc J. Spears of ESPN.com during Saturday's 119-111 win over Oklahoma City. An MRI confirmed the injury, and Turner will undergo treatment before bei"
+  },
+  {
+   "time": "16",
+   "atleta": "4432847",
+   "nome": "Terrence Shannon Jr.",
+   "status": "Day-To-Day",
+   "data": "2026-12-15",
+   "nota": "Shannon (wrist) is questionable for Wednesday's meeting with the Lakers."
+  },
+  {
+   "time": "16",
+   "atleta": "4432247",
+   "nome": "Jaylen Clark",
+   "status": "Out",
+   "data": "2026-12-15",
+   "nota": "Clark (hamstring) is questionable to play Wednesday against the Lakers."
+  },
+  {
+   "time": "16",
+   "atleta": "5279133",
+   "nome": "Joan Beringer",
+   "status": "Day-To-Day",
+   "data": "2026-12-15",
+   "nota": "Beringer (knee) is questionable to play Wednesday against the Lakers."
+  },
+  {
+   "time": "16",
+   "atleta": "3934673",
+   "nome": "Donte DiVincenzo",
+   "status": "Out",
+   "data": "2026-12-07",
+   "nota": "DiVincenzo (Achilles) was recalled from the G League's Iowa Wolves by Minnesota on Monday."
+  },
+  {
+   "time": "16",
+   "atleta": "4594268",
+   "nome": "Anthony Edwards",
+   "status": "Out",
+   "data": "2026-10-29",
+   "nota": "Edwards underwent a successful arthroscopic procedure on his right knee Thursday, the Timberwolves announced."
+  },
+  {
+   "time": "3",
+   "atleta": "4997538",
+   "nome": "Karlo Matkovic",
+   "status": "Out",
+   "data": "2026-12-15",
+   "nota": "Matkovic (Achilles) won't play in Wednesday's game against the Knicks."
+  },
+  {
+   "time": "3",
+   "atleta": "4683634",
+   "nome": "Bennedict Mathurin",
+   "status": "Out",
+   "data": "2026-12-15",
+   "nota": "Mathurin (foot) has been ruled out for Wednesday's game against the Knicks."
+  },
+  {
+   "time": "18",
+   "atleta": "5289900",
+   "nome": "Mohamed Diawara",
+   "status": "Out",
+   "data": "2026-12-15",
+   "nota": "Diawara (calf) has been ruled out for Wednesday's game against the Pelicans."
+  },
+  {
+   "time": "18",
+   "atleta": "2528426",
+   "nome": "Jordan Clarkson",
+   "status": "Out",
+   "data": "2026-12-15",
+   "nota": "Clarkson (right plantar fasciitis) is out for Wednesday's game against the Pelicans."
+  },
+  {
+   "time": "18",
+   "atleta": "4431823",
+   "nome": "Miles McBride",
+   "status": "Out",
+   "data": "2026-12-15",
+   "nota": "McBride (groin) won't play Wednesday in New Orleans."
+  },
+  {
+   "time": "25",
+   "atleta": "4222252",
+   "nome": "Isaiah Hartenstein",
+   "status": "Day-To-Day",
+   "data": "2026-12-15",
+   "nota": "Hartenstein (back) is listed as questionable for Wednesday's game against the Kings."
+  },
+  {
+   "time": "25",
+   "atleta": "4593803",
+   "nome": "Jalen Williams",
+   "status": "Out",
+   "data": "2026-11-23",
+   "nota": "Williams (ankle) has been ruled out for Monday's game against the Pacers, according to the NBA's official injury report."
+  },
+  {
+   "time": "25",
+   "atleta": "5061603",
+   "nome": "Thomas Sorber",
+   "status": "Out",
+   "data": "2026-11-18",
+   "nota": "Sorber underwent an arthroscopic knee procedure Tuesday to address inflammation at the patellofemoral joint in his right knee, and he's expected to return to on-court activities in 6-8 weeks, Steve McGehee of News 9 Oklahoma City reports."
+  },
+  {
+   "time": "25",
+   "atleta": "4683692",
+   "nome": "Cason Wallace",
+   "status": "Out",
+   "data": "2026-10-31",
+   "nota": "Wallace underwent surgery Friday to repair a torn labrum in his left shoulder and will be re-evaluated before the end of the regular season, Clemente Almanza of USA Today reports."
+  },
+  {
+   "time": "25",
+   "atleta": "4433255",
+   "nome": "Chet Holmgren",
+   "status": "Out",
+   "data": "2026-10-31",
+   "nota": "Holmgren underwent a biological treatment Friday to address a small patellar tendon tear and will miss at least 8-10 weeks, Nick Crain of Slam reports."
+  },
+  {
+   "time": "19",
+   "atleta": "5214637",
+   "nome": "Noah Penda",
+   "status": "Out",
+   "data": "2026-12-15",
+   "nota": "Penda (hamstring) has been ruled out for Wednesday's game against Cleveland."
+  },
+  {
+   "time": "19",
+   "atleta": "4065654",
+   "nome": "Jonathan Isaac",
+   "status": "Out",
+   "data": "2026-12-15",
+   "nota": "Isaac (knee) won't play Wednesday versus the Cavs."
+  },
+  {
+   "time": "19",
+   "atleta": "4432573",
+   "nome": "Paolo Banchero",
+   "status": "Out",
+   "data": "2026-12-15",
+   "nota": "Banchero (right high ankle sprain) is out for Wednesday's game against the Cavaliers."
+  },
+  {
+   "time": "19",
+   "atleta": "4566434",
+   "nome": "Franz Wagner",
+   "status": "Out",
+   "data": "2026-12-13",
+   "nota": "Wagner (ankle) will be re-evaluated in seven to 10 days after an MRI revealed no major injury, Shams Charania of ESPN reports."
+  },
+  {
+   "time": "19",
+   "atleta": "5107251",
+   "nome": "Izaiyah Nelson",
+   "status": "Out",
+   "data": "2026-12-11",
+   "nota": "Nelson recently underwent a second surgery on his left ankle and is without a timetable for a return, Jason Beede of the Orlando Sentinel reports."
+  },
+  {
+   "time": "20",
+   "atleta": "3917376",
+   "nome": "Jaylen Brown",
+   "status": "Out",
+   "data": "2026-12-14",
+   "nota": "Brown (hamstring) is targeting Thursday's game against Dallas for his return to game action, Shams Charania of ESPN reports."
+  },
+  {
+   "time": "20",
+   "atleta": "3912848",
+   "nome": "Dean Wade",
+   "status": "Out",
+   "data": "2026-12-13",
+   "nota": "Wade (hamstring) won't play in Monday's game against Orlando."
+  },
+  {
+   "time": "20",
+   "atleta": "4871141",
+   "nome": "Ariel Hukporti",
+   "status": "Out",
+   "data": "2026-10-06",
+   "nota": "Hukporti has sustained a season-ending ruptured right Achilles tendon, per Shams Charania of ESPN."
+  },
+  {
+   "time": "21",
+   "atleta": "3913174",
+   "nome": "Luke Kennard",
+   "status": "Out",
+   "data": "2026-12-16",
+   "nota": "Kennard (back soreness) is doubtful for Wednesday's game against the Pistons, per Kellan Olson of ArizonaSports.com."
+  },
+  {
+   "time": "21",
+   "atleta": "5041953",
+   "nome": "Koa Peat",
+   "status": "Out",
+   "data": "2026-12-15",
+   "nota": "Peat (left ankle boney edema) is out for Wednesday's game against Detroit, per Kellan Olson of ArizonaSports.com."
+  },
+  {
+   "time": "21",
+   "atleta": "4278585",
+   "nome": "Collin Gillespie",
+   "status": "Out",
+   "data": "2026-12-15",
+   "nota": "Gillespie (right ankle sprain) is out for Wednesday's game against the Pistons, per Kellan Olson of ArizonaSports.com."
+  },
+  {
+   "time": "21",
+   "atleta": "4701232",
+   "nome": "Mark Williams",
+   "status": "Out",
+   "data": "2026-09-11",
+   "nota": "Williams underwent surgery Thursday to repair a torn labrum in his left shoulder and will miss an extended period of time, Shams Charania of ESPN reports."
+  },
+  {
+   "time": "22",
+   "atleta": "6606",
+   "nome": "Damian Lillard",
+   "status": "Out",
+   "data": "2026-12-15",
+   "nota": "Lillard (calf) is under review by the NBA's fitness-to-play panel over the possibility of a new blood clot in the same calf he dealt with in 2025 and is awaiting clearance, per Shams Charania of ESPN."
+  },
+  {
+   "time": "22",
+   "atleta": "5217746",
+   "nome": "Yang Hansen",
+   "status": "Out",
+   "data": "2026-12-15",
+   "nota": "Hansen (ankle) has been ruled out for Tuesday's game against Denver."
+  },
+  {
+   "time": "22",
+   "atleta": "3995",
+   "nome": "Jrue Holiday",
+   "status": "Out",
+   "data": "2026-12-15",
+   "nota": "Holiday (shoulder) has been ruled out for Tuesday's game against the Nuggets."
+  },
+  {
+   "time": "22",
+   "atleta": "4431736",
+   "nome": "Toumani Camara",
+   "status": "Day-To-Day",
+   "data": "2026-12-15",
+   "nota": "Camara (illness) is listed as questionable for Tuesday's game against the Nuggets."
+  },
+  {
+   "time": "22",
+   "atleta": "4578893",
+   "nome": "Vit Krejci",
+   "status": "Out",
+   "data": "2026-11-11",
+   "nota": "Krejci underwent surgery on his fractured left ankle Wednesday and will be re-evaluated in eight weeks, Brett Siegel of ClutchPoints.com reports."
+  },
+  {
+   "time": "22",
+   "atleta": "4914336",
+   "nome": "Shaedon Sharpe",
+   "status": "Out",
+   "data": "2026-08-24",
+   "nota": "Sharpe suffered a torn meniscus in his knee and is expected to miss six months, per Shams Charania of ESPN."
+  },
+  {
+   "time": "23",
+   "atleta": "4594327",
+   "nome": "Keegan Murray",
+   "status": "Day-To-Day",
+   "data": "2026-12-15",
+   "nota": "Murray (ankle) is listed as questionable for Wednesday's game against the Thunder."
+  },
+  {
+   "time": "23",
+   "atleta": "3907387",
+   "nome": "Ben Simmons",
+   "status": "Out",
+   "data": "2026-10-21",
+   "nota": "Simmons underwent successful surgery Tuesday to repair a torn right Achilles tendon, James Ham of ESPN 1320 Sacramento reports."
+  },
+  {
+   "time": "24",
+   "atleta": "5037871",
+   "nome": "Dylan Harper",
+   "status": "Out",
+   "data": "2026-12-15",
+   "nota": "Harper (ankle) won't play in Tuesday's game against the Cavaliers, Matt Guzman of SI.com reports."
+  },
+  {
+   "time": "24",
+   "atleta": "3064560",
+   "nome": "Luke Kornet",
+   "status": "Out",
+   "data": "2026-12-14",
+   "nota": "Kornet (personal) has been ruled out for Tuesday's game against the Cavaliers, Matt Guzman of SI.com reports."
+  },
+  {
+   "time": "24",
+   "atleta": "5101845",
+   "nome": "Jayden Quaintance",
+   "status": "Out",
+   "data": "2026-12-14",
+   "nota": "Quaintance (knee) has been ruled out for Tuesday's game against the Cavaliers, Matt Guzman of SI.com reports."
+  },
+  {
+   "time": "24",
+   "atleta": "4066259",
+   "nome": "De'Aaron Fox",
+   "status": "Out",
+   "data": "2026-12-14",
+   "nota": "Fox is expected to miss several weeks due to a right hamstring strain, Shams Charania of ESPN reports."
+  },
+  {
+   "time": "24",
+   "atleta": "4395723",
+   "nome": "Keldon Johnson",
+   "status": "Out",
+   "data": "2026-12-10",
+   "nota": "Johnson will miss at least a few weeks due to a right hamstring strain, Shams Charania of ESPN reports."
+  },
+  {
+   "time": "28",
+   "atleta": "5093267",
+   "nome": "Collin Murray-Boyles",
+   "status": "Day-To-Day",
+   "data": "2026-12-15",
+   "nota": "Murray-Boyles (leg) is questionable for Wednesday against the Spurs, per Vivek Jacob of the Raptors' official site."
+  },
+  {
+   "time": "28",
+   "atleta": "6450",
+   "nome": "Kawhi Leonard",
+   "status": "Out",
+   "data": "2026-12-15",
+   "nota": "Leonard (knee) was recalled from the G League's Raptors 905 on Monday."
+  },
+  {
+   "time": "28",
+   "atleta": "4431684",
+   "nome": "Trayce Jackson-Davis",
+   "status": "Out",
+   "data": "2026-12-07",
+   "nota": "Jackson-Davis (ankle) will miss at least two weeks, Blake Murphy of Sportsnet.ca reports."
+  },
+  {
+   "time": "26",
+   "atleta": "5041955",
+   "nome": "Darryn Peterson",
+   "status": "Out",
+   "data": "2026-12-15",
+   "nota": "Peterson is expected to miss one to two weeks with a strained groin, Tim MacMahon of ESPN.com reports."
+  },
+  {
+   "time": "26",
+   "atleta": "4432811",
+   "nome": "Josh Green",
+   "status": "Out",
+   "data": "2026-12-05",
+   "nota": "Green's sprained right ankle is scheduled for re-evaluation in roughly 10 days, Eric Spyropoulos of the Jazz's official site reports."
+  },
+  {
+   "time": "27",
+   "atleta": "5160992",
+   "nome": "Alex Sarr",
+   "status": "Day-To-Day",
+   "data": "2026-12-15",
+   "nota": "Sarr (foot) is questionable for Wednesday's game against the Celtics."
+  },
+  {
+   "time": "27",
+   "atleta": "4997537",
+   "nome": "Tristan Vukcevic",
+   "status": "Out",
+   "data": "2026-12-02",
+   "nota": "Vukcevic (hip) has been ruled out for Thursday's game at Miami."
+  },
+  {
+   "time": "27",
+   "atleta": "4432907",
+   "nome": "Justin Champagnie",
+   "status": "Out",
+   "data": "2026-10-28",
+   "nota": "Champagnie (foot) is expected to miss several months, per Josh Robbins of The Athletic."
+  },
+  {
+   "time": "27",
+   "atleta": "4606840",
+   "nome": "Jamir Watkins",
+   "status": "Out",
+   "data": "2026-07-30",
+   "nota": "The Wizards announced Thursday that Watkins has undergone surgery for a torn ACL."
+  }
+ ]
+}
