@@ -5,7 +5,7 @@ import { ABAS } from '../esportes.js';
 
 const CHAVE = 'ajustes-v1';
 
-export const ICONES = { nfl: '🏈', nba: '🏀', atp: '🎾', f1: '🏎️', 'copa-feminina': '🏆', futebol: '⚽', xadrez: '♟️' };
+export const ICONES = { nfl: '🏈', nba: '🏀', atp: '🎾', f1: '🏎️', 'copa-feminina': '🏆', futebol: '⚽', xadrez: '♟️', aoe2: '🏰' };
 
 // Esquemas de cores (as variáveis de cada um estão no topo de app/estilo.css). As amostras
 // são a estrutura, a marca e as pontas da escala de chance, para a tela de Ajustes.

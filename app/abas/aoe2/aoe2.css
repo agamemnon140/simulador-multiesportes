@@ -8,7 +8,7 @@
 .aoe-lado { display: flex; justify-content: space-between; gap: 6px; border: 1px solid var(--linha); background: transparent; border-radius: 8px; padding: 7px 9px; font-size: 14px; text-align: left; min-width: 0; }
 .aoe-lado span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
 .aoe-lado .num { font-variant-numeric: tabular-nums; }
-.aoe-lado.ganhou { border-color: var(--acento); background: rgba(255, 90, 54, .12); }
+.aoe-lado.ganhou { border-color: var(--acento); background: color-mix(in srgb, var(--acento) 12%, transparent); }
 .aoe-serie.feita .aoe-lado:not(.ganhou) { opacity: .55; }
 .aoe-vazio { text-align: center; padding: 24px 14px; }
 .aoe-vazio .icone { font-size: 32px; }

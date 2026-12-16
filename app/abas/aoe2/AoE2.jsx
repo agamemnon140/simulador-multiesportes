@@ -134,11 +134,11 @@ function Torneio({ t }) {
         )}
         <div className="rolagem">
           <table className="tabela">
-            <thead><tr><th>Jogador</th>{fases.slice(1).map((f) => <th key={f} className="num">{f}</th>)}<th className="num">Título</th><th className="num">Prêmio esp.</th></tr></thead>
+            <thead><tr><th className="fixa">Jogador</th>{fases.slice(1).map((f) => <th key={f} className="num">{f}</th>)}<th className="num">Título</th><th className="num">Prêmio esp.</th></tr></thead>
             <tbody>
               {jogadores.map((j) => (
                 <tr key={j.id}>
-                  <td>{j.nome}</td>
+                  <td className="fixa">{j.nome}</td>
                   {fases.slice(1).map((f) => <CelProb key={f} p={j.fases?.[f] ?? 0} />)}
                   <CelProb p={j.titulo} />
                   <td className="num">{dolar(j.premio)}</td>
@@ -209,11 +209,11 @@ function TabelaLadder({ l, ano, curta = false }) {
       </p>}
       <div className="rolagem">
         <table className="tabela">
-          <thead><tr><th>Jogador</th><th className="num">Rating</th><th className="num">Força</th><th className="num">Jogos/sem</th><Th k="final">Rating final</Th><Th k="top10">Top 10</Th><Th k="top5">Top 5</Th><Th k="primeiro">1º</Th></tr></thead>
+          <thead><tr><th className="fixa">Jogador</th><th className="num">Rating</th><th className="num">Força</th><th className="num">Jogos/sem</th><Th k="final">Rating final</Th><Th k="top10">Top 10</Th><Th k="top5">Top 5</Th><Th k="primeiro">1º</Th></tr></thead>
           <tbody>
             {lista.slice(0, curta ? 10 : 40).map((c) => (
               <tr key={c.id}>
-                <td><span className="aoe-nome">{c.nome}</span>{c.conta && c.conta !== c.nome && <span className="nota aoe-conta">{c.conta}</span>}</td>
+                <td className="fixa"><span className="aoe-nome">{c.nome}</span>{c.conta && c.conta !== c.nome && <span className="nota aoe-conta">{c.conta}</span>}</td>
                 <td className="num">{c.rating}</td>
                 <td className="num">{c.forca}</td>
                 <td className="num">{c.ritmo.toFixed(1)}</td>
@@ -241,8 +241,8 @@ function Classificacao() {
         {elo.length ? (
           <div className="rolagem">
             <table className="tabela">
-              <thead><tr><th>#</th><th>Jogador</th><th className="num">Elo</th><th className="num">Força</th><th className="num">Jogos</th></tr></thead>
-              <tbody>{elo.slice(0, 50).map((j, i) => <tr key={j.id}><td>{i + 1}</td><td>{j.id}</td><td className="num">{j.elo}</td><td className="num">{j.forca}</td><td className="num">{j.jogos}</td></tr>)}</tbody>
+              <thead><tr><th>#</th><th className="fixa">Jogador</th><th className="num">Elo</th><th className="num">Força</th><th className="num">Jogos</th></tr></thead>
+              <tbody>{elo.slice(0, 50).map((j, i) => <tr key={j.id}><td>{i + 1}</td><td className="fixa">{j.id}</td><td className="num">{j.elo}</td><td className="num">{j.forca}</td><td className="num">{j.jogos}</td></tr>)}</tbody>
             </table>
           </div>
         ) : (
@@ -255,7 +255,7 @@ function Classificacao() {
           <table className="tabela">
             <thead><tr><th>#</th><th>Conta</th><th className="num">Rating</th><th className="num">Máximo</th><th className="num">Jogos</th><th className="num">Vitórias</th></tr></thead>
             <tbody>{ladder.slice(0, 50).map((r) => (
-              <tr key={r.perfil}><td>{r.posicao}</td><td>{r.nome} <span className="nota">{r.pais?.toUpperCase()}</span></td><td className="num">{r.rating}</td><td className="num">{r.maximo}</td><td className="num">{r.jogos}</td><td className="num">{pct(r.vitorias / r.jogos)}</td></tr>
+              <tr key={r.perfil}><td>{r.posicao}</td><td className="fixa">{r.nome} <span className="nota">{r.pais?.toUpperCase()}</span></td><td className="num">{r.rating}</td><td className="num">{r.maximo}</td><td className="num">{r.jogos}</td><td className="num">{pct(r.vitorias / r.jogos)}</td></tr>
             ))}</tbody>
           </table>
         </div>
@@ -340,7 +340,7 @@ function Civs() {
         <table className="tabela">
           <thead><tr><th>Civ</th><th className="num">Vitória</th><th className="num">Efeito</th><th className="num">Uso</th></tr></thead>
           <tbody>{linhas.map(([c, v]) => (
-            <tr key={c}><td>{civNome(c)}</td><td className="num">{pct(sigmoide(v), { casas: 1 })}</td><td className="num">{sinal(v * 400 / Math.log(10), 0)}</td><td className="num">{pct(uso[c] ?? 0, { casas: 1 })}</td></tr>
+            <tr key={c}><td className="fixa">{civNome(c)}</td><td className="num">{pct(sigmoide(v), { casas: 1 })}</td><td className="num">{sinal(v * 400 / Math.log(10), 0)}</td><td className="num">{pct(uso[c] ?? 0, { casas: 1 })}</td></tr>
           ))}</tbody>
         </table>
       </div>
@@ -420,7 +420,7 @@ function Confronto() {
             <table className="tabela">
               <thead><tr><th></th><th className="num">Rating</th><th className="num">Força</th>{DIMENSOES.map((d) => <th key={d} className="num">{NOME_DIM[d]}</th>)}</tr></thead>
               <tbody>{[A, B].map((j) => (
-                <tr key={j.id}><td>{j.nome}</td><td className="num">{j.rating}</td><td className="num">{j.forca}</td>{DIMENSOES.map((d) => <td key={d} className="num">{sinal(j.mapas?.[d] ?? 0, 0)}</td>)}</tr>
+                <tr key={j.id}><td className="fixa">{j.nome}</td><td className="num">{j.rating}</td><td className="num">{j.forca}</td>{DIMENSOES.map((d) => <td key={d} className="num">{sinal(j.mapas?.[d] ?? 0, 0)}</td>)}</tr>
               ))}</tbody>
             </table>
           </div>
