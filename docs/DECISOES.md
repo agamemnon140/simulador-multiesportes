@@ -44,7 +44,12 @@ Tiradas numa sessão de perguntas em 16/12/2026. Documento de trabalho com o mes
   minutos; quem não tem histórico parte de −2,5.
 - Força do time = média das notas ponderada pelos minutos projetados (média móvel no time; quem
   não entra em quadra vai sumindo), sem quem está "Out" nos jogos dos próximos 7 dias.
-- Quem está na lista de lesões volta depois desses 7 dias, até nos playoffs, com os minutos de
+- Tempo fora (16/12/2026): a data de volta sai da ESPN quando ela traz, senão do prazo escrito
+  na nota ("10-to-14 days", "at least two weeks", "six months"; reavaliação e "pelo menos"
+  ganham 25% de folga), com fim de temporada para "season-ending", ruptura de Aquiles ou LCA;
+  "out for Wednesday's game" = 2 dias; sem prazo = 30 dias; nada escrito = 7 dias. Quem segue
+  na lista depois do prazo perde ao menos o próximo jogo (`engine/nba/lesoes.mjs`).
+- Quem está na lista de lesões volta depois do prazo, até nos playoffs, com os minutos de
   quando jogava (média só dos jogos em que entrou), salvo nota de fim de temporada. Antes de
   16/12/2026 o lesionado longo sumia da rotação e não voltava (OKC sem Holmgren e Jalen
   Williams ficava com 1% de título; o mercado dava ~8%). Os 240 minutos vão primeiro a quem

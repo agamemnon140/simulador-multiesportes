@@ -269,6 +269,13 @@ function Jogos({ escolhas, setEscolhas }) {
   );
 }
 
+// "Fora até 18/01", "Fora da temporada", "Dúvida".
+function situacao(l) {
+  if (l.volta_prevista === 'fim') return 'Fora da temporada';
+  if (l.status === 'Day-To-Day' && (!l.volta_prevista || l.volta_prevista <= (projecao.lesoes_em ?? '').slice(0, 10))) return 'Dúvida';
+  return l.volta_prevista ? `Fora até ${dataCurta(l.volta_prevista)}` : 'Fora';
+}
+
 function Elencos({ tirados, alternar }) {
   const ordenados = [...projecao.times].sort((a, b) => a.sigla.localeCompare(b.sigla));
   const [time, setTime] = useState(ordenados[0].time);
@@ -291,7 +298,7 @@ function Elencos({ tirados, alternar }) {
                   <td className="fixa"><strong>{r.nome}</strong></td>
                   <td className="num">{r.min.toFixed(0)}</td>
                   <td className={`num ${r.nota >= 0 ? 'pos' : 'neg'}`}>{sinal(r.nota)}</td>
-                  <td className="discreto" title={les?.nota}>{les ? `${les.status === 'Out' ? 'Fora' : les.status === 'Day-To-Day' ? 'Dúvida' : les.status}` : ''}</td>
+                  <td className="discreto" title={les?.nota}>{les ? situacao(les) : ''}</td>
                   <td><button className="mini" onClick={() => alternar(r.atleta)}>{fora ? 'Voltar' : 'Tirar'}</button></td>
                 </tr>
               );
@@ -301,12 +308,12 @@ function Elencos({ tirados, alternar }) {
       </div>
       {t.lesoes.length > 0 && (
         <ul className="nota">
-          {t.lesoes.map((l) => <li key={l.atleta}><strong>{l.nome}</strong> ({l.status}, {dataCurta(l.data)}): {l.nota}</li>)}
+          {t.lesoes.map((l) => <li key={l.atleta}><strong>{l.nome}</strong> ({situacao(l)}; nota de {dataCurta(l.data)}): {l.nota}</li>)}
         </ul>
       )}
       <p className="nota">
         Nota: saldo por 48 minutos que o jogador produz em quadra, tirado do box score. Minutos projetados: média recente no time.
-        "Tirar" deixa o jogador fora do resto da temporada no seu cenário. Lesões segundo a ESPN, em {dataCurta(projecao.lesoes_em?.slice(0, 10))}.
+        "Tirar" deixa o jogador fora do resto da temporada no seu cenário. A volta prevista sai do prazo escrito na nota da ESPN (reavaliação e "pelo menos" ganham 25% de folga; sem prazo, 7 dias; ruptura de Aquiles ou LCA, fim da temporada). Lesões segundo a ESPN, em {dataCurta(projecao.lesoes_em?.slice(0, 10))}.
       </p>
     </section>
   );
