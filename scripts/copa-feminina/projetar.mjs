@@ -2,6 +2,7 @@
 // Monte Carlo do torneio (repescagem, grupos e mata-mata) e o que a tela precisa, inclusive o
 // estado do modelo para o "e se" no navegador.
 import { readFileSync } from 'node:fs';
+import { novaLinha, somar, ordenar } from '../../engine/futebol/torneio.mjs';
 import { prepararJogos, rodar, PADRAO } from '../../engine/copa-feminina/modelo.mjs';
 import { simularCopa, indiceReais, jogosDosGrupos, chanceDoJogo, RODADAS } from '../../engine/copa-feminina/copa.mjs';
 import { previsao } from '../../engine/futebol/forca.mjs';
@@ -9,8 +10,20 @@ import { nome, bandeira } from '../../engine/copa-feminina/selecoes.mjs';
 
 const ler = (f) => readFileSync(new URL(`../../data/copa-feminina/${f}`, import.meta.url), 'utf8');
 
-export function projetar({ n = 20000 } = {}) {
+// Datas de corte da evolução do passado: cada terça-feira desde 1º/9/2026 (a janela de
+// amistosos antes do sorteio de 11/12/2026). Antes do sorteio a projeção usa os grupos que só
+// seriam sorteados depois: mostra como a força das seleções andou, não uma previsão da época.
+export function datasDeCorte() {
   const jogos = prepararJogos(ler('jogos.csv'));
+  const fim = jogos.at(-1).data, out = [];
+  const d = new Date('2026-09-01T12:00:00Z');
+  for (; d.toISOString().slice(0, 10) <= fim; d.setUTCDate(d.getUTCDate() + 7)) out.push(d.toISOString().slice(0, 10));
+  return out;
+}
+
+// ate (AAAA-MM-DD): ignora os jogos de ate em diante (para a evolução do passado).
+export function projetar({ n = 20000, ate = null } = {}) {
+  const jogos = prepararJogos(ler('jogos.csv')).filter((j) => !ate || j.data < ate);
   const torneio = JSON.parse(ler('torneio.json'));
   const p = PADRAO;
   const { forca } = rodar(jogos, p);
@@ -50,10 +63,19 @@ export function projetar({ n = 20000 } = {}) {
     return { ...j, sim: sim.jogos[k], hoje: fixos ? chanceDoJogo(forca, p, torneio.sede, j.casa, j.fora) : null, real };
   });
 
+  // Classificação real de cada grupo (só jogos da Copa já disputados; zerada até a estreia).
+  const classificacao = Object.fromEntries(Object.entries(torneio.grupos).map(([g, ts]) => {
+    const tab = Object.fromEntries(ts.map((t) => [t, novaLinha()])), h2h = [];
+    for (const j of jogosGrupo) if (j.real) somar(tab, j.casa, j.fora, j.real.gc, j.real.gf, h2h);
+    const ordem = ordenar(ts, tab, 'fifa', h2h, Object.fromEntries(ts.map((t, i) => [t, i])));
+    return [g, ordem.map((t, i) => ({ pos: i + 1, time: t, ...tab[t], zona: i < 2 ? 'oitavas' : null }))];
+  }));
+  const repescagemReal = torneio.repescagem.map((r) => ({ id: r.id, a: r.a, b: r.b, real: reais.get(`${r.a}|${r.b}`) ?? null }));
+
   return {
     esporte: 'copa-feminina', temporada: '2027', atualizado, n: sim.n,
     torneio: { nome: torneio.nome, sede: torneio.sede, inicio: torneio.inicio, fim: torneio.fim, grupos: torneio.grupos, oitavas: torneio.oitavas },
-    times, nomes, repescagem, jogos: jogosGrupo, finais: sim.finais,
+    times, nomes, repescagem, jogos: jogosGrupo, finais: sim.finais, classificacao, repescagem_real: repescagemReal,
     jogos_base: jogos.length,
     estado: {
       p, torneio,

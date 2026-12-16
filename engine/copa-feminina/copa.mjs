@@ -52,7 +52,7 @@ function placarEscolhido(f, casa, fora, ctx, rnd, alfa, escolha) {
 
 // forca: a de hoje; reais: indiceReais; escolhas: { idDoJogo: 'casa'|'empate'|'fora' } para
 // jogos de grupo e { R1: time } para a repescagem.
-export function simularCopa(forca, torneio, p, { n = 20000, semente = 2027, reais = new Map(), escolhas = {} } = {}) {
+export function simularCopa(forca, torneio, p, { n = 20000, semente = 2027, reais = new Map(), escolhas = {}, rastro = false } = {}) {
   const rnd = mulberry32(semente);
   const ctxDe = contextoCopa(p, torneio.sede);
   const alfa = p.alfa;
@@ -63,16 +63,19 @@ export function simularCopa(forca, torneio, p, { n = 20000, semente = 2027, reai
   const res = Object.fromEntries([...todos].map((t) => [t, z()]));
   const probJogo = {};
   const finais = new Map();
+  let r1 = null;
 
   for (let s = 0; s < n; s++) {
     const f = copiar(forca);
     // Repescagem: campo neutro, jogo único.
     const vagas = {};
+    const trilha = rastro && s === 0 ? { repescagem: [], grupos: [], classificacao: {}, mata_mata: [] } : null;
     for (const r of torneio.repescagem) {
       const real = reais.get(`${r.a}|${r.b}`);
       const esc = escolhas[r.id];
       const v = esc ? { vencedor: esc } : jogoUnico(f, r.a, r.b, ctxDe(r.a, r.b), rnd, alfa, real ?? null);
       vagas[r.id] = v.vencedor;
+      if (trilha) trilha.repescagem.push({ id: r.id, a: r.a, b: r.b, vencedor: v.vencedor, placar: v.gc !== undefined ? [v.gc, v.gf] : null, penaltis: !!v.penaltis, real: !!real });
       res[v.vencedor].vaga++;
     }
     for (const t of todos) if (!torneio.repescagem.some((r) => r.a === t || r.b === t)) res[t].vaga++;
@@ -91,6 +94,7 @@ export function simularCopa(forca, torneio, p, { n = 20000, semente = 2027, reai
       else if (escolhas[j.id]) [gc, gf] = placarEscolhido(f, j.casa, j.fora, ctx, rnd, alfa, escolhas[j.id]);
       else [gc, gf] = jogar(f, j.casa, j.fora, ctx, rnd, alfa);
       somar(tab, j.casa, j.fora, gc, gf, h2h[j.grupo]);
+      if (trilha) trilha.grupos.push({ id: j.id, grupo: j.grupo, rodada: j.rodada, casa: j.casa, fora: j.fora, gc, gf, real: !!real });
       const k = `${j.grupo}${j.pos[0]}${j.pos[1]}`;
       const pj = (probJogo[k] ??= { casa: 0, empate: 0, fora: 0 });
       pj[gc > gf ? 'casa' : gc < gf ? 'fora' : 'empate']++;
@@ -100,6 +104,7 @@ export function simularCopa(forca, torneio, p, { n = 20000, semente = 2027, reai
       const chave = Object.fromEntries(ts.map((t) => [t, rnd()]));
       ordem[g] = ordenar(ts, tab, 'fifa', h2h[g], chave);
       ordem[g].forEach((t, i) => { res[t].pos[i]++; res[t].pontos += tab[t].P; });
+      if (trilha) trilha.classificacao[g] = ordem[g].map((t) => ({ time: t, ...tab[t] }));
     }
 
     // Mata-mata.
@@ -109,6 +114,7 @@ export function simularCopa(forca, torneio, p, { n = 20000, semente = 2027, reai
       const real = reais.get(`${a}|${b}`);
       const r = jogoUnico(f, a, b, ctxDe(a, b), rnd, alfa, real && real.data >= torneio.inicio ? real : null);
       venc[jogo] = r.vencedor;
+      if (trilha) trilha.mata_mata.push({ jogo, a, b, gc: r.gc, gf: r.gf, penaltis: !!r.penaltis, vencedor: r.vencedor });
       return r;
     };
     for (const o of torneio.oitavas) { const a = vaga(o.a), b = vaga(o.b); res[a].oitavas++; res[b].oitavas++; jogoMM(o.jogo, a, b); }
@@ -120,6 +126,7 @@ export function simularCopa(forca, torneio, p, { n = 20000, semente = 2027, reai
     res[fin.vencedor].titulo++;
     const kf = [a, b].sort().join('|');
     finais.set(kf, (finais.get(kf) ?? 0) + 1);
+    if (trilha) r1 = { ...trilha, campeao: fin.vencedor };
   }
 
   const times = [...todos].map((t) => {
@@ -135,7 +142,7 @@ export function simularCopa(forca, torneio, p, { n = 20000, semente = 2027, reai
     return [k, { casa: v.casa / s, empate: v.empate / s, fora: v.fora / s }];
   }));
   const finaisProvaveis = [...finais.entries()].sort((x, y) => y[1] - x[1]).slice(0, 8).map(([k, c]) => ({ times: k.split('|'), p: c / n }));
-  return { n, times, jogos, finais: finaisProvaveis };
+  return { n, times, jogos, finais: finaisProvaveis, ...(rastro ? { rastro: r1 } : {}) };
 }
 
 // Chance de um jogo com a força de hoje (antes do torneio), para a lista de jogos.

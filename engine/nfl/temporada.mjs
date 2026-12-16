@@ -38,10 +38,11 @@ function jogar(e, j, rnd, escolhas, qbs, podeEmpatar) {
   return m;
 }
 
-function playoffs(e, seeds, rnd, escolhas, qbs, res) {
+function playoffs(e, seeds, rnd, escolhas, qbs, res, rastro) {
   const jogo = (casa, fora, tipo, neutro = false) => {
     const j = { id: `PO_${tipo}_${casa}_${fora}`, casa, fora, tipo, neutro };
     const m = jogar(e, j, rnd, escolhas, qbs, false);
+    if (rastro) rastro.push({ fase: tipo, casa, fora, margem: m, vencedor: m > 0 ? casa : fora });
     return m > 0 ? casa : fora;
   };
   const campeoes = {};
@@ -58,11 +59,14 @@ function playoffs(e, seeds, rnd, escolhas, qbs, res) {
   }
   const sb = jogo(campeoes.AFC, campeoes.NFC, 'SB', true);
   res[sb].titulo++;
+  return sb;
 }
 
 // jogos: todos os jogos da temporada corrente (disputados e não). opcoes.escolhas fixa
 // vencedores ({ id: 'casa' | 'fora' | 'empate' }); opcoes.qbs troca o QB titular por time.
-export function simularTemporada(estado, jogos, { n = 10000, semente = 2027, escolhas = {}, qbs = {} } = {}) {
+// Com `rastro: true` devolve também a última temporada sorteada inteira (jogos, tabela final,
+// seeds e mata-mata), para a seção "Uma temporada".
+export function simularTemporada(estado, jogos, { n = 10000, semente = 2027, escolhas = {}, qbs = {}, rastro: querRastro = false } = {}) {
   const rnd = mulberry32(semente);
   const reg = jogos.filter((j) => j.tipo === 'REG');
   const feitos = reg.filter((j) => j.placar_casa !== null).map((j) => ({ casa: j.casa, fora: j.fora, pc: j.placar_casa, pf: j.placar_fora }));
@@ -72,14 +76,17 @@ export function simularTemporada(estado, jogos, { n = 10000, semente = 2027, esc
     res[t] = { vitorias: 0, divisao: 0, playoffs: 0, bye: 0, seeds: Array(7).fill(0), divisional: 0, final_conf: 0, super_bowl: 0, titulo: 0, posDiv: Array(4).fill(0) };
   }
   const jogosProb = Object.fromEntries(faltam.map((j) => [j.id, 0]));
+  let rastro = null;
 
   for (let i = 0; i < n; i++) {
     const e = copiaElo(estado);
     const resultados = [...feitos];
+    const sorteados = querRastro ? [] : null;
     for (const j of faltam) {
       const m = jogar(e, j, rnd, escolhas, qbs, true);
       if (m > 0) jogosProb[j.id]++; else if (m === 0) jogosProb[j.id] += 0.5;
       resultados.push({ casa: j.casa, fora: j.fora, pc: Math.max(m, 0), pf: Math.max(-m, 0) });
+      if (sorteados) sorteados.push({ id: j.id, semana: j.semana, casa: j.casa, fora: j.fora, margem: m });
     }
     const tab = montarTabela(resultados);
     const { seeds, divs } = semear(tab, rnd);
@@ -93,7 +100,15 @@ export function simularTemporada(estado, jogos, { n = 10000, semente = 2027, esc
         if (k === 0) res[t].bye++;
       });
     }
-    playoffs(e, seeds, rnd, escolhas, qbs, res);
+    const mm = querRastro ? [] : null;
+    const campeao = playoffs(e, seeds, rnd, escolhas, qbs, res, mm);
+    if (querRastro) {
+      rastro = {
+        jogos: sorteados, mata_mata: mm, campeao, seeds,
+        tabela: Object.fromEntries(SIGLAS.map((t) => [t, { v: tab[t].v, d: tab[t].d, e: tab[t].e, saldo: tab[t].saldo }])),
+        divisoes: divs
+      };
+    }
   }
 
   const times = SIGLAS.map((t) => {
@@ -107,5 +122,5 @@ export function simularTemporada(estado, jogos, { n = 10000, semente = 2027, esc
     };
   });
   const proximos = faltam.map((j) => ({ id: j.id, prob_casa: jogosProb[j.id] / n }));
-  return { n, times, proximos };
+  return { n, times, proximos, rastro };
 }

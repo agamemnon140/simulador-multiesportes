@@ -76,20 +76,142 @@ export default function CopaFeminina() {
       )}
 
       <Segmentado
-        opcoes={[['chances', 'Chances'], ['grupos', 'Grupos'], ['repescagem', 'Repescagem'], ['selecoes', 'Seleções'], ['evolucao', 'Evolução'], ['modelo', 'Modelo']]}
+        opcoes={[['chances', 'Chances'], ['classificacao', 'Classificação'], ['grupos', 'Jogos'], ['temporada', 'Uma Copa'], ['repescagem', 'Repescagem'], ['selecoes', 'Seleções'], ['evolucao', 'Evolução'], ['modelo', 'Modelo']]}
         valor={vista}
         mudar={setVista}
       />
 
       {vista === 'chances' && <Chances times={times} cenario={!!cenario} />}
+      {vista === 'classificacao' && <Classificacao />}
+      {vista === 'temporada' && <UmaCopa escolhas={escolhas} />}
       {vista === 'grupos' && <Grupos times={times} escolhas={escolhas} escolher={escolher} probJogos={probJogos} />}
       {vista === 'repescagem' && <Repescagem times={times} escolhas={escolhas} escolher={escolher} />}
       {vista === 'selecoes' && <Selecoes />}
       {vista === 'evolucao' && (
-        <Evolucao serie={evolucao} chaves={projecao.times.map((t) => t.time)} campo="titulo" titulo="Chance de título" rotulo={(k) => NOMES[k]?.nome ?? k} />
+        <>
+          <Evolucao serie={evolucao} chaves={projecao.times.map((t) => t.time)} campos={[['titulo', 'Título'], ['oitavas', 'Oitavas']]} rotulo={(k) => NOMES[k]?.nome ?? k} />
+          <p className="nota">Os pontos antes do sorteio (11/12/2026) já usam os grupos sorteados: mostram como a força de cada seleção andou nas janelas de amistosos, não o que se previa na época.</p>
+        </>
       )}
       {vista === 'modelo' && <Modelo />}
     </div>
+  );
+}
+
+function Classificacao() {
+  const c = projecao.classificacao;
+  const disputados = Object.values(c).flat().some((l) => l.J > 0);
+  return (
+    <>
+      <p className="nota">
+        {disputados
+          ? 'Só jogos disputados. Os dois primeiros de cada grupo vão às oitavas.'
+          : `A Copa começa em ${dataCurta(projecao.torneio.inicio)}; até lá as tabelas estão zeradas, na ordem do sorteio. Os dois primeiros de cada grupo vão às oitavas.`}
+      </p>
+      <section className="cartao">
+        <h2>Repescagem intercontinental</h2>
+        {projecao.repescagem_real.map((r) => (
+          <div key={r.id} className="confronto">
+            <span><Sel t={r.a} /></span>
+            <span className="discreto">{r.real ? `${r.real.gc}–${r.real.gf}` : `vaga ${r.id}, ${mes(projecao.repescagem.find((x) => x.id === r.id).mes)}`}</span>
+            <span><Sel t={r.b} /></span>
+          </div>
+        ))}
+      </section>
+      <div className="grade-grupos">
+        {Object.entries(c).map(([g, linhas]) => (
+          <section key={g} className="cartao grupo">
+            <h2>Grupo {g}</h2>
+            <table className="tabela compacta">
+              <thead><tr><th className="num">#</th><th>Seleção</th><th className="num">J</th><th className="num">V</th><th className="num">E</th><th className="num">D</th><th className="num">SG</th><th className="num">Pts</th></tr></thead>
+              <tbody>
+                {linhas.map((t) => (
+                  <tr key={t.time} className={t.zona ? 'zona-boa' : ''}>
+                    <td className="num">{t.pos}</td>
+                    <td><Sel t={t.time} /></td>
+                    <td className="num">{t.J}</td><td className="num">{t.V}</td><td className="num">{t.E}</td><td className="num">{t.D}</td>
+                    <td className="num">{sinal(t.GP - t.GC, 0)}</td><td className="num"><strong>{t.P}</strong></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </section>
+        ))}
+      </div>
+    </>
+  );
+}
+
+const FASES_MM = [['oitavas', 'Oitavas', (j) => j <= 56], ['quartas', 'Quartas', (j) => j >= 57 && j <= 60], ['semis', 'Semifinais', (j) => j === 61 || j === 62], ['final', 'Final', (j) => j === 64]];
+
+function UmaCopa({ escolhas }) {
+  const [semente, setSemente] = useState(() => Math.floor(Math.random() * 1e9));
+  const [r, setR] = useState(null);
+  const worker = useRef(null);
+  useEffect(() => {
+    worker.current ??= new Worker(new URL('./sim.worker.js', import.meta.url), { type: 'module' });
+    worker.current.onmessage = ({ data }) => setR(data.rastro);
+    worker.current.postMessage({ estado: projecao.estado, escolhas, n: 1, rastro: true, semente });
+  }, [semente]);
+  const placar = (j) => `${j.gc}–${j.gf}${j.penaltis ? ' (pên.)' : ''}`;
+  return (
+    <section className="cartao">
+      <p className="nota">
+        Uma Copa sorteada inteira, da repescagem à final. É um dos futuros possíveis, não o mais provável: as chances saem de
+        {' '}{projecao.n.toLocaleString('pt-BR')} destas. Respeita os resultados que você fixou.
+      </p>
+      <button className="botao" onClick={() => setSemente(Math.floor(Math.random() * 1e9))}>Sortear outra Copa</button>
+      {r && (
+        <>
+          <div className="campeao">🏆 Campeã: <strong><Sel t={r.campeao} /></strong></div>
+          <h2>Mata-mata</h2>
+          <div className="chave">
+            {FASES_MM.map(([k, nomeFase, filtro]) => (
+              <div key={k} className="fase">
+                <h3>{nomeFase}</h3>
+                {r.mata_mata.filter((j) => filtro(j.jogo)).map((j) => (
+                  <div key={j.jogo} className="confronto">
+                    <span className={j.vencedor === j.a ? 'venceu' : ''}><Sel t={j.a} curto /></span>
+                    <span className="discreto">{placar(j)}</span>
+                    <span className={j.vencedor === j.b ? 'venceu' : ''}><Sel t={j.b} curto /></span>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+          <h2>Grupos</h2>
+          <div className="grade-grupos">
+            {Object.entries(r.classificacao).map(([g, l]) => (
+              <div key={g}>
+                <table className="tabela compacta">
+                  <thead><tr><th>Grupo {g}</th><th className="num">Pts</th><th className="num">SG</th></tr></thead>
+                  <tbody>
+                    {l.map((t, i) => (
+                      <tr key={t.time} className={i < 2 ? 'zona-boa' : ''}>
+                        <td><Sel t={t.time} /></td><td className="num">{t.P}</td><td className="num">{sinal(t.GP - t.GC, 0)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <div className="jogos-sorteados">
+                  {r.grupos.filter((j) => j.grupo === g).map((j) => (
+                    <div key={j.id} className="discreto">{NOMES[j.casa]?.nome} {j.gc}–{j.gf} {NOMES[j.fora]?.nome}</div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+          <h2>Repescagem</h2>
+          {r.repescagem.map((j) => (
+            <div key={j.id} className="confronto">
+              <span className={j.vencedor === j.a ? 'venceu' : ''}><Sel t={j.a} /></span>
+              <span className="discreto">{j.placar ? `${j.placar[0]}–${j.placar[1]}${j.penaltis ? ' (pên.)' : ''}` : 'fixado'}</span>
+              <span className={j.vencedor === j.b ? 'venceu' : ''}><Sel t={j.b} /></span>
+            </div>
+          ))}
+        </>
+      )}
+    </section>
   );
 }
 
