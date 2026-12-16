@@ -68,7 +68,13 @@ Tiradas numa sessão de perguntas em 16/12/2026. Documento de trabalho com o mes
 - Na simulação, cada time sorteia um desvio de força de 0,8 ponto que vale a temporada (estimado,
   não calibrado). Desempate simplificado: confronto direto, conferência, saldo, sorteio.
 - No backtest, a força usa quem de fato jogou (aproxima saber o relatório de lesões antes).
-- Estudo: plus/minus ajustado por quinteto (RAPM); calibrar o desvio de força da temporada.
+- RAPM por formação testado (16/12/2026), fica como estudo, desligado: trechos de formação das
+  jogadas da ESPN desde 2016 (`engine/nba/trechos.mjs`, `data/nba/trechos/`, 5 MB), ridge com a
+  nota do box score como prior, refeito a cada 14 dias no replay. Com lambda baixo exagera
+  (log 0,75); com lambda 100–150 empata com o box score (0,6084–0,6087 contra 0,6082 em
+  2022–2026) e piora a temporada atual (0,621–0,624 contra 0,617). O ajuste por time já capta
+  boa parte do que a formação traria. Ligar com `replay(..., { rapm: { trechos, lambda } })`.
+- Estudo: calibrar o desvio de força da temporada.
 
 ## Futebol europeu
 
