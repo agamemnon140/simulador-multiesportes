@@ -27,7 +27,20 @@ function poisson(lambda, rnd) {
   return k - 1;
 }
 
-// jogadores: [{ id, rating, jogosAno }]; conhecidas: [{ b, p, res }] com ids (res null = a jogar)
+// Quem joga pouco: cada jogador pode trazer o próprio `sigma` (incerteza maior quando o rating é
+// pouco atualizado) e `parada`, a chance de não jogar mais no período; quem termina sem nenhuma
+// partida sai do ranking daquela simulação, como na regra de inatividade da FIDE.
+export function fatorAtividade(jogos, referencia) {
+  return Math.min(1.8, Math.max(0.8, Math.sqrt((1 + referencia / Math.max(jogos, 1)) / 2)));
+}
+
+// Chance de um jogador do topo não ter nenhuma partida no ano seguinte, por faixa de partidas no
+// ano (medida no histórico das transmissões). faixas: [{ ate, taxa }]
+export function chanceParada(faixas, jogos) {
+  return (faixas.find((f) => jogos <= f.ate) ?? faixas.at(-1)).taxa;
+}
+
+// jogadores: [{ id, rating, jogosAno, sigma?, parada? }]; conhecidas: [{ b, p, res }] com ids (res null = a jogar)
 // Com `rastro: true` (e n = 1), devolve também os ratings finais e as partidas de cada jogador
 // da simulação sorteada, para a seção "Uma temporada".
 export function simularRanking(jogadores, { modelo, ritmo, sigma, fracao, conhecidas = [], n = 4000, semente = 20261216, topo = 10, rastro = false }) {
@@ -40,12 +53,15 @@ export function simularRanking(jogadores, { modelo, ritmo, sigma, fracao, conhec
   const conh = conhecidas.filter((g) => idx.has(g.b) || idx.has(g.p));
   for (const g of conh) { if (idx.has(g.b)) minhas[idx.get(g.b)]++; if (idx.has(g.p)) minhas[idx.get(g.p)]++; }
 
-  const soma = { rating: new Float64Array(m), primeiro: new Float64Array(m), topo: new Float64Array(m), pos: new Float64Array(m) };
+  const soma = { rating: new Float64Array(m), primeiro: new Float64Array(m), topo: new Float64Array(m), pos: new Float64Array(m), inativo: new Float64Array(m) };
+  const sig = jogadores.map((j) => j.sigma ?? sigma);
+  const parada = jogadores.map((j) => j.parada ?? 0);
+  const parou = new Uint8Array(m);
   const finais = jogadores.map(() => new Float64Array(n));
   const verd = new Float64Array(m), r = new Float64Array(m), jogou = new Float64Array(m), pontos = new Float64Array(m);
 
   for (let s = 0; s < n; s++) {
-    for (let i = 0; i < m; i++) { verd[i] = r0[i] + sigma * normal(rnd); r[i] = r0[i]; jogou[i] = 0; pontos[i] = 0; }
+    for (let i = 0; i < m; i++) { verd[i] = r0[i] + sig[i] * normal(rnd); r[i] = r0[i]; jogou[i] = 0; pontos[i] = 0; parou[i] = rnd() < parada[i] ? 1 : 0; }
     for (const g of conh) {
       const ib = idx.get(g.b), ip = idx.get(g.p);
       const rb = ib !== undefined ? r[ib] : g.rb, rp = ip !== undefined ? r[ip] : g.rp;
@@ -54,7 +70,7 @@ export function simularRanking(jogadores, { modelo, ritmo, sigma, fracao, conhec
       if (ip !== undefined) { r[ip] += k * ((1 - res) - esperadoFide(rp, rb)); jogou[ip]++; pontos[ip] += 1 - res; }
     }
     for (let i = 0; i < m; i++) {
-      const g = poisson(Math.max(0, jogadores[i].jogosAno * fracao - minhas[i]), rnd);
+      const g = parou[i] ? 0 : poisson(Math.max(0, jogadores[i].jogosAno * fracao - minhas[i]), rnd);
       for (let q = 0; q < g; q++) {
         const o = r0[i] + DP_ADVERSARIO * normal(rnd);
         const brancas = rnd() < 0.5;
@@ -65,9 +81,11 @@ export function simularRanking(jogadores, { modelo, ritmo, sigma, fracao, conhec
         jogou[i]++; pontos[i] += meu;
       }
     }
-    const ordem = [...Array(m).keys()].sort((a, b) => r[b] - r[a]);
+    // inativo (nenhuma partida no período) sai do ranking
+    const ordem = [...Array(m).keys()].filter((i) => jogou[i] > 0).sort((a, b) => r[b] - r[a]);
     ordem.forEach((i, pos) => { soma.pos[i] += pos + 1; if (pos < topo) soma.topo[i]++; });
-    soma.primeiro[ordem[0]]++;
+    for (let i = 0; i < m; i++) if (!jogou[i]) { soma.inativo[i]++; soma.pos[i] += ordem.length + 1; }
+    if (ordem.length) soma.primeiro[ordem[0]]++;
     for (let i = 0; i < m; i++) { soma.rating[i] += r[i]; finais[i][s] = r[i]; }
   }
 
@@ -75,13 +93,14 @@ export function simularRanking(jogadores, { modelo, ritmo, sigma, fracao, conhec
     const f = Array.from(finais[i]).sort((a, b) => a - b);
     return {
       id: j.id, rating_esp: soma.rating[i] / n, p10: f[Math.floor(n * 0.1)], p90: f[Math.floor(n * 0.9)],
-      primeiro: soma.primeiro[i] / n, topo: soma.topo[i] / n, posicao_media: soma.pos[i] / n
+      primeiro: soma.primeiro[i] / n, topo: soma.topo[i] / n, posicao_media: soma.pos[i] / n, inativo: soma.inativo[i] / n
     };
   });
   if (!rastro) return lista;
   return {
     jogadores: lista,
-    rastro: jogadores.map((j, i) => ({ id: j.id, rating: r[i], verdadeira: verd[i], partidas: jogou[i], pontos: pontos[i] }))
+    rastro: jogadores.map((j, i) => ({ id: j.id, rating: r[i], verdadeira: verd[i], partidas: jogou[i], pontos: pontos[i], inativo: !jogou[i] }))
+      .filter((x) => !x.inativo)
       .sort((a, b) => b.rating - a.rating)
   };
 }
