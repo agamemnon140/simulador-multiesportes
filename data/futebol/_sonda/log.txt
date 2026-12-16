@@ -1,0 +1,86 @@
+FD E0 200 linhas=152
+  Div,Date,Time,HomeTeam,AwayTeam,FTHG,FTAG,FTR,HTHG,HTAG,HTR,Referee,HxG,AxG,HS,AS,HST,AST,HF,AF,HC,AC,HY,AY,HR,AR,B365H,B365D,B365A,BFDH,BFDD,BFDA,BVH,BVD,BVA,BWH,BWD,BWA,PPH,PPD,PPA,SKBH,SKBD,SKBA,MaxH,MaxD,MaxA,AvgH,AvgD,AvgA,BFEH,BFED,BFEA,B365>2.5,B365<2.5,Max>2.5,Max<2.5,Avg>2.5,Avg<2.5,BFE>2.5,BFE<2.5,AHh,B365AHH,B365AHA,MaxAHH,MaxAHA,AvgAHH,AvgAHA,BFEAHH,BFEAHA,B365CH,B365CD,B365CA,BFDCH,BF
+  E0,21/08/2026,20:00,Arsenal,Coventry,3,0,H,2,0,H,T Bramall,1.88,0.2,20,4,6,1,10,13,8,2,1,1,0,0,1.2,7,13,1.2,6.5,15,1.18,7,15,1.2,6.5,12,1.17,7,15,1.17,7.5,14,1.23,7.5,16.5,1.19,6.77,14.19,1.23,7.4,18,1.57,2.38,1.6,2.45,1.55,2.38,1.64,2.54,-2,2.03,1.78,2.05,1.8,1.99,1.76,2.11,1.86,1.18,7.5,13,1.22,6.
+  E0,14/12/2026,20:00,Hull,Tottenham,2,0,H,2,0,H,T Harrington,1.33,1.72,11,21,5,6,14,9,5,12,4,3,0,0,4.75,3.7,1.73,4.6,3.75,1.73,4.6,3.7,1.7,4.6,3.7,1.75,4.4,3.7,1.75,4.33,3.6,1.75,4.75,3.8,1.78,4.51,3.69,1.74,4.8,3.95,1.84,1.91,1.91,1.91,1.91,1.87,1.86,2,1.98,0.75,1.88,1.98,1.88,1.98,1.81,1.92,1.88,2.
+FD SP1 200 linhas=164
+  Div,Date,Time,HomeTeam,AwayTeam,FTHG,FTAG,FTR,HTHG,HTAG,HTR,HxG,AxG,HS,AS,HST,AST,HF,AF,HC,AC,HY,AY,HR,AR,B365H,B365D,B365A,BFDH,BFDD,BFDA,BVH,BVD,BVA,BWH,BWD,BWA,PPH,PPD,PPA,SKBH,SKBD,SKBA,MaxH,MaxD,MaxA,AvgH,AvgD,AvgA,BFEH,BFED,BFEA,B365>2.5,B365<2.5,Max>2.5,Max<2.5,Avg>2.5,Avg<2.5,BFE>2.5,BFE<2.5,AHh,B365AHH,B365AHA,MaxAHH,MaxAHA,AvgAHH,AvgAHA,BFEAHH,BFEAHA,B365CH,B365CD,B365CA,BFDCH,BFDCD,BFDC
+  SP1,15/08/2026,18:30,Alaves,Getafe,3,0,H,0,0,D,1.93,0.24,18,6,8,2,16,13,5,3,4,3,0,1,2.35,2.8,3.75,2.38,2.8,3.6,2.3,2.88,3.6,2.3,2.9,3.5,2.3,2.75,3.75,2.3,2.75,3.75,2.4,2.9,3.8,2.33,2.82,3.62,2.42,2.92,4,3.2,1.36,3.2,1.4,3.08,1.35,3.4,1.4,-0.25,1.98,1.88,1.98,1.88,1.92,1.83,2,1.96,2.35,2.7,3.8,2.3,2.
+  SP1,14/12/2026,20:00,Espanol,Celta,1,1,D,1,0,H,2.6,1.28,21,13,6,4,18,13,11,7,1,4,0,1,2.6,3.2,2.8,2.6,3.1,2.88,2.5,3.13,2.7,2.6,3.2,2.75,2.5,3,2.88,2.5,3,2.88,2.64,3.25,2.88,2.55,3.15,2.8,2.66,3.25,3.05,2.1,1.73,2.1,1.73,2.07,1.7,2.22,1.76,0,1.83,2.03,1.83,2.03,1.79,1.95,1.86,2.13,3,3.2,2.4,2.88,3.2,
+FD I1 200 linhas=152
+  Div,Date,Time,HomeTeam,AwayTeam,FTHG,FTAG,FTR,HTHG,HTAG,HTR,HxG,AxG,HS,AS,HST,AST,HF,AF,HC,AC,HY,AY,HR,AR,B365H,B365D,B365A,BFDH,BFDD,BFDA,BVH,BVD,BVA,BWH,BWD,BWA,PPH,PPD,PPA,SKBH,SKBD,SKBA,MaxH,MaxD,MaxA,AvgH,AvgD,AvgA,BFEH,BFED,BFEA,B365>2.5,B365<2.5,Max>2.5,Max<2.5,Avg>2.5,Avg<2.5,BFE>2.5,BFE<2.5,AHh,B365AHH,B365AHA,MaxAHH,MaxAHA,AvgAHH,AvgAHA,BFEAHH,BFEAHA,B365CH,B365CD,B365CA,BFDCH,BFDCD,BFDC
+  I1,22/08/2026,17:30,Inter,Monza,4,1,H,1,1,D,1.05,1.23,13,7,5,3,5,14,3,3,2,2,0,0,1.2,7,13,1.2,6.5,15,1.18,7,15,1.22,6.75,12.5,1.18,6.5,14,1.2,6.5,13,1.22,7,15,1.19,6.66,13.73,1.22,7.6,17,1.62,2.3,1.62,2.38,1.58,2.3,1.67,2.46,-2,2.03,1.78,2.05,1.78,2.01,1.74,2.12,1.85,1.14,8.5,17,1.17,7.5,17,1.12,8.5,
+  I1,14/12/2026,19:45,Juventus,Monza,1,2,A,1,0,H,1.49,0.16,13,5,3,2,7,9,3,2,1,2,0,0,1.42,4.5,8,1.4,5,7.5,1.4,4.5,7,1.43,4.75,7,1.36,4.75,6.5,1.4,4.75,6.5,1.44,5,8.2,1.41,4.73,7.09,1.45,5.1,8.2,1.73,2.1,1.73,2.15,1.68,2.11,1.74,2.22,-1.25,1.93,1.93,1.93,1.93,1.88,1.86,1.97,1.94,1.4,4.75,7,1.4,5,7.5,1.3
+FD D1 200 linhas=119
+  Div,Date,Time,HomeTeam,AwayTeam,FTHG,FTAG,FTR,HTHG,HTAG,HTR,HxG,AxG,HS,AS,HST,AST,HF,AF,HC,AC,HY,AY,HR,AR,B365H,B365D,B365A,BFDH,BFDD,BFDA,BVH,BVD,BVA,BWH,BWD,BWA,PPH,PPD,PPA,SKBH,SKBD,SKBA,MaxH,MaxD,MaxA,AvgH,AvgD,AvgA,BFEH,BFED,BFEA,B365>2.5,B365<2.5,Max>2.5,Max<2.5,Avg>2.5,Avg<2.5,BFE>2.5,BFE<2.5,AHh,B365AHH,B365AHA,MaxAHH,MaxAHA,AvgAHH,AvgAHA,BFEAHH,BFEAHA,B365CH,B365CD,B365CA,BFDCH,BFDCD,BFDC
+  D1,28/08/2026,19:30,Bayern Munich,Stuttgart,5,1,H,1,0,H,4.06,0.78,21,11,9,4,10,17,9,3,1,3,0,0,1.22,7,10,1.2,7.5,11,1.18,7.5,11,1.25,7.25,8.75,1.18,7.5,11,1.18,8,11,1.25,8,12,1.2,7.38,10.37,1.25,8.2,12,1.2,4.5,1.2,5.5,1.17,4.78,1.2,5.6,-2,1.83,2.03,1.83,2.03,1.79,1.96,1.9,2.07,1.22,7.5,10,1.2,7.5,11,
+  D1,13/12/2026,18:30,Werder Bremen,Leverkusen,0,3,A,0,1,A,0.94,2.41,10,18,3,5,9,8,3,6,3,2,1,0,3.8,4.2,1.8,3.75,4.2,1.83,3.4,4,1.8,3.7,4.2,1.83,3.6,4.2,1.8,3.6,4.2,1.8,3.8,4.3,1.87,3.6,4.17,1.82,4,4.4,1.9,1.36,3.2,1.37,3.25,1.35,3.07,1.41,3.25,0.5,2.03,1.83,2.03,1.83,1.94,1.79,2.09,1.9,4,4,1.8,3.75,4,
+FD F1 200 linhas=128
+  Div,Date,Time,HomeTeam,AwayTeam,FTHG,FTAG,FTR,HTHG,HTAG,HTR,HxG,AxG,HS,AS,HST,AST,HF,AF,HC,AC,HY,AY,HR,AR,B365H,B365D,B365A,BFDH,BFDD,BFDA,BVH,BVD,BVA,BWH,BWD,BWA,PPH,PPD,PPA,SKBH,SKBD,SKBA,MaxH,MaxD,MaxA,AvgH,AvgD,AvgA,BFEH,BFED,BFEA,B365>2.5,B365<2.5,Max>2.5,Max<2.5,Avg>2.5,Avg<2.5,BFE>2.5,BFE<2.5,AHh,B365AHH,B365AHA,MaxAHH,MaxAHA,AvgAHH,AvgAHA,BFEAHH,BFEAHA,B365CH,B365CD,B365CA,BFDCH,BFDCD,BFDC
+  F1,21/08/2026,19:45,Marseille,Strasbourg,4,0,H,0,0,D,1.86,0.19,14,5,8,2,6,12,3,4,1,2,0,1,1.73,4.1,4.33,1.73,4,4.33,1.7,4.1,4.33,1.73,4.1,4.33,1.7,4,4.33,1.7,4.2,4.33,1.75,4.2,4.33,1.72,4.05,4.28,1.78,4.3,4.7,1.57,2.38,1.58,2.6,1.51,2.46,1.59,2.66,-0.75,1.93,1.93,1.93,1.93,1.87,1.87,1.97,2,1.75,4.1,4
+  F1,13/12/2026,19:45,Lyon,Marseille,1,2,A,1,2,A,1.18,0.98,26,6,7,3,11,13,11,2,1,0,0,0,2.15,3.75,3.1,2.1,3.4,3.1,2.1,3.5,3,2.15,3.7,3.1,2.15,3.5,3.1,2.15,3.5,3.1,2.22,3.75,3.25,2.15,3.54,3.1,2.26,3.6,3.4,1.73,2.1,1.73,2.15,1.68,2.1,1.79,2.16,-0.25,1.88,1.98,1.88,1.98,1.85,1.89,1.94,1.98,2.25,3.4,3.1,2
+FD P1 200 linhas=127
+  Div,Date,Time,HomeTeam,AwayTeam,FTHG,FTAG,FTR,HTHG,HTAG,HTR,HxG,AxG,HS,AS,HST,AST,HF,AF,HC,AC,HY,AY,HR,AR,B365H,B365D,B365A,BFDH,BFDD,BFDA,BVH,BVD,BVA,BWH,BWD,BWA,PPH,PPD,PPA,SKBH,SKBD,SKBA,MaxH,MaxD,MaxA,AvgH,AvgD,AvgA,BFEH,BFED,BFEA,B365>2.5,B365<2.5,Max>2.5,Max<2.5,Avg>2.5,Avg<2.5,BFE>2.5,BFE<2.5,AHh,B365AHH,B365AHA,MaxAHH,MaxAHA,AvgAHH,AvgAHA,BFEAHH,BFEAHA,B365CH,B365CD,B365CA,BFDCH,BFDCD,BFDC
+  P1,07/08/2026,20:15,Estoril,Famalicao,1,1,D,0,1,A,1.22,1.47,14,6,3,3,12,13,7,6,1,2,0,0,2.75,3.3,2.4,2.75,3.25,2.38,2.8,3.25,2.3,2.95,3.25,2.3,2.88,3.3,2.4,2.8,3.5,2.38,3,3.5,2.45,2.85,3.28,2.38,3.15,3.4,2.48,1.93,1.93,1.95,1.93,1.91,1.82,2.04,1.93,0,2.05,1.8,2.05,1.8,2.02,1.73,2.24,1.76,3,3.25,2.3,2
+  P1,14/12/2026,20:15,Benfica,Sp Braga,3,2,H,1,0,H,4.32,0.45,27,12,10,5,9,12,8,4,2,4,0,0,1.42,4.33,7,1.44,4.33,6,1.4,4.4,6.5,1.47,4.4,6,1.44,4.5,6,1.4,4.33,5.75,1.48,4.75,7,1.44,4.48,6.17,1.46,5.1,6.8,1.57,2.35,1.58,2.38,1.55,2.33,,,-1.25,2,1.85,2,1.85,1.94,1.79,,,1.35,4.75,7.5,1.33,4.6,7.5,1.33,4.8,7
+FD N1 200 linhas=144
+  Div,Date,Time,HomeTeam,AwayTeam,FTHG,FTAG,FTR,HTHG,HTAG,HTR,HxG,AxG,HS,AS,HST,AST,HF,AF,HC,AC,HY,AY,HR,AR,B365H,B365D,B365A,BFDH,BFDD,BFDA,BVH,BVD,BVA,BWH,BWD,BWA,PPH,PPD,PPA,SKBH,SKBD,SKBA,MaxH,MaxD,MaxA,AvgH,AvgD,AvgA,BFEH,BFED,BFEA,B365>2.5,B365<2.5,Max>2.5,Max<2.5,Avg>2.5,Avg<2.5,BFE>2.5,BFE<2.5,AHh,B365AHH,B365AHA,MaxAHH,MaxAHA,AvgAHH,AvgAHA,BFEAHH,BFEAHA,B365CH,B365CD,B365CA,BFDCH,BFDCD,BFDC
+  N1,07/08/2026,19:00,Cambuur,Excelsior,0,4,A,0,3,A,0.72,2.87,11,18,2,9,6,11,5,8,0,0,0,0,2.6,3.4,2.7,2.5,3.5,2.5,2.5,3.5,2.63,2.5,3.5,2.65,2.4,3.5,2.5,2.38,3.4,2.45,2.6,3.5,2.75,2.49,3.47,2.6,2.64,3.7,2.78,1.75,2.05,1.75,2.15,1.69,2.08,1.8,2.22,0,1.85,1.95,1.85,1.95,1.82,1.9,1.93,2.02,2.8,3.4,2.5,2.6,
+  N1,13/12/2026,19:00,Ajax,Cambuur,2,1,H,1,0,H,3.46,1.33,21,17,5,7,9,12,3,4,3,3,0,1,1.38,5.25,7,1.3,5.5,7,1.33,5.75,7,1.38,5.75,6.5,1.29,5.5,6.5,1.29,5.25,6.25,1.38,6,7.1,1.34,5.62,6.63,1.37,6,7.4,1.29,3.6,1.29,4,1.24,3.71,1.27,3.6,-1.5,1.9,1.9,1.9,1.95,1.84,1.88,,,1.27,6.25,9,1.25,6,8,1.22,6.5,9.5,1.
+FD B1 200 linhas=128
+  Div,Date,Time,HomeTeam,AwayTeam,FTHG,FTAG,FTR,HTHG,HTAG,HTR,HxG,AxG,HS,AS,HST,AST,HF,AF,HC,AC,HY,AY,HR,AR,B365H,B365D,B365A,BFDH,BFDD,BFDA,BVH,BVD,BVA,BWH,BWD,BWA,PPH,PPD,PPA,SKBH,SKBD,SKBA,MaxH,MaxD,MaxA,AvgH,AvgD,AvgA,BFEH,BFED,BFEA,B365>2.5,B365<2.5,Max>2.5,Max<2.5,Avg>2.5,Avg<2.5,BFE>2.5,BFE<2.5,AHh,B365AHH,B365AHA,MaxAHH,MaxAHA,AvgAHH,AvgAHA,BFEAHH,BFEAHA,B365CH,B365CD,B365CA,BFDCH,BFDCD,BFDC
+  B1,07/08/2026,19:45,Club Brugge,Kortrijk,3,0,H,1,0,H,3.85,0.86,20,9,8,3,6,10,6,1,1,1,0,0,1.22,6,10,1.2,6,11,1.2,6.5,11.5,1.25,6.5,10,1.17,6,10,1.2,5.75,9.5,1.25,6.5,11.5,1.22,6.26,10.3,1.27,7.2,13.5,1.36,3.1,1.4,3.1,1.36,2.92,1.43,3.2,-1.75,1.8,2,1.8,2,1.77,1.97,1.84,2.08,1.18,6.5,12,1.18,6.5,11,1.1
+  B1,13/12/2026,18:15,Gent,St Truiden,2,2,D,0,1,A,0.59,1.33,8,18,4,10,7,8,4,6,4,5,0,1,2.2,3.5,3,2.15,3.4,3,2.15,3.5,2.9,2.3,3.6,2.95,2.15,3.4,2.88,2.15,3.3,2.88,2.3,3.6,3.1,2.18,3.48,2.96,2.26,3.6,3.15,1.7,2.1,1.7,2.1,1.68,2.08,1.73,2.2,-0.25,1.95,1.85,1.95,1.87,1.88,1.84,,,2.3,3.5,2.8,2.3,3.3,2.75,2.
+FD T1 200 linhas=137
+  Div,Date,Time,HomeTeam,AwayTeam,FTHG,FTAG,FTR,HTHG,HTAG,HTR,HxG,AxG,HS,AS,HST,AST,HF,AF,HC,AC,HY,AY,HR,AR,B365H,B365D,B365A,BFDH,BFDD,BFDA,BVH,BVD,BVA,BWH,BWD,BWA,PPH,PPD,PPA,SKBH,SKBD,SKBA,MaxH,MaxD,MaxA,AvgH,AvgD,AvgA,BFEH,BFED,BFEA,B365>2.5,B365<2.5,Max>2.5,Max<2.5,Avg>2.5,Avg<2.5,BFE>2.5,BFE<2.5,AHh,B365AHH,B365AHA,MaxAHH,MaxAHA,AvgAHH,AvgAHA,BFEAHH,BFEAHA,B365CH,B365CD,B365CA,BFDCH,BFDCD,BFDC
+  T1,14/08/2026,19:30,Galatasaray,Corum,2,2,D,0,0,D,2.9,0.61,38,8,13,3,11,6,8,1,1,0,0,1,1.25,5.75,9,1.25,5.5,10,1.25,5.25,9.5,1.29,5.5,9,1.22,5,10,1.25,5,9,1.3,5.75,11,1.26,5.39,9.38,1.32,6,12,1.53,2.4,1.55,2.63,1.51,2.41,1.61,2.6,-1.5,1.8,2,1.8,2,1.76,1.95,1.83,2.06,1.33,5,7.5,1.3,5,8,1.33,5,8,1.38,4
+  T1,14/12/2026,17:00,Gaziantep,Besiktas,1,3,A,0,0,D,1.09,2.92,9,20,2,8,9,14,1,6,2,1,0,0,6,4.33,1.45,5.5,4.33,1.44,5.75,4.4,1.45,5.5,4.4,1.51,5,4.5,1.44,4.75,4,1.44,6,4.75,1.53,5.48,4.45,1.47,6,5.3,1.47,1.5,2.5,1.5,2.55,1.48,2.5,1.42,2.66,1.25,1.8,2,1.8,2,1.75,1.98,,,6.25,4.33,1.41,6,4.33,1.44,6,4.5,1
+FD SC0 200 linhas=107
+  Div,Date,Time,HomeTeam,AwayTeam,FTHG,FTAG,FTR,HTHG,HTAG,HTR,Referee,HxG,AxG,HS,AS,HST,AST,HF,AF,HC,AC,HY,AY,HR,AR,B365H,B365D,B365A,BFDH,BFDD,BFDA,BVH,BVD,BVA,BWH,BWD,BWA,PPH,PPD,PPA,SKBH,SKBD,SKBA,MaxH,MaxD,MaxA,AvgH,AvgD,AvgA,BFEH,BFED,BFEA,B365>2.5,B365<2.5,Max>2.5,Max<2.5,Avg>2.5,Avg<2.5,BFE>2.5,BFE<2.5,AHh,B365AHH,B365AHA,MaxAHH,MaxAHA,AvgAHH,AvgAHA,BFEAHH,BFEAHA,B365CH,B365CD,B365CA,BFDCH,BF
+  SC0,31/07/2026,20:00,Dundee United,Rangers,1,1,D,1,0,H,N Walsh,1.64,1.46,11,21,3,6,16,14,5,10,1,3,0,0,5.75,4.33,1.46,5.5,4.6,1.53,5.75,4.5,1.5,5,4.5,1.55,5.5,4.5,1.5,5.5,4.75,1.5,5.75,4.75,1.57,5.41,4.48,1.51,6.4,4.7,1.58,1.53,2.5,1.53,2.63,1.47,2.54,1.56,2.72,1,2.03,1.83,2.03,1.83,1.95,1.79,2.05,1.
+  SC0,13/12/2026,15:00,Hearts,Motherwell,3,0,H,2,0,H,D Robertson,1.93,0.6,21,10,11,2,16,11,6,8,2,2,0,0,1.53,4.33,5.5,1.5,4.33,5,1.5,4.33,5.25,1.55,4.4,5,1.5,4.5,5,1.5,4.2,5,1.55,4.5,5.5,1.52,4.42,5.21,1.55,4.8,5.7,1.53,2.5,1.54,2.55,1.5,2.48,1.53,2.58,-1,1.85,2,1.85,2,1.82,1.91,,,1.38,5,7,1.36,4.6,6.5
+FD G1 200 linhas=98
+  Div,Date,Time,HomeTeam,AwayTeam,FTHG,FTAG,FTR,HTHG,HTAG,HTR,HxG,AxG,HS,AS,HST,AST,HF,AF,HC,AC,HY,AY,HR,AR,B365H,B365D,B365A,BFDH,BFDD,BFDA,BVH,BVD,BVA,BWH,BWD,BWA,PPH,PPD,PPA,SKBH,SKBD,SKBA,MaxH,MaxD,MaxA,AvgH,AvgD,AvgA,BFEH,BFED,BFEA,B365>2.5,B365<2.5,Max>2.5,Max<2.5,Avg>2.5,Avg<2.5,BFE>2.5,BFE<2.5,AHh,B365AHH,B365AHA,MaxAHH,MaxAHA,AvgAHH,AvgAHA,BFEAHH,BFEAHA,B365CH,B365CD,B365CA,BFDCH,BFDCD,BFDC
+  G1,22/08/2026,18:00,AEK,Iraklis,4,0,H,2,0,H,2.06,0.38,24,7,11,1,19,17,5,2,1,0,0,0,1.17,6.5,13,1.18,6,13,1.15,6.5,13,1.21,6.5,12.5,1.14,6.5,14,1.14,5.5,10,1.21,6.5,15,1.17,6.26,12.77,1.22,6.6,15.5,1.53,2.4,1.53,2.63,1.48,2.49,1.55,2.54,-2,1.98,1.83,1.98,1.85,1.92,1.81,2.04,1.83,1.15,6.25,15,1.18,6,13
+  G1,14/12/2026,17:00,Kifisia,OFI Crete,2,2,D,2,0,H,0.55,1.65,13,8,6,5,11,12,7,3,2,3,0,0,2.2,3.25,3.2,2.15,3.1,3,,,,2.2,3.3,3.1,2.15,3.25,3,2.1,3,2.88,2.25,3.3,3.2,2.18,3.21,3.02,,,,2,1.8,2.1,1.8,1.97,1.75,,,-0.25,1.95,1.85,1.95,1.85,1.91,1.85,,,1.9,3.3,3.9,1.91,3.1,3.6,1.93,3.25,3.7,1.98,3.4,3.7,1.95
+FD 2526 B1 200 313
+ESPN eng.1 400 eventos=0 encerrados=0 liga=undefined ultimo=undefined
+ESPN esp.1 400 eventos=0 encerrados=0 liga=undefined ultimo=undefined
+ESPN ita.1 400 eventos=0 encerrados=0 liga=undefined ultimo=undefined
+ESPN ger.1 400 eventos=0 encerrados=0 liga=undefined ultimo=undefined
+ESPN fra.1 400 eventos=0 encerrados=0 liga=undefined ultimo=undefined
+ESPN por.1 400 eventos=0 encerrados=0 liga=undefined ultimo=undefined
+ESPN ned.1 400 eventos=0 encerrados=0 liga=undefined ultimo=undefined
+ESPN bel.1 400 eventos=0 encerrados=0 liga=undefined ultimo=undefined
+ESPN tur.1 400 eventos=0 encerrados=0 liga=undefined ultimo=undefined
+ESPN sco.1 400 eventos=0 encerrados=0 liga=undefined ultimo=undefined
+ESPN gre.1 400 eventos=0 encerrados=0 liga=undefined ultimo=undefined
+ESPN uefa.champions 400 eventos=0 encerrados=0 liga=undefined ultimo=undefined
+ESPN uefa.europa 400 eventos=0 encerrados=0 liga=undefined ultimo=undefined
+ESPN uefa.europa.conf 400 eventos=0 encerrados=0 liga=undefined ultimo=undefined
+ESPN uefa.champions_qual 400 eventos=0 encerrados=0 liga=undefined ultimo=undefined
+ESPN uefa.europa_qual 400 eventos=0 encerrados=0 liga=undefined ultimo=undefined
+ESPN uefa.europa.conf_qual 400 eventos=0 encerrados=0 liga=undefined ultimo=undefined
+ESPN eng.fa 400 eventos=0 encerrados=0 liga=undefined ultimo=undefined
+ESPN eng.league_cup 400 eventos=0 encerrados=0 liga=undefined ultimo=undefined
+ESPN esp.copa_del_rey 400 eventos=0 encerrados=0 liga=undefined ultimo=undefined
+ESPN ita.coppa_italia 400 eventos=0 encerrados=0 liga=undefined ultimo=undefined
+ESPN ger.dfb_pokal 400 eventos=0 encerrados=0 liga=undefined ultimo=undefined
+ESPN fra.coupe_de_france 400 eventos=0 encerrados=0 liga=undefined ultimo=undefined
+ESPN por.taca.portugal 400 eventos=0 encerrados=0 liga=undefined ultimo=undefined
+ESPN por.liga_cup 400 eventos=0 encerrados=0 liga=undefined ultimo=undefined
+ESPN ned.cup 400 eventos=0 encerrados=0 liga=undefined ultimo=undefined
+ESPN ned.knvb_beker 400 eventos=0 encerrados=0 liga=undefined ultimo=undefined
+ESPN bel.cup 400 eventos=0 encerrados=0 liga=undefined ultimo=undefined
+ESPN bel.coupe 400 eventos=0 encerrados=0 liga=undefined ultimo=undefined
+ESPN tur.cup 400 eventos=0 encerrados=0 liga=undefined ultimo=undefined
+ESPN tur.turkiye_kupasi 400 eventos=0 encerrados=0 liga=undefined ultimo=undefined
+ESPN sco.tennents 400 eventos=0 encerrados=0 liga=undefined ultimo=undefined
+ESPN sco.cis 400 eventos=0 encerrados=0 liga=undefined ultimo=undefined
+ESPN sco.league_cup 400 eventos=0 encerrados=0 liga=undefined ultimo=undefined
+ESPN gre.cup 400 eventos=0 encerrados=0 liga=undefined ultimo=undefined
+ESPN gre.greek_cup 400 eventos=0 encerrados=0 liga=undefined ultimo=undefined
+ESPN fifa.wwc 400 eventos=0 encerrados=0 liga=undefined ultimo=undefined
+ESPN fifa.wwcq.ply 400 eventos=0 encerrados=0 liga=undefined ultimo=undefined
+ESPN CL 2023-24 400 eventos=0
+uefa_coef 200 tamanho=719575
+espn_cl_standings 200 tamanho=143598
