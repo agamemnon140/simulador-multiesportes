@@ -151,3 +151,60 @@ test('rastro: uma temporada sorteada do torneio e do ranking', () => {
   assert.equal(rk.rastro.length, 6);
   assert.ok(rk.rastro[0].rating >= rk.rastro[5].rating);
 });
+
+import { chaveNome, circuitoDoWikitexto } from '../../engine/xadrez/pgn.mjs';
+import { simularCorrida, mataMata } from '../../engine/xadrez/candidatos.mjs';
+
+test('nomes escritos de jeitos diferentes casam', () => {
+  assert.equal(chaveNome('Carlsen, Magnus'), chaveNome('Magnus Carlsen'));
+  assert.equal(chaveNome('R Praggnanandhaa'), chaveNome('Praggnanandhaa R'));
+  assert.equal(chaveNome('Firouzja, Alireza'), chaveNome('Alireza Firouzja'));
+  assert.equal(chaveNome('Lê Quang Liêm'), chaveNome('Le Quang Liem'));
+});
+
+test('classificação do Circuit no wikitexto', () => {
+  const w = `== Standings ==
+{| class="wikitable"
+|+ Top 50 Standings as of 8 November 2026
+! No. !! Player !! Events !! Points
+|-
+| 1 || {{flagathlete|[[Javokhir Sindarov]]|UZB}} || 8 || 93.89
+|-
+| 2 || {{flagathlete|[[Wesley So]]|USA}} || 8 || 93.11
+|-
+| 3
+| {{flagathlete|[[Fabiano Caruana]]|USA}}
+| 9
+| 70.47
+|}`;
+  const c = circuitoDoWikitexto(w);
+  assert.equal(c.data, '2026-11-08');
+  assert.deepEqual(c.linhas.map((l) => [l.posicao, l.nome, l.federacao, l.eventos, l.pontos]), [
+    [1, 'Javokhir Sindarov', 'UZB', 8, 93.89], [2, 'Wesley So', 'USA', 8, 93.11], [3, 'Fabiano Caruana', 'USA', 9, 70.47]]);
+});
+
+test('mata-mata: o mais forte vence mais e a ordem tem todos', () => {
+  const F = { classico: Float64Array.from({ length: 16 }, (_, i) => 2800 - 30 * i) };
+  F.rapido = F.classico; F.blitz = F.classico;
+  const rnd = mulberry32(4);
+  let v0 = 0;
+  for (let s = 0; s < 400; s++) {
+    const o = mataMata([...Array(16).keys()], F, MODELOS, rnd);
+    assert.equal(new Set(o).size, 16);
+    if (o[0] === 0) v0++;
+  }
+  assert.ok(v0 > 400 / 16 * 2);
+});
+
+test('corrida ao Candidates: oito vagas, campeão fora, chances somam 8', () => {
+  const js = Array.from({ length: 140 }, (_, i) => ({
+    id: `J${i}`, classico: 2800 - 2 * i, rapido: 2790 - 2 * i, blitz: 2800 - 2 * i,
+    circuito: i < 40 ? 90 - 2 * i : 0, ritmoCircuito: i < 40 ? 80 - 2 * i : 0
+  }));
+  const r = simularCorrida(js, { campeao: 'J0', sigma: { classico: 20, rapido: 25, blitz: 40 }, modelos: MODELOS }, { n: 60 });
+  const soma = r.reduce((s, x) => s + x.total, 0);
+  assert.ok(Math.abs(soma - 8) < 1e-9, `soma ${soma}`);
+  assert.equal(r[0].total, 0);
+  assert.ok(Math.abs(r.reduce((s, x) => s + x.vence, 0) - 1) < 1e-9);
+  for (const x of r) assert.ok(Math.abs(x.grand_swiss + x.total_chess + x.copa + x.circuito - x.total) < 1e-9);
+});

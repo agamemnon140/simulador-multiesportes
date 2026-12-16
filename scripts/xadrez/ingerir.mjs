@@ -7,6 +7,8 @@
 //                      (agenda do ano anterior e variação de rating para o ranking)
 //   2. Ratings FIDE atuais nos três ritmos, pelo espelho da lista oficial que a Lichess mantém
 //      (/api/fide/player/{id}), para quem passou de 2550 no último ano → jogadores.csv
+//   4. Classificação do FIDE Circuit 2026-27 (corrida ao Candidates 2028), pela página da
+//      Wikipedia, que reproduz a tabela da FIDE → circuito.csv
 //   3. Transmissões de elite em andamento ou com emparelhamento publicado
 //      (/api/broadcast/top, .pgn de cada uma) → torneios.json
 //
@@ -21,7 +23,7 @@ import { Readable } from 'node:stream';
 import { createZstdDecompress } from 'node:zlib';
 import { createInterface } from 'node:readline';
 import { lerCsv, escreverCsv } from '../../engine/csv.mjs';
-import { RESULTADO, ritmoDoControle, partidasPgn, torneioDaTransmissao } from '../../engine/xadrez/pgn.mjs';
+import { RESULTADO, ritmoDoControle, partidasPgn, torneioDaTransmissao, circuitoDoWikitexto } from '../../engine/xadrez/pgn.mjs';
 
 const DIR = new URL('../../data/xadrez/', import.meta.url);
 mkdirSync(DIR, { recursive: true });
@@ -43,6 +45,18 @@ async function buscar(url, { json = false, corpo = false } = {}) {
 const args = process.argv.slice(2);
 const iDesde = args.indexOf('--desde');
 const ler = (f) => (existsSync(new URL(f, DIR)) ? lerCsv(readFileSync(new URL(f, DIR), 'utf8')) : []);
+
+// ---- 4. FIDE Circuit -----------------------------------------------------------------------
+// Primeiro, porque é rápido e independe do resto.
+try {
+  const wiki = await buscar('https://en.wikipedia.org/w/index.php?title=2026%E2%80%932027_FIDE_Circuit&action=raw');
+  const c = wiki && circuitoDoWikitexto(wiki);
+  if (!c || c.linhas.length < 20) throw new Error(`classificação do Circuit não encontrada (${c?.linhas.length ?? 0} linhas)`);
+  writeFileSync(new URL('circuito.csv', DIR), escreverCsv(c.linhas.map((l) => ({ ...l, data: c.data })), ['data', 'posicao', 'nome', 'federacao', 'eventos', 'pontos']));
+  console.log(`circuito.csv: ${c.linhas.length} jogadores, ${c.data}; 1º ${c.linhas[0].nome} ${c.linhas[0].pontos}`);
+} catch (e) {
+  console.error(`Circuit: ${e.message}; circuito.csv mantido`);
+}
 
 // ---- 1. base mensal de transmissões --------------------------------------------------------
 const COL_PARTIDAS = ['data', 'ritmo', 'brancas', 'pretas', 'elo_brancas', 'elo_pretas', 'resultado'];

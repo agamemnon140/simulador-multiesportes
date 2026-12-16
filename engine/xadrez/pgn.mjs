@@ -112,3 +112,35 @@ export function inverterNome(n = '') {
   const m = n.match(/^([^,]+),\s*(.+)$/);
   return m ? `${m[2]} ${m[1]}` : n;
 }
+
+// Chave para casar nomes escritos de jeitos diferentes ("Carlsen, Magnus", "Magnus Carlsen",
+// "R Praggnanandhaa" × "Praggnanandhaa R"): sem acento, minúsculas, palavras em ordem alfabética.
+export function chaveNome(n = '') {
+  return n.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z\s]/g, ' ')
+    .split(/\s+/).filter((p) => p.length > 1).sort().join(' ');
+}
+
+// Classificação geral do FIDE Circuit no wikitexto da página da Wikipedia ("Top 50 Standings as
+// of 8 November 2026"): [{ posicao, nome, federacao, eventos, pontos }] e a data.
+export function circuitoDoWikitexto(texto) {
+  const MESES = { january: 1, february: 2, march: 3, april: 4, may: 5, june: 6, july: 7, august: 8, september: 9, october: 10, november: 11, december: 12 };
+  const ini = texto.search(/Standings as of/i);
+  if (ini < 0) return null;
+  const cab = texto.slice(ini, ini + 80).match(/as of (\d{1,2}) (\w+) (\d{4})/i);
+  const data = cab ? `${cab[3]}-${String(MESES[cab[2].toLowerCase()]).padStart(2, '0')}-${cab[1].padStart(2, '0')}` : null;
+  const fim = texto.indexOf('\n|}', ini);
+  const tabela = texto.slice(ini, fim > 0 ? fim : undefined);
+  const linhas = [];
+  for (const bloco of tabela.split(/\n\|-/).slice(1)) {
+    const nome = bloco.match(/\[\[(?:[^\]|]*\|)?([^\]]+)\]\]/)?.[1];
+    if (!nome) continue;
+    const fed = bloco.match(/\{\{[^}|]*\|[^}]*?\b([A-Z]{3})\b[^}]*\}\}/)?.[1] ?? bloco.match(/\b([A-Z]{3})\b/)?.[1] ?? '';
+    const celulas = bloco.replace(/\{\{[^}]*\}\}/g, ' ').replace(/\[\[[^\]]*\]\]/g, ' ').split(/\|\||\n\|/).map((c) => c.replace(/^[\s|!]+|\s+$/g, ''));
+    const nums = celulas.filter((c) => /^\d+(\.\d+)?$/.test(c));
+    const pontos = [...nums].reverse().find((c) => c.includes('.'));
+    if (!pontos) continue;
+    const inteiros = nums.filter((c) => !c.includes('.'));
+    linhas.push({ posicao: +inteiros[0] || linhas.length + 1, nome: nome.trim(), federacao: fed, eventos: +inteiros[1] || null, pontos: +pontos });
+  }
+  return linhas.length ? { data, linhas } : null;
+}

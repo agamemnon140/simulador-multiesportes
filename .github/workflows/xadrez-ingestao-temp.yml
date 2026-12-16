@@ -1,0 +1,25 @@
+name: Ingestão do xadrez no branch (temporário)
+# Roda a ingestão do xadrez no branch de desenvolvimento e grava os dados de volta, porque a
+# sessão de desenvolvimento não alcança a Lichess. Sai antes do merge.
+on:
+  push:
+    branches: [claude/project-thread-etgrel]
+    paths: ['.github/workflows/xadrez-ingestao-temp.yml', 'scripts/xadrez/ingerir.mjs']
+permissions:
+  contents: write
+jobs:
+  ingerir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - run: node scripts/xadrez/ingerir.mjs
+      - run: node scripts/projetar.mjs xadrez --gravar
+      - run: |
+          git add data/xadrez
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Dados do xadrez (ingestão no branch)" && git pull --rebase origin claude/project-thread-etgrel && git push

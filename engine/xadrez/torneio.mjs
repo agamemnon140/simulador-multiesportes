@@ -105,7 +105,7 @@ export function simularTorneio(t, modelos, { n = 10000, escolhas = {}, semente =
 // Classificação final de uma simulação: pontos; empate no primeiro lugar vai para o playoff
 // (todos contra todos e match, quando o regulamento prevê), os outros pelo desempate técnico
 // (Sonneborn–Berger em todos contra todos, Buchholz menos o pior no suíço) e por sorteio.
-function classificar(t, pts, feitos, rnd, forca, modelos) {
+export function classificar(t, pts, feitos, rnd, forca, modelos) {
   const m = pts.length;
   const desemp = new Float64Array(m);
   if (t.formato === 'suico') {
