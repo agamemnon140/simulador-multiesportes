@@ -81,3 +81,14 @@ test('uma temporada sorteada (rastro): liga completa e mata-mata da Champions co
   assert.equal(u.mata_mata.at(-1).vencedor, u.campeao);
   assert.equal(u.classificacao.length, 36);
 });
+
+test('vagas europeias: Champions, Europa League e Conference somam a faixa de posições da liga', () => {
+  const js = daTemp.filter((j) => j.comp === 'premier');
+  const clubes = [...new Set(js.flatMap((j) => [j.casa, j.fora]))];
+  const r = simularLiga(forcaDe(clubes), porId.premier, js, PADRAO, gols, { n: 200 });
+  const soma = (k) => r.times.reduce((a, t) => a + t[k], 0);
+  assert.ok(Math.abs(soma('champions') - 4) < 1e-9);
+  assert.ok(Math.abs(soma('europa') - 2) < 1e-9);
+  assert.ok(Math.abs(soma('conference') - 1) < 1e-9);
+  for (const t of r.times) assert.ok(t.champions + t.europa + t.conference <= 1 + 1e-9);
+});

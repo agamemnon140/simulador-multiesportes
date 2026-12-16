@@ -7,7 +7,7 @@ import { lerCsv } from '../../engine/csv.mjs';
 import { prepararJogos, rodar, PADRAO } from '../../engine/futebol/modelo.mjs';
 import { previsao } from '../../engine/futebol/forca.mjs';
 import { simularLiga, simularUefa } from '../../engine/futebol/temporada.mjs';
-import { LIGAS, COMPETICOES, porId, temporadaDe } from '../../engine/futebol/competicoes.mjs';
+import { LIGAS, COMPETICOES, porId, temporadaDe, vagasDaLiga } from '../../engine/futebol/competicoes.mjs';
 import { coeficienteDe } from '../../engine/futebol/coeficiente.mjs';
 import { novaLinha, somar, ordenar } from '../../engine/futebol/torneio.mjs';
 import { pontosReais, clubesPorPais, pontosFifaReais } from '../../engine/futebol/pontuacao.mjs';
@@ -71,17 +71,19 @@ export function projetar({ n = 10000, ate = null } = {}) {
 
   const usados = new Set();
   const ligas = [];
+  const ordens = {}; // liga -> ordem final de cada simulação (para a vaga extra)
   for (const L of LIGAS) {
     const js = daTemp.filter((j) => j.comp === L.id);
     if (!js.length) continue;
     if (travado(L.id)) { ligas.push({ id: L.id, nome: L.nome, travado: ingestao.competicoes[L.id] }); continue; }
-    const sim = simularLiga(forca, L, js, p, gols, { n });
+    const ordemSim = (ordens[L.id] = new Array(n));
+    const sim = simularLiga(forca, L, js, p, gols, { n, coletar: (s, ordem) => { ordemSim[s] = ordem; } });
     for (const t of sim.times) usados.add(t.clube);
     const jogadas = Math.max(...sim.times.map((t) => t.atual.J));
     ligas.push({
       id: L.id, nome: L.nome, pais: L.pais, zonas: L.zonas, split: !!L.split, playoffs: !!L.playoffs,
       rodada: jogadas, total: js.length, disputados: js.filter((j) => j.gc !== null).length,
-      times: sim.times.map((t) => ({ ...t, pos: t.pos.map(r3), titulo: r3(t.titulo), topo: r3(t.topo), rebaixa: r3(t.rebaixa),
+      times: sim.times.map((t) => ({ ...t, pos: t.pos.map(r3), titulo: r3(t.titulo), champions: r3(t.champions), europa: r3(t.europa), conference: r3(t.conference), rebaixa: r3(t.rebaixa),
         pontos: +t.pontos.toFixed(2), saldo: +t.saldo.toFixed(2), ...nota(t.clube) }))
         .sort((a, b) => b.pontos - a.pontos),
       proximos: proximosDe(js, sim.jogos), ultimos: ultimosDe(js),
@@ -137,6 +139,7 @@ export function projetar({ n = 10000, ate = null } = {}) {
   // copas (prévias pela metade) / número de clubes. Os dois maiores levam uma vaga a mais na
   // Champions de 2027-28.
   let vagas_extra = null;
+  const epsSim = new Array(n);
   if (Object.keys(somaPais).length) {
     const reais = pontosReais(jogos, temporada, ordemReal(temporada));
     const clubesP = clubesPorPais(jogos, temporada, paisDe);
@@ -153,6 +156,7 @@ export function projetar({ n = 10000, ate = null } = {}) {
     for (let s = 0; s < n; s++) {
       const o = paises.map((pa) => [pa, coefSim[pa][s]]).sort((a, b) => b[1] - a[1]);
       primeiro[o[0][0]]++; top2[o[0][0]]++; top2[o[1][0]]++;
+      epsSim[s] = [o[0][0], o[1][0]];
     }
     const quantil = (arr, q) => { const a = Float64Array.from(arr).sort(); return a[Math.floor(q * (a.length - 1))]; };
     vagas_extra = paises.map((pa) => ({
@@ -162,6 +166,21 @@ export function projetar({ n = 10000, ate = null } = {}) {
       faixa: [+quantil(coefSim[pa], 0.1).toFixed(3), +quantil(coefSim[pa], 0.9).toFixed(3)],
       vaga: r3(top2[pa] / n), primeiro: r3(primeiro[pa] / n)
     })).sort((a, b) => b.projetado - a.projetado).slice(0, 20);
+  }
+
+  // Vagas europeias de 2027-28 de cada clube, simulação a simulação, com a vaga extra do país
+  // quando ele fica entre os dois maiores coeficientes da temporada.
+  for (const l of ligas) {
+    if (l.travado || !ordens[l.id]?.[0]) continue;
+    const L = porId[l.id], cont = {};
+    for (let s = 0; s < n; s++) {
+      const v = vagasDaLiga(L.zonas, epsSim[s]?.includes(L.pais) ? 1 : 0);
+      ordens[l.id][s].forEach((c, i) => {
+        const x = (cont[c] ??= [0, 0, 0]);
+        if (i < v.champions) x[0]++; else if (i < v.europa) x[1]++; else if (i < v.conference) x[2]++;
+      });
+    }
+    for (const t of l.times) { const x = cont[t.clube] ?? [0, 0, 0]; t.champions = r3(x[0] / n); t.europa = r3(x[1] / n); t.conference = r3(x[2] / n); }
   }
 
   // Mundial de Clubes de 2029: 12 vagas da UEFA. Os campeões da Champions de 2024-25 a 2027-28
@@ -220,8 +239,8 @@ export function projetar({ n = 10000, ate = null } = {}) {
   };
   const classificacao = {
     ligas: Object.fromEntries(ligas.filter((l) => !l.travado).map((l) => {
-      const L = porId[l.id], t = tabelaReal(daTemp.filter((j) => j.comp === l.id), L.desempate), N = t.length;
-      return [l.id, t.map((x) => ({ ...x, zona: x.pos === 1 ? 'titulo' : x.pos <= L.zonas.topo ? 'champions' : L.zonas.rebaixa && x.pos > N - L.zonas.rebaixa ? 'rebaixa' : null }))];
+      const L = porId[l.id], V = vagasDaLiga(L.zonas), t = tabelaReal(daTemp.filter((j) => j.comp === l.id), L.desempate), N = t.length;
+      return [l.id, t.map((x) => ({ ...x, zona: x.pos === 1 ? 'titulo' : x.pos <= V.champions ? 'champions' : x.pos <= V.europa ? 'europa' : x.pos <= V.conference ? 'conference' : L.zonas.rebaixa && x.pos > N - L.zonas.rebaixa ? 'rebaixa' : null }))];
     })),
     uefa: Object.fromEntries(uefa.filter((u) => !u.travado).map((u) => [u.id, tabelaReal(daTemp.filter((j) => j.comp === u.id && j.fase === 'league-phase'), 'saldo')
       .map((x) => ({ ...x, zona: x.pos <= 8 ? 'oitavas' : x.pos <= 24 ? 'playoff' : 'fora' }))]))
@@ -235,7 +254,7 @@ export function projetar({ n = 10000, ate = null } = {}) {
     .map((j) => ({ jogo: j.id, comp: l.id, data_jogo: j.data, casa: j.casa, fora: j.fora, prob_casa: j.p[0], prob_empate: j.p[1] })));
 
   const evolucao = {};
-  for (const l of ligas) for (const t of l.times ?? []) evolucao[t.clube] = { liga: t.titulo };
+  for (const l of ligas) for (const t of l.times ?? []) evolucao[t.clube] = { liga: t.titulo, vaga_champions: t.champions };
   for (const u of uefa) for (const t of u.times ?? []) evolucao[t.clube] = { ...(evolucao[t.clube] ?? {}), [u.id]: t.titulo };
   for (const c of mundial_clubes?.clubes ?? []) evolucao[c.clube] = { ...(evolucao[c.clube] ?? {}), mundial: c.vaga };
   for (const v of vagas_extra ?? []) evolucao[`pais:${v.pais}`] = { vaga_extra: v.vaga };

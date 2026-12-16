@@ -3,6 +3,7 @@
 import { mulberry32 } from '../rng.mjs';
 import { copiar, jogar, novaLinha, somar, ordenar, idaEVolta, jogoUnico } from './torneio.mjs';
 import { contextoDe } from './modelo.mjs';
+import { vagasDaLiga } from './competicoes.mjs';
 import { bonusDaFase, pontosDoJogo, BONUS_RODADA, pontosFifa, FIFA } from './pontuacao.mjs';
 
 const sub = (forca, clubes) => ({
@@ -23,7 +24,7 @@ function escolhido(f, c, fo, ctx, rnd, alfa, esc) {
 
 // Uma liga nacional. liga: de engine/futebol/competicoes.mjs (desempate, zonas, divisao).
 // jogos: os da temporada corrente nessa liga, com e sem placar, em ordem de data.
-export function simularLiga(forca, liga, jogos, p, gols, { n = 10000, semente = 2027, escolhas = {}, rastro = false } = {}) {
+export function simularLiga(forca, liga, jogos, p, gols, { n = 10000, semente = 2027, escolhas = {}, rastro = false, coletar = null } = {}) {
   const rnd = mulberry32(semente);
   const ctxDe = contextoDe(p, gols);
   const clubes = [...new Set(jogos.flatMap((j) => [j.casa, j.fora]))].sort();
@@ -67,17 +68,18 @@ export function simularLiga(forca, liga, jogos, p, gols, { n = 10000, semente = 
       }
       ordem = [...ordenar(metades[0], tab, liga.desempate, h2h, chave), ...ordenar(metades[1], tab, liga.desempate, h2h, chave)];
     }
+    if (coletar) coletar(s, ordem);
     ordem.forEach((c, i) => { const r = res[c]; r.pos[i]++; r.pontos += tab[c].P; r.gp += tab[c].GP; r.gc += tab[c].GC; });
     if (rastro && s === 0) r1 = { jogos: sorteados, classificacao: ordem.map((c) => ({ clube: c, ...tab[c] })), campeao: ordem[0] };
   }
 
-  const z = liga.zonas;
+  const z = liga.zonas, v = vagasDaLiga(z);
   const times = clubes.map((c) => {
     const r = res[c], pos = r.pos.map((x) => x / n);
     const soma = (a, b) => pos.slice(a, b).reduce((x, y) => x + y, 0);
     return {
       clube: c, atual: base[c], pontos: r.pontos / n, saldo: (r.gp - r.gc) / n, pos,
-      titulo: pos[0], topo: soma(0, z.topo), rebaixa: z.rebaixa ? soma(N - z.rebaixa, N) : null
+      titulo: pos[0], champions: soma(0, v.champions), europa: soma(v.champions, v.europa), conference: soma(v.europa, v.conference), rebaixa: z.rebaixa ? soma(N - z.rebaixa, N) : null
     };
   });
   const jogosProb = Object.fromEntries(Object.entries(probJogo).map(([id, v]) => [id, v.map((x) => x / n)]));
