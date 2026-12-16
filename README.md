@@ -19,6 +19,7 @@ iPhone, Compartilhar → Adicionar à Tela de Início; no Android, Instalar app)
 | Copa do Mundo Feminina | Com números. Motor do futebol (força única de ataque e defesa) sobre todos os jogos de seleções desde 1956, 20.000 simulações da repescagem, dos grupos e do mata-mata, "e se" de resultados. Backtest 2007–2025 na porteira |
 | Futebol europeu | Com números. Motor do Brasileirão sobre 39 mil jogos desde 2021-22 (11 ligas, segundas divisões, copas da UEFA e nacionais), 10.000 simulações das 11 ligas e da Champions, Europa League e Conference, ranking europeu, "e se" de resultados. Backtest contra o mercado na porteira. Falta: copas nacionais e cascata de vagas |
 | Xadrez | Com números. Modelo de empate por rating, cor e ritmo ajustado em 37 mil partidas transmitidas pela Lichess, ranking mundial projetado nos três ritmos, corrida ao Candidates 2028 (chance de vaga por caminho e de vencer) e torneios de elite com "e se" quando saem os emparelhamentos. Backtest na porteira |
+| AoE2 | Com números da ladder. Força das civs por tipo de mapa em 36 mil partidas 1v1 do topo da ladder, perfil de cada pro (mapas, civs preferidas), confronto com draft e placar parcial, e quem termina 2026 e 2027 em 1º da ladder. Torneios S-Tier e Elo de torneio esperam a coleta da Liquipedia (roda no computador, não na Action). Backtest na porteira |
 
 ## Rodar
 
@@ -54,6 +55,9 @@ node scripts/f1/ingerir.mjs --desde 2014 # F1: refaz o histórico (~250 pedidos,
 node eval/f1_backtest.mjs --porteira     # backtest da F1 contra o modelo base
 node scripts/xadrez/ingerir.mjs          # transmissões e ratings FIDE pela Lichess
 node eval/xadrez_backtest.mjs --porteira # modelo de empate do xadrez contra Elo puro
+node scripts/aoe2/ladder.mjs             # ladder 1v1 de AoE2 (aoe2companion)
+node scripts/aoe2/liquipedia.mjs         # torneios de AoE2 (só fora da nuvem: a Liquipedia recusa a Action)
+node eval/aoe2_ladder.mjs --porteira     # modelo de partida de AoE2 contra o rating puro
 python3 scripts/icone/gerar.py           # refaz o logo e os ícones (precisa de Pillow)
 ```
 

@@ -1,0 +1,25 @@
+{
+ "descricao": "36.445 partidas 1v1 RM das contas do topo da ladder (2025-11-11 a 2026-12-16); ajuste nas 25.511 mais antigas, conferência nas 10.934 mais novas (desde 2026-11-05).",
+ "linhas": [
+  {
+   "nome": "Rating da ladder (Elo puro)",
+   "perda": 0.5246984549059251,
+   "acerto": 0.7368758002560819
+  },
+  {
+   "nome": "+ civs por tipo de mapa",
+   "perda": 0.5234484536203939,
+   "acerto": 0.7374245472837022
+  },
+  {
+   "nome": "+ afinidade jogador × civ",
+   "perda": 0.5234974834938255,
+   "acerto": 0.7389793305286263
+  },
+  {
+   "nome": "+ desvio por tipo de mapa (publicado)",
+   "perda": 0.5219116431515739,
+   "acerto": 0.7394366197183099
+  }
+ ]
+}
