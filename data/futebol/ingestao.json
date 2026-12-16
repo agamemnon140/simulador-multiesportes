@@ -106,11 +106,11 @@
   "grecia": {
    "slug": "gre.1",
    "eventos": 182,
-   "encerrados": 96,
+   "encerrados": 97,
    "sem_placar": [],
    "travado": false,
    "erro": null,
-   "football_data": 96,
+   "football_data": 97,
    "conferencia": []
   },
   "eng2": {
@@ -212,7 +212,7 @@
   "copa-liga-ing": {
    "slug": "eng.league_cup",
    "eventos": 88,
-   "encerrados": 85,
+   "encerrados": 87,
    "sem_placar": [],
    "travado": false,
    "erro": null
@@ -220,7 +220,7 @@
   "copa-do-rei": {
    "slug": "esp.copa_del_rey",
    "eventos": 120,
-   "encerrados": 109,
+   "encerrados": 116,
    "sem_placar": [],
    "travado": false,
    "erro": null
@@ -228,7 +228,7 @@
   "coppa-italia": {
    "slug": "ita.coppa_italia",
    "eventos": 45,
-   "encerrados": 32,
+   "encerrados": 33,
    "sem_placar": [],
    "travado": false,
    "erro": null
@@ -252,7 +252,7 @@
   "taca-portugal": {
    "slug": "por.taca.portugal",
    "eventos": 138,
-   "encerrados": 130,
+   "encerrados": 132,
    "sem_placar": [],
    "travado": false,
    "erro": null
@@ -260,7 +260,7 @@
   "copa-holanda": {
    "slug": "ned.cup",
    "eventos": 94,
-   "encerrados": 90,
+   "encerrados": 93,
    "sem_placar": [],
    "travado": false,
    "erro": null
