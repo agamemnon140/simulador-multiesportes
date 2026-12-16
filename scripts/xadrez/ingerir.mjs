@@ -53,8 +53,7 @@ try {
   const c = wiki && circuitoDoWikitexto(wiki);
   if (!c || c.linhas.length < 20) {
     // TEMPORÁRIO: guarda o trecho da tabela para ajustar o leitor
-    const i = (wiki ?? '').search(/Standings as of/i);
-    writeFileSync(new URL('circuito_falha.txt', DIR), `${wiki?.length ?? 'sem resposta'}\n${(wiki ?? '').slice(Math.max(0, i - 300), i + 3500)}`);
+    writeFileSync(new URL('circuito_falha.txt', DIR), wiki ?? 'sem resposta');
   }
   if (!c || c.linhas.length < 20) throw new Error(`classificação do Circuit não encontrada (${c?.linhas.length ?? 0} linhas)`);
   writeFileSync(new URL('circuito.csv', DIR), escreverCsv(c.linhas.map((l) => ({ ...l, data: c.data })), ['data', 'posicao', 'nome', 'federacao', 'eventos', 'pontos']));
