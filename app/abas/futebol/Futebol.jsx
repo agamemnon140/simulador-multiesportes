@@ -9,6 +9,22 @@ import './futebol.css';
 const N_E_SE = 3000;
 const NOMES = projecao.nomes;
 const BANDEIRA = { ENG: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', ESP: '🇪🇸', ITA: '🇮🇹', GER: '🇩🇪', FRA: '🇫🇷', POR: '🇵🇹', NED: '🇳🇱', BEL: '🇧🇪', TUR: '🇹🇷', SCO: '🏴󠁧󠁢󠁳󠁣󠁴󠁿', GRE: '🇬🇷' };
+// Países da UEFA fora das 11 ligas, para a vaga extra e o Mundial de Clubes.
+const PAISES = {
+  ENG: 'Inglaterra', ESP: 'Espanha', ITA: 'Itália', GER: 'Alemanha', FRA: 'França', POR: 'Portugal', NED: 'Holanda', BEL: 'Bélgica',
+  TUR: 'Turquia', SCO: 'Escócia', GRE: 'Grécia', POL: 'Polônia', CZE: 'Tchéquia', NOR: 'Noruega', DEN: 'Dinamarca', AUT: 'Áustria',
+  SUI: 'Suíça', SRB: 'Sérvia', CRO: 'Croácia', ISR: 'Israel', CYP: 'Chipre', SWE: 'Suécia', UKR: 'Ucrânia', HUN: 'Hungria', SVN: 'Eslovênia', ROU: 'Romênia',
+  BUL: 'Bulgária', AZE: 'Azerbaijão', KAZ: 'Cazaquistão', SVK: 'Eslováquia', MDA: 'Moldávia', ARM: 'Armênia', BIH: 'Bósnia', SCG: 'Sérvia',
+  ISL: 'Islândia', IRL: 'Irlanda', WAL: 'País de Gales', NIR: 'Irlanda do Norte', FIN: 'Finlândia', LTU: 'Lituânia', LVA: 'Letônia', EST: 'Estônia',
+  ALB: 'Albânia', KOS: 'Kosovo', MKD: 'Macedônia do Norte', MNE: 'Montenegro', GEO: 'Geórgia', BLR: 'Belarus', LUX: 'Luxemburgo', MLT: 'Malta',
+  GIB: 'Gibraltar', AND: 'Andorra', SMR: 'San Marino', FRO: 'Ilhas Faroe', LIE: 'Liechtenstein'
+};
+const BANDEIRA_PAIS = {
+  ...{ POL: '🇵🇱', CZE: '🇨🇿', NOR: '🇳🇴', DEN: '🇩🇰', AUT: '🇦🇹', SUI: '🇨🇭', SRB: '🇷🇸', CRO: '🇭🇷', ISR: '🇮🇱', CYP: '🇨🇾', SWE: '🇸🇪', UKR: '🇺🇦', HUN: '🇭🇺', SVN: '🇸🇮', ROU: '🇷🇴',
+    BUL: '🇧🇬', AZE: '🇦🇿', KAZ: '🇰🇿', SVK: '🇸🇰', MDA: '🇲🇩', ARM: '🇦🇲', BIH: '🇧🇦', ISL: '🇮🇸', IRL: '🇮🇪', FIN: '🇫🇮', LTU: '🇱🇹', LVA: '🇱🇻',
+    EST: '🇪🇪', ALB: '🇦🇱', KOS: '🇽🇰', MKD: '🇲🇰', MNE: '🇲🇪', GEO: '🇬🇪', BLR: '🇧🇾', LUX: '🇱🇺', MLT: '🇲🇹', GIB: '🇬🇮', AND: '🇦🇩', FRO: '🇫🇴', LIE: '🇱🇮' }
+};
+const bandeiraPais = (p) => BANDEIRA[p] ?? BANDEIRA_PAIS[p] ?? '🏳️';
 const PAIS_DA_LIGA = Object.fromEntries(projecao.ligas.map((l) => [l.id, l.pais]));
 const nome = (c) => NOMES[c]?.nome ?? c;
 const curto = (c) => NOMES[c]?.curto ?? nome(c);
@@ -51,6 +67,7 @@ export default function Futebol() {
   const opcoesComp = [
     ...projecao.uefa.filter((u) => !u.travado).map((u) => [u.id, ROTULO_UEFA[u.id]]),
     ...projecao.ligas.map((l) => [l.id, `${BANDEIRA[l.pais] ?? ''} ${l.nome.replace(/ \(.*\)/, '')}`]),
+    ['vagas', 'Vagas UEFA'],
     ['ranking', 'Ranking europeu']
   ];
 
@@ -83,26 +100,28 @@ export default function Futebol() {
       )}
 
       {comp === 'ranking' && <Ranking />}
+      {comp === 'vagas' && <Vagas />}
       {liga && liga.travado && <Travado c={liga} />}
       {uefa && uefa.travado && <Travado c={uefa} />}
       {(liga || uefa) && !(liga ?? uefa).travado && (
         <>
           <Segmentado
-            opcoes={[['tabela', 'Chances'], ['jogos', 'Jogos'], ['evolucao', 'Evolução'], ['modelo', 'Modelo']]}
+            opcoes={[['tabela', 'Chances'], ['classificacao', 'Classificação'], ['jogos', 'Jogos'], ['temporada', 'Uma temporada'], ['evolucao', 'Evolução'], ['modelo', 'Modelo']]}
             valor={vista}
             mudar={setVista}
           />
           {vista === 'tabela' && liga && <TabelaLiga liga={liga} cenario={cenario?.liga === comp ? cenario : null} />}
           {vista === 'tabela' && uefa && <TabelaUefa c={uefa} />}
+          {vista === 'classificacao' && <Classificacao comp={comp} />}
+          {vista === 'temporada' && <UmaTemporada key={comp} comp={comp} escolhas={liga ? minhas : {}} />}
           {vista === 'jogos' && <Jogos c={liga ?? uefa} escolhas={liga ? minhas : null} escolher={liga ? escolher : null} probSim={cenario?.liga === comp ? cenario.jogos : null} />}
           {vista === 'evolucao' && (
-            <Evolucao serie={evolucao} chaves={(liga ?? uefa).times.map((t) => t.clube)} campo={liga ? 'liga' : comp}
-              titulo={`Chance de título: ${liga?.nome ?? uefa.nome}`} rotulo={curto} />
+            <Evolucao key={comp} serie={evolucao} chaves={(liga ?? uefa).times.map((t) => t.clube)} campos={[[liga ? 'liga' : comp, `título (${liga?.nome ?? uefa.nome})`]]} rotulo={curto} />
           )}
           {vista === 'modelo' && <Modelo />}
         </>
       )}
-      {comp === 'ranking' && <Modelo />}
+      {(comp === 'ranking' || comp === 'vagas') && <Modelo />}
     </div>
   );
 }
@@ -309,6 +328,192 @@ function Jogos({ c, escolhas, escolher, probSim }) {
         </div>
       )}
     </section>
+  );
+}
+
+const ZONA_CLASSE = { titulo: 'zona-topo', champions: 'zona-topo', oitavas: 'zona-topo', playoff: 'zona-meio', rebaixa: 'zona-queda' };
+
+function Classificacao({ comp }) {
+  const c = projecao.classificacao;
+  const linhas = c.ligas[comp] ?? c.uefa[comp] ?? [];
+  const uefa = !!c.uefa[comp];
+  return (
+    <section className="cartao">
+      <p className="nota">
+        Só jogos disputados, até {dataCurta(projecao.atualizado)}.{' '}
+        {uefa
+          ? 'Fase de liga: do 1º ao 8º direto às oitavas (verde), do 9º ao 24º no playoff (amarelo), do 25º em diante fora.'
+          : 'Verde: título e vagas diretas na Champions; vermelho: rebaixamento.'}
+      </p>
+      <div className="rolagem">
+        <table className="tabela">
+          <thead><tr><th className="num">#</th><th className="fixa">Clube</th><th className="num">Pts</th><th className="num">J</th><th className="num">V</th><th className="num">E</th><th className="num">D</th><th className="num">GP</th><th className="num">GC</th><th className="num">SG</th></tr></thead>
+          <tbody>
+            {linhas.map((t) => (
+              <tr key={t.clube} className={ZONA_CLASSE[t.zona] ?? ''}>
+                <td className="num">{t.pos}</td>
+                <td className="fixa"><strong>{curto(t.clube)}</strong></td>
+                <td className="num"><strong>{t.P}</strong></td>
+                <td className="num">{t.J}</td><td className="num">{t.V}</td><td className="num">{t.E}</td><td className="num">{t.D}</td>
+                <td className="num">{t.GP}</td><td className="num">{t.GC}</td>
+                <td className={`num ${t.GP - t.GC >= 0 ? 'pos' : 'neg'}`}>{sinal(t.GP - t.GC, 0)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+const FASE_MM = { playoff: 'Playoff', oitavas: 'Oitavas', quartas: 'Quartas', semis: 'Semifinais', final: 'Final' };
+
+function UmaTemporada({ comp, escolhas }) {
+  const [semente, setSemente] = useState(() => Math.floor(Math.random() * 1e9));
+  const [r, setR] = useState(null);
+  const worker = useRef(null);
+  useEffect(() => {
+    worker.current ??= new Worker(new URL('./sim.worker.js', import.meta.url), { type: 'module' });
+    worker.current.onmessage = ({ data }) => setR(data.rastro);
+    worker.current.postMessage({ estado: projecao.estado, liga: comp, escolhas, n: 1, rastro: true, semente });
+    return () => { worker.current?.terminate(); worker.current = null; };
+  }, [semente, comp]);
+  const uefa = !!projecao.estado.uefa?.[comp];
+  const placar = (pl) => pl.map(([a, b]) => `${a}–${b}`).join(', ');
+  return (
+    <section className="cartao">
+      <p className="nota">
+        Uma temporada sorteada inteira, do próximo jogo ao campeão. É um dos futuros possíveis, não o mais provável: as chances saem de
+        {' '}{projecao.n.toLocaleString('pt-BR')} destas.{uefa ? '' : ' Respeita os jogos que você fixou.'}
+      </p>
+      <button className="botao" onClick={() => setSemente(Math.floor(Math.random() * 1e9))}>Sortear outra temporada</button>
+      {r && (
+        <>
+          <div className="campeao">🏆 Campeão: <strong>{nome(r.campeao)}</strong></div>
+          {uefa && (
+            <>
+              <h2>Mata-mata</h2>
+              <div className="chave chave-5">
+                {Object.entries(FASE_MM).map(([f, rot]) => (
+                  <div key={f} className="fase">
+                    <h3>{rot}</h3>
+                    {r.mata_mata.filter((j) => j.fase === f).map((j) => (
+                      <div key={j.a + j.b} className="confronto">
+                        <span className={j.vencedor === j.a ? 'venceu' : ''}>{curto(j.a)}</span>
+                        <span className="discreto">{f === 'final' ? `${j.placares[0][0]}–${j.placares[0][1]}${j.penaltis ? ' pên.' : ''}` : ''}</span>
+                        <span className={j.vencedor === j.b ? 'venceu' : ''}>{curto(j.b)}</span>
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+          <h2>{uefa ? 'Fase de liga, final' : 'Classificação final'}</h2>
+          <div className="rolagem">
+            <table className="tabela compacta">
+              <thead><tr><th className="num">#</th><th className="fixa">Clube</th><th className="num">Pts</th><th className="num">V</th><th className="num">E</th><th className="num">D</th><th className="num">SG</th></tr></thead>
+              <tbody>
+                {r.classificacao.map((t, i) => (
+                  <tr key={t.clube}>
+                    <td className="num">{i + 1}</td>
+                    <td className="fixa"><strong>{curto(t.clube)}</strong></td>
+                    <td className="num"><strong>{t.P}</strong></td>
+                    <td className="num">{t.V}</td><td className="num">{t.E}</td><td className="num">{t.D}</td>
+                    <td className="num">{sinal(t.GP - t.GC, 0)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <details className="nota">
+            <summary>Os {r.jogos.length} jogos sorteados</summary>
+            {r.jogos.map((j) => <div key={j.id}>{curto(j.casa)} {j.gc}–{j.gf} {curto(j.fora)}</div>)}
+            {uefa && r.mata_mata.filter((j) => j.fase !== 'final').map((j) => <div key={`mm${j.a}${j.b}`}>{FASE_MM[j.fase]}: {curto(j.b)} × {curto(j.a)} {placar(j.placares)}</div>)}
+          </details>
+        </>
+      )}
+    </section>
+  );
+}
+
+function Vagas() {
+  const v = projecao.vagas_extra ?? [];
+  const m = projecao.mundial_clubes;
+  const [vista, setVista] = useState('extra');
+  return (
+    <>
+      <Segmentado opcoes={[['extra', 'Vaga extra'], ['mundial', 'Mundial 2029'], ['evolucao', 'Evolução']]} valor={vista} mudar={setVista} />
+      {vista === 'extra' && (
+        <section className="cartao">
+          <p className="nota">
+            Os dois países com o maior coeficiente da UEFA nesta temporada ganham uma vaga a mais na Champions de 2027-28, para o clube
+            mais bem colocado na liga que não se classificou. O coeficiente é a soma dos pontos de todos os clubes do país nas três copas
+            (vitória 2, empate 1, prévias pela metade, mais os bônus de fase) dividida pelo número de clubes. "Hoje" conta só o que já foi
+            jogado; "Projetado" é a média das simulações, com a faixa de 80%.
+          </p>
+          <div className="rolagem">
+            <table className="tabela">
+              <thead><tr><th className="fixa">País</th><th className="num">Clubes</th><th className="num">Hoje</th><th className="num">Projetado</th><th className="num">Faixa</th><th className="num">1º</th><th className="num">Vaga extra</th></tr></thead>
+              <tbody>
+                {v.map((x) => (
+                  <tr key={x.pais}>
+                    <td className="fixa"><span className="bandeira">{bandeiraPais(x.pais)}</span> <strong>{PAISES[x.pais] ?? x.pais}</strong></td>
+                    <td className="num">{x.vivos < x.clubes ? `${x.vivos}/${x.clubes}` : x.clubes}</td>
+                    <td className="num">{decimal(x.atual, 2)}</td>
+                    <td className="num"><strong>{decimal(x.projetado, 2)}</strong></td>
+                    <td className="num discreto">{decimal(x.faixa[0], 1)}–{decimal(x.faixa[1], 1)}</td>
+                    <CelProb p={x.primeiro} />
+                    <CelProb p={x.vaga} />
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="nota">Clubes: os que disputaram alguma das três copas nesta temporada (x/y: ainda vivos na fase de liga / total). Em 2025-26 as vagas foram da Inglaterra e da Espanha.</p>
+        </section>
+      )}
+      {vista === 'mundial' && m && (
+        <section className="cartao">
+          <p className="nota">
+            A UEFA tem 12 vagas no Mundial de Clubes de 2029. Os campeões da Champions de 2024-25 a 2027-28 entram direto
+            ({m.campeoes.map(nome).join(' e ')} já garantido); as outras saem do ranking da FIFA, só com a Champions dessas quatro
+            temporadas: vitória 3, empate 1 e 3 por fase alcançada (12 para quem vai direto às oitavas), no máximo dois clubes por país.
+            Ordem pelos pontos projetados; "Vaga" já conta o limite por país e a chance de o clube ganhar a Champions.
+            Aqui, o ranking como ficaria se fechasse no fim de 2026-27, guardando uma vaga para o campeão de 2027-28, que ainda vai
+            pesar. "Real" soma 2024-25 e 2025-26, já disputadas.
+          </p>
+          <div className="rolagem">
+            <table className="tabela">
+              <thead><tr><th className="num">#</th><th className="fixa">Clube</th><th className="num">Real</th><th className="num">Projetado</th><th className="num">Vaga</th><th className="num" title="Chance de ganhar a Champions 2026-27">Título</th></tr></thead>
+              <tbody>
+                {m.clubes.map((c, i) => (
+                  <tr key={c.clube}>
+                    <td className="num discreto">{i + 1}</td>
+                    <td className="fixa"><span className="bandeira">{bandeiraPais(c.pais)}</span> <strong>{curto(c.clube)}</strong>{c.ja ? <span className="discreto"> campeão</span> : null}</td>
+                    <td className="num">{c.real}</td>
+                    <td className="num"><strong>{decimal(c.pontos, 1)}</strong></td>
+                    <CelProb p={c.ja ? 1 : c.vaga} />
+                    <CelProb p={c.campeao} />
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="nota">
+            A pontuação foi refeita aqui a partir dos jogos, pela regra publicada, e fica perto da tabela da FIFA (aqui, Arsenal 105 e
+            PSG 99 ao fim de 2025-26; a FIFA mostrava 103 e 97 em abril, antes das semifinais), mas não é a tabela oficial. Clubes de um país no limite de dois ficam de fora mesmo com mais pontos.
+          </p>
+        </section>
+      )}
+      {vista === 'evolucao' && (
+        <>
+          <Evolucao serie={evolucao} chaves={v.map((x) => `pais:${x.pais}`)} campos={[['vaga_extra', 'vaga extra na Champions']]}
+            rotulo={(k) => PAISES[k.slice(5)] ?? k.slice(5)} />
+          {m && <Evolucao serie={evolucao} chaves={m.clubes.map((c) => c.clube)} campos={[['mundial', 'vaga no Mundial de Clubes']]} rotulo={curto} />}
+        </>
+      )}
+    </>
   );
 }
 

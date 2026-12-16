@@ -39,3 +39,8 @@
 @media (max-width: 640px) {
   .futebol .fichas-ucl { grid-template-columns: repeat(3, 1fr); }
 }
+.futebol tr.zona-meio td:first-child { box-shadow: inset 3px 0 0 #e0a100; }
+.futebol .chave-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.futebol .confronto span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.futebol details.nota { margin-top: 10px; font-size: 13px; line-height: 1.6; }
+@media (max-width: 640px) { .futebol .chave-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

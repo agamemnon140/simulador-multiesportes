@@ -20,8 +20,8 @@ export const normalizar = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLo
 // coef: linhas de data/futebol/coeficientes.csv; times: id da ESPN -> { nome }.
 // Devolve (id) => ρ ou null.
 export function coeficienteDe(coef, times, reta = RETA) {
-  const porNome = new Map();
-  for (const c of coef) for (const n of [c.nome, c.oficial]) if (n) porNome.set(normalizar(n), +c.pontos);
+  const porNome = new Map(), pais = new Map();
+  for (const c of coef) for (const n of [c.nome, c.oficial]) if (n) { porNome.set(normalizar(n), +c.pontos); pais.set(normalizar(n), c.pais); }
   const chaves = [...porNome.keys()];
   const achar = (k) => {
     if (!k) return null;
@@ -32,7 +32,22 @@ export function coeficienteDe(coef, times, reta = RETA) {
     const cand = chaves.filter((c) => { const q = c.split(' '); return pal.every((w) => q.includes(w)) || q.every((w) => pal.includes(w)); });
     return cand.length === 1 ? porNome.get(cand[0]) : null;
   };
-  return (id) => {
+  const chaveDe = (k) => {
+    if (!k) return null;
+    if (porNome.has(k)) return k;
+    if (APELIDOS[k] && porNome.has(APELIDOS[k])) return APELIDOS[k];
+    const pal = k.split(' ');
+    const cand = chaves.filter((c) => { const q = c.split(' '); return pal.every((w) => q.includes(w)) || q.every((w) => pal.includes(w)); });
+    return cand.length === 1 ? cand[0] : null;
+  };
+  // País (código da UEFA) de um clube pelo nome, ou null.
+  const paisDe = (id) => {
+    const t = times[id];
+    if (!t) return null;
+    for (const n of [t.nome, t.curto]) { const k = chaveDe(normalizar(n ?? '')); if (k) return pais.get(k); }
+    return null;
+  };
+  const f = (id) => {
     const t = times[id];
     if (!t) return null;
     for (const n of [t.nome, t.curto]) {
@@ -41,4 +56,6 @@ export function coeficienteDe(coef, times, reta = RETA) {
     }
     return null;
   };
+  f.pais = paisDe;
+  return f;
 }

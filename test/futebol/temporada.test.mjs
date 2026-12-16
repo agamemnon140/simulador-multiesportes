@@ -64,3 +64,20 @@ test('normalização de nomes para o coeficiente da UEFA', () => {
   assert.equal(normalizar('FC Bayern München'), 'bayern munchen');
   assert.equal(normalizar('Bodø/Glimt'), 'bodo glimt');
 });
+
+test('uma temporada sorteada (rastro): liga completa e mata-mata da Champions coerente', () => {
+  const js = daTemp.filter((j) => j.comp === 'escocia');
+  const clubes = [...new Set(js.flatMap((j) => [j.casa, j.fora]))];
+  const r = simularLiga(forcaDe(clubes), porId.escocia, js, PADRAO, gols, { n: 1, rastro: true, semente: 3 }).rastro;
+  assert.equal(r.classificacao.length, clubes.length);
+  assert.equal(r.campeao, r.classificacao[0].clube);
+  for (const t of r.classificacao) assert.equal(t.J, 38);
+
+  const cl = daTemp.filter((j) => j.comp === 'champions');
+  const cc = [...new Set(cl.flatMap((j) => [j.casa, j.fora]))];
+  const u = simularUefa(forcaDe(cc), porId.champions, cl, PADRAO, gols, { n: 1, rastro: true, semente: 3 }).rastro;
+  const fases = (f) => u.mata_mata.filter((x) => x.fase === f).length;
+  assert.deepEqual([fases('playoff'), fases('oitavas'), fases('quartas'), fases('semis'), fases('final')], [8, 8, 4, 2, 1]);
+  assert.equal(u.mata_mata.at(-1).vencedor, u.campeao);
+  assert.equal(u.classificacao.length, 36);
+});
