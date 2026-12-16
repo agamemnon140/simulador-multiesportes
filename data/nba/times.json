@@ -1,0 +1,356 @@
+{
+ "1": {
+  "sigla": "ATL",
+  "nome": "Atlanta Hawks"
+ },
+ "2": {
+  "sigla": "BOS",
+  "nome": "Boston Celtics"
+ },
+ "3": {
+  "sigla": "NO",
+  "nome": "New Orleans Pelicans"
+ },
+ "4": {
+  "sigla": "CHI",
+  "nome": "Chicago Bulls"
+ },
+ "5": {
+  "sigla": "CLE",
+  "nome": "Cleveland Cavaliers"
+ },
+ "6": {
+  "sigla": "DAL",
+  "nome": "Dallas Mavericks"
+ },
+ "7": {
+  "sigla": "DEN",
+  "nome": "Denver Nuggets"
+ },
+ "8": {
+  "sigla": "DET",
+  "nome": "Detroit Pistons"
+ },
+ "9": {
+  "sigla": "GS",
+  "nome": "Golden State Warriors"
+ },
+ "10": {
+  "sigla": "HOU",
+  "nome": "Houston Rockets"
+ },
+ "11": {
+  "sigla": "IND",
+  "nome": "Indiana Pacers"
+ },
+ "12": {
+  "sigla": "LAC",
+  "nome": "LA Clippers"
+ },
+ "13": {
+  "sigla": "LAL",
+  "nome": "Los Angeles Lakers"
+ },
+ "14": {
+  "sigla": "MIA",
+  "nome": "Miami Heat"
+ },
+ "15": {
+  "sigla": "MIL",
+  "nome": "Milwaukee Bucks"
+ },
+ "16": {
+  "sigla": "MIN",
+  "nome": "Minnesota Timberwolves"
+ },
+ "17": {
+  "sigla": "BKN",
+  "nome": "Brooklyn Nets"
+ },
+ "18": {
+  "sigla": "NY",
+  "nome": "New York Knicks"
+ },
+ "19": {
+  "sigla": "ORL",
+  "nome": "Orlando Magic"
+ },
+ "20": {
+  "sigla": "PHI",
+  "nome": "Philadelphia 76ers"
+ },
+ "21": {
+  "sigla": "PHX",
+  "nome": "Phoenix Suns"
+ },
+ "22": {
+  "sigla": "POR",
+  "nome": "Portland Trail Blazers"
+ },
+ "23": {
+  "sigla": "SAC",
+  "nome": "Sacramento Kings"
+ },
+ "24": {
+  "sigla": "SA",
+  "nome": "San Antonio Spurs"
+ },
+ "25": {
+  "sigla": "OKC",
+  "nome": "Oklahoma City Thunder"
+ },
+ "26": {
+  "sigla": "UTAH",
+  "nome": "Utah Jazz"
+ },
+ "27": {
+  "sigla": "WSH",
+  "nome": "Washington Wizards"
+ },
+ "28": {
+  "sigla": "TOR",
+  "nome": "Toronto Raptors"
+ },
+ "29": {
+  "sigla": "MEM",
+  "nome": "Memphis Grizzlies"
+ },
+ "30": {
+  "sigla": "CHA",
+  "nome": "Charlotte Hornets"
+ },
+ "31": {
+  "sigla": "EAST",
+  "nome": "Eastern Conf All-Stars"
+ },
+ "32": {
+  "sigla": "WEST",
+  "nome": "Western Conf All-Stars"
+ },
+ "128": {
+  "sigla": "EFS",
+  "nome": "Efes Pilsen Efes"
+ },
+ "129": {
+  "sigla": "ROM",
+  "nome": "Lottomatica Roma Roma"
+ },
+ "130": {
+  "sigla": "UCJ",
+  "nome": "Unicaja"
+ },
+ "131": {
+  "sigla": "MMT",
+  "nome": "MMT Estudiantes MMT"
+ },
+ "132": {
+  "sigla": "MDD",
+  "nome": "Real Madrid"
+ },
+ "133": {
+  "sigla": "MCC",
+  "nome": "Maccabi Elite Maccabi"
+ },
+ "134": {
+  "sigla": "PNT",
+  "nome": "Panathinaikos"
+ },
+ "135": {
+  "sigla": "ZGS",
+  "nome": "Zalgiris Kaunas Zalgiris"
+ },
+ "136": {
+  "sigla": "CHN",
+  "nome": "Team China"
+ },
+ "137": {
+  "sigla": "CSK",
+  "nome": "CSKA Moscow"
+ },
+ "138": {
+  "sigla": "FCB",
+  "nome": "FC Barcelona"
+ },
+ "139": {
+  "sigla": "LTV",
+  "nome": "Lietuvos Rytas Lietuvos"
+ },
+ "140": {
+  "sigla": "PTZ",
+  "nome": "Partizan"
+ },
+ "141": {
+  "sigla": "OLY",
+  "nome": "Olympiacos"
+ },
+ "142": {
+  "sigla": "MCH",
+  "nome": "Maccabi Haifa"
+ },
+ "143": {
+  "sigla": "MLN",
+  "nome": "Emporio Armani Milano"
+ },
+ "144": {
+  "sigla": "CAJ",
+  "nome": "Caja Laboral"
+ },
+ "145": {
+  "sigla": "ALB",
+  "nome": "Alba Berlin"
+ },
+ "147": {
+  "sigla": "MPS",
+  "nome": "Mon. Siena"
+ },
+ "16051": {
+  "sigla": "BAR",
+  "nome": "FC Barcelona"
+ },
+ "37211": {
+  "sigla": "MTV",
+  "nome": "Tel Aviv Maccabi"
+ },
+ "66329": {
+  "sigla": "REAL",
+  "nome": "Real Madrid"
+ },
+ "105236": {
+  "sigla": "FUL",
+  "nome": "Fenerbahce Ulker"
+ },
+ "107432": {
+  "sigla": "BIL",
+  "nome": "Bilbao Basket"
+ },
+ "108597": {
+  "sigla": "FLMG",
+  "nome": "Flamengo"
+ },
+ "109596": {
+  "sigla": "OLI",
+  "nome": "Milan Olimpia"
+ },
+ "109640": {
+  "sigla": "BAURU",
+  "nome": "Paschoalotto Bauru"
+ },
+ "109850": {
+  "sigla": "SAN",
+  "nome": "San Lorenzo"
+ },
+ "110296": {
+  "sigla": "SAN LORENZ",
+  "nome": "Buenos Aires San Lorenz"
+ },
+ "110305": {
+  "sigla": "SHA",
+  "nome": "Shanghai Sharks"
+ },
+ "111122": {
+  "sigla": "SYD",
+  "nome": "Sydney Kings"
+ },
+ "111123": {
+  "sigla": "BRI",
+  "nome": "Brisbane Bullets"
+ },
+ "111124": {
+  "sigla": "MEL",
+  "nome": "Melbourne United"
+ },
+ "111136": {
+  "sigla": "GUA",
+  "nome": "Guangzhou Loong-Lions"
+ },
+ "111353": {
+  "sigla": "LEB",
+  "nome": "Team LeBron"
+ },
+ "111354": {
+  "sigla": "STE",
+  "nome": "Team Stephen"
+ },
+ "111386": {
+  "sigla": "WORLD",
+  "nome": "World"
+ },
+ "111387": {
+  "sigla": "USA",
+  "nome": "USA"
+ },
+ "111834": {
+  "sigla": "BEIJING",
+  "nome": "Beijing Ducks"
+ },
+ "111835": {
+  "sigla": "PERTH",
+  "nome": "Perth"
+ },
+ "111836": {
+  "sigla": "NZL",
+  "nome": "New Zealand Breakers"
+ },
+ "111837": {
+  "sigla": "ADL",
+  "nome": "ADELAIDE 36ers"
+ },
+ "112151": {
+  "sigla": "GIA",
+  "nome": "Team Giannis"
+ },
+ "112638": {
+  "sigla": "FBC",
+  "nome": "Franca"
+ },
+ "123554": {
+  "sigla": "DUR",
+  "nome": "Team Durant"
+ },
+ "126120": {
+  "nome": "Melbourne Pnx"
+ },
+ "126121": {
+  "sigla": "CNS",
+  "nome": "Cairns Taipans"
+ },
+ "126689": {
+  "sigla": "MRC",
+  "nome": "Ra'Anana"
+ },
+ "130136": {
+  "nome": "Ulm"
+ },
+ "130579": {
+  "sigla": "CHK",
+  "nome": "Team Chuck"
+ },
+ "130580": {
+  "sigla": "SHQ",
+  "nome": "Team Shaq"
+ },
+ "130581": {
+  "sigla": "KEN",
+  "nome": "Team Kenny"
+ },
+ "130754": {
+  "sigla": "CAN",
+  "nome": "Team Candace"
+ },
+ "131570": {
+  "sigla": "HAPOEL",
+  "nome": "Hapoel Jerusalem"
+ },
+ "132374": {
+  "sigla": "STARS",
+  "nome": "Team Stars"
+ },
+ "132375": {
+  "sigla": "STRIPES",
+  "nome": "Team Stripes"
+ },
+ "134478": {
+  "sigla": "LON",
+  "nome": "London Lions"
+ }
+}
