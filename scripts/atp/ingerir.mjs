@@ -16,7 +16,7 @@
 //
 // Uso:
 //   node scripts/atp/ingerir.mjs               temporada corrente, ranking e chaves (a Action)
-//   node scripts/atp/ingerir.mjs --historico   baixa 1968 em diante para data/atp/cache/
+//   node scripts/atp/ingerir.mjs --historico   só baixa 1968 em diante para data/atp/cache/ (backtest e base)
 import { writeFileSync, mkdirSync, existsSync, readFileSync } from 'node:fs';
 import { lerCsv, escreverCsv } from '../../engine/csv.mjs';
 import { enxugar, COLUNAS_PARTIDAS, chaveDeNome } from '../../engine/atp/dados.mjs';
@@ -28,7 +28,7 @@ const DIR = new URL('../../data/atp/', import.meta.url);
 const CACHE = new URL('cache/', DIR);
 mkdirSync(CACHE, { recursive: true });
 
-export const ANO_BASE = 2025; // último ano dentro de elo_base.json
+import { ANO_BASE } from './constantes.mjs';
 
 async function baixar(url, { tentativas = 3, json = false } = {}) {
   for (let t = 1; t <= tentativas; t++) {
@@ -62,11 +62,12 @@ const hoje = new Date();
 const anoCorrente = hoje.getUTCFullYear();
 
 if (args.includes('--historico')) {
-  for (let ano = 1968; ano <= anoCorrente; ano++) {
+  for (let ano = 1968; ano <= ANO_BASE; ano++) {
     await baixarAno(ano, { fechado: ano <= ANO_BASE });
     process.stdout.write(`${ano} `);
   }
   console.log('\nhistórico em data/atp/cache/');
+  process.exit(0);
 }
 
 // 1. Partidas desde o ano seguinte à base, mais os torneios em andamento.

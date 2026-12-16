@@ -20,9 +20,9 @@ export function enxugar(l) {
     id: `${l.tourney_id}-${l.match_num}`, torneio_id: l.tourney_id, torneio: l.tourney_name,
     superficie: SUPERFICIE[l.surface] ?? 'duro', coberto: l.indoor === 'I' ? 1 : 0, nivel: l.tourney_level,
     chave: +l.draw_size || '', data: dataIso(l.tourney_date), ordem: +l.match_num || 0, rodada: l.round,
-    melhor_de: +l.best_of || 3, vencedor_id: l.winner_id, vencedor: l.winner_name, perdedor_id: l.loser_id, perdedor: l.loser_name,
+    melhor_de: /next gen/i.test(l.tourney_name) ? 3 : +l.best_of || 3, vencedor_id: l.winner_id, vencedor: l.winner_name, perdedor_id: l.loser_id, perdedor: l.loser_name,
     placar: l.score, v_seed: l.winner_seed, p_seed: l.loser_seed, v_entrada: l.winner_entry, p_entrada: l.loser_entry,
-    v_rank: l.winner_rank, p_rank: l.loser_rank
+    v_rank: +l.winner_rank || '', p_rank: +l.loser_rank || ''
   };
 }
 

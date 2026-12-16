@@ -1,0 +1,28 @@
+/* Estilos só da aba da ATP. */
+.atp-sup { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+.atp-sup.duro { background: #2f6fdf; }
+.atp-sup.saibro { background: #d2691e; }
+.atp-sup.grama { background: #16a374; }
+.atp-sup.carpete { background: #a347d1; }
+.atp-lista { list-style: none; margin: 0; padding: 0; }
+.atp-lista li { border-bottom: 1px solid var(--linha); }
+.atp-lista button { width: 100%; text-align: left; background: none; border: 0; padding: 10px 2px; display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+.atp-lista button.ativo { background: rgba(255,90,54,.08); border-radius: 8px; }
+.atp-lista .data { color: var(--discreto); font-size: 13px; }
+.atp-lista .fav { font-size: 13px; color: var(--discreto); text-align: right; }
+.atp-lista .nome { font-weight: 600; }
+.atp-lista .nivel { font-size: 12px; color: var(--discreto); display: block; font-weight: 400; }
+.atp-g2 { display: grid; gap: 0; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 820px) { .atp-g2 { gap: 12px; margin: 12px 0; grid-template-columns: 340px minmax(0, 1fr); align-items: start; } .atp-g2 .cartao { margin: 0; } }
+.atp-lista-wrap { max-height: 46vh; overflow-y: auto; }
+@media (min-width: 820px) { .atp-lista-wrap { max-height: 75vh; } }
+.atp-busca { width: 100%; font: inherit; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--linha); background: var(--fundo); color: var(--texto); margin: 4px 0 8px; }
+.atp-fora td { opacity: .45; }
+.atp-fora td:last-child { opacity: 1; }
+.atp-destaques { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 10px 0; }
+.atp-destaques div { background: var(--cartao); border-radius: var(--raio); padding: 12px; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+.atp-destaques strong { display: block; font-size: 20px; letter-spacing: -.3px; overflow: hidden; text-overflow: ellipsis; }
+.atp-destaques div { padding: 10px; }
+.atp-destaques span { font-size: 12px; color: var(--discreto); }
+.atp-eventos { font-size: 12px; color: var(--discreto); white-space: normal; min-width: 220px; }
+.atp-lista .nome { overflow: hidden; text-overflow: ellipsis; }

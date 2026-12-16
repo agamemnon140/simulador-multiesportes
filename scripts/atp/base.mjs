@@ -1,0 +1,22 @@
+// Refaz data/atp/elo_base.json: o Elo de cada jogador ao fim de ANO_BASE, a partir da base
+// inteira (1968 em diante) em data/atp/cache/. A projeção parte dele e passa só as partidas de
+// data/atp/partidas.csv, para a Action não baixar 60 anos de partidas a cada rodada.
+//
+//   node scripts/atp/ingerir.mjs --historico && node scripts/atp/base.mjs
+import { writeFileSync } from 'node:fs';
+import { carregarHistorico } from '../../engine/atp/historico.mjs';
+import { replay } from '../../engine/atp/replay.mjs';
+import { PADRAO } from '../../engine/atp/modelo.mjs';
+import { ANO_BASE } from './constantes.mjs';
+
+const DIR = new URL('../../data/atp/', import.meta.url);
+const partidas = carregarHistorico(DIR, { ateAno: ANO_BASE, comTemporada: false });
+const { estado } = replay(partidas, PADRAO);
+// Só quem jogou nos últimos oito anos; os outros não voltam ao circuito.
+const corte = `${ANO_BASE - 7}-01-01`;
+const r = (x) => Math.round(x * 10) / 10;
+const jog = Object.fromEntries(Object.values(estado.jog).filter((j) => j.ultima >= corte).map((j) => [j.id, {
+  nome: j.nome, elo: r(j.elo), n: j.n, sup: { duro: r(j.sup.duro), saibro: r(j.sup.saibro), grama: r(j.sup.grama) }, nSup: j.nSup, ultima: j.ultima
+}]));
+writeFileSync(new URL('elo_base.json', DIR), JSON.stringify({ ate: `${ANO_BASE}-12-31`, partidas: partidas.length, jogadores: jog }) + '\n');
+console.log(`elo_base.json: ${Object.keys(jog).length} jogadores, ${partidas.length} partidas até ${ANO_BASE}`);

@@ -36,6 +36,10 @@ jobs:
         continue-on-error: true
         run: node scripts/nfl/ingerir.mjs
 
+      - name: Ingestão ATP (TennisMyLife e ESPN)
+        continue-on-error: true
+        run: node scripts/atp/ingerir.mjs
+
       - name: Projeções
         run: node scripts/projetar.mjs --gravar
       - run: npm test
