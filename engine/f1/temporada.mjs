@@ -27,10 +27,29 @@ export function simularGP(estado, entrantes, circ, rnd, { desvio = {}, fixo = nu
     };
   });
   const pv = estado.p.motorVoltas && estado.pistasVoltas?.[circ];
+  // classificação em três etapas (Q1, Q2, Q3; na sprint, SQ1–SQ3): cada etapa é uma volta
+  // nova, com uma parte da forma comum ao dia; as duas primeiras cortam os mais lentos
+  const classificar = (eq, reg) => {
+    const corte = Math.max(0, Math.round((n - 10) / 2));
+    let vivos = [...Array(n).keys()];
+    const fim = [], etapas = [];
+    for (let s = 0; s < 3; s++) {
+      const t = {};
+      for (const i of vivos) t[i] = base[i].mq + sigmaQ * (RQ * eq[i] + RQ2 * normal(rnd));
+      const ord = [...vivos].sort((a, b) => t[a] - t[b]);
+      etapas.push(ord.map((i) => [i, t[i]]));
+      const sai = s < 2 && corte ? ord.slice(ord.length - corte) : s === 2 ? ord : [];
+      fim.unshift(...sai);
+      vivos = ord.slice(0, ord.length - sai.length);
+    }
+    if (reg) reg.etapas = etapas;
+    return fim;
+  };
   const sessao = (comQuali) => {
     const eq = base.map(() => normal(rnd));
-    const quali = base.map((b, i) => b.mq + sigmaQ * eq[i]);
-    const ordemQ = [...Array(n).keys()].sort((a, b) => quali[a] - quali[b]);
+    const regQ = registro ? {} : null;
+    const ordemQ = classificar(eq, regQ);
+    if (registro) registro[comQuali ? 'quali' : 'sprintQuali'] = regQ.etapas;
     if (pv) {
       // volta a volta: ritmo em segundos (nota de corrida × tempo de volta) mais a forma do
       // fim de semana, ligada à da quali
@@ -43,10 +62,11 @@ export function simularGP(estado, entrantes, circ, rnd, { desvio = {}, fixo = nu
         batida: pilotoDe(estado, b.e.piloto).batida * fAband * (comQuali ? 1 : 0.4),
         paradaLenta: estado.paradaLenta?.[linhagem(b.e.equipe)] ?? 0.05
       }));
-      const pista = { ...pv, chuva: rnd() < pv.chuva, scAleatorio: pv.sc_aleatorio };
+      const pista = { ...pv, chuva: rnd() < pv.chuva, scAleatorio: pv.sc_aleatorio, vscAleatorio: pv.vsc_aleatorio ?? 0 };
       if (!comQuali) { pista.voltas = Math.round(pv.voltas / 3); pista.paradas = 0; }
-      const r = simularCorridaVoltas(carros, pista, rnd, undefined, comQuali ? registro : null);
-      if (registro && comQuali) registro.chuva = pista.chuva;
+      const reg = registro ? (comQuali ? registro.corrida = {} : registro.sprint = {}) : null;
+      const r = simularCorridaVoltas(carros, pista, rnd, undefined, reg);
+      if (reg) reg.chuva = pista.chuva;
       return { ordemQ, ordem: r.ordem, chegaram: r.chegaram, eventos: r.eventos, chuva: pista.chuva };
     }
     const ritmo = base.map((b, i) => b.mc + sigmaC * (rho * eq[i] + Math.sqrt(1 - rho * rho) * normal(rnd)));
@@ -65,23 +85,34 @@ export function simularGP(estado, entrantes, circ, rnd, { desvio = {}, fixo = nu
   return { pole: corrida.ordemQ[0], corrida, sprint: sp, caos, eventos: corrida.eventos ?? null, chuva: corrida.chuva ?? null };
 }
 
-// Uma corrida sorteada volta a volta, para mostrar na tela: grid, ordem e diferença para o
-// líder a cada volta, bandeiras e lances (paradas, erros, batidas, quebras, ultrapassagens),
-// com os índices trocados pelos ids dos pilotos. `desvio` = { equipeLinhagem: % } (ajustes).
-export function corridaVoltaAVolta(estado, entrantes, circ, { semente = 1, desvio = {} } = {}) {
-  if (!estado.p.motorVoltas || !estado.pistasVoltas?.[circ]) return null;
+// Um GP sorteado para mostrar na tela: Q1, Q2 e Q3 (com a diferença para o mais rápido de
+// cada etapa, em segundos), e a corrida volta a volta: grid, ordem, diferença para o líder e
+// pneu de cada carro a cada volta, bandeiras e lances (paradas, erros, batidas, quebras,
+// ultrapassagens). Com `sprint`, também a classificação e a corrida sprint. Índices trocados
+// pelos ids dos pilotos. `desvio` = { equipeLinhagem: % } (ajustes).
+export function corridaVoltaAVolta(estado, entrantes, circ, { semente = 1, desvio = {}, sprint = false } = {}) {
+  const pv = estado.p.motorVoltas && estado.pistasVoltas?.[circ];
+  if (!pv) return null;
   const reg = {};
-  simularGP(estado, entrantes, circ, mulberry32(semente), { desvio, registro: reg });
+  simularGP(estado, entrantes, circ, mulberry32(semente), { desvio, registro: reg, sprint });
   const id = (i) => entrantes[i].piloto;
-  return {
-    chuva: reg.chuva, grid: reg.grid.map(id),
-    paradasPlanejadas: Object.fromEntries(reg.plano.map((k, i) => [id(i), k])),
-    voltas: reg.voltas.map((x) => ({
-      v: x.v, ordem: x.ordem.map(id), dif: x.dif, bandeira: x.bandeira,
+  const volta = pv.tempo / 1.07; // volta de classificação ≈ 7% mais rápida que a de corrida
+  const etapas = (es) => es.map((e) => e.map(([i, t]) => [id(i), +(((t - e[0][1]) / 100) * volta).toFixed(3)]));
+  const corrida = (r) => ({
+    chuva: r.chuva, grid: r.grid.map(id),
+    plano: Object.fromEntries(r.plano.map((k, i) => [id(i), k])),
+    voltas: r.voltas.map((x) => ({
+      v: x.v, ordem: x.ordem.map(id), dif: x.dif, pneus: x.pneus, bandeira: x.bandeira,
       lances: x.lances.map((l) => ({ ...l, i: l.i != null ? id(l.i) : undefined, j: l.j != null ? id(l.j) : undefined }))
     }))
+  });
+  return {
+    quali: etapas(reg.quali), corrida: corrida(reg.corrida),
+    sprintQuali: reg.sprintQuali ? etapas(reg.sprintQuali) : null, sprint: reg.sprint ? corrida(reg.sprint) : null
   };
 }
+
+const RQ = Math.sqrt(0.75), RQ2 = Math.sqrt(0.25); // parte da volta de quali comum às três etapas
 
 const zeros = (n) => new Array(n).fill(0);
 

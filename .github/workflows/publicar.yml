@@ -55,9 +55,9 @@ jobs:
         continue-on-error: true
         run: node scripts/f1/ingerir.mjs
 
-      - name: Ingestão F1 (OpenF1, safety car e chuva)
+      - name: Ingestão F1 (OpenF1, safety car, chuva e pneus)
         continue-on-error: true
-        run: node scripts/f1/ingerir_openf1.mjs
+        run: node scripts/f1/ingerir_openf1.mjs && node scripts/f1/ingerir_pneus.mjs
 
       - name: Ingestão F1 (Jolpica, voltas e pit stops) e parâmetros das pistas
         continue-on-error: true
