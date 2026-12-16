@@ -14,7 +14,7 @@
 .xz-tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
 .xz-tres button { border: 1px solid var(--linha); background: transparent; border-radius: 7px; padding: 4px 0; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .xz-tres .xz-curto { color: var(--discreto); font-weight: 600; font-size: 10px; display: block; line-height: 1.1; }
-.xz-tres button.fixo { border-color: var(--acento); background: rgba(255,90,54,.12); }
+.xz-tres button.fixo { border-color: var(--acento); background: color-mix(in srgb, var(--acento) 12%, transparent); }
 .xz-tres.travado button:not(.fixo) { opacity: .4; }
 .xz-res { text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
 .xz-faixa { font-size: 12px; color: var(--discreto); }

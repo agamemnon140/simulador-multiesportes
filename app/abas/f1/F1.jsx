@@ -4,6 +4,7 @@ import evolucao from '../../../data/f1/evolucao.json';
 import { CelProb, Segmentado } from '../../comum/Prob.jsx';
 import { pct, dataCurta } from '../../comum/formatos.js';
 import Evolucao from '../../comum/Evolucao.jsx';
+import Escudo, { logoF1 } from '../../comum/Escudo.jsx';
 import './f1.css';
 
 const N_E_SE = 3000;
@@ -181,7 +182,7 @@ function Classificacao() {
               : c.equipes.map((e, i) => (
                 <tr key={e.equipe}>
                   <td className="num discreto">{i + 1}</td>
-                  <td className="fixa"><span className="f1-piloto"><span className="f1-cor" style={{ background: e.cor }} /><strong>{e.nome}</strong></span></td>
+                  <td className="fixa"><span className="f1-piloto"><span className="f1-cor" style={{ background: e.cor }} /><Escudo src={logoF1(e.equipe)} tam={20} larg={28} reserva={null} /><strong>{e.nome}</strong></span></td>
                   <td className="num"><strong>{e.pontos}</strong></td>
                   <td className="num">{e.vitorias}</td>
                 </tr>
@@ -343,7 +344,7 @@ function Construtores({ equipes, cenario }) {
           <tbody>
             {equipes.map((e) => (
               <tr key={e.equipe}>
-                <td className="fixa"><span className="f1-piloto"><span className="f1-cor" style={{ background: e.cor }} /><strong>{e.nome}</strong></span></td>
+                <td className="fixa"><span className="f1-piloto"><span className="f1-cor" style={{ background: e.cor }} /><Escudo src={logoF1(e.equipe)} tam={20} larg={28} reserva={null} /><strong>{e.nome}</strong></span></td>
                 <td className="num">{num(e.pontos)}</td>
                 <td className="num">{seg(e.carro_q)}</td>
                 <td className="num">{seg(e.carro_c)}</td>

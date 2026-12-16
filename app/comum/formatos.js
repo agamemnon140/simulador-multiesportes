@@ -10,7 +10,8 @@ export function pct(p, { casas = 0 } = {}) {
 export function corProb(p) {
   if (p == null || p <= 0.005) return undefined;
   const a = Math.min(1, Math.sqrt(p)) * 0.85;
-  return `rgba(255, 106, 46, ${a.toFixed(3)})`;
+  // --cor-prob segue a cor de destaque escolhida em Ajustes
+  return `color-mix(in srgb, var(--cor-prob) ${(a * 100).toFixed(1)}%, transparent)`;
 }
 
 export function textoProb(p) {

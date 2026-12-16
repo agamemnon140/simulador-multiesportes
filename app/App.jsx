@@ -1,19 +1,25 @@
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { ABAS } from './esportes.js';
 import EmBreve from './comum/EmBreve.jsx';
+import { useAjustes, abasVisiveis, ICONES } from './ajustes/ajustes.js';
 
-const abaDoHash = () => {
+const Ajustes = lazy(() => import('./ajustes/Ajustes.jsx'));
+
+// Sem aba no endereço, abre a primeira aba visível na ordem dos Ajustes.
+const abaDoHash = (visiveis) => {
   const id = location.hash.replace(/^#\/?/, '').split('/')[0];
-  return ABAS.find((a) => a.id === id) ? id : ABAS[0].id;
+  return id === 'ajustes' || ABAS.find((a) => a.id === id) ? id : visiveis[0].id;
 };
 
 export default function App() {
-  const [aba, setAba] = useState(abaDoHash);
+  const [ajustes] = useAjustes();
+  const visiveis = abasVisiveis(ajustes);
+  const [aba, setAba] = useState(() => abaDoHash(visiveis));
   useEffect(() => {
-    const f = () => setAba(abaDoHash());
+    const f = () => setAba(abaDoHash(abasVisiveis(ajustes)));
     addEventListener('hashchange', f);
     return () => removeEventListener('hashchange', f);
-  }, []);
+  }, [ajustes]);
   const atual = ABAS.find((a) => a.id === aba);
 
   return (
@@ -24,16 +30,19 @@ export default function App() {
           <span>Simulador</span>
         </div>
         <nav className="abas" aria-label="Esportes">
-          {ABAS.map((a) => (
+          {visiveis.map((a) => (
             <a key={a.id} href={`#${a.id}`} className={a.id === aba ? 'ativa' : a.pronto ? '' : 'breve'} aria-current={a.id === aba ? 'page' : undefined}>
-              {a.nome}
+              {ICONES[a.id] && <span className="icone" aria-hidden="true">{ICONES[a.id]}</span>}{a.nome}
             </a>
           ))}
+          <a href="#ajustes" className={`engrenagem ${aba === 'ajustes' ? 'ativa' : ''}`} aria-current={aba === 'ajustes' ? 'page' : undefined} aria-label="Ajustes" title="Ajustes">
+            ⚙︎
+          </a>
         </nav>
       </header>
       <main className="conteudo">
         <Suspense fallback={<p className="carregando">Carregando…</p>}>
-          {atual.pronto ? <atual.Componente /> : <EmBreve aba={atual} />}
+          {aba === 'ajustes' ? <Ajustes /> : atual.pronto ? <atual.Componente /> : <EmBreve aba={atual} />}
         </Suspense>
       </main>
       <footer className="rodape">
