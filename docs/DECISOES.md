@@ -52,12 +52,48 @@ Tiradas numa sessão de perguntas em 16/12/2026. Documento de trabalho com o mes
 
 - Cada torneio quando a chave sai, e a temporada inteira: ranking de fim de ano e corrida ao
   ATP Finals.
-- Etapa 1: Elo do 538 (K decrescente, geral + superfície, ajuste de melhor de 5 nos Slams).
+- Etapa 1: Elo do 538 (K = 250/(partidas+5)^0,4, nota geral + nota por superfície com peso
+  1/2, K ×1,1 nos Slams, conversão de melhor de 3 para melhor de 5 pela chance por set).
   Etapa 2: modelo de pontos no saque.
-- Agenda sorteada pelo ano anterior, trocada pela lista de inscritos. Visão de lesionados
-  tirada dos resultados (abandonos, W.O., semanas sem jogar).
-- Fontes: espelho arquivado da base do Sackmann (o repositório saiu do ar) para o histórico e
-  o site da ATP para a temporada.
+- Calibração: o Elo puro é confiante demais (favorito de 85% vencia 77%). A diferença de notas
+  é multiplicada por 0,8 na previsão; medido em 2010–2017 e conferido em 2018–2026.
+- Idade (pedido do Henrique em 16/12): na virada do ano a nota anda o que a idade costuma
+  render, pela curva medida em 1990–2016 (`eval/atp_idade.mjs`: +83 aos 18, ~0 aos 24–25,
+  −15 a −25 dos 27 aos 32), aplicada com 75% (fração escolhida em 2010–2017).
+- Backtest de 16/12/2026 (`eval/atp_backtest.mjs`, 47.899 partidas do circuito 2010–2026):
+  perda logarítmica 0,6009 (publicado), 0,6046 (sem idade), 0,6068 (só nota geral), 0,6086
+  (538 sem calibração); acerto 67,0%, contra 65,5% de seguir o ranking. Fora da amostra
+  (2018+), a idade leva de 0,6260 a 0,6210. Nos Slams o ajuste de melhor de 5 melhora.
+- Temporada: calendário do ano anterior 52 semanas depois. Cada jogador do ranking da ESPN
+  escolhe os torneios pela própria agenda do ano anterior (Slams 97%, Masters ~93% para o
+  top 70), um por semana; desiste com 4% + 3% por abandono ou W.O. nos últimos 12 meses.
+  Quem não joga há mais de 10 semanas ao fim do circuito fica "afastado": metade da chance de
+  jogar até fevereiro. As vagas que sobram (20% da chave) vão para um entrante genérico (média
+  dos 100–150 do ranking, menos 40). Sorteio com cabeças de chave e byes da ATP, pontos da
+  tabela de 2024, ATP Finals com os 8 primeiros. A forma de cada jogador varia ±60 pontos de
+  Elo entre simulações.
+- Etapa 2 (16/12): modelo de pontos no saque. Notas de saque e devolução por jogador (excesso
+  sobre a média da superfície, passo decrescente com a experiência, peso pelos pontos jogados),
+  cadeia de Markov ponto → game → set → partida (tie-break de 10 no set decisivo dos Slams),
+  excessos × 0,75 na previsão. Sozinho prevê pior que o Elo (0,5896 contra 0,5801 em
+  2010–2017); misturado em log-odds com peso 0,3 (escolhido em 2010–2017) melhora fora da
+  amostra: 0,6237 → 0,6175 de 2018 em diante, 0,5623 → 0,5503 nos Slams. Porteira em
+  `eval/atp_pontos.mjs`. A simulação usa a mistura (tabela pré-calculada da cadeia de Markov).
+- Confronto (16/12): dois jogadores quaisquer, superfície e melhor de 3 ou 5, opcionalmente a
+  partir de um placar parcial (sets, games, pontos, quem saca, tie-break). As chances por ponto
+  são deslocadas para a partida dar a chance publicada (mistura), e daí saem placar em sets,
+  chance de manter o saque, de ganhar o set e o game atual, games e tie-breaks esperados. Cada
+  jogo de chave publicada abre o confronto. Placar ao vivo ainda não (falta fonte ponto a ponto).
+- Seções (padrão comum): Chances, Classificação (ranking ATP de 52 semanas + corrida da
+  temporada, selo nos 8 do Finals), Torneios (no lugar de Jogos: calendário, chaves e "e se" de
+  escolher o campeão), Uma temporada (campeão de cada torneio, ATP Finals e ranking final de uma
+  temporada sorteada), Elo, Lesões, Evolução (Finals, nº 1, Slams), Modelo. "E se" também tira
+  jogador do ano. Evolução começa em 16/12/2026: a temporada 2027 ainda não tem passado.
+- Fontes: TennisMyLife (base no formato do Sackmann, com ids da ATP, atualizada na temporada;
+  o espelho no GitHub parou em jan/2026 e só serve para anos fechados) e ESPN (ranking e
+  chaves). A base bruta é de uso não comercial e não é redistribuída: o histórico fica em
+  cache fora do git e o repositório guarda só o Elo ao fim de 2025 e as partidas desde 2026.
+  O site da ATP recusa a nuvem (403).
 
 ## F1
 

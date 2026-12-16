@@ -18,5 +18,12 @@ jobs:
       - run: npm test
       - name: Porteira de calibração da NFL
         run: node eval/nfl_backtest.mjs --porteira
+      - name: Base histórica da ATP (cache)
+        uses: actions/cache@v4
+        with:
+          path: data/atp/cache
+          key: atp-historico-ate-2025
+      - name: Porteira de calibração da ATP
+        run: node scripts/atp/ingerir.mjs --historico && node eval/atp_backtest.mjs --porteira && node eval/atp_pontos.mjs --porteira
       - name: A interface compila
         run: npm run build

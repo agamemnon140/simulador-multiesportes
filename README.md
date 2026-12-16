@@ -14,7 +14,7 @@ iPhone, Compartilhar → Adicionar à Tela de Início; no Android, Instalar app)
 |---|---|
 | NFL | Com números. Elo do 538 com ajuste de QB, 20.000 simulações da temporada com desempates oficiais e playoffs, "e se" de vencedores e de QB titular. Backtest 2005–2025 na porteira |
 | NBA | Em construção |
-| ATP | Em construção |
+| ATP | Com números. Elo do 538 por superfície (calibrado, com curva de idade) misturado ao modelo de pontos no saque, temporada 2027 inteira em 10.000 simulações: cada torneio, ranking de fim de ano, ATP Finals, chaves oficiais quando saem, lesões tiradas dos resultados e "e se" de tirar jogador. Backtest 2010–2026 na porteira |
 | F1 | Em construção |
 | Copa do Mundo Feminina | Em construção |
 | Futebol europeu | Em construção |
@@ -35,6 +35,12 @@ node scripts/nfl/ingerir.mjs --desde 1999  # refaz o histórico inteiro
 node scripts/projetar.mjs                # mostra a projeção de cada esporte
 node scripts/projetar.mjs --gravar       # grava projecao.json, previsoes.jsonl e evolucao.json
 node eval/nfl_backtest.mjs --porteira    # backtest da NFL contra Elo puro e Las Vegas
+node scripts/atp/ingerir.mjs             # partidas da ATP desde 2026, ranking e chaves (TennisMyLife, ESPN)
+node scripts/atp/ingerir.mjs --historico # base da ATP de 1968 a 2025 em data/atp/cache/ (fora do git)
+node scripts/atp/base.mjs                # refaz data/atp/elo_base.json a partir da base
+node eval/atp_backtest.mjs --porteira    # backtest da ATP (precisa do --historico)
+node eval/atp_idade.mjs                  # refaz a curva de idade da ATP
+node eval/atp_pontos.mjs --porteira      # backtest do modelo de pontos no saque contra o Elo
 python3 scripts/icone/gerar.py           # refaz o logo e os ícones (precisa de Pillow)
 ```
 
