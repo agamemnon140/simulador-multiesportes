@@ -72,6 +72,13 @@ Tiradas numa sessão de perguntas em 16/12/2026. Documento de trabalho com o mes
   dos 100–150 do ranking, menos 40). Sorteio com cabeças de chave e byes da ATP, pontos da
   tabela de 2024, ATP Finals com os 8 primeiros. A forma de cada jogador varia ±60 pontos de
   Elo entre simulações.
+- Etapa 2 (16/12): modelo de pontos no saque. Notas de saque e devolução por jogador (excesso
+  sobre a média da superfície, passo decrescente com a experiência, peso pelos pontos jogados),
+  cadeia de Markov ponto → game → set → partida (tie-break de 10 no set decisivo dos Slams),
+  excessos × 0,75 na previsão. Sozinho prevê pior que o Elo (0,5896 contra 0,5801 em
+  2010–2017); misturado em log-odds com peso 0,3 (escolhido em 2010–2017) melhora fora da
+  amostra: 0,6237 → 0,6175 de 2018 em diante, 0,5623 → 0,5503 nos Slams. Porteira em
+  `eval/atp_pontos.mjs`. A simulação usa a mistura (tabela pré-calculada da cadeia de Markov).
 - Seções (padrão comum): Chances, Classificação (ranking ATP de 52 semanas + corrida da
   temporada, selo nos 8 do Finals), Torneios (no lugar de Jogos: calendário, chaves e "e se" de
   escolher o campeão), Uma temporada (campeão de cada torneio, ATP Finals e ranking final de uma

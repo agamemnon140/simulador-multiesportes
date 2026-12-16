@@ -265,15 +265,19 @@ function ChavePublicada({ c }) {
   );
 }
 
+const porIdJog = Object.fromEntries(projecao.jogadores.map((j) => [j.id, j]));
+const pctS = (x) => (x == null ? '–' : `${(x * 100).toFixed(1).replace('.', ',')}%`);
+
 function Elo() {
   const [sup, setSup] = useState('elo');
-  const lista = [...projecao.elo].sort((a, b) => b[sup] - a[sup]);
+  const lista = [...projecao.elo].map((j) => ({ ...j, saque: porIdJog[j.id]?.saque ?? null, devolucao: porIdJog[j.id]?.devolucao ?? null }))
+    .sort((a, b) => (b[sup] ?? 0) - (a[sup] ?? 0));
   return (
     <section className="cartao">
-      <Segmentado opcoes={[['elo', 'Geral'], ['duro', 'Duro'], ['saibro', 'Saibro'], ['grama', 'Grama']]} valor={sup} mudar={setSup} />
+      <Segmentado opcoes={[['elo', 'Geral'], ['duro', 'Duro'], ['saibro', 'Saibro'], ['grama', 'Grama'], ['saque', 'Saque'], ['devolucao', 'Devolução']]} valor={sup} mudar={setSup} />
       <div className="rolagem">
         <table className="tabela">
-          <thead><tr><th className="num">#</th><th className="fixa">Jogador</th><th className="num">Idade</th><th className="num">Geral</th><th className="num">Duro</th><th className="num">Saibro</th><th className="num">Grama</th><th className="num">Ranking</th><th className="num">Partidas</th></tr></thead>
+          <thead><tr><th className="num">#</th><th className="fixa">Jogador</th><th className="num">Idade</th><th className="num">Geral</th><th className="num">Duro</th><th className="num">Saibro</th><th className="num">Grama</th><th className="num">Saque</th><th className="num">Devolução</th><th className="num">Ranking</th><th className="num">Partidas</th></tr></thead>
           <tbody>
             {lista.map((j, i) => (
               <tr key={j.id}>
@@ -281,6 +285,7 @@ function Elo() {
                 <td className="fixa"><strong>{j.nome}</strong></td>
                 <td className="num discreto">{j.idade ?? '–'}</td>
                 {['elo', 'duro', 'saibro', 'grama'].map((k) => <td key={k} className="num" style={k === sup ? { fontWeight: 700 } : undefined}>{Math.round(j[k])}</td>)}
+                {['saque', 'devolucao'].map((k) => <td key={k} className="num" style={k === sup ? { fontWeight: 700 } : undefined}>{pctS(j[k])}</td>)}
                 <td className="num discreto">{j.rank ?? '–'}</td>
                 <td className="num discreto">{j.partidas}</td>
               </tr>
@@ -291,7 +296,8 @@ function Elo() {
       <p className="nota">
         Nota Elo de quem jogou nos últimos 12 meses, com pelo menos 20 partidas no circuito. A previsão de uma partida usa a média
         da nota geral com a da superfície; 100 pontos de diferença dão uns 61% de chance ao favorito. As notas já
-        incluem o ajuste de idade da virada para {projecao.temporada}.
+        incluem o ajuste de idade da virada para {projecao.temporada}. Saque e devolução: chance de ganhar um ponto sacando e devolvendo contra
+        um jogador médio em quadra dura, pelo modelo de pontos (só para quem está no ranking).
       </p>
     </section>
   );
@@ -344,6 +350,14 @@ function Modelo() {
         é encolhida em {Math.round((1 - p.escala) * 100)}% (medido de 2010 a 2017 e conferido de 2018 em diante). Nos Grand Slams, a chance é
         convertida de melhor de 3 para melhor de 5 sets, o que favorece o melhor jogador.
       </p>
+      <h2>Pontos no saque</h2>
+      <p>
+        Além do Elo, cada jogador tem uma chance de ganhar um ponto no próprio saque e uma na devolução, tiradas das estatísticas de cada
+        partida (pontos sacados e pontos ganhos com o primeiro e o segundo saque) e corrigidas pelo adversário e pela superfície. Com essas
+        duas chances, uma conta fechada leva do ponto ao game, do game ao set (com tie-break; de 10 pontos no set decisivo dos Slams) e do
+        set à partida. A chance publicada mistura essa conta com o Elo, com peso de {Math.round(p.saque.peso * 100)}% para os pontos, o peso
+        que melhor previu 2010–2017. De 2018 em diante, fora da amostra, a mistura erra menos que o Elo sozinho, e ganha mais nos Slams.
+      </p>
       <h2>Idade</h2>
       <p>
         Na virada de cada ano, a nota de cada jogador anda o que a idade dele costuma render no ano seguinte. A curva abaixo foi medida na
@@ -365,7 +379,7 @@ function Modelo() {
       </p>
       <p>
         Dados: partidas da base <a href="https://stats.tennismylife.org/tennis-match-database">TennisMyLife</a> (formato da base de
-        Jeff Sackmann, uso não comercial), ranking e chaves da ESPN. Próxima etapa: modelo de pontos no saque.
+        Jeff Sackmann, uso não comercial), ranking e chaves da ESPN. Próxima etapa: chance de cada placar e de cada game na partida.
       </p>
     </section>
   );
