@@ -23,7 +23,9 @@ export const PARAMETROS = {
   suico: 100,         // campo do Grand Swiss (os 100 de maior rating)
   suicoRodadas: 11,
   totalChess: 24,     // jogadores por etapa do Total Chess
-  circuitoRuido: 0.6  // desvio (log) do ritmo de pontos do Circuit em 2027
+  circuitoRuido: 0.6, // desvio (log) do ritmo de pontos do Circuit em 2027
+  minimoClassico: 10, // partidas clássicas no último ano para entrar no campo da Copa e do Grand Swiss
+  minimoTotal: 10     // partidas nos três ritmos no último ano para o Total Chess
 };
 
 // Uma partida no ritmo dado entre a e b (a de brancas); devolve os pontos de a.
@@ -114,8 +116,17 @@ export function etapaTotalChess(ids, F, modelos, rnd) {
   return pontos;
 }
 
+function poissonSimples(l, rnd) {
+  if (l <= 0) return 0;
+  const L = Math.exp(-l);
+  let k = 0, p = 1;
+  do { k++; p *= rnd(); } while (p > L);
+  return k - 1;
+}
+
 // Simula a corrida inteira n vezes.
-//   jogadores: [{ id, classico, rapido, blitz, circuito, ritmoCircuito }] (ratings e pontos)
+//   jogadores: [{ id, classico, rapido, blitz, circuito, ritmoCircuito, jogosClassico, jogosTotal,
+//                sigma: { classico, rapido, blitz }, parada }] (ratings, pontos, atividade)
 //   ctx: { campeao, ausentes, sigma: {classico, rapido, blitz}, modelos }
 export function simularCorrida(jogadores, ctx, { n = 2000, semente = 20280401 } = {}) {
   const rnd = mulberry32(semente);
@@ -123,21 +134,28 @@ export function simularCorrida(jogadores, ctx, { n = 2000, semente = 20280401 } 
   const m = jogadores.length;
   const ids = jogadores.map((_, i) => i);
   const excluido = (i) => jogadores[i].id === ctx.campeao || ctx.ausentes?.includes(jogadores[i].id);
-  const porRating = (campo) => ids.filter((i) => +jogadores[i][campo] && !excluido(i)).sort((a, b) => jogadores[b][campo] - jogadores[a][campo]);
-  const campoCopa = porRating('classico').slice(0, P.copa);
-  const campoSuico = porRating('classico').slice(0, P.suico);
+  // candidatos a cada campo, por rating, só entre quem jogou o mínimo no último ano; a cada
+  // simulação sai quem parou de jogar
+  const ativoCl = (i) => (jogadores[i].jogosClassico ?? Infinity) >= P.minimoClassico;
+  const ativoTot = (i) => (jogadores[i].jogosTotal ?? Infinity) >= P.minimoTotal;
+  const porRating = ids.filter((i) => +jogadores[i].classico && !excluido(i) && ativoCl(i)).sort((a, b) => jogadores[b].classico - jogadores[a].classico);
   const combinado = (i) => (+jogadores[i].classico + +jogadores[i].rapido + +jogadores[i].blitz) / 3;
-  const campoTC = ids.filter((i) => +jogadores[i].rapido && +jogadores[i].blitz && +jogadores[i].classico && jogadores[i].id !== ctx.campeao)
-    .sort((a, b) => combinado(b) - combinado(a)).slice(0, P.totalChess);
+  const porCombinado = ids.filter((i) => +jogadores[i].rapido && +jogadores[i].blitz && +jogadores[i].classico && jogadores[i].id !== ctx.campeao && ativoTot(i))
+    .sort((a, b) => combinado(b) - combinado(a));
+  const parou = new Uint8Array(m);
+  const naoParou = (i) => !parou[i];
 
   const conta = { A: new Float64Array(m), B: new Float64Array(m), C: new Float64Array(m), D: new Float64Array(m), total: new Float64Array(m), vence: new Float64Array(m) };
   const F = { classico: new Float64Array(m), rapido: new Float64Array(m), blitz: new Float64Array(m), rating: new Float64Array(m) };
 
   for (let s = 0; s < n; s++) {
     for (const r of ['classico', 'rapido', 'blitz']) {
-      for (let i = 0; i < m; i++) F[r][i] = (+jogadores[i][r] || 2400) + ctx.sigma[r] * normal(rnd);
+      for (let i = 0; i < m; i++) F[r][i] = (+jogadores[i][r] || 2400) + (jogadores[i].sigma?.[r] ?? ctx.sigma[r]) * normal(rnd);
     }
-    for (let i = 0; i < m; i++) F.rating[i] = +jogadores[i].classico || 0;
+    for (let i = 0; i < m; i++) { F.rating[i] = +jogadores[i].classico || 0; parou[i] = rnd() < (jogadores[i].parada ?? 0) ? 1 : 0; }
+    const campoCopa = porRating.filter(naoParou).slice(0, P.copa);
+    const campoSuico = porRating.filter(naoParou).slice(0, P.suico);
+    const campoTC = porCombinado.filter(naoParou).slice(0, P.totalChess);
 
     const copa = mataMata(campoCopa, F, ctx.modelos, rnd);
     const gs = suico(campoSuico, F, ctx.modelos, rnd, P.suicoRodadas);
@@ -152,8 +170,10 @@ export function simularCorrida(jogadores, ctx, { n = 2000, semente = 20280401 } 
     const ordemTC = [...finalTC, ...[sA[1], sB[1]].sort((a, b) => tc.get(b) - tc.get(a)),
       ...[...tc.keys()].filter((x) => !top4.includes(x)).sort((a, b) => tc.get(b) - tc.get(a))];
     // Circuit: pontos atuais + ritmo de 2026 sorteado para 2027
-    const circ = ids.filter((i) => jogadores[i].circuito > 0)
-      .map((i) => [i, jogadores[i].circuito + jogadores[i].ritmoCircuito * Math.exp(P.circuitoRuido * normal(rnd) - P.circuitoRuido ** 2 / 2)])
+    // Circuit: só conta quem chega ao mínimo de 8 eventos no ciclo (regulamento)
+    const circ = ids.filter((i) => jogadores[i].circuito > 0 &&
+      (jogadores[i].eventosCircuito ?? 8) + (parou[i] ? 0 : poissonSimples(jogadores[i].eventosFaltam ?? 0, rnd)) >= 8)
+      .map((i) => [i, jogadores[i].circuito + (parou[i] ? 0 : 1) * jogadores[i].ritmoCircuito * Math.exp(P.circuitoRuido * normal(rnd) - P.circuitoRuido ** 2 / 2)])
       .sort((a, b) => b[1] - a[1]).map(([i]) => i);
 
     const vagas = new Map();

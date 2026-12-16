@@ -249,3 +249,12 @@ Tiradas numa sessão de perguntas em 16/12/2026. Documento de trabalho com o mes
   com os 24 de maior rating médio nos três ritmos; Circuit = pontuação atual (Wikipedia, que
   reproduz a FIDE) + média por evento mantida até 12 eventos, com sorte; vagas resolvidas na
   ordem do regulamento.
+- Quem joga pouco (pedido do Henrique, 16/12/2026): (1) a incerteza da força de cada jogador
+  escala com √((1 + mediana/partidas)/2), entre 0,8× e 1,8× o desvio do ritmo (premissa: o
+  histórico não consegue medir isso, porque o rating de quem joga pouco quase não se mexe);
+  (2) chance de parar de jogar medida no histórico das transmissões (top 150, ano seguinte sem
+  partida): no clássico 30% com até 5 partidas no ano, 23% com 6–15, 8% com 16–30, 4% acima;
+  quem termina a temporada sem partida sai do ranking; (3) na corrida ao Candidates, só entra na
+  Copa e no Grand Swiss quem jogou 10 clássicas transmitidas no último ano (Total Chess: 10 nos
+  três ritmos), quem para fica fora de tudo, e pelo Circuit só se classifica quem chega a 8
+  eventos no ciclo (regulamento). A seção Chances abre com o resumo da corrida ao Candidates.

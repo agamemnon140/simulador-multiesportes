@@ -5,7 +5,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { lerCsv } from '../../engine/csv.mjs';
 import { RITMOS, INICIAL, ajustar, probs } from '../../engine/xadrez/modelo.mjs';
 import { simularTorneio, completarTodos } from '../../engine/xadrez/torneio.mjs';
-import { simularRanking, calibrarSigma } from '../../engine/xadrez/ranking.mjs';
+import { simularRanking, calibrarSigma, fatorAtividade, chanceParada } from '../../engine/xadrez/ranking.mjs';
 import { simularCorrida, PARAMETROS } from '../../engine/xadrez/candidatos.mjs';
 import { chaveNome } from '../../engine/xadrez/pgn.mjs';
 
@@ -39,6 +39,27 @@ export function ajustarModelos(partidas) {
     ajuste[r].ajustado = ps.length >= MIN_AJUSTE;
   }
   return { modelos, ajuste };
+}
+
+// Chance de um jogador do topo (150 maiores ratings no ano) passar o ano seguinte sem nenhuma
+// partida transmitida, por faixa de partidas no ano; média das janelas que o histórico permite.
+export function taxaParada(agenda, r, ultimoMes) {
+  const faixas = [5, 15, 30, Infinity].map((ate) => ({ ate, n: 0, z: 0 }));
+  for (let k = 1; k <= 3; k++) {
+    const fim = mesMenos(ultimoMes, 12 * k), ini = mesMenos(fim, 12), prox = mesMenos(ultimoMes, 12 * (k - 1));
+    const soma = (de, ate) => {
+      const g = new Map(), e = new Map();
+      for (const a of agenda) if (a.ritmo === r && a.mes > de && a.mes <= ate) { g.set(a.id, (g.get(a.id) ?? 0) + a.jogos); e.set(a.id, Math.max(e.get(a.id) ?? 0, a.elo)); }
+      return [g, e];
+    };
+    const [g1, e1] = soma(ini, fim), [g2] = soma(fim, prox);
+    if (!g1.size) continue;
+    for (const [id] of [...e1].sort((a, b) => b[1] - a[1]).slice(0, 150)) {
+      const f = faixas.find((x) => g1.get(id) <= x.ate);
+      f.n++; if (!g2.has(id)) f.z++;
+    }
+  }
+  return faixas.map((f) => ({ ate: f.ate === Infinity ? null : f.ate, jogadores: f.n, taxa: f.n ? +(f.z / f.n).toFixed(3) : 0 }));
 }
 
 const mesMenos = (mes, n) => {
@@ -98,7 +119,7 @@ export function projetar({ n = 10000, nRanking = 3000, ate = null } = {}) {
 
   // ---- ranking ----
   const ultimoMes = agenda.map((a) => a.mes).sort().at(-1);
-  const rankings = {}, sigmas = {}, conhecidasPor = {};
+  const rankings = {}, sigmas = {}, conhecidasPor = {}, paradas = {}, jogosPor = {}, referencia = {};
   for (const r of RITMOS) {
     if (!ultimoMes) { rankings[r] = []; continue; }
     const inicio = mesMenos(ultimoMes, 11);
@@ -134,6 +155,15 @@ export function projetar({ n = 10000, nRanking = 3000, ate = null } = {}) {
       return completarTodos(t).filter((g) => g.res == null).map((g) => ({ b: g.b, p: g.p, rb: rt.get(g.b), rp: rt.get(g.p), res: null }));
     });
     conhecidasPor[r] = conhecidas;
+    // quem joga pouco: incerteza maior e chance de parar, medida no histórico
+    paradas[r] = taxaParada(agenda, r, ultimoMes);
+    jogosPor[r] = jogosAno;
+    const ord = pool.map((j) => j.jogosAno).sort((a, b) => a - b);
+    referencia[r] = ord[Math.floor(ord.length / 2)] ?? 20;
+    for (const j of pool) {
+      j.sigma = +(sigmas[r].sigma * fatorAtividade(j.jogosAno, referencia[r])).toFixed(1);
+      j.parada = chanceParada(paradas[r], j.jogosAno);
+    }
     const sim = pool.length ? simularRanking(pool, { modelo: modelos[r], ritmo: r, sigma: sigmas[r].sigma, fracao, conhecidas, n: nRanking }) : [];
     const porId = new Map(sim.map((x) => [x.id, x]));
     rankings[r] = pool.map((j, i) => ({ ...j, posicao: i + 1, ...porId.get(j.id) }));
@@ -147,7 +177,15 @@ export function projetar({ n = 10000, nRanking = 3000, ate = null } = {}) {
     const dataCirc = circuito[0]?.data ?? null;
     const mesesFeitos = dataCirc ? (Date.parse(dataCirc) - Date.UTC(2026, 0, 1)) / (30.44 * 864e5) : 12;
     const mesesFaltam = dataCirc ? (Date.UTC(2027, 11, 31) - Date.parse(dataCirc)) / (30.44 * 864e5) : 12;
-    const lista = new Map(jogadoresCsv.map((j) => [j.id, { id: j.id, nome: j.nome, federacao: j.federacao, classico: +j.classico || 0, rapido: +j.rapido || 0, blitz: +j.blitz || 0, circuito: 0, ritmoCircuito: 0, posicao_circuito: null }]));
+    const atividade = (id) => {
+      const jc = jogosPor.classico?.get(id) ?? 0;
+      const jt = RITMOS.reduce((s, r) => s + (jogosPor[r]?.get(id) ?? 0), 0);
+      return {
+        jogosClassico: jc, jogosTotal: jt, parada: paradas.classico ? chanceParada(paradas.classico, jc) : 0,
+        sigma: Object.fromEntries(RITMOS.map((r) => [r, (sigmas[r]?.sigma ?? 25) * fatorAtividade(jogosPor[r]?.get(id) ?? 0, referencia[r] ?? 20)]))
+      };
+    };
+    const lista = new Map(jogadoresCsv.map((j) => [j.id, { id: j.id, nome: j.nome, federacao: j.federacao, classico: +j.classico || 0, rapido: +j.rapido || 0, blitz: +j.blitz || 0, circuito: 0, ritmoCircuito: 0, posicao_circuito: null, ...atividade(j.id) }]));
     for (const c of circuito) {
       // nome igual; senão, o único jogador cujo nome contém todas as palavras deste
       // ("Hans Niemann" → "Niemann, Hans Moke")
@@ -161,7 +199,8 @@ export function projetar({ n = 10000, nRanking = 3000, ate = null } = {}) {
       const media = +c.pontos / Math.max(1, +c.eventos);
       const eventosFim = +c.eventos * (mesesFeitos + mesesFaltam) / mesesFeitos;
       const ganho = Math.max(0, media * Math.min(12, eventosFim) - +c.pontos);
-      Object.assign(lista.get(id), { circuito: +c.pontos, ritmoCircuito: ganho, posicao_circuito: +c.posicao, eventos_circuito: +c.eventos });
+      Object.assign(lista.get(id), { circuito: +c.pontos, ritmoCircuito: ganho, posicao_circuito: +c.posicao,
+        eventosCircuito: +c.eventos, eventosFaltam: +c.eventos * mesesFaltam / mesesFeitos });
     }
     const js = [...lista.values()];
     const idDe = (n) => js.find((j) => chaveNome(j.nome) === chaveNome(n))?.id ?? null;
@@ -173,7 +212,10 @@ export function projetar({ n = 10000, nRanking = 3000, ate = null } = {}) {
     candidatos = {
       n: nCorrida, circuito_em: dataCirc, campeao: CAMPEAO, nao_disputam: NAO_DISPUTAM, parametros: PARAMETROS,
       jogadores: r.filter((x) => x.total >= 0.001 || (porId.get(x.id).posicao_circuito ?? 999) <= 10)
-        .map((x) => { const { ritmoCircuito, circuito: pontos_circuito, ...j } = porId.get(x.id); return { ...j, pontos_circuito, ...x }; })
+        .map((x) => {
+          const { ritmoCircuito, circuito: pontos_circuito, sigma, eventosFaltam, ...j } = porId.get(x.id);
+          return { ...j, pontos_circuito, ...x };
+        })
         .sort((a, b) => b.total - a.total || b.vence - a.vence)
     };
   }
@@ -192,7 +234,7 @@ export function projetar({ n = 10000, nRanking = 3000, ate = null } = {}) {
   return {
     esporte: 'xadrez', temporada, atualizado, n, n_ranking: nRanking, fracao: +fracao.toFixed(3),
     sem_dados: !linhasPartidas.length && !torneiosBrutos.length,
-    modelos, ajuste, sigmas, curva, torneios, rankings, previsoes, conhecidas: conhecidasPor, candidatos,
+    modelos, ajuste, sigmas, paradas, referencia, curva, torneios, rankings, previsoes, conhecidas: conhecidasPor, candidatos,
     // seção Classificação: o ranking de hoje em cada ritmo
     classificacao: Object.fromEntries(RITMOS.map((r) => [r, rankings[r].map(({ id, nome, federacao, titulo, nascimento, rating, jogosAno, posicao }) => ({ id, nome, federacao, titulo, nascimento, rating, jogosAno, posicao }))])),
     evolucao: Object.keys(evolucao).length ? evolucao : undefined

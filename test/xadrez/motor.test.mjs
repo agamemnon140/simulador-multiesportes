@@ -194,3 +194,28 @@ test('corrida ao Candidates: oito vagas, campeão fora, chances somam 8', () => 
   assert.ok(Math.abs(r.reduce((s, x) => s + x.vence, 0) - 1) < 1e-9);
   for (const x of r) assert.ok(Math.abs(x.grand_swiss + x.total_chess + x.copa + x.circuito - x.total) < 1e-9);
 });
+
+import { fatorAtividade, chanceParada } from '../../engine/xadrez/ranking.mjs';
+
+test('quem joga pouco: incerteza maior, chance de parar e saída do ranking', () => {
+  assert.equal(fatorAtividade(20, 20), 1);
+  assert.ok(fatorAtividade(3, 20) > 1.5 && fatorAtividade(3, 20) <= 1.8);
+  assert.ok(fatorAtividade(200, 20) >= 0.8 && fatorAtividade(200, 20) < 1);
+  const faixas = [{ ate: 5, taxa: 0.3 }, { ate: 15, taxa: 0.2 }, { ate: null, taxa: 0.04 }];
+  assert.equal(chanceParada(faixas, 3), 0.3);
+  assert.equal(chanceParada(faixas, 100), 0.04);
+  const js = [{ id: 'a', rating: 2800, jogosAno: 5, parada: 1 }, { id: 'b', rating: 2700, jogosAno: 30, parada: 0 }];
+  const r = simularRanking(js, { modelo: INICIAL.classico, ritmo: 'classico', sigma: 10, fracao: 1, n: 200 });
+  assert.equal(r[0].inativo, 1);
+  assert.equal(r[0].primeiro, 0);
+  assert.equal(r[1].primeiro, 1);
+});
+
+test('corrida: quem não joga o mínimo fica fora da Copa e do Grand Swiss', () => {
+  const js = Array.from({ length: 60 }, (_, i) => ({
+    id: `J${i}`, classico: 2800 - 3 * i, rapido: 2790 - 3 * i, blitz: 2800 - 3 * i, circuito: 0, ritmoCircuito: 0,
+    jogosClassico: i === 1 ? 2 : 30, jogosTotal: i === 1 ? 2 : 60
+  }));
+  const r = simularCorrida(js, { campeao: 'J0', sigma: { classico: 20, rapido: 25, blitz: 40 }, modelos: MODELOS }, { n: 40 });
+  assert.equal(r[1].copa + r[1].grand_swiss + r[1].total_chess, 0);
+});
