@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-16T22:38:06Z",
+ "atualizado": "2026-12-16T23:20:09Z",
  "lesoes": [
   {
    "time": "1",
@@ -60,8 +60,8 @@
    "atleta": "3150844",
    "nome": "Moritz Wagner",
    "status": "Out",
-   "data": "2026-12-09",
-   "nota": "Wagner (knee) has been ruled out for Thursday's game against the Pelicans.",
+   "data": "2026-12-16",
+   "nota": "Wagner (knee) took contact in Wednesday's practice, Erik Slater of ClutchPoints.com reports.",
    "volta": "2026-12-18"
   },
   {
@@ -102,6 +102,15 @@
   },
   {
    "time": "6",
+   "atleta": "4278078",
+   "nome": "P.J. Washington",
+   "status": "Out",
+   "data": "2026-12-16",
+   "nota": "Washington (finger) will miss at least one week, Mike Curtis of The Dallas Morning News reports.",
+   "volta": "2026-12-26"
+  },
+  {
+   "time": "6",
    "atleta": "5106040",
    "nome": "Tobi Lawal",
    "status": "Out",
@@ -125,15 +134,6 @@
    "status": "Out",
    "data": "2026-12-16",
    "nota": "De Larrea (knee) has been ruled out for Wednesday's game against the Nets.",
-   "volta": "2026-12-17"
-  },
-  {
-   "time": "6",
-   "atleta": "4278078",
-   "nome": "P.J. Washington",
-   "status": "Out",
-   "data": "2026-12-16",
-   "nota": "Washington (finger) has been ruled out for Wednesday's game at Brooklyn.",
    "volta": "2026-12-17"
   },
   {
@@ -167,10 +167,10 @@
    "time": "8",
    "atleta": "4395702",
    "nome": "Isaiah Joe",
-   "status": "Day-To-Day",
+   "status": "Out",
    "data": "2026-12-16",
-   "nota": "Joe (illness) is questionable for Wednesday's game versus Phoenix.",
-   "volta": "2026-12-16"
+   "nota": "Joe (illness) has been ruled out for Wednesday's game against the Suns.",
+   "volta": "2026-12-18"
   },
   {
    "time": "8",
@@ -189,15 +189,6 @@
    "data": "2026-12-15",
    "nota": "Green (adductor) is out for Wednesday's game versus the Suns.",
    "volta": "2026-12-18"
-  },
-  {
-   "time": "8",
-   "atleta": "4433621",
-   "nome": "Jalen Duren",
-   "status": "Out",
-   "data": "2026-12-15",
-   "nota": "Duren (ankle/hamstring) is listed as questionable for Wednesday's game against the Suns.",
-   "volta": "2026-12-16"
   },
   {
    "time": "8",
@@ -273,21 +264,21 @@
   },
   {
    "time": "11",
+   "atleta": "4396993",
+   "nome": "Tyrese Haliburton",
+   "status": "Day-To-Day",
+   "data": "2026-12-16",
+   "nota": "Head coach Rick Carlisle said he expects Haliburton (calf) to play in Wednesday's game against the Warriors, Tony East of Forbes.com reports.",
+   "volta": "2026-12-16"
+  },
+  {
+   "time": "11",
    "atleta": "5157066",
    "nome": "Johnny Furphy",
    "status": "Out",
    "data": "2026-12-16",
    "nota": "Indiana recalled Furphy (knee) from the G League's Noblesville Boom on Wednesday.",
    "volta": "2026-12-17"
-  },
-  {
-   "time": "11",
-   "atleta": "4396993",
-   "nome": "Tyrese Haliburton",
-   "status": "Day-To-Day",
-   "data": "2026-12-15",
-   "nota": "Haliburton (calf) is questionable for Wednesday's game against the Warriors.",
-   "volta": "2026-12-16"
   },
   {
    "time": "11",
@@ -700,8 +691,8 @@
    "nome": "Luke Kennard",
    "status": "Out",
    "data": "2026-12-16",
-   "nota": "Kennard (back soreness) is doubtful for Wednesday's game against the Pistons, per Kellan Olson of ArizonaSports.com.",
-   "volta": "2026-12-16"
+   "nota": "Kennard (back) has been ruled out for Wednesday's game against the Pistons, Duane Rankin of The Arizona Republic reports.",
+   "volta": "2026-12-18"
   },
   {
    "time": "21",
@@ -849,21 +840,21 @@
   },
   {
    "time": "28",
+   "atleta": "5093267",
+   "nome": "Collin Murray-Boyles",
+   "status": "Out",
+   "data": "2026-12-16",
+   "nota": "Murray-Boyles (leg) won't play Wednesday versus the Spurs, Blake Murphy of Sportsnet.ca reports.",
+   "volta": "2026-12-18"
+  },
+  {
+   "time": "28",
    "atleta": "4431893",
    "nome": "Jamison Battle",
    "status": "Day-To-Day",
    "data": "2026-12-16",
    "nota": "Battle (back) is questionable for Wednesday's game against the Spurs due to lower back tightness, Josh Lewenberg of TSN reports.",
-   "volta": "2026-12-16"
-  },
-  {
-   "time": "28",
-   "atleta": "5093267",
-   "nome": "Collin Murray-Boyles",
-   "status": "Day-To-Day",
-   "data": "2026-12-15",
-   "nota": "Murray-Boyles (leg) is questionable for Wednesday against the Spurs, per Vivek Jacob of the Raptors' official site.",
-   "volta": "2026-12-16"
+   "volta": "2026-12-18"
   },
   {
    "time": "28",

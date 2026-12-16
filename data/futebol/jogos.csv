@@ -39188,7 +39188,7 @@ id,data,hora,comp,temporada,fase,casa,fora,gc,gf,estado,pen_casa,pen_fora,neutro
 401938069,2026-12-16,20:00,copa-do-rei,2026,round-of-32,5424,94,1,2,fim,,,0,
 401938081,2026-12-16,20:00,copa-do-rei,2026,round-of-32,22080,1068,0,5,fim,,,0,
 401938084,2026-12-16,20:00,copa-do-rei,2026,round-of-32,4515,90,1,2,fim,,,0,
-401931839,2026-12-16,20:45,taca-portugal,2026,5th-round,2250,22051,,,andamento,,,0,
+401931839,2026-12-16,20:45,taca-portugal,2026,5th-round,2250,22051,7,1,fim,,,0,
 401932627,2026-12-17,17:45,copa-holanda,2026,second-round,7049,147,,,agendado,,,0,
 401938068,2026-12-17,18:00,copa-do-rei,2026,round-of-32,3842,3788,,,agendado,,,0,
 401938073,2026-12-17,18:00,copa-do-rei,2026,round-of-32,20179,245,,,agendado,,,0,
