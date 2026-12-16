@@ -183,8 +183,16 @@ function TabelaLiga({ liga, cenario }) {
   const V = { champions: z.champions, europa: z.champions + z.europa, conference: z.champions + z.europa + z.conference };
   const porProj = [...base].sort((a, b) => b.pontos - a.pontos).map((t) => t.clube);
   const Th = ({ k, children, title }) => <th className={`num clicavel ${ordem === k ? 'ordem' : ''}`} title={title} onClick={() => setOrdem(k)}>{children}</th>;
+  const extra = projecao.vagas_extra?.find((x) => x.pais === liga.pais);
+  const acesso = projecao.acesso_2028?.find((x) => x.pais === liga.pais);
+  const vagas28 = acesso && Object.entries(acesso.champions).sort((x, y) => y[1] - x[1])[0];
   return (
     <section className="cartao">
+      <div className="resumo-pais">
+        <span><strong>2027-28:</strong> {z.champions} vagas na Champions, {z.europa} na Europa League, {z.conference} na Conference
+          {extra ? <> · vaga extra na Champions: <strong>{pct(extra.vaga)}</strong></> : null}</span>
+        {vagas28 && <span><strong>2028-29:</strong> {vagas28[0]} vagas na Champions ({pct(vagas28[1])}), {decimal(acesso.pos_media, 1)}º no ranking de países, em média</span>}
+      </div>
       <div className="rolagem">
         <table className="tabela">
           <thead>
