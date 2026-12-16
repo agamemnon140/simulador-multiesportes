@@ -53,7 +53,7 @@ export default function App() {
         </Suspense>
       </main>
       <footer className="rodape">
-        Modelos inspirados no FiveThirtyEight. Código aberto em{' '}
+        Código aberto no{' '}
         <a href="https://github.com/agamemnon140/simulador-multiesportes">GitHub</a>.
       </footer>
     </>
