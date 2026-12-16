@@ -11,7 +11,7 @@
 //
 // A ladder do DE não tem temporada (season -1): o rating é contínuo.
 //
-// Uso: node scripts/aoe2/ladder.mjs [--topo 300] [--dias 400] [--perfis 80]
+// Uso: node scripts/aoe2/ladder.mjs [--topo 200] [--dias 400] [--perfis 80] [--paginas 12]
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { lerCsv, escreverCsv } from '../../engine/csv.mjs';
 
@@ -21,7 +21,8 @@ const DIR = new URL('../../data/aoe2/ladder/', import.meta.url);
 mkdirSync(DIR, { recursive: true });
 const args = process.argv.slice(2);
 const arg = (k, d) => (args.includes(k) ? Number(args[args.indexOf(k) + 1]) : d);
-const TOPO = arg('--topo', 300);
+const TOPO = arg('--topo', 200);
+const PAGINAS = arg('--paginas', 12); // até 20 partidas por página, por conta
 const DIAS = arg('--dias', 400);
 const PERFIS = arg('--perfis', TOPO); // perfis (histórico de rating) baixados a cada rodada
 const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
@@ -115,7 +116,7 @@ for (const p of partidas.values()) {
 }
 for (const perfil of acompanhar) {
   const ate = ultimaConhecida.get(String(perfil)) ?? limite.slice(0, 10);
-  for (let pag = 1; pag <= 40; pag++) {
+  for (let pag = 1; pag <= PAGINAS; pag++) {
     const j = await buscar(`/matches?profile_ids=${perfil}&leaderboard_ids=rm_1v1&page=${pag}`);
     const lista = j?.matches ?? [];
     let parar = lista.length === 0;

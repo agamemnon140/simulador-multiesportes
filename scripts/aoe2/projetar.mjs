@@ -61,6 +61,14 @@ export function perfis(partidas, civs, quem) {
   return { mapas, afinidade: afinidades(paraAfinidade), prefs: preferencias(escolhas) };
 }
 
+// Datas da evolução retroativa: toda segunda-feira desde o começo do ano em curso.
+export function datasDeCorte() {
+  const hoje = new Date();
+  const out = [];
+  for (let d = new Date(Date.UTC(hoje.getUTCFullYear(), 0, 5)); d < hoje; d = new Date(d.getTime() + 7 * 864e5)) out.push(d.toISOString().slice(0, 10));
+  return out;
+}
+
 export function projetar({ n = 4000, ate = null } = {}) {
   const mapas = tabelaDeMapas(csv('mapas.csv'));
   const ranking = csv('ladder/ranking.csv');
@@ -153,7 +161,8 @@ export function projetar({ n = 4000, ate = null } = {}) {
   for (const p of partidas) jogosPorTipo[p.tipo] = (jogosPorTipo[p.tipo] ?? 0) + 1;
 
   const evolucao = {};
-  for (const l of ladder.slice(0, 15)) evolucao[l.nome] = { ladder1: Math.round(l.primeiro * 1000) / 1000, top5: Math.round(l.top5 * 1000) / 1000 };
+  // A evolução acompanha a corrida do ano em curso (em dezembro, a do ano que termina).
+  for (const l of (ladderAtual ?? ladder).slice(0, 15)) evolucao[l.nome] = { ladder1: Math.round(l.primeiro * 1000) / 1000, top5: Math.round(l.top5 * 1000) / 1000 };
 
   return {
     esporte: 'aoe2', temporada, atualizado, n,

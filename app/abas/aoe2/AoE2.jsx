@@ -434,7 +434,12 @@ function Confronto() {
 // ---------------------------------------------------------------- evolução
 function EvolucaoAoe() {
   const chaves = useMemo(() => [...new Set(evolucao.flatMap((e) => Object.keys(e.valores)))], []);
-  return <Evolucao serie={evolucao} chaves={chaves} campos={[['ladder1', '1º da ladder'], ['top5', 'Top 5 da ladder']]} />;
+  return (
+    <>
+      <p className="nota">Chance de terminar o ano em curso em 1º (ou no top 5) da ladder 1v1, semana a semana. A partir de janeiro, a corrida do novo ano.</p>
+      <Evolucao serie={evolucao} chaves={chaves} campos={[['ladder1', '1º da ladder'], ['top5', 'Top 5 da ladder']]} />
+    </>
+  );
 }
 
 // ---------------------------------------------------------------- modelo
