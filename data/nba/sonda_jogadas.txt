@@ -1,5 +1,5 @@
 == 401910077 200
-chaves boxscore,format,gameInfo,leaders,seasonseries,injuries,broadcasts,pickcenter,odds,againstTheSpread,news,plays,winprobability,header,article,videos,wallclockAvailable,meta,standings
+chaves boxscore,format,gameInfo,leaders,seasonseries,injuries,broadcasts,pickcenter,odds,againstTheSpread,news,header,plays,article,videos,wallclockAvailable,winprobability,meta,standings
 jogadas 465
 campos id,sequenceNumber,type,text,awayScore,homeScore,period,clock,scoringPlay,scoreValue,team,participants,wallclock,shootingPlay,coordinate,pointsAttempted,shortDescription {"id":"4019100774","sequenceNumber":"4","type":{"id":"615","text":"Jumpball"},"text":"Nikola Jokic vs. Adem Bona (Jamal Murray gains possession)","awayScore":0,"homeScore":0,"period":{"number":1,"displayValue":"1st Quarter"},"clock":{"displayValue":"12:00"},"scoringPlay":false,"scoreValue":0,"team":{"id":"7"},"participants":[{"athlete":{"id":"3112335"}},{"athlete":{"id":"5105637"}},{"athlete":{"id":"3936299"}}],"wallclock":"2026-12-03T00:10:30Z","shootingPlay":false,"coordinate":{"x":-214748340,"y":-214748365},"pointsAttempted":0,"shortDescription":"Jump Ball"}
 substituicoes 60
@@ -11,7 +11,7 @@ time DEN atletas 13 titulares 5 "3064290"
 time PHI atletas 12 titulares 5 "4432446"
 com participantes 434 [{"athlete":{"id":"3112335"}},{"athlete":{"id":"5105637"}},{"athlete":{"id":"3936299"}}]
 == 400899380 200
-chaves boxscore,format,gameInfo,leaders,seasonseries,injuries,broadcasts,pickcenter,odds,againstTheSpread,news,plays,winprobability,article,videos,header,wallclockAvailable,meta,standings
+chaves boxscore,format,gameInfo,leaders,seasonseries,injuries,broadcasts,pickcenter,odds,againstTheSpread,news,plays,header,winprobability,article,videos,wallclockAvailable,meta,standings
 jogadas 480
 campos id,sequenceNumber,type,text,awayScore,homeScore,period,clock,scoringPlay,scoreValue,team,participants,wallclock,shootingPlay,coordinate,pointsAttempted,shortDescription {"id":"4008993801","sequenceNumber":"1","type":{"id":"11","text":"Jump Ball"},"text":"Brook Lopez vs. Amir Johnson (Jeremy Lin gains possession)","awayScore":0,"homeScore":0,"period":{"number":1,"displayValue":"1st Quarter"},"clock":{"displayValue":"12:00"},"scoringPlay":false,"scoreValue":0,"team":{"id":"2"},"participants":[{"athlete":{"id":"2769"}},{"athlete":{"id":"3448"}},{"athlete":{"id":"4299"}}],"wallclock":"2016-10-26T23:41:11Z","shootingPlay":false,"coordinate":{"x":25,"y":-8},"pointsAttempted":0,"shortDescription":"Jump Ball"}
 substituicoes 57
