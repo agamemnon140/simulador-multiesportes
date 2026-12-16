@@ -81,3 +81,23 @@ test('uma temporada sorteada (rastro): liga completa e mata-mata da Champions co
   assert.equal(u.mata_mata.at(-1).vencedor, u.campeao);
   assert.equal(u.classificacao.length, 36);
 });
+
+test('vagas europeias: Champions, Europa League e Conference somam a faixa de posições da liga', () => {
+  const js = daTemp.filter((j) => j.comp === 'premier');
+  const clubes = [...new Set(js.flatMap((j) => [j.casa, j.fora]))];
+  const r = simularLiga(forcaDe(clubes), porId.premier, js, PADRAO, gols, { n: 200 });
+  const soma = (k) => r.times.reduce((a, t) => a + t[k], 0);
+  assert.ok(Math.abs(soma('champions') - 4) < 1e-9);
+  assert.ok(Math.abs(soma('europa') - 2) < 1e-9);
+  assert.ok(Math.abs(soma('conference') - 1) < 1e-9);
+  for (const t of r.times) assert.ok(t.champions + t.europa + t.conference <= 1 + 1e-9);
+});
+
+test('vagas pela posição do país no ranking (lista de acesso padrão)', async () => {
+  const { vagasPorRanking } = await import('../../engine/futebol/competicoes.mjs');
+  assert.equal(vagasPorRanking(5).champions, 4);
+  assert.equal(vagasPorRanking(6).champions, 3);
+  assert.equal(vagasPorRanking(7).champions, 2);
+  assert.equal(porId.portugal.zonas.champions, 3); // 6º no ranking de 2021-22 a 2025-26
+  assert.equal(porId.holanda.zonas.champions, 2); // 7º
+});

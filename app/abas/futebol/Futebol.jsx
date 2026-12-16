@@ -176,10 +176,23 @@ function Travado({ c }) {
 function TabelaLiga({ liga, cenario }) {
   const [aberto, setAberto] = useState(null);
   const por = cenario ? Object.fromEntries(cenario.times.map((t) => [t.clube, t])) : null;
-  const lista = liga.times.map((t) => (por ? { ...t, ...por[t.clube], atual: t.atual, forca: t.forca } : t)).sort((a, b) => b.pontos - a.pontos);
+  const [ordem, setOrdem] = useState('pontos');
+  const base = liga.times.map((t) => (por ? { ...t, ...por[t.clube], atual: t.atual, forca: t.forca } : t));
+  const lista = [...base].sort((a, b) => (ordem === 'atual' ? b.atual.P - a.atual.P : (b[ordem] ?? 0) - (a[ordem] ?? 0)) || b.pontos - a.pontos);
   const N = lista.length, z = liga.zonas;
+  const V = { champions: z.champions, europa: z.champions + z.europa, conference: z.champions + z.europa + z.conference };
+  const porProj = [...base].sort((a, b) => b.pontos - a.pontos).map((t) => t.clube);
+  const Th = ({ k, children, title }) => <th className={`num clicavel ${ordem === k ? 'ordem' : ''}`} title={title} onClick={() => setOrdem(k)}>{children}</th>;
+  const extra = projecao.vagas_extra?.find((x) => x.pais === liga.pais);
+  const acesso = projecao.acesso_2028?.find((x) => x.pais === liga.pais);
+  const vagas28 = acesso && Object.entries(acesso.champions).sort((x, y) => y[1] - x[1])[0];
   return (
     <section className="cartao">
+      <div className="resumo-pais">
+        <span><strong>2027-28:</strong> {z.champions} vagas na Champions, {z.europa} na Europa League, {z.conference} na Conference
+          {extra ? <> · vaga extra na Champions: <strong>{pct(extra.vaga)}</strong></> : null}</span>
+        {vagas28 && <span><strong>2028-29:</strong> {vagas28[0]} vagas na Champions ({pct(vagas28[1])}), {decimal(acesso.pos_media, 1)}º no ranking de países, em média</span>}
+      </div>
       <div className="rolagem">
         <table className="tabela">
           <thead>
@@ -187,18 +200,20 @@ function TabelaLiga({ liga, cenario }) {
               <th className="num">#</th>
               <th className="fixa">Clube</th>
               <th className="num">J</th>
-              <th className="num">Pts</th>
-              <th className="num" title="Pontos projetados no fim">Proj.</th>
-              <th className="num" title="Saldo de gols esperado contra o clube médio das 11 ligas, em campo neutro">Força</th>
-              <th className="num">Título</th>
-              <th className="num">Top {z.topo}</th>
-              {z.rebaixa ? <th className="num">Cai</th> : null}
+              <Th k="atual">Pts</Th>
+              <Th k="pontos" title="Pontos projetados no fim">Proj.</Th>
+              <Th k="forca" title="Saldo de gols esperado contra o clube médio das 11 ligas, em campo neutro">Força</Th>
+              <Th k="titulo">Título</Th>
+              <Th k="champions" title="Vaga na Champions 2027-28 pela liga, fases prévias incluídas">Champions</Th>
+              <Th k="europa" title="Vaga na Europa League 2027-28 pela liga (sem vaga na Champions)">Europa L.</Th>
+              <Th k="conference" title="Vaga na Conference 2027-28 pela liga (sem vaga nas outras duas)">Conference</Th>
+              {z.rebaixa ? <Th k="rebaixa">Cai</Th> : null}
             </tr>
           </thead>
           <tbody>
             {lista.map((t, i) => (
               <Fragment key={t.clube}>
-                <tr className={`clicavel ${i < z.topo ? 'zona-topo' : ''} ${z.rebaixa && i >= N - z.rebaixa ? 'zona-queda' : ''}`} onClick={() => setAberto(aberto === t.clube ? null : t.clube)}>
+                <tr className={`clicavel ${zonaProj(porProj.indexOf(t.clube), V, N, z)}`} onClick={() => setAberto(aberto === t.clube ? null : t.clube)}>
                   <td className="num discreto">{i + 1}</td>
                   <td className="fixa"><Escudo src={logoClube(t.clube)} tam={18} /><strong>{curto(t.clube)}</strong></td>
                   <td className="num">{t.atual.J}</td>
@@ -206,12 +221,14 @@ function TabelaLiga({ liga, cenario }) {
                   <td className="num">{Math.round(t.pontos)}</td>
                   <td className={`num ${t.forca >= 0 ? 'pos' : 'neg'}`}>{sinal(t.forca, 2)}</td>
                   <CelProb p={t.titulo} />
-                  <CelProb p={t.topo} />
+                  <CelProb p={t.champions} />
+                  <CelProb p={t.europa} />
+                  <CelProb p={t.conference} />
                   {z.rebaixa ? <CelProb p={t.rebaixa} /> : null}
                 </tr>
                 {aberto === t.clube && (
                   <tr className="detalhe">
-                    <td colSpan={z.rebaixa ? 9 : 8}><Posicoes pos={t.pos} /></td>
+                    <td colSpan={z.rebaixa ? 11 : 10}><Posicoes pos={t.pos} /></td>
                   </tr>
                 )}
               </Fragment>
@@ -221,12 +238,24 @@ function TabelaLiga({ liga, cenario }) {
       </div>
       <p className="nota">
         {cenario ? 'Chances do seu cenário, refeitas no aparelho. ' : ''}
-        Toque num clube para ver a chance de cada posição. {liga.split ? 'Depois de 33 rodadas a liga se divide em duas metades de 6, que jogam mais 5 rodadas; a divisão é simulada. ' : ''}
+        Toque num clube para ver a chance de cada posição; toque no título de uma coluna para ordenar por ela. Vagas de 2027-28 pela
+        posição na liga ({V.champions === 4 ? '1º ao 4º' : `1º ao ${V.champions}º`} Champions, até o {V.europa}º Europa League, até o {V.conference}º
+        Conference), pela lista de acesso de 2027-28, já fechada pelo ranking de países até 2025-26, contando a vaga do campeão da copa nacional como a próxima posição da liga
+        (a cascata das copas ainda não é simulada); com a vaga extra na Champions quando o país a leva na simulação.{' '} {liga.split ? 'Depois de 33 rodadas a liga se divide em duas metades de 6, que jogam mais 5 rodadas; a divisão é simulada. ' : ''}
         {liga.playoffs ? 'Esta liga tem uma fase final (playoffs) que o modelo ainda não simula: os números são da fase de liga. ' : ''}
         {liga.conferencia?.football_data ? `Placares conferidos com o football-data.co.uk (${liga.conferencia.football_data} jogos).` : ''}
       </p>
     </section>
   );
+}
+
+// Faixa de cor pela posição projetada: Champions, Europa League e Conference em verde,
+// rebaixamento em vermelho.
+function zonaProj(i, V, N, z) {
+  if (i < V.champions) return 'zona-topo';
+  if (i < V.conference) return 'zona-meio';
+  if (z.rebaixa && i >= N - z.rebaixa) return 'zona-queda';
+  return '';
 }
 
 function Posicoes({ pos }) {
@@ -332,7 +361,7 @@ function Jogos({ c, escolhas, escolher, probSim }) {
   );
 }
 
-const ZONA_CLASSE = { titulo: 'zona-topo', champions: 'zona-topo', oitavas: 'zona-topo', playoff: 'zona-meio', rebaixa: 'zona-queda' };
+const ZONA_CLASSE = { titulo: 'zona-topo', champions: 'zona-topo', europa: 'zona-meio', conference: 'zona-meio', oitavas: 'zona-topo', playoff: 'zona-meio', rebaixa: 'zona-queda' };
 
 function Classificacao({ comp }) {
   const c = projecao.classificacao;
@@ -344,7 +373,7 @@ function Classificacao({ comp }) {
         Só jogos disputados, até {dataCurta(projecao.atualizado)}.{' '}
         {uefa
           ? 'Fase de liga: do 1º ao 8º direto às oitavas (verde), do 9º ao 24º no playoff (amarelo), do 25º em diante fora.'
-          : 'Verde: título e vagas diretas na Champions; vermelho: rebaixamento.'}
+          : 'Verde: vaga na Champions; amarelo: Europa League e Conference (pela lista de acesso de 2027-28, sem a cascata das copas); vermelho: rebaixamento.'}
       </p>
       <div className="rolagem">
         <table className="tabela">
@@ -444,7 +473,7 @@ function Vagas() {
   const [vista, setVista] = useState('extra');
   return (
     <>
-      <Segmentado opcoes={[['extra', 'Vaga extra'], ['mundial', 'Mundial 2029'], ['evolucao', 'Evolução']]} valor={vista} mudar={setVista} />
+      <Segmentado opcoes={[['extra', 'Vaga extra'], ['acesso', 'Acesso 2028-29'], ['mundial', 'Mundial 2029'], ['evolucao', 'Evolução']]} valor={vista} mudar={setVista} />
       {vista === 'extra' && (
         <section className="cartao">
           <p className="nota">
@@ -472,6 +501,35 @@ function Vagas() {
             </table>
           </div>
           <p className="nota">Clubes: os que disputaram alguma das três copas nesta temporada (x/y: ainda vivos na fase de liga / total). Em 2025-26 as vagas foram da Inglaterra e da Espanha.</p>
+        </section>
+      )}
+      {vista === 'acesso' && projecao.acesso_2028 && (
+        <section className="cartao">
+          <p className="nota">
+            Quantas vagas cada país terá em 2028-29 sai do ranking de países de cinco anos no fim desta temporada (2022-23 a 2026-27): do
+            1º ao 5º, 4 vagas na Champions; o 6º, 3; do 7º em diante, 2. As quatro temporadas fechadas vêm da UEFA; esta é a simulada.
+            A lista de 2027-28 já está fechada: Portugal (6º) tem 3 vagas, Holanda (7º) 2.
+          </p>
+          <div className="rolagem">
+            <table className="tabela">
+              <thead><tr><th className="num">#</th><th className="fixa">País</th><th className="num" title="2022-23 a 2025-26">4 anos</th><th className="num">Hoje</th><th className="num">Projetado</th><th className="num">4 vagas</th><th className="num">3 vagas</th><th className="num">2 vagas</th></tr></thead>
+              <tbody>
+                {projecao.acesso_2028.slice(0, 16).map((x, i) => (
+                  <tr key={x.pais} className={x.pos_media <= 5.5 ? 'zona-topo' : x.pos_media <= 6.5 ? 'zona-meio' : ''}>
+                    <td className="num discreto">{decimal(x.pos_media, 1)}</td>
+                    <td className="fixa"><span className="bandeira">{bandeiraPais(x.pais)}</span> <strong>{PAISES[x.pais] ?? x.pais}</strong></td>
+                    <td className="num">{decimal(x.anteriores, 1)}</td>
+                    <td className="num">{decimal(x.atual, 1)}</td>
+                    <td className="num"><strong>{decimal(x.projetado, 1)}</strong></td>
+                    <CelProb p={x.champions[4]} />
+                    <CelProb p={x.champions[3]} />
+                    <CelProb p={x.champions[2]} />
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="nota"># é a posição média no ranking nas simulações. "Hoje" soma o que esta temporada já rendeu; "Projetado", a média das simulações até o fim das três copas.</p>
         </section>
       )}
       {vista === 'mundial' && m && (
