@@ -1,0 +1,86 @@
+{
+ "espn_placar": {
+  "url": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard",
+  "status": 200,
+  "bytes": 43317,
+  "tipo": "application/json;charset=UTF-8"
+ },
+ "espn_wimbledon": {
+  "url": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20260710",
+  "status": 200,
+  "bytes": 1840875,
+  "tipo": "application/json;charset=UTF-8"
+ },
+ "espn_ranking": {
+  "url": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/rankings",
+  "status": 200,
+  "bytes": 387352,
+  "tipo": "application/json;charset=UTF-8"
+ },
+ "espn_core_ranking": {
+  "url": "https://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/rankings",
+  "status": 200,
+  "bytes": 194,
+  "tipo": "application/json;charset=utf-8"
+ },
+ "espn_core_eventos": {
+  "url": "https://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/seasons/2026/events?limit=100",
+  "status": 404,
+  "bytes": 52,
+  "tipo": null
+ },
+ "tml_site": {
+  "url": "https://stats.tennismylife.org/tennis-match-database",
+  "status": 200,
+  "bytes": 252364,
+  "tipo": "text/html; charset=utf-8"
+ },
+ "hf_busca": {
+  "url": "https://huggingface.co/api/datasets?search=tennis_atp&limit=50",
+  "status": 200,
+  "bytes": 11176,
+  "tipo": "application/json; charset=utf-8"
+ },
+ "hf_busca2": {
+  "url": "https://huggingface.co/api/datasets?search=atp%20matches&limit=50",
+  "status": 200,
+  "bytes": 6270,
+  "tipo": "application/json; charset=utf-8"
+ },
+ "atp_ranking": {
+  "url": "https://www.atptour.com/en/rankings/singles?rankRange=1-200",
+  "status": 403,
+  "bytes": 5660,
+  "tipo": "text/html; charset=UTF-8"
+ },
+ "gh_busca": {
+  "url": "https://api.github.com/search/repositories?q=tennis_atp&sort=updated&per_page=40",
+  "status": 200,
+  "bytes": 239063,
+  "tipo": "application/json; charset=utf-8"
+ },
+ "gh_busca2": {
+  "url": "https://api.github.com/search/repositories?q=atp+matches+2026+csv&sort=updated&per_page=40",
+  "status": 200,
+  "bytes": 55,
+  "tipo": "application/json; charset=utf-8"
+ },
+ "gh_sackmann": {
+  "url": "https://api.github.com/repos/JeffSackmann/tennis_atp",
+  "status": 404,
+  "bytes": 118,
+  "tipo": "application/json; charset=utf-8"
+ },
+ "gh_tml": {
+  "url": "https://api.github.com/repos/Tennismylife/TML-Database/commits?per_page=5",
+  "status": 200,
+  "bytes": 21281,
+  "tipo": "application/json; charset=utf-8"
+ },
+ "gh_tml_rank": {
+  "url": "https://api.github.com/repos/Tennismylife/TML-Rankings-Database/contents",
+  "status": 200,
+  "bytes": 7011,
+  "tipo": "application/json; charset=utf-8"
+ }
+}
