@@ -74,6 +74,23 @@ Tiradas numa sessão de perguntas em 16/12/2026. Documento de trabalho com o mes
 
 - Só o torneio de 2027, a partir do sorteio, com o motor do futebol e força por seleção
   partindo do ranking da FIFA.
+- Feito em 16/12/2026 (`engine/copa-feminina/`, sobre `engine/futebol/`). Fonte: base aberta de
+  jogos de seleções femininas de Mart Jürisoo (`martj42/womens-international-results`, CC0),
+  11.910 jogos desde 1956, atualizada a cada data FIFA.
+- O ranking da FIFA feminino não sai em formato aberto e não responde da Action. Como ele é um
+  Elo dos mesmos resultados, a força parte do zero em 1956 e é construída jogo a jogo, amistosos
+  inclusive; faz o papel do ranking. **Para o Henrique confirmar.**
+- Uma mudança no motor, medida: entre seleções a distância entre a melhor e a pior é muito
+  maior que entre clubes, e com a média geral como referência as melhores ficavam presas no
+  teto do núcleo (ataque 3, defesa 0,3). Cada jogo passa a ser normalizado pelo par (a média
+  geométrica dos dois lados). Alfas "base" do motor (0,10 e 0,16), mando de 0,56 só para o
+  Brasil, 2,4 gols num jogo equilibrado.
+- Backtest (`eval/copa-feminina_backtest.mjs`, ajuste 2007–2017, conferência 2018–2026): nos
+  torneios finais da conferência, perda logarítmica 0,791 contra 0,805 do motor do Brasileirão
+  sem ajuste e 1,012 da climatologia; nas Copas de 2019 e 2023, 0,835 contra 0,869 e 0,983.
+- Sorteio de 11/12/2026; as três vagas da repescagem intercontinental (fevereiro de 2027) são
+  simuladas em jogo único, campo neutro, prorrogação e pênaltis. Grupos com o desempate da FIFA
+  (sem fair play); oitavas 1A×2B, 1C×2D, 1B×2A, 1D×2C, 1E×2F, 1G×2H, 1F×2E, 1H×2G.
 
 ## Xadrez
 
