@@ -1,0 +1,6 @@
+unzip:  cannot find or open standard_rating_list.zip, standard_rating_list.zip.zip or standard_rating_list.zip.ZIP.
+unzip:  cannot find or open rapid_rating_list.zip, rapid_rating_list.zip.zip or rapid_rating_list.zip.ZIP.
+unzip:  cannot find or open blitz_rating_list.zip, blitz_rating_list.zip.zip or blitz_rating_list.zip.ZIP.
+unzip:  cannot find or open standard_dec25frl.zip, standard_dec25frl.zip.zip or standard_dec25frl.zip.ZIP.
+unzip:  cannot find or open standard_jan24frl.zip, standard_jan24frl.zip.zip or standard_jan24frl.zip.ZIP.
+unzip:  cannot find or open blitz_dec25frl.zip, blitz_dec25frl.zip.zip or blitz_dec25frl.zip.ZIP.
