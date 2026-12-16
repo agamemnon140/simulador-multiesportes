@@ -2,7 +2,7 @@
 // ranking e o ATP Finals no fim. A nota de cada jogador fica fixa dentro de uma simulação, mas
 // varia entre simulações (a forma de um ano inteiro é incerta).
 import { mulberry32, normal } from '../rng.mjs';
-import { sortearChave, simularChave, potencia2, nomesRodadas, probRapida } from './torneio.mjs';
+import { sortearChave, simularChave, potencia2, nomesRodadas, probRapida, probMista } from './torneio.mjs';
 
 // Pontos do ranking por rodada em que o jogador caiu (V = campeão). Tabela da ATP desde 2024.
 export function pontosPor(nivel, tamanho, rodada) {
@@ -33,9 +33,11 @@ const ORDEM_NIVEL = { G: 4, M: 3, '500': 2, '250': 1 };
 //   (agenda pode vir como lista; vira Set aqui)
 //   na ordem do ranking. O índice J = jogadores.length é o "entrante genérico" (qualifier,
 //   convidado ou alguém fora da lista), com `generico.notas`.
+// saque (opcional): { jog: [{ s, r }] na ordem dos jogadores + o genérico no fim, media: { duro, saibro, grama },
+//   encolher, peso } — mistura o modelo de pontos no saque ao Elo.
 // calendario: [{ id, nome, nivel, superficie, tamanho, inicio, semana, melhorDe, real }]
 //   real: { pontos: Map(i → pontos), campeao: i } quando o torneio já acabou.
-export function simularTemporada({ jogadores, generico, calendario, p }, { n = 10000, semente = 2027, fora = [], campeoes = {}, rastro = false } = {}) {
+export function simularTemporada({ jogadores, generico, calendario, p, saque = null }, { n = 10000, semente = 2027, fora = [], campeoes = {}, rastro = false } = {}) {
   // rastro (com n = 1): devolve também o que aconteceu na temporada sorteada, para "Uma temporada"
   // campeoes: { índice do torneio no calendário: índice do jogador } ("e se")
   const rnd = mulberry32(semente);
@@ -103,7 +105,10 @@ export function simularTemporada({ jogadores, generico, calendario, p }, { n = 1
         const linhas = sortearChave(idx, t.tamanho, rnd);
         const nt = notas[supDe(t.superficie)];
         const notasEnt = ent.map((i) => nt[i]);
-        const { vitorias, campeao } = simularChave(linhas, notasEnt, { escala: p.escala, melhorDe: t.melhorDe, rnd, forcado: forc != null ? ent.indexOf(forc) : -1 });
+        const sp = supDe(t.superficie);
+        const prob = saque ? (a, b) => probMista(notasEnt[a] - notasEnt[b], saque.jog[ent[a]], saque.jog[ent[b]],
+          { escala: p.escala, melhorDe: t.melhorDe, media: saque.media[sp], encolher: saque.encolher, peso: saque.peso }) : null;
+        const { vitorias, campeao } = simularChave(linhas, notasEnt, { escala: p.escala, melhorDe: t.melhorDe, rnd, forcado: forc != null ? ent.indexOf(forc) : -1, prob });
         const P = potencia2(t.tamanho);
         const rod = nomesRodadas(P);
         const nr = rod.length;
@@ -138,7 +143,8 @@ export function simularTemporada({ jogadores, generico, calendario, p }, { n = 1
     for (const i of oito) acc.finals[i]++;
     const grupos = [[oito[0], oito[3], oito[4], oito[7]], [oito[1], oito[2], oito[5], oito[6]]];
     const nf = notas.duro;
-    const jogo = (a, b) => (rnd() < probRapida(nf[a] - nf[b], p.escala, 3) ? a : b);
+    const jogo = (a, b) => (rnd() < (saque ? probMista(nf[a] - nf[b], saque.jog[a], saque.jog[b], { escala: p.escala, melhorDe: 3, media: saque.media.duro, encolher: saque.encolher, peso: saque.peso })
+      : probRapida(nf[a] - nf[b], p.escala, 3)) ? a : b);
     const semis = [];
     for (const g of grupos) {
       const v = new Map(g.map((i) => [i, 0]));

@@ -4,7 +4,8 @@
 export const NIVEIS = { G: 'Grand Slam', M: 'Masters 1000', F: 'ATP Finals', '500': 'ATP 500', '250': 'ATP 250', A: 'ATP', D: 'Copa Davis' };
 
 export const COLUNAS_PARTIDAS = ['id', 'torneio_id', 'torneio', 'superficie', 'coberto', 'nivel', 'chave', 'data', 'ordem', 'rodada',
-  'melhor_de', 'vencedor_id', 'vencedor', 'perdedor_id', 'perdedor', 'placar', 'v_seed', 'p_seed', 'v_entrada', 'p_entrada', 'v_rank', 'p_rank', 'v_idade', 'p_idade'];
+  'melhor_de', 'vencedor_id', 'vencedor', 'perdedor_id', 'perdedor', 'placar', 'v_seed', 'p_seed', 'v_entrada', 'p_entrada', 'v_rank', 'p_rank', 'v_idade', 'p_idade',
+  'v_saques', 'v_pontos_saque', 'p_saques', 'p_pontos_saque'];
 
 const SUPERFICIE = { Hard: 'duro', Clay: 'saibro', Grass: 'grama', Carpet: 'carpete' };
 
@@ -23,7 +24,10 @@ export function enxugar(l) {
     melhor_de: /next gen/i.test(l.tourney_name) ? 3 : +l.best_of || 3, vencedor_id: l.winner_id, vencedor: l.winner_name, perdedor_id: l.loser_id, perdedor: l.loser_name,
     placar: l.score, v_seed: l.winner_seed, p_seed: l.loser_seed, v_entrada: l.winner_entry, p_entrada: l.loser_entry,
     v_rank: +l.winner_rank || '', p_rank: +l.loser_rank || '',
-    v_idade: +l.winner_age ? +(+l.winner_age).toFixed(2) : '', p_idade: +l.loser_age ? +(+l.loser_age).toFixed(2) : ''
+    v_idade: +l.winner_age ? +(+l.winner_age).toFixed(2) : '', p_idade: +l.loser_age ? +(+l.loser_age).toFixed(2) : '',
+    // pontos sacados e pontos ganhos no saque (1º + 2º saque), para o modelo de pontos
+    v_saques: +l.w_svpt || '', v_pontos_saque: +l.w_svpt ? (+l.w_1stWon || 0) + (+l.w_2ndWon || 0) : '',
+    p_saques: +l.l_svpt || '', p_pontos_saque: +l.l_svpt ? (+l.l_1stWon || 0) + (+l.l_2ndWon || 0) : ''
   };
 }
 
@@ -32,7 +36,9 @@ export function prepararPartidas(texto, lerCsv) {
   return lerCsv(texto).map((p) => ({
     ...p, coberto: +p.coberto, chave: +p.chave || null, ordem: +p.ordem, melhor_de: +p.melhor_de,
     v_rank: p.v_rank === '' ? null : +p.v_rank, p_rank: p.p_rank === '' ? null : +p.p_rank,
-    v_idade: p.v_idade ? +p.v_idade : null, p_idade: p.p_idade ? +p.p_idade : null
+    v_idade: p.v_idade ? +p.v_idade : null, p_idade: p.p_idade ? +p.p_idade : null,
+    v_saques: +p.v_saques || null, v_pontos_saque: p.v_pontos_saque === '' || p.v_pontos_saque == null ? null : +p.v_pontos_saque,
+    p_saques: +p.p_saques || null, p_pontos_saque: p.p_pontos_saque === '' || p.p_pontos_saque == null ? null : +p.p_pontos_saque
   }));
 }
 

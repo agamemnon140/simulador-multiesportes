@@ -7,7 +7,8 @@ import { prepararPartidas, tipoPlacar, chaveDeNome, NIVEIS } from '../../engine/
 import { replay } from '../../engine/atp/replay.mjs';
 import { PADRAO, notaEm, probPartida, envelhecer, deltaIdade } from '../../engine/atp/modelo.mjs';
 import { simularTemporada, pontosPor } from '../../engine/atp/temporada.mjs';
-import { simularChave, potencia2, nomesRodadas } from '../../engine/atp/torneio.mjs';
+import { simularChave, potencia2, nomesRodadas, probMista } from '../../engine/atp/torneio.mjs';
+import { novoEstadoSaque, atualizarSaque, PADRAO_SAQUE } from '../../engine/atp/saque.mjs';
 import { mulberry32 } from '../../engine/rng.mjs';
 
 const DIR = new URL('../../data/atp/', import.meta.url);
@@ -35,6 +36,13 @@ function estadoInicial() {
   const jog = {};
   for (const [id, j] of Object.entries(base.jogadores)) jog[id] = { id, ...j, sup: { ...j.sup }, nSup: { ...j.nSup } };
   return { p: PADRAO, jog, nasc: { ...(base.nascimento ?? {}) }, ano: base.ano ?? null };
+}
+
+function saqueInicial() {
+  const base = JSON.parse(ler('elo_base.json')).saque;
+  const e = novoEstadoSaque(PADRAO_SAQUE);
+  if (base) { e.media = { ...base.media }; for (const [id, j] of Object.entries(base.jog)) e.jog[id] = { ...j }; }
+  return e;
 }
 
 // Resumo de cada torneio de um ano a partir das partidas: datas, nível, chave, campeão e
@@ -72,6 +80,12 @@ function pontosReais(t) {
 export function projetar({ n = 10000, ate = null } = {}) {
   const partidas = prepararPartidas(ler('partidas.csv'), lerCsv).filter((m) => !ate || m.data < ate);
   const { estado } = replay(partidas, PADRAO, { estado: estadoInicial() });
+  const saque = saqueInicial();
+  let comEstatistica = 0;
+  for (const m of partidas) if (tipoPlacar(m.placar) !== 'wo' && atualizarSaque(saque, m)) comEstatistica++;
+  const sq = (id) => saque.jog[id] ?? { s: PADRAO_SAQUE.inicialS, r: PADRAO_SAQUE.inicialR };
+  const supM = (s) => (s === 'carpete' ? 'duro' : s);
+  const opcoesMista = (superficie, melhorDe) => ({ escala: PADRAO.escala, melhorDe, media: saque.media[supM(superficie)], encolher: PADRAO_SAQUE.encolher, peso: PADRAO_SAQUE.peso });
   const ultimo = partidas.at(-1).data;
   const anoUltimo = +ultimo.slice(0, 4);
   // Em dezembro a temporada que interessa é a seguinte.
@@ -149,6 +163,9 @@ export function projetar({ n = 10000, ate = null } = {}) {
   const faixa = jogadores.filter((j) => j.rank > 100 && j.rank <= 150);
   const media = (s) => faixa.reduce((a, j) => a + j.notas[s], 0) / Math.max(1, faixa.length) - 40;
   const generico = { notas: { duro: media('duro'), saibro: media('saibro'), grama: media('grama') } };
+  const mediaSq = (k) => faixa.reduce((a, j) => a + sq(j.id)[k], 0) / Math.max(1, faixa.length);
+  const saqueGen = { s: mediaSq('s') - 0.01, r: mediaSq('r') - 0.01 };
+  const saqueSim = { jog: [...jogadores.map((j) => ({ s: sq(j.id).s, r: sq(j.id).r })), saqueGen], media: saque.media, encolher: PADRAO_SAQUE.encolher, peso: PADRAO_SAQUE.peso };
 
   // Calendário da temporada: o do ano anterior, 52 semanas depois. Torneio da temporada que já
   // terminou entra com os pontos reais.
@@ -167,7 +184,7 @@ export function projetar({ n = 10000, ate = null } = {}) {
       campeao_anterior: t.final ? t.final.vencedor : null };
   });
 
-  const sim = simularTemporada({ jogadores, generico, calendario, p: { escala: PADRAO.escala, sigmaTemporada: P.sigmaTemporada } }, { n });
+  const sim = simularTemporada({ jogadores, generico, calendario, p: { escala: PADRAO.escala, sigmaTemporada: P.sigmaTemporada }, saque: saqueSim }, { n });
 
   // Chaves publicadas (ESPN): simulação com a chave real.
   const chaves = JSON.parse(lerSe('chaves.json', '[]'));
@@ -197,14 +214,16 @@ export function projetar({ n = 10000, ate = null } = {}) {
       if (!venc) continue;
       const [a, b] = j.lados.map((l) => posDe.get(l.nome));
       if (a === undefined || b === undefined) continue;
-      const r = Math.round(Math.log2(Pn)) - Math.round(Math.log2(Math.max(2, Pn >> (ev.jogos.indexOf(j) < r1.length ? 0 : 1))));
       for (let k = 0; k < rod.length; k++) fixos.set(`${k}|${a}|${b}`, posDe.get(venc.nome));
     }
     const rnd = mulberry32(7);
     const N = 20000;
     const alcance = lados.map(() => new Float64Array(rod.length + 1));
     for (let s = 0; s < N; s++) {
-      const { vitorias } = simularChave(linhas, notas, { escala: PADRAO.escala, melhorDe, rnd, fixos });
+      const sqs = ids.map((j) => (j ? sq(j.id) : saqueGen));
+      const om = opcoesMista(superficie, melhorDe);
+      const prob = (a, b) => probMista(notas[a] - notas[b], sqs[a], sqs[b], om);
+      const { vitorias } = simularChave(linhas, notas, { escala: PADRAO.escala, melhorDe, rnd, fixos, prob });
       vitorias.forEach((w, i) => { for (let k = 1; k <= w; k++) alcance[i][k]++; });
     }
     chavesSim.push({
@@ -215,7 +234,8 @@ export function projetar({ n = 10000, ate = null } = {}) {
         const [a, b] = [...j.lados].sort((x, y) => x.ordem - y.ordem);
         const ja = a.nome && achar(a.nome), jb = b.nome && achar(b.nome);
         return { id: j.id, data: j.data?.slice(0, 10), a: a.nome, b: b.nome, seed_a: a.seed, seed_b: b.seed,
-          prob_a: ja && jb ? r4(probPartida(estado, ja, jb, superficie, melhorDe)) : null, estado: j.estado };
+          prob_a: ja && jb ? r4(probMista(notaEm(estado, ja, superficie) - notaEm(estado, jb, superficie), sq(ja.id), sq(jb.id), opcoesMista(superficie, melhorDe))) : null,
+          prob_elo: ja && jb ? r4(probPartida(estado, ja, jb, superficie, melhorDe)) : null, estado: j.estado };
       })
     });
   }
@@ -228,6 +248,7 @@ export function projetar({ n = 10000, ate = null } = {}) {
     const s = porId.get(j.id);
     const e = estado.jog[j.id];
     return {
+      saque: +(saque.media.duro + PADRAO_SAQUE.encolher * sq(j.id).s).toFixed(4), devolucao: +(1 - saque.media.duro + PADRAO_SAQUE.encolher * sq(j.id).r).toFixed(4),
       id: j.id, nome: j.nome, rank: j.rank, pontos_atp: j.pontosAtp, corrida: corrida[jogadores.indexOf(j)], idade: idadeDe(j.id), ajuste_idade: ajusteIdade(j.id),
       elo: r1(e.elo), duro: r1(e.sup.duro), saibro: r1(e.sup.saibro), grama: r1(e.sup.grama), partidas: e.n,
       pontos: Math.round(s.pontos), pontos_dp: Math.round(s.pontos_dp), top1: r4(s.top1), top10: r4(s.top10),
@@ -258,7 +279,7 @@ export function projetar({ n = 10000, ate = null } = {}) {
 
   return {
     esporte: 'atp', temporada, atualizado: ultimo, n: sim.n, ranking_data: dataRanking,
-    parametros: { ...PADRAO, ...PARAMS_TEMPORADA },
+    parametros: { ...PADRAO, ...PARAMS_TEMPORADA, saque: { ...PADRAO_SAQUE, media: saque.media, partidas_com_estatistica: comEstatistica } },
     curva_idade: PADRAO.curvaIdade,
     jogadores: tabela, elo, torneios,
     // classificação de hoje: ranking da ATP (52 semanas) e corrida da temporada
@@ -270,7 +291,8 @@ export function projetar({ n = 10000, ate = null } = {}) {
         agenda: [...j.agenda], desistencia: r4(j.desistencia), afastadoAte: j.afastadoAte })),
       generico: { notas: generico.notas },
       calendario: calendario.map((t) => ({ ...t, real: t.real ? { pontos: [...t.real.pontos], campeao: t.real.campeao } : null })),
-      p: { escala: PADRAO.escala, sigmaTemporada: P.sigmaTemporada }
+      p: { escala: PADRAO.escala, sigmaTemporada: P.sigmaTemporada },
+      saque: { ...saqueSim, jog: saqueSim.jog.map((x) => ({ s: +x.s.toFixed(4), r: +x.r.toFixed(4) })) }
     },
     previsoes,
     evolucao: Object.fromEntries(tabela.filter((j) => j.finals >= 0.01 || j.rank <= 20).map((j) => [j.id, { finals: j.finals, top1: j.top1, slams: j.slams }]))
