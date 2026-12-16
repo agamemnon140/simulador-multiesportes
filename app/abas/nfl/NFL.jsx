@@ -72,7 +72,7 @@ export default function NFL() {
 
       {vista === 'chances' && <Chances times={times} cenario={!!cenario} />}
       {vista === 'classificacao' && <Classificacao />}
-      {vista === 'playoffs' && <SimPlayoffs />}
+      {vista === 'playoffs' && <><ChanceSeeds times={times} cenario={!!cenario} /><SimPlayoffs /></>}
       {vista === 'temporada' && <UmaTemporada escolhas={escolhas} qbs={qbs} />}
       {vista === 'jogos' && <Jogos escolhas={escolhas} setEscolhas={setEscolhas} qbs={qbs} />}
       {vista === 'qbs' && <Quarterbacks qbs={qbs} setQbs={setQbs} />}
@@ -248,6 +248,44 @@ function seedsMaisProvaveis() {
     }
   }
   return out;
+}
+
+// Chance de cada time terminar em cada seed (simulação da temporada inteira).
+function ChanceSeeds({ times, cenario }) {
+  const [conf, setConf] = useState('AFC');
+  const lista = times.filter((t) => t.conf === conf && t.playoffs > 0.0005)
+    .sort((a, b) => b.seeds.reduce((s, p, i) => s + p * (7 - i), 0) - a.seeds.reduce((s, p, i) => s + p * (7 - i), 0));
+  return (
+    <section className="cartao">
+      <h2>Chance de cada seed</h2>
+      <Segmentado opcoes={[['AFC', 'AFC'], ['NFC', 'NFC']]} valor={conf} mudar={setConf} />
+      <div className="rolagem">
+        <table className="tabela">
+          <thead>
+            <tr>
+              <th className="fixa">Time</th><th>Campanha</th>
+              {[1, 2, 3, 4, 5, 6, 7].map((i) => <th key={i} className="num">{i}º</th>)}
+              <th className="num">Fora</th>
+            </tr>
+          </thead>
+          <tbody>
+            {lista.map((t) => (
+              <tr key={t.time}>
+                <td className="fixa"><Escudo src={logoNFL(t.time)} /><strong>{t.time}</strong></td>
+                <td>{t.recorde.v}-{t.recorde.d}{t.recorde.e ? `-${t.recorde.e}` : ''}</td>
+                {t.seeds.map((p, i) => <CelProb key={i} p={p} />)}
+                <td className="num discreto">{pct(1 - t.playoffs)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="nota">
+        {cenario ? 'Chances do seu cenário (jogos fixados em Jogos e QBs trocados). ' : ''}
+        Seeds 1 a 4 são os campeões de divisão; 5 a 7, os wild cards. Só o seed 1 folga na primeira rodada.
+      </p>
+    </section>
+  );
 }
 
 function SimPlayoffs() {
