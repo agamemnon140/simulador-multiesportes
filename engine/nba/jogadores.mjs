@@ -66,7 +66,7 @@ export function notaBox(coef, soma) {
 
 // Estado que anda jogo a jogo: somas da temporada, nota anterior e minutos projetados.
 export function novoEstadoJog(coef, p = PADRAO_JOG) {
-  return { coef, p, temporada: null, somas: {}, anterior: {}, minutos: {}, nomes: {}, timeDe: {} };
+  return { coef, p, temporada: null, somas: {}, anterior: {}, minutos: {}, nomes: {}, timeDe: {}, saudavel: {} };
 }
 
 export function virarTemporadaJog(e, temporada) {
@@ -107,6 +107,10 @@ export function registrarLinha(e, l) {
   }
   const m = (e.minutos[l.time] ??= {});
   m[l.atleta] = m[l.atleta] === undefined ? l.min : m[l.atleta] + (l.min - m[l.atleta]) * e.p.alfaMinutos;
+  // minutos de quando joga: a mesma média, mas só com jogos em que entrou. Não decai na
+  // ausência, então guarda o papel de quem está lesionado para quando voltar.
+  const sd = (e.saudavel ??= {});
+  sd[l.atleta] = sd[l.atleta] === undefined ? l.min : sd[l.atleta] + (l.min - sd[l.atleta]) * e.p.alfaMinutos;
 }
 
 // Depois de cada jogo do time: quem não entrou em quadra tem a média de minutos puxada para
@@ -124,24 +128,42 @@ export function registrarAusencias(e, time, presentes) {
 
 // Saldo esperado por 48 minutos do time com quem está disponível. `fora` = atletas fora;
 // `so` = se dado, só estes jogam (o backtest usa quem de fato entrou em quadra).
-export function forcaTime(e, time, { fora = new Set(), so = null } = {}) {
-  const proj = e.minutos[time] ?? {};
+// `volta` = { atleta: minutos } de lesionados que devem voltar: entram com os minutos de
+// quando jogavam, mesmo que a média de agora já os tenha tirado da rotação.
+export function forcaTime(e, time, { fora = new Set(), so = null, volta = null } = {}) {
+  const proj = comVolta(e.minutos[time] ?? {}, volta);
   let lista = Object.entries(proj).filter(([a]) => !fora.has(a) && (!so || so.has(a)));
   if (so) for (const a of so) if (!proj[a]) lista.push([a, 12]);
   lista.sort((x, y) => y[1] - x[1]);
   lista = lista.slice(0, 13);
   const total = lista.reduce((s, [, m]) => s + m, 0);
   if (total <= 0) return 0;
-  // Os minutos são reescalados para somar 240, com teto de 40 por jogador.
-  let escala = 240 / total;
-  const mins = lista.map(([a, m]) => [a, Math.min(40, m * escala)]);
+  // Os 240 minutos vão primeiro para quem joga mais (teto de 40 por jogador); se sobrar
+  // minuto, todos sobem na proporção; se faltar, o fim do banco perde minutos. Assim a volta
+  // de um titular tira minutos do banco, não dos outros titulares.
+  const escala = Math.max(1, 240 / total);
+  let resta = 240;
+  const mins = [];
+  for (const [a, m] of lista) {
+    const x = Math.min(40, m * escala, resta);
+    if (x <= 0) break;
+    mins.push([a, x]);
+    resta -= x;
+  }
   const soma = mins.reduce((s, [, m]) => s + m, 0);
   return mins.reduce((s, [a, m]) => s + nota(e, a) * m, 0) / Math.max(soma, 1);
 }
 
+function comVolta(proj, volta) {
+  if (!volta) return proj;
+  const out = { ...proj };
+  for (const [a, m] of Object.entries(volta)) out[a] = Math.max(out[a] ?? 0, m);
+  return out;
+}
+
 // Rotação projetada de um time, para a tela.
-export function rotacao(e, time, fora = new Set()) {
-  const proj = e.minutos[time] ?? {};
+export function rotacao(e, time, fora = new Set(), volta = null) {
+  const proj = comVolta(e.minutos[time] ?? {}, volta);
   return Object.entries(proj).map(([a, m]) => ({ atleta: a, nome: e.nomes[a], min: m, nota: nota(e, a), fora: fora.has(a) }))
     .sort((x, y) => y.min - x.min);
 }

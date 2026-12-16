@@ -41,6 +41,11 @@ Tiradas numa sessão de perguntas em 16/12/2026. Documento de trabalho com o mes
   minutos; quem não tem histórico parte de −2,5.
 - Força do time = média das notas ponderada pelos minutos projetados (média móvel no time; quem
   não entra em quadra vai sumindo), sem quem está "Out" nos jogos dos próximos 7 dias.
+- Quem está na lista de lesões volta depois desses 7 dias, até nos playoffs, com os minutos de
+  quando jogava (média só dos jogos em que entrou), salvo nota de fim de temporada. Antes de
+  16/12/2026 o lesionado longo sumia da rotação e não voltava (OKC sem Holmgren e Jalen
+  Williams ficava com 1% de título; o mercado dava ~8%). Os 240 minutos vão primeiro a quem
+  joga mais, então a volta de um titular tira minutos do fim do banco.
 - Diferença do jogo = 0,5 × Elo + 70 × força + mando de 60 (100 no 538). Calibrado em 2017–2021
   e conferido em 2022–2026 (6.605 jogos): perda logarítmica 0,6337 (Elo do 538 com mando 100),
   0,6230 (Elo com mando 60), 0,6138 (Elo + jogadores); acerto de 64,8%, 65,4% e 66,6%.

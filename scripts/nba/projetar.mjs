@@ -12,6 +12,9 @@ const DIR = new URL('../../data/nba/', import.meta.url);
 const ler = (f) => readFileSync(new URL(f, DIR), 'utf8');
 
 // Datas de corte para a evolução do passado: cada segunda-feira da temporada até hoje.
+// Nota da ESPN que indica lesão até o fim da temporada.
+const FIM_DE_TEMPORADA = /(rest|remainder|out for the|miss the) (of the )?(\d{4}-\d{2} )?season|season-ending/i;
+
 export function datasDeCorte() {
   const jogos = prepararJogos(ler('jogos.csv'));
   const t = Math.max(...jogos.map((j) => j.temporada));
@@ -54,7 +57,17 @@ export function projetar({ n = 10000, ate = null } = {}) {
   const disputados = daTemporada.filter((j) => j.placar_casa !== null);
   const atualizado = disputados.at(-1)?.data ?? null;
 
-  const sim = simularTemporada(elo, jog, daTemporada, conf, { n, lesionados: out, hoje: atualizado });
+  // Quem está na lista de lesões volta depois (salvo lesão de fim de temporada) com os minutos
+  // de quando jogava, mesmo que já tenha saído da média de minutos de agora.
+  const voltam = {};
+  for (const l of lesoes) {
+    if (FIM_DE_TEMPORADA.test(l.nota ?? '') || !conf[l.time]) continue;
+    const m = jog.saudavel?.[l.atleta];
+    if (m >= 5) (voltam[l.time] ??= {})[l.atleta] = m;
+  }
+  const foraDaTemporada = lesoes.filter((l) => FIM_DE_TEMPORADA.test(l.nota ?? '')).map((l) => l.atleta);
+
+  const sim = simularTemporada(elo, jog, daTemporada, conf, { n, lesionados: out, voltam, tirados: foraDaTemporada, hoje: atualizado });
 
   const recorde = {};
   for (const j of disputados.filter((x) => x.tipo === 'REG' && !ehFinalDaCopa(x))) {
@@ -72,7 +85,7 @@ export function projetar({ n = 10000, ate = null } = {}) {
   const times = sim.times.map((t) => ({
     ...t, sigla: timesInfo[t.time].sigla, nome: timesInfo[t.time].nome, elo: eloDe(elo, t.time),
     recorde: recorde[t.time] ?? { v: 0, d: 0 },
-    rotacao: rotacao(jog, t.time, outSet).slice(0, 12).map((r) => ({ ...r, min: +r.min.toFixed(1), nota: +r.nota.toFixed(2) })),
+    rotacao: rotacao(jog, t.time, outSet, voltam[t.time]).slice(0, 12).map((r) => ({ ...r, min: +r.min.toFixed(1), nota: +r.nota.toFixed(2) })),
     lesoes: lesoesPorTime[t.time] ?? []
   }));
 
@@ -91,13 +104,13 @@ export function projetar({ n = 10000, ate = null } = {}) {
 
   // Estado mínimo para o "e se" no navegador: Elo, notas e minutos dos jogadores dos times de agora.
   const notas = {};
-  for (const t of ativos) for (const a of Object.keys(jog.minutos[t] ?? {})) notas[a] = nota(jog, a);
+  for (const t of ativos) for (const a of [...Object.keys(jog.minutos[t] ?? {}), ...Object.keys(voltam[t] ?? {})]) notas[a] = nota(jog, a);
   const estadoJog = { coef: jog.coef, p: jog.p, temporada, notasFixas: notas, minutos: Object.fromEntries([...ativos].map((t) => [t, jog.minutos[t] ?? {}])), nomes: Object.fromEntries(Object.keys(notas).map((a) => [a, jog.nomes[a]])) };
 
   return {
     esporte: 'nba', temporada, atualizado, lesoes_em: lesoesEm, n: sim.n,
     times, classificacao, proximos, resultados, jogadores: jogadores.slice(0, 150),
-    estado: { elo: { elo: elo.elo, temporada, p: elo.p }, jog: estadoJog, conf, lesionados: out },
+    estado: { elo: { elo: elo.elo, temporada, p: elo.p }, jog: estadoJog, conf, lesionados: out, voltam, fora_temporada: foraDaTemporada },
     jogos_temporada: daTemporada.map(({ id, tipo, data, casa, fora, neutro, placar_casa, placar_fora, nota: nt }) => ({ id, tipo, data, casa, fora, neutro, placar_casa, placar_fora, nota: nt })),
     previsoes: proximos.filter((p) => p.data <= dataMais(atualizado ?? p.data, 3)).map((p) => ({ jogo: p.id, data_jogo: p.data, casa: p.casa, fora: p.fora, prob_casa: +p.prob.toFixed(4) })),
     evolucao: Object.fromEntries(times.map((t) => [t.sigla, { playoffs: +t.playoffs.toFixed(4), titulo: +t.titulo.toFixed(4) }]))

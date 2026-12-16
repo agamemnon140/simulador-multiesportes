@@ -33,7 +33,7 @@ function sortearMargem(e, d, rnd) {
 
 // conf: { idTime: 'Leste' | 'Oeste' }
 export function simularTemporada(elo, jog, jogos, conf, opcoes = {}) {
-  const { n = 10000, semente = 2027, escolhas = {}, lesionados = [], tirados = [], hoje, diasLesao = 7, dpForca = 0.8, rastro: querRastro = false } = opcoes;
+  const { n = 10000, semente = 2027, escolhas = {}, lesionados = [], tirados = [], hoje, diasLesao = 7, voltam = {}, dpForca = 0.8, rastro: querRastro = false } = opcoes;
   let rastro = null;
   const rnd = mulberry32(semente);
   const times = Object.keys(conf);
@@ -47,7 +47,7 @@ export function simularTemporada(elo, jog, jogos, conf, opcoes = {}) {
   const foraAgora = new Set([...tirados, ...lesionados]);
   const forca = { cheio: {}, desfalcado: {} };
   for (const t of times) {
-    forca.cheio[t] = forcaTime(jog, t, { fora: foraTemporada });
+    forca.cheio[t] = forcaTime(jog, t, { fora: foraTemporada, volta: voltam[t] });
     forca.desfalcado[t] = forcaTime(jog, t, { fora: foraAgora });
   }
   // Incerteza da força: em cada simulação cada time recebe um desvio que vale a temporada
