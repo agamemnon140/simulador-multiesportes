@@ -23,7 +23,7 @@ jobs:
         run: |
           mkdir -p data/futebol
           if [ -f scripts/futebol/sondar.mjs ]; then node scripts/futebol/sondar.mjs; fi
-          if [ -f scripts/futebol/ingerir.mjs ]; then node scripts/futebol/ingerir.mjs 2>&1 | tee data/futebol/_ingestao.log; fi
+          if [ -f scripts/futebol/ingerir.mjs ]; then node scripts/futebol/ingerir.mjs --desde 2021 2>&1 | tee data/futebol/_ingestao.log; fi
       - name: Gravar no branch
         run: |
           git add data/futebol
