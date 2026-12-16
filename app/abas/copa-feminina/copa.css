@@ -42,3 +42,6 @@
   .copa .grade-grupos { grid-template-columns: 1fr; }
 }
 .jogos-sorteados { font-size: 12px; margin: 4px 0 10px; line-height: 1.5; }
+.copa .confronto span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.copa .confronto .discreto { flex: none; }
+@media (max-width: 640px) { .copa .chave { grid-template-columns: minmax(0, 1fr); } }
