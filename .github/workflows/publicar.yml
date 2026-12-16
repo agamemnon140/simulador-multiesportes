@@ -59,6 +59,10 @@ jobs:
         continue-on-error: true
         run: node scripts/f1/ingerir_openf1.mjs
 
+      - name: Ingestão xadrez (Lichess)
+        continue-on-error: true
+        run: node scripts/xadrez/ingerir.mjs
+
       - name: Projeções
         run: node scripts/projetar.mjs --gravar
       - run: npm test

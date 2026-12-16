@@ -33,5 +33,7 @@ jobs:
         run: node scripts/atp/ingerir.mjs --historico && node eval/atp_backtest.mjs --porteira && node eval/atp_pontos.mjs --porteira
       - name: Porteira de calibração da F1
         run: node eval/f1_backtest.mjs --porteira
+      - name: Porteira de calibração do xadrez
+        run: node eval/xadrez_backtest.mjs --porteira
       - name: A interface compila
         run: npm run build

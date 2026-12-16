@@ -212,3 +212,31 @@ Tiradas numa sessão de perguntas em 16/12/2026. Documento de trabalho com o mes
   rápido e blitz.
 - Rating FIDE como força; modelo de empate por diferença de rating, cor e ritmo.
 - Fontes: lista mensal da FIDE e transmissões do Lichess (API).
+- Implementado em 16/12/2026. A lista oficial (ratings.fide.com) não responde dos servidores do
+  GitHub; os ratings vêm do espelho da lista FIDE que a Lichess mantém (`/api/fide/player/{id}`).
+  Partidas da base mensal de transmissões da Lichess desde 2023 (só cabeçalhos; ritmo pela regra
+  da FIDE a partir do controle de tempo).
+- Modelo: logit ordenado em pontos de rating, P(brancas) = σ(a(dif + b) − c),
+  P(pretas) = σ(−a(dif + b) − c), limiar c = c0 + c1 · (média − 2600)/100, ajustado por máxima
+  verossimilhança por ritmo em partidas de média 2500+. Backtest de 16/12/2026
+  (`eval/xadrez_backtest.mjs`, ajuste até nov/2025, teste dez/2025–nov/2026), perda logarítmica
+  de três resultados: clássico 0,933 contra 1,137 do Elo puro com taxa média de empates; rápido
+  1,035 contra 1,140; blitz 1,035 contra 1,069. Vantagem das brancas de 48 (clássico), 56
+  (rápido) e 26 (blitz) pontos. O nível médio quase não mexe no empate do clássico entre 2500+
+  (c1 ≈ 0); no rápido e no blitz a elite empata mais.
+- Torneios: transmissões oficiais da Lichess (tier alto) com média do topo 2650+, em todos contra
+  todos, suíço (emparelhamento holandês simplificado a cada simulação) e match. Empate no 1º lugar
+  vai a playoff (rápidas, blitz, Armagedom). Mata-mata e por equipes ficam de fora.
+- Ranking: top 100 ativo de cada ritmo; agenda = partidas transmitidas nos últimos 12 meses,
+  trocadas pelas partidas emparelhadas dos torneios acompanhados; rating anda pela regra da FIDE
+  (K 10 no clássico, 20 no rápido e blitz). Força verdadeira = rating + desvio de 23 (clássico),
+  27 (rápido) e 43 (blitz) pontos, medido como o excesso da variação de 12 meses do topo sobre a
+  sorte das partidas. Nas últimas semanas do ano a projeção já é da temporada seguinte.
+- Corrida ao Candidates 2028 (pedido do Henrique, 16/12/2026): regulamento da FIDE de julho de
+  2026, oito vagas, duas por caminho (Grand Swiss, Total Chess Tour, Copa do Mundo, Circuit), sem
+  vaga por rating. Mostra a chance total de vaga, a de cada caminho e a de vencer o Candidates.
+  Sindarov, campeão desde 11/12/2026, fica fora; Carlsen joga o Total Chess mas não fica com vaga.
+  Simplificações: campos da Copa (128) e do Grand Swiss (100) pelos maiores ratings; Total Chess
+  com os 24 de maior rating médio nos três ritmos; Circuit = pontuação atual (Wikipedia, que
+  reproduz a FIDE) + média por evento mantida até 12 eventos, com sorte; vagas resolvidas na
+  ordem do regulamento.
