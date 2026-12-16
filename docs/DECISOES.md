@@ -54,7 +54,12 @@ Tiradas numa sessão de perguntas em 16/12/2026. Documento de trabalho com o mes
   16/12/2026 o lesionado longo sumia da rotação e não voltava (OKC sem Holmgren e Jalen
   Williams ficava com 1% de título; o mercado dava ~8%). Os 240 minutos vão primeiro a quem
   joga mais, então a volta de um titular tira minutos do fim do banco.
-- Diferença do jogo = 0,5 × Elo + 70 × força + mando de 60 (100 no 538). Calibrado em 2017–2021
+- Ajuste por time (16/12/2026): um Elo extra que anda com o erro da previsão completa (K 5, metade
+  passa de temporada), somado à diferença, e o peso do Elo cai para 0,3. Pega o que o box score
+  não vê (o Denver de 2026-27 rendia 3,4 vitórias abaixo do previsto). Escolhido em 2022–2024
+  (log 0,6210 → 0,6169) e conferido em 2025–2026 (0,6030 → 0,5952) e 2026-27 até 15/12 (0,6222 →
+  0,6173). Em 2017–2021 piora, mas ali as notas de jogador estão dentro da amostra dos pesos.
+- Diferença do jogo = 0,5 × Elo + 70 × força + mando de 60 (100 no 538) antes do ajuste por time. Calibrado em 2017–2021
   e conferido em 2022–2026 (6.605 jogos): perda logarítmica 0,6337 (Elo do 538 com mando 100),
   0,6230 (Elo com mando 60), 0,6138 (Elo + jogadores); acerto de 64,8%, 65,4% e 66,6%.
 - Na simulação, cada time sorteia um desvio de força de 0,8 ponto que vale a temporada (estimado,

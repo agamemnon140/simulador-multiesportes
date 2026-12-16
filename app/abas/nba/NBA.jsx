@@ -355,8 +355,12 @@ function Modelo() {
       <p>
         Por cima entra uma nota por jogador, no espírito do BPM: uma soma ponderada das estatísticas de box score por 48 minutos, com os
         pesos ajustados para prever o saldo do time enquanto o jogador está em quadra. A força do time é a média dessas notas ponderada
-        pelos minutos projetados, sem quem está fora pela lista de lesões. A diferença de força vale {p.eloPorPonto} pontos de Elo por
-        ponto de saldo e entra com peso {p.pesoJogadores} ao lado do Elo.
+        pelos minutos projetados, sem quem está fora pela lista de lesões (cada um volta na data prevista pela nota da ESPN). A diferença
+        do jogo é {p.pesoElo} × Elo + {p.eloPorForca} × força + mando.
+      </p>
+      <p>
+        Por fim, um ajuste por time aprende o que os resultados mostram além do Elo e dos jogadores, como uma defesa que o box score não
+        vê: ele anda com o erro da previsão completa (K = {p.kResiduo}) e {p.manterResiduo * 100}% dele passa para a temporada seguinte.
       </p>
       <p>
         A temporada é simulada {projecao.n.toLocaleString('pt-BR')} vezes, com o Elo andando dentro de cada simulação, o play-in do 7º ao

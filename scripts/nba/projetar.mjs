@@ -88,7 +88,7 @@ export function projetar({ n = 10000, ate = null } = {}) {
   const outSet = new Set(out);
 
   const times = sim.times.map((t) => ({
-    ...t, sigla: timesInfo[t.time].sigla, nome: timesInfo[t.time].nome, elo: eloDe(elo, t.time),
+    ...t, sigla: timesInfo[t.time].sigla, nome: timesInfo[t.time].nome, elo: eloDe(elo, t.time), ajuste: +(elo.res?.[t.time] ?? 0).toFixed(1),
     recorde: recorde[t.time] ?? { v: 0, d: 0 },
     rotacao: rotacao(jog, t.time, outSet, voltam[t.time]).slice(0, 12).map((r) => ({ ...r, min: +r.min.toFixed(1), nota: +r.nota.toFixed(2) })),
     lesoes: lesoesPorTime[t.time] ?? []
@@ -115,7 +115,7 @@ export function projetar({ n = 10000, ate = null } = {}) {
   return {
     esporte: 'nba', temporada, atualizado, lesoes_em: lesoesEm, n: sim.n,
     times, classificacao, proximos, resultados, jogadores: jogadores.slice(0, 150),
-    estado: { elo: { elo: elo.elo, temporada, p: elo.p }, jog: estadoJog, conf, lesionados, voltam, fora_temporada: foraDaTemporada, hoje: hojeLesoes },
+    estado: { elo: { elo: elo.elo, res: elo.res ?? {}, temporada, p: elo.p }, jog: estadoJog, conf, lesionados, voltam, fora_temporada: foraDaTemporada, hoje: hojeLesoes },
     jogos_temporada: daTemporada.map(({ id, tipo, data, casa, fora, neutro, placar_casa, placar_fora, nota: nt }) => ({ id, tipo, data, casa, fora, neutro, placar_casa, placar_fora, nota: nt })),
     previsoes: proximos.filter((p) => p.data <= dataMais(atualizado ?? p.data, 3)).map((p) => ({ jogo: p.id, data_jogo: p.data, casa: p.casa, fora: p.fora, prob_casa: +p.prob.toFixed(4) })),
     evolucao: Object.fromEntries(times.map((t) => [t.sigla, { playoffs: +t.playoffs.toFixed(4), titulo: +t.titulo.toFixed(4) }]))
