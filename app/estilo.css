@@ -74,15 +74,19 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .marca { display: flex; align-items: center; gap: 10px; padding: 10px 16px 2px; font-weight: 800; font-size: 20px; font-stretch: 125%; letter-spacing: -0.01em; }
 .marca img { border-radius: 7px; }
-.abas { display: flex; gap: 16px; overflow-x: auto; padding: 4px 16px 0; scrollbar-width: none; }
+.abas { display: flex; gap: 2px; overflow-x: auto; padding: 2px 8px 0; scrollbar-width: none; }
 .abas::-webkit-scrollbar { display: none; }
+/* Todas as abas com a mesma largura: ícone em cima, nome curto embaixo */
 .abas a {
-  flex: none; color: var(--apagado-estrutura); text-decoration: none; padding: 8px 0 7px; border-bottom: 3px solid transparent; font-size: 15px; font-weight: 650; white-space: nowrap;
+  flex: 1 0 54px; max-width: 96px; display: flex; flex-direction: column; align-items: center; gap: 1px;
+  color: var(--apagado-estrutura); text-decoration: none; padding: 5px 2px 6px; border-bottom: 3px solid transparent;
+  font-size: 12.5px; font-weight: 650; white-space: nowrap;
 }
 .abas a.ativa { color: var(--sobre-estrutura); border-bottom-color: var(--sobre-estrutura); }
-.abas .icone { margin-right: 5px; filter: saturate(.85); }
-.abas a.engrenagem { margin-left: auto; }
+.abas .icone { font-size: 19px; line-height: 1.2; }
 .abas a.breve { opacity: .55; }
+.marca .engrenagem { margin-left: auto; color: var(--apagado-estrutura); text-decoration: none; font-size: 14px; font-weight: 650; font-stretch: 100%; border: 1.5px solid currentColor; border-radius: 999px; padding: 4px 11px; }
+.marca .engrenagem.ativa { color: var(--marinho); background: var(--sobre-estrutura); border-color: var(--sobre-estrutura); }
 
 .conteudo { zoom: var(--escala); max-width: 1040px; margin: 0 auto; padding: 12px 16px 40px; }
 .carregando { color: var(--discreto); }
@@ -111,14 +115,20 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .tabela th { text-align: left; font-size: 12px; color: var(--discreto); font-weight: 650; padding: 7px 6px; border-bottom: 2px solid var(--texto); white-space: nowrap; vertical-align: bottom; background: var(--cartao); }
 .tabela td { padding: 7px 6px; border-bottom: 1px solid var(--linha); white-space: nowrap; }
 .tabela .num { text-align: right; }
-.tabela .prob { font-weight: 600; min-width: 3.2em; border-left: 2px solid var(--cartao); }
+.tabela .prob { font-weight: 600; width: 4.2em; min-width: 4.2em; border-left: 2px solid var(--cartao); }
+/* O nome fica com a sobra da largura; as colunas de número ficam do tamanho do conteúdo, iguais em toda aba */
+.tabela td.fixa, .tabela th.fixa { width: 100%; }
+.tabela .num { min-width: 3em; }
 /* Colunas fixas: a do nome (td.fixa) e as que vêm antes dela, mais os títulos delas; app/comum/fixarColunas.js
    marca as células e calcula o deslocamento. O fundo opaco e a sombra impedem o texto de vazar por trás. */
 .tabela .fixa, .tabela .fixa-col { position: sticky; left: var(--esq, 0); background: var(--cartao); z-index: 2; }
-.tabela .fixa-ult { box-shadow: 1px 0 0 var(--linha), 6px 0 6px -6px rgba(0,0,0,.25); }
+@media (max-width: 600px) { .tabela .fixa-ult { box-shadow: 1px 0 0 var(--linha), 6px 0 6px -6px rgba(0,0,0,.25); } }
 .tabela th.clicavel { cursor: pointer; }
 .tabela th.ordem { color: var(--texto); }
-.tabela th.ordem::after { content: ' ↓'; }
+.tabela th.ordem::after, .tabela th.ord-desc::after { content: ' ↓'; }
+.tabela th.ord-asc::after { content: ' ↑'; }
+.tabela th.ordenavel { cursor: pointer; user-select: none; }
+.tabela th.ord-asc, .tabela th.ord-desc { color: var(--texto); }
 .tabela .qb { font-size: 13px; }
 .discreto { color: var(--discreto); font-weight: 400; font-size: 12px; }
 .pos { color: var(--pos); font-weight: 600; }

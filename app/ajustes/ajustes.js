@@ -5,6 +5,10 @@ import { ABAS } from '../esportes.js';
 
 const CHAVE = 'ajustes-v1';
 
+// Nome curto na barra (o nome inteiro fica no título da aba e nos Ajustes), para todas as
+// abas terem mais ou menos a mesma largura.
+export const CURTOS = { 'copa-feminina': 'Copa', futebol: 'Futebol' };
+
 export const ICONES = { nfl: '🏈', nba: '🏀', atp: '🎾', f1: '🏎️', 'copa-feminina': '🏆', futebol: '⚽', xadrez: '♟️', aoe2: '🏰' };
 
 // Esquemas de cores (as variáveis de cada um estão no topo de app/estilo.css). As amostras
