@@ -63,19 +63,20 @@ const times = existsSync(new URL('times.json', DIR)) ? JSON.parse(readFileSync(n
 async function placaresDoDia(dia) {
   const sb = await json(`${B}/scoreboard?dates=${dia}&limit=200`);
   if (!sb) return [];
-  return sb.events.map((ev) => {
-    const c = ev.competitions[0];
-    const casa = c.competitors.find((x) => x.homeAway === 'home');
-    const fora = c.competitors.find((x) => x.homeAway === 'away');
+  return (sb.events ?? []).flatMap((ev) => {
+    const c = ev.competitions?.[0];
+    const casa = c?.competitors?.find((x) => x.homeAway === 'home');
+    const fora = c?.competitors?.find((x) => x.homeAway === 'away');
+    if (!casa?.team || !fora?.team || !ev.season) return [];
     for (const x of [casa, fora]) times[x.team.id] = { sigla: x.team.abbreviation, nome: x.team.displayName };
     const fim = ev.status?.type?.completed;
-    return {
+    return [{
       id: ev.id, temporada: ev.season.year, tipo: tipoDe(ev.season.type),
       data: `${dia.slice(0, 4)}-${dia.slice(4, 6)}-${dia.slice(6)}`,
       casa: casa.team.id, fora: fora.team.id,
       placar_casa: fim ? casa.score : '', placar_fora: fim ? fora.score : '',
       neutro: c.neutralSite ? 1 : 0, nota: (c.notes?.[0]?.headline ?? '').slice(0, 80)
-    };
+    }];
   });
 }
 
@@ -133,10 +134,13 @@ for (const s of temporadas) {
     writeFileSync(arq, escreverCsv(todas, COL_JOG));
     console.log(`   box score: ${faltam.length} jogos novos, ${todas.length} linhas`);
   }
+  gravarJogos();
 }
-jogos.sort((a, b) => (a.data < b.data ? -1 : a.data > b.data ? 1 : a.id < b.id ? -1 : 1));
-writeFileSync(arqJogos, escreverCsv(jogos, COL_JOGOS));
-writeFileSync(new URL('times.json', DIR), JSON.stringify(times, null, 1) + '\n');
+function gravarJogos() {
+  jogos.sort((a, b) => (a.data < b.data ? -1 : a.data > b.data ? 1 : a.id < b.id ? -1 : 1));
+  writeFileSync(arqJogos, escreverCsv(jogos, COL_JOGOS));
+  writeFileSync(new URL('times.json', DIR), JSON.stringify(times, null, 1) + '\n');
+}
 
 // Lesões de agora.
 const inj = await json(`${B}/injuries`);
