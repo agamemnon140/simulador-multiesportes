@@ -9,5 +9,5 @@ export const ABAS = [
   { id: 'f1', nome: 'F1', pronto: false },
   { id: 'copa-feminina', nome: 'Copa Feminina', pronto: false },
   { id: 'futebol', nome: 'Futebol europeu', pronto: false },
-  { id: 'xadrez', nome: 'Xadrez', pronto: false }
+  { id: 'xadrez', nome: 'Xadrez', pronto: true, Componente: lazy(() => import('./abas/xadrez/Xadrez.jsx')) }
 ];

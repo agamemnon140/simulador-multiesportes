@@ -18,7 +18,7 @@ iPhone, Compartilhar → Adicionar à Tela de Início; no Android, Instalar app)
 | F1 | Em construção |
 | Copa do Mundo Feminina | Em construção |
 | Futebol europeu | Em construção |
-| Xadrez | Em construção |
+| Xadrez | Com números. Modelo de empate por rating, cor e ritmo ajustado em 37 mil partidas transmitidas pela Lichess, ranking mundial projetado nos três ritmos e torneios de elite com "e se" quando saem os emparelhamentos. Backtest na porteira |
 
 ## Rodar
 
@@ -35,6 +35,8 @@ node scripts/nfl/ingerir.mjs --desde 1999  # refaz o histórico inteiro
 node scripts/projetar.mjs                # mostra a projeção de cada esporte
 node scripts/projetar.mjs --gravar       # grava projecao.json, previsoes.jsonl e evolucao.json
 node eval/nfl_backtest.mjs --porteira    # backtest da NFL contra Elo puro e Las Vegas
+node scripts/xadrez/ingerir.mjs          # transmissões e ratings FIDE pela Lichess
+node eval/xadrez_backtest.mjs --porteira # modelo de empate do xadrez contra Elo puro
 python3 scripts/icone/gerar.py           # refaz o logo e os ícones (precisa de Pillow)
 ```
 

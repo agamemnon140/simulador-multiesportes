@@ -45,7 +45,8 @@ export function completarTodos(t) {
 }
 
 // Simula o torneio n vezes. `escolhas` fixa resultados ({ idJogo: 1 | 0.5 | 0 }) para o "e se".
-export function simularTorneio(t, modelos, { n = 10000, escolhas = {}, semente = SEMENTE } = {}) {
+// Com `rastro: true` (e n = 1), devolve também a classificação final e os resultados sorteados.
+export function simularTorneio(t, modelos, { n = 10000, escolhas = {}, semente = SEMENTE, rastro = false } = {}) {
   const rnd = mulberry32(semente);
   const ids = t.jogadores.map((j) => j.id);
   const idx = new Map(ids.map((id, i) => [id, i]));
@@ -64,25 +65,29 @@ export function simularTorneio(t, modelos, { n = 10000, escolhas = {}, semente =
 
   const soma = { pontos: new Float64Array(m), titulo: new Float64Array(m), top3: new Float64Array(m) };
   const posicoes = ids.map(() => new Float64Array(m));
+  let ultimo = null;
 
   for (let s = 0; s < n; s++) {
     const pts = new Float64Array(m);
-    const feitos = [];
+    const feitos = [], sorteados = [];
     for (const j of jogos) {
       const r = j.res ?? sortear(pr.get(j.id), rnd);
       pts[j.ib] += r; pts[j.ip] += 1 - r;
       feitos.push([j.ib, j.ip, r]);
+      if (j.res == null) sorteados.push([j.ib, j.ip, r]);
     }
     for (let r = 0; r < faltamSuico; r++) {
       for (const [b, p] of emparelharSuico(m, pts, rt, feitos)) {
         const x = sortear(probs(modelo, rt[b], rt[p]), rnd);
         pts[b] += x; pts[p] += 1 - x;
         feitos.push([b, p, x]);
+        sorteados.push([b, p, x]);
       }
     }
     const ordem = classificar(t, pts, feitos, rnd, forca, modelos);
     ordem.forEach((i, pos) => { posicoes[i][pos]++; if (pos < 3) soma.top3[i]++; });
     soma.titulo[ordem[0]]++;
+    if (rastro) ultimo = { ordem: ordem.map((i) => ({ id: ids[i], pontos: pts[i] })), partidas: sorteados.map(([b, p, r]) => ({ b: ids[b], p: ids[p], res: r })) };
     for (let i = 0; i < m; i++) soma.pontos[i] += pts[i];
   }
 
@@ -92,7 +97,8 @@ export function simularTorneio(t, modelos, { n = 10000, escolhas = {}, semente =
       id, pontos_esp: soma.pontos[i] / n, titulo: soma.titulo[i] / n, top3: soma.top3[i] / n,
       posicoes: Array.from(posicoes[i], (c) => +(c / n).toFixed(4))
     })),
-    proximos: pend.filter((j) => j.rodada != null).map((j) => ({ id: j.id, ...pr.get(j.id) }))
+    proximos: pend.filter((j) => j.rodada != null).map((j) => ({ id: j.id, ...pr.get(j.id) })),
+    ...(rastro ? { rastro: ultimo } : {})
   };
 }
 

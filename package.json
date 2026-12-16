@@ -14,7 +14,9 @@
     "test": "node --test \"test/**/*.test.mjs\"",
     "ingerir:nfl": "node scripts/nfl/ingerir.mjs",
     "projetar": "node scripts/projetar.mjs",
-    "backtest:nfl": "node eval/nfl_backtest.mjs"
+    "backtest:nfl": "node eval/nfl_backtest.mjs",
+    "ingerir:xadrez": "node scripts/xadrez/ingerir.mjs",
+    "backtest:xadrez": "node eval/xadrez_backtest.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

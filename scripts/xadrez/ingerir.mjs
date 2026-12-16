@@ -69,7 +69,8 @@ for (const mes of meses.filter((m) => m >= desde && !feitos.has(m))) {
       (!h.Variant || h.Variant === 'Standard') && !/960|freestyle/i.test(`${h.BroadcastName} ${h.Event}`);
     if (valida) {
       if (Math.min(eb, ep) >= MIN_PARTIDA) {
-        novas.push({ data: (h.UTCDate || h.Date || '').replaceAll('.', '-'), ritmo, brancas: h.WhiteFideId, pretas: h.BlackFideId, elo_brancas: eb, elo_pretas: ep, resultado: res });
+        const data = [h.UTCDate, h.Date].map((d) => (d ?? '').replaceAll('.', '-')).find((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)) ?? `${mes}-01`;
+        novas.push({ data, ritmo, brancas: h.WhiteFideId, pretas: h.BlackFideId, elo_brancas: eb, elo_pretas: ep, resultado: res });
       }
       for (const [id, nome, elo] of [[h.WhiteFideId, h.White, eb], [h.BlackFideId, h.Black, ep]]) {
         const k = `${ritmo}|${id}`;

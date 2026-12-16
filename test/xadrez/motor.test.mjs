@@ -94,3 +94,60 @@ test('ranking: rating médio projetado fica perto do atual e o primeiro é o fav
   assert.ok(r[0].primeiro > r[9].primeiro);
   for (const x of r) assert.ok(Math.abs(x.rating_esp - js.find((j) => j.id === x.id).rating) < 15);
 });
+
+// ---- leitura das transmissões, com amostras reais da API da Lichess (16/12/2026)
+import { readFileSync } from 'node:fs';
+import { partidasPgn, ritmoDoControle, formatoDe, torneioDaTransmissao, inverterNome } from '../../engine/xadrez/pgn.mjs';
+const amostra = (f) => readFileSync(new URL(`./amostras/${f}`, import.meta.url), 'utf8');
+
+test('PGN: cabeçalhos da transmissão', () => {
+  const [h] = partidasPgn(amostra('partida.pgn'));
+  assert.equal(h.WhiteFideId, '36083534');
+  assert.equal(h.Result, '1-0');
+  assert.equal(inverterNome(h.White), 'MarcAndria Maurizzi');
+});
+
+test('ritmo pelo controle de tempo, na regra da FIDE', () => {
+  assert.equal(ritmoDoControle('90 min + 30 s/move'), 'classico');
+  assert.equal(ritmoDoControle('5400+30'), 'classico');
+  assert.equal(ritmoDoControle('40/5400:1800+30'), 'classico');
+  assert.equal(ritmoDoControle('15 min + 10 sec'), 'rapido');
+  assert.equal(ritmoDoControle('15+10'), 'rapido');
+  assert.equal(ritmoDoControle('3 min + 2 sec'), 'blitz');
+  assert.equal(ritmoDoControle('180+2'), 'blitz');
+  assert.equal(ritmoDoControle('', 'World Blitz Championship'), 'blitz');
+  assert.equal(ritmoDoControle('', 'Open'), null);
+});
+
+test('formato pela descrição da transmissão', () => {
+  assert.equal(formatoDe('10-player round-robin'), 'todos');
+  assert.equal(formatoDe('9-round-swiss'), 'suico');
+  assert.equal(formatoDe('2-player match (6 games)'), 'match');
+  assert.equal(formatoDe('16-player Knockout'), null);
+  assert.equal(formatoDe('7 Round Team Swiss'), null);
+});
+
+test('transmissão vira torneio simulável', () => {
+  const tr = JSON.parse(amostra('tour.json'));
+  const ps = partidasPgn(amostra('partida.pgn'));
+  const t = torneioDaTransmissao(tr, ps, (id, r) => (id === '36083534' && r === 'classico' ? 2650 : null));
+  assert.equal(t.formato, 'suico');
+  assert.equal(t.ritmo, 'classico');
+  assert.equal(t.rodadas, 9);
+  assert.equal(t.jogadores.find((j) => j.id === '36083534').rating, 2650);
+  assert.equal(t.jogos[0].res, 1);
+  const r = simularTorneio(t, MODELOS, { n: 50 });
+  assert.equal(r.jogadores.length, 2);
+});
+
+test('rastro: uma temporada sorteada do torneio e do ranking', () => {
+  const t = { id: 't', ritmo: 'classico', formato: 'todos', rodadas: 7, playoff: true, jogadores: jogadores(8), jogos: [] };
+  const r = simularTorneio(t, MODELOS, { n: 1, rastro: true, semente: 9 });
+  assert.equal(r.rastro.ordem.length, 8);
+  assert.equal(r.rastro.partidas.length, 28);
+  assert.equal(r.rastro.ordem.reduce((s, x) => s + x.pontos, 0), 28);
+  const js = jogadores(6).map((j) => ({ ...j, jogosAno: 30 }));
+  const rk = simularRanking(js, { modelo: INICIAL.classico, ritmo: 'classico', sigma: 20, fracao: 1, n: 1, rastro: true });
+  assert.equal(rk.rastro.length, 6);
+  assert.ok(rk.rastro[0].rating >= rk.rastro[5].rating);
+});

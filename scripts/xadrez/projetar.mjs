@@ -17,7 +17,7 @@ export const TOPO_RANKING = 100;   // jogadores simulados por ritmo
 
 export function partidasElite(linhas) {
   return linhas.map((p) => ({ data: p.data, ritmo: p.ritmo, rb: +p.elo_brancas, rp: +p.elo_pretas, res: +p.resultado }))
-    .filter((p) => (p.rb + p.rp) / 2 >= MEDIA_ELITE);
+    .filter((p) => /^\d{4}-\d{2}-\d{2}$/.test(p.data) && (p.rb + p.rp) / 2 >= MEDIA_ELITE);
 }
 
 export function ajustarModelos(partidas) {
@@ -39,21 +39,29 @@ const mesMenos = (mes, n) => {
   return `${Math.floor(t / 12)}-${String((t % 12) + 1).padStart(2, '0')}`;
 };
 
-export function projetar({ n = 10000, nRanking = 3000 } = {}) {
-  const linhasPartidas = csv('partidas.csv');
-  const agenda = csv('agenda.csv').map((a) => ({ ...a, jogos: +a.jogos, elo: +a.elo }));
-  const jogadoresCsv = csv('jogadores.csv');
-  const torneiosBrutos = json('torneios.json', []);
+// Com `ate` (AAAA-MM-DD), projeta como se fosse aquele dia: só partidas e meses anteriores, o
+// rating de cada um é o último visto nas transmissões até ali e os torneios de agora ficam de fora.
+export function projetar({ n = 10000, nRanking = 3000, ate = null } = {}) {
+  const linhasPartidas = csv('partidas.csv').filter((p) => !ate || p.data < ate);
+  const agenda = csv('agenda.csv').map((a) => ({ ...a, jogos: +a.jogos, elo: +a.elo })).filter((a) => !ate || a.mes < ate.slice(0, 7));
+  let jogadoresCsv = csv('jogadores.csv');
+  const torneiosBrutos = ate ? [] : json('torneios.json', []);
+  if (ate) {
+    const ult = {};
+    for (const a of agenda) (ult[a.id] ??= {})[a.ritmo] = a.elo;
+    jogadoresCsv = jogadoresCsv.map((j) => ({ ...j, classico: ult[j.id]?.classico ?? '', rapido: ult[j.id]?.rapido ?? '', blitz: ult[j.id]?.blitz ?? '' }));
+  }
   const partidas = partidasElite(linhasPartidas);
   const { modelos, ajuste } = ajustarModelos(partidas);
 
   const datas = [
     ...linhasPartidas.map((p) => p.data),
     ...torneiosBrutos.map((t) => (t.ultima_rodada ? new Date(t.ultima_rodada).toISOString().slice(0, 10) : ''))
-  ].filter(Boolean).sort();
+  ].filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort();
   const atualizado = datas.at(-1) ?? null;
   const hoje = atualizado ? new Date(`${atualizado}T12:00:00Z`) : new Date(Date.UTC(2026, 11, 16));
-  const temporada = new Date(hoje.getTime() + 30 * 864e5).getUTCFullYear();
+  // nas últimas semanas do ano, a temporada projetada já é a seguinte
+  const temporada = new Date(hoje.getTime() + 45 * 864e5).getUTCFullYear();
   const fracao = Math.max(0, (Date.UTC(temporada, 11, 31) - hoje.getTime()) / (365 * 864e5));
 
   // ---- torneios ----
@@ -82,7 +90,7 @@ export function projetar({ n = 10000, nRanking = 3000 } = {}) {
 
   // ---- ranking ----
   const ultimoMes = agenda.map((a) => a.mes).sort().at(-1);
-  const rankings = {}, sigmas = {};
+  const rankings = {}, sigmas = {}, conhecidasPor = {};
   for (const r of RITMOS) {
     if (!ultimoMes) { rankings[r] = []; continue; }
     const inicio = mesMenos(ultimoMes, 11);
@@ -117,6 +125,7 @@ export function projetar({ n = 10000, nRanking = 3000 } = {}) {
       const rt = new Map(t.jogadores.map((j) => [j.id, j.rating]));
       return completarTodos(t).filter((g) => g.res == null).map((g) => ({ b: g.b, p: g.p, rb: rt.get(g.b), rp: rt.get(g.p), res: null }));
     });
+    conhecidasPor[r] = conhecidas;
     const sim = pool.length ? simularRanking(pool, { modelo: modelos[r], ritmo: r, sigma: sigmas[r].sigma, fracao, conhecidas, n: nRanking }) : [];
     const porId = new Map(sim.map((x) => [x.id, x]));
     rankings[r] = pool.map((j, i) => ({ ...j, posicao: i + 1, ...porId.get(j.id) }));
@@ -135,7 +144,9 @@ export function projetar({ n = 10000, nRanking = 3000 } = {}) {
   return {
     esporte: 'xadrez', temporada, atualizado, n, n_ranking: nRanking, fracao: +fracao.toFixed(3),
     sem_dados: !linhasPartidas.length && !torneiosBrutos.length,
-    modelos, ajuste, sigmas, curva, torneios, rankings, previsoes,
+    modelos, ajuste, sigmas, curva, torneios, rankings, previsoes, conhecidas: conhecidasPor,
+    // seção Classificação: o ranking de hoje em cada ritmo
+    classificacao: Object.fromEntries(RITMOS.map((r) => [r, rankings[r].map(({ id, nome, federacao, titulo, nascimento, rating, jogosAno, posicao }) => ({ id, nome, federacao, titulo, nascimento, rating, jogosAno, posicao }))])),
     evolucao: Object.keys(evolucao).length ? evolucao : undefined
   };
 }

@@ -28,7 +28,9 @@ function poisson(lambda, rnd) {
 }
 
 // jogadores: [{ id, rating, jogosAno }]; conhecidas: [{ b, p, res }] com ids (res null = a jogar)
-export function simularRanking(jogadores, { modelo, ritmo, sigma, fracao, conhecidas = [], n = 4000, semente = 20261216, topo = 10 }) {
+// Com `rastro: true` (e n = 1), devolve também os ratings finais e as partidas de cada jogador
+// da simulação sorteada, para a seção "Uma temporada".
+export function simularRanking(jogadores, { modelo, ritmo, sigma, fracao, conhecidas = [], n = 4000, semente = 20261216, topo = 10, rastro = false }) {
   const rnd = mulberry32(semente);
   const m = jogadores.length;
   const idx = new Map(jogadores.map((j, i) => [j.id, i]));
@@ -40,16 +42,16 @@ export function simularRanking(jogadores, { modelo, ritmo, sigma, fracao, conhec
 
   const soma = { rating: new Float64Array(m), primeiro: new Float64Array(m), topo: new Float64Array(m), pos: new Float64Array(m) };
   const finais = jogadores.map(() => new Float64Array(n));
-  const verd = new Float64Array(m), r = new Float64Array(m);
+  const verd = new Float64Array(m), r = new Float64Array(m), jogou = new Float64Array(m), pontos = new Float64Array(m);
 
   for (let s = 0; s < n; s++) {
-    for (let i = 0; i < m; i++) { verd[i] = r0[i] + sigma * normal(rnd); r[i] = r0[i]; }
+    for (let i = 0; i < m; i++) { verd[i] = r0[i] + sigma * normal(rnd); r[i] = r0[i]; jogou[i] = 0; pontos[i] = 0; }
     for (const g of conh) {
       const ib = idx.get(g.b), ip = idx.get(g.p);
       const rb = ib !== undefined ? r[ib] : g.rb, rp = ip !== undefined ? r[ip] : g.rp;
       const res = g.res ?? sortear(probs(modelo, ib !== undefined ? verd[ib] : g.rb, ip !== undefined ? verd[ip] : g.rp), rnd);
-      if (ib !== undefined) r[ib] += k * (res - esperadoFide(rb, rp));
-      if (ip !== undefined) r[ip] += k * ((1 - res) - esperadoFide(rp, rb));
+      if (ib !== undefined) { r[ib] += k * (res - esperadoFide(rb, rp)); jogou[ib]++; pontos[ib] += res; }
+      if (ip !== undefined) { r[ip] += k * ((1 - res) - esperadoFide(rp, rb)); jogou[ip]++; pontos[ip] += 1 - res; }
     }
     for (let i = 0; i < m; i++) {
       const g = poisson(Math.max(0, jogadores[i].jogosAno * fracao - minhas[i]), rnd);
@@ -58,7 +60,9 @@ export function simularRanking(jogadores, { modelo, ritmo, sigma, fracao, conhec
         const brancas = rnd() < 0.5;
         const pr = brancas ? probs(modelo, verd[i], o) : probs(modelo, o, verd[i]);
         const x = sortear(pr, rnd);
-        r[i] += k * ((brancas ? x : 1 - x) - esperadoFide(r[i], o));
+        const meu = brancas ? x : 1 - x;
+        r[i] += k * (meu - esperadoFide(r[i], o));
+        jogou[i]++; pontos[i] += meu;
       }
     }
     const ordem = [...Array(m).keys()].sort((a, b) => r[b] - r[a]);
@@ -67,13 +71,19 @@ export function simularRanking(jogadores, { modelo, ritmo, sigma, fracao, conhec
     for (let i = 0; i < m; i++) { soma.rating[i] += r[i]; finais[i][s] = r[i]; }
   }
 
-  return jogadores.map((j, i) => {
+  const lista = jogadores.map((j, i) => {
     const f = Array.from(finais[i]).sort((a, b) => a - b);
     return {
       id: j.id, rating_esp: soma.rating[i] / n, p10: f[Math.floor(n * 0.1)], p90: f[Math.floor(n * 0.9)],
       primeiro: soma.primeiro[i] / n, topo: soma.topo[i] / n, posicao_media: soma.pos[i] / n
     };
   });
+  if (!rastro) return lista;
+  return {
+    jogadores: lista,
+    rastro: jogadores.map((j, i) => ({ id: j.id, rating: r[i], verdadeira: verd[i], partidas: jogou[i], pontos: pontos[i] }))
+      .sort((a, b) => b.rating - a.rating)
+  };
 }
 
 // Desvio da força verdadeira: o quanto a variação de rating em 12 meses dos jogadores do topo
