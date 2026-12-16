@@ -93,7 +93,7 @@ export default function F1() {
         <h1>F1 {projecao.temporada}</h1>
         <p className="sub">
           Carro e piloto separados, ritmo medido em tempo de volta, pistas em quatro dimensões.{' '}
-          {num(projecao.n)} simulações da temporada
+          {num(projecao.n)} simulações da temporada, cada corrida volta a volta
           {antesDaTemporada
             ? `, antes da primeira largada (${proximo ? `${proximo.nome}, ${dataCurta(proximo.data)}` : ''}). Notas com os GPs até ${dataCurta(projecao.ultimo_gp.data)} de ${projecao.ultimo_gp.data.slice(0, 4)}.`
             : `, com resultados até ${dataCurta(projecao.atualizado)}.`}
