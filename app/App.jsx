@@ -1,8 +1,9 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { ABAS } from './esportes.js';
 import EmBreve from './comum/EmBreve.jsx';
-import { useAjustes, abasVisiveis, ICONES } from './ajustes/ajustes.js';
+import { useAjustes, abasVisiveis, ICONES, CURTOS } from './ajustes/ajustes.js';
 import { fixarColunas } from './comum/fixarColunas.js';
+import { ordenarTabelas } from './comum/ordenarTabelas.js';
 
 const Ajustes = lazy(() => import('./ajustes/Ajustes.jsx'));
 
@@ -23,7 +24,10 @@ export default function App() {
   }, [ajustes]);
   const atual = ABAS.find((a) => a.id === aba);
   const conteudo = useRef(null);
-  useEffect(() => fixarColunas(conteudo.current), []);
+  useEffect(() => {
+    const desfazer = [ordenarTabelas(conteudo.current), fixarColunas(conteudo.current)];
+    return () => desfazer.forEach((f) => f());
+  }, []);
 
   return (
     <>
@@ -31,16 +35,16 @@ export default function App() {
         <div className="marca">
           <img src="./logo.svg" alt="" width="28" height="28" />
           <span>Simulador</span>
+          <a href="#ajustes" className={`engrenagem ${aba === 'ajustes' ? 'ativa' : ''}`} aria-current={aba === 'ajustes' ? 'page' : undefined}>
+            <span aria-hidden="true">⚙︎</span> Ajustes
+          </a>
         </div>
         <nav className="abas" aria-label="Esportes">
           {visiveis.map((a) => (
-            <a key={a.id} href={`#${a.id}`} className={a.id === aba ? 'ativa' : a.pronto ? '' : 'breve'} aria-current={a.id === aba ? 'page' : undefined}>
-              {ICONES[a.id] && <span className="icone" aria-hidden="true">{ICONES[a.id]}</span>}{a.nome}
+            <a key={a.id} href={`#${a.id}`} title={a.nome} className={a.id === aba ? 'ativa' : a.pronto ? '' : 'breve'} aria-current={a.id === aba ? 'page' : undefined}>
+              <span className="icone" aria-hidden="true">{ICONES[a.id] ?? '•'}</span>{CURTOS[a.id] ?? a.nome}
             </a>
           ))}
-          <a href="#ajustes" className={`engrenagem ${aba === 'ajustes' ? 'ativa' : ''}`} aria-current={aba === 'ajustes' ? 'page' : undefined} aria-label="Ajustes" title="Ajustes">
-            ⚙︎
-          </a>
         </nav>
       </header>
       <main className="conteudo" ref={conteudo}>

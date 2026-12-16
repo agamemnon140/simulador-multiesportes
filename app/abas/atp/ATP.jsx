@@ -107,9 +107,11 @@ const sobrenome = (n) => n.split(' ').slice(-1)[0];
 const COLUNAS = [['top10', 'Top 10'], ['top1', 'Nº 1'], ['finals', 'Vai ao Finals'], ['titulo_finals', 'Ganha o Finals']];
 
 function Temporada({ jogadores, cenario, fora, alternar }) {
-  const [ordem, setOrdem] = useState('pontos');
+  // começa pelo ranking de hoje (1, 2, 3...); tocar num título ordena por aquela coluna
+  const [ordem, setOrdem] = useState('rank');
   const [todos, setTodos] = useState(false);
-  const lista = [...jogadores].sort((a, b) => b[ordem] - a[ordem] || a.rank - b.rank);
+  const rk = (j) => j.rank ?? 9999;
+  const lista = [...jogadores].sort((a, b) => (ordem === 'rank' ? rk(a) - rk(b) : b[ordem] - a[ordem] || rk(a) - rk(b)));
   const mostrados = todos ? lista : lista.slice(0, 30);
   const top1 = [...jogadores].sort((a, b) => b.top1 - a.top1)[0];
   const slam = [...jogadores].sort((a, b) => b.slams - a.slams)[0];
@@ -127,7 +129,7 @@ function Temporada({ jogadores, cenario, fora, alternar }) {
           <table className="tabela">
             <thead>
               <tr>
-                <th className="num">Hoje</th>
+                {cab('rank', 'Hoje')}
                 <th className="fixa">Jogador</th>
                 <th className="num">Idade</th>
                 {cab('elo', 'Elo')}

@@ -51,6 +51,11 @@ worker a mesma função de simulação do motor.
   Aba nova: ponha o ícone em `ICONES` de `app/ajustes/ajustes.js`.
 - Tabelas: marque a célula do nome com `className="fixa"`. `app/comum/fixarColunas.js` fixa
   sozinho essa coluna, as anteriores (posição) e os títulos delas ao rolar de lado.
+- Toda tabela é reordenável tocando no título (`app/comum/ordenarTabelas.js`: maior para menor,
+  inverte, volta à ordem da aba). Colunas que a aba já ordena (`th.clicavel`) seguem com a aba e
+  ganham o toque que inverte. `data-sem-ordem` na `<table>` desliga. A célula do nome ocupa a
+  sobra da largura e as de chance têm largura fixa, para as colunas ficarem iguais entre abas.
+- Barra de abas: ícone + nome curto (`CURTOS` em `app/ajustes/ajustes.js`), todas da mesma largura.
 
 ## Convenções
 
