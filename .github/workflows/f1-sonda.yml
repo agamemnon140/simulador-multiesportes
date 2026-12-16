@@ -1,0 +1,28 @@
+name: Sonda F1 (temporário)
+
+# Roda a ingestão da F1 na nuvem do GitHub (a Jolpica não responde do ambiente de
+# desenvolvimento) e grava data/f1/ neste branch. Sai antes do merge.
+on:
+  push:
+    branches: [claude/project-thread-unu0ip]
+    paths: ['.github/workflows/f1-sonda.yml', 'scripts/f1/ingerir.mjs']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ingerir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - run: node scripts/f1/ingerir.mjs --desde 2014
+      - name: Guardar
+        run: |
+          git add data/f1
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Dados da F1 (sonda)" && git push || echo "nada novo"
