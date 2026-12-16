@@ -32,7 +32,7 @@ export default function Xadrez() {
         mudar={setVista}
       />
       {projecao.sem_dados && <SemDados />}
-      {vista === 'chances' && <Ranking />}
+      {vista === 'chances' && <><ResumoCandidatos irPara={() => setVista('candidatos')} /><Ranking /></>}
       {vista === 'classificacao' && <Classificacao />}
       {vista === 'torneios' && <Torneios />}
       {vista === 'temporada' && <UmaTemporada />}
@@ -262,6 +262,7 @@ function Ranking() {
                   {th('rating_esp', `Fim de ${projecao.temporada}`)}
                   {th('posicao_media', 'Posição média')}
                   <th className="num">Partidas/ano</th>
+                  {th('inativo', 'Sai do ranking')}
                 </tr>
               </thead>
               <tbody>
@@ -280,6 +281,7 @@ function Ranking() {
                     </td>
                     <td className="num">{j.posicao_media.toFixed(1)}</td>
                     <td className="num">{j.jogosAno}</td>
+                    <td className="num discreto">{pct(j.inativo)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -290,7 +292,11 @@ function Ranking() {
             {projecao.n_ranking.toLocaleString('pt-BR')} simulações até a lista do fim de {projecao.temporada}. Cada jogador repete a
             agenda dos últimos 12 meses (partidas transmitidas na Lichess); os jogos já emparelhados dos torneios acompanhados entram
             com o adversário real. O rating anda pela regra da FIDE (K = {RITMOS_K[ritmo]}), e a força verdadeira de cada um varia
-            {sig ? ` ±${Math.round(sig.sigma)} pontos` : ''} em torno do rating atual. A faixa embaixo do rating vai do 10º ao 90º percentil.
+            {sig ? ` cerca de ±${Math.round(sig.sigma)} pontos` : ''} em torno do rating atual, mais para quem joga pouco (rating menos
+            atualizado) e menos para quem joga muito. Quem joga pouco também tem mais chance de parar: pelo histórico, um jogador do topo
+            com até 5 partidas no ano tem {pct(projecao.paradas?.[ritmo]?.[0]?.taxa)} de chance de não jogar nenhuma no ano seguinte,
+            contra {pct(projecao.paradas?.[ritmo]?.at(-1)?.taxa)} de quem joga mais de 30. Quem termina a temporada sem partida sai do
+            ranking (coluna "Sai do ranking"), como na regra de inatividade da FIDE. A faixa embaixo do rating vai do 10º ao 90º percentil.
           </p>
         </>
       )}
@@ -421,6 +427,42 @@ function UmaTemporada() {
   );
 }
 
+// Resumo da corrida ao Candidates na primeira seção.
+function ResumoCandidatos({ irPara }) {
+  const c = projecao.candidatos;
+  if (!c?.jogadores?.length) return null;
+  const top = c.jogadores.slice(0, 10);
+  return (
+    <section className="cartao">
+      <div className="xz-torneio-cab">
+        <h2>Candidates 2028: quem chega</h2>
+        <button className="mini" onClick={irPara}>Ver a corrida inteira</button>
+      </div>
+      <div className="rolagem">
+        <table className="tabela">
+          <thead><tr><th className="fixa">Jogador</th><th className="num">Vaga</th><th className="num">Vence</th><th className="num">Caminho mais provável</th></tr></thead>
+          <tbody>
+            {top.map((j) => {
+              const [via] = CAMINHOS.slice(2).sort((a, b) => j[b[0]] - j[a[0]])[0];
+              return (
+                <tr key={j.id}>
+                  <td className="fixa"><strong>{nome(j.nome)}</strong> <span className="discreto">{j.federacao}</span></td>
+                  <CelProb p={j.total} />
+                  <CelProb p={j.vence} />
+                  <td className="num discreto">{Object.fromEntries(CAMINHOS)[via]}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p className="nota">
+        Chance total de vaga, por qualquer caminho, e de vencer o Candidates e desafiar {nome(c.campeao)}. Oito vagas decididas em 2027.
+      </p>
+    </section>
+  );
+}
+
 // ---------------------------------------------------------------- candidatos
 const CAMINHOS = [['total', 'Vaga'], ['vence', 'Vence'], ['grand_swiss', 'Grand Swiss'], ['total_chess', 'Total Chess'], ['copa', 'Copa'], ['circuito', 'Circuit']];
 
@@ -468,7 +510,9 @@ function Candidatos() {
         o Grand Swiss ({c.parametros.suico} jogadores, {c.parametros.suicoRodadas} rodadas; 1º e 2º), as três etapas do Total Chess
         ({c.parametros.totalChess} jogadores pelo rating médio dos três ritmos, grupos e chaves com a pontuação do regulamento, final entre
         os quatro primeiros) e o FIDE Circuit, que parte da pontuação{c.circuito_em ? ` de ${dataCurta(c.circuito_em)}` : ''} e soma
-        o ritmo de pontos de 2026 com sorte. Vaga de quem já está classificado passa adiante, como manda o regulamento. {c.nao_disputam.map(nome).join(', ')} joga
+        o ritmo de pontos de 2026 com sorte; pelo Circuit só se classifica quem chega a 8 eventos no ciclo. Para entrar nos campos da
+        Copa e do Grand Swiss é preciso ter jogado {c.parametros.minimoClassico} partidas clássicas transmitidas no último ano (no Total
+        Chess, {c.parametros.minimoTotal} somando os três ritmos), e em cada simulação quem joga pouco pode parar e ficar de fora de tudo. Vaga de quem já está classificado passa adiante, como manda o regulamento. {c.nao_disputam.map(nome).join(', ')} joga
         o Total Chess, mas não fica com vaga: não disputa o ciclo do título desde 2023.
       </p>
       <p className="nota">

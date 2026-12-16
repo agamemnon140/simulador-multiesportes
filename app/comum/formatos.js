@@ -7,14 +7,16 @@ export function pct(p, { casas = 0 } = {}) {
 }
 
 // Fundo de célula de probabilidade, do transparente ao acento (como as tabelas do 538).
+// Escala de chance como no Brasileirão: de --bom-lo (quase nada) a --bom-hi (certeza), nas
+// cores do esquema escolhido em Ajustes.
 export function corProb(p) {
   if (p == null || p <= 0.005) return undefined;
-  const a = Math.min(1, Math.sqrt(p)) * 0.85;
-  return `rgba(255, 106, 46, ${a.toFixed(3)})`;
+  const f = Math.min(1, Math.sqrt(p)) * 100;
+  return `color-mix(in oklab, var(--bom-hi) ${f.toFixed(1)}%, var(--bom-lo))`;
 }
 
 export function textoProb(p) {
-  return p != null && p > 0.55 ? '#fff' : undefined;
+  return p != null && p > 0.4 ? 'var(--sobre-hi)' : undefined;
 }
 
 const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];

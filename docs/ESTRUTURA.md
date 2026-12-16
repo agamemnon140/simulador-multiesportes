@@ -36,6 +36,22 @@ em `data/<id>/projecao.json`, que a aba importa direto:
 Para o "e se", inclua no `projecao.json` o estado do modelo e os jogos da temporada, e rode no
 worker a mesma função de simulação do motor.
 
+## Escudos e ajustes
+
+- `app/comum/Escudo.jsx`: `<Escudo src={logoNBA(sigla)} />` põe o logo ao lado do nome. As URLs
+  apontam para as fontes (CDN da ESPN para NFL, NBA e clubes; mídia da F1; flagcdn para as
+  bandeiras, tirado do emoji); nada é copiado para o repo. `src` aceita uma lista, tentada em
+  ordem; se nada carrega, fica um espaço do mesmo tamanho (ou `reserva`).
+- `app/ajustes/`: aba de Ajustes (engrenagem no fim da barra), salva no localStorage. Põe
+  `data-esquema` e `data-tema` no `<html>`; as cores de cada esquema (Súmula, Gramado,
+  Canarinho, Noite e laranja, Vinho; claro e escuro) estão no topo de `app/estilo.css`.
+  Use só as variáveis: `--marinho`/`--sobre-estrutura` (topo), `--acento`/`--sobre-acento`
+  (marca, botões, fixados), `--bom-lo`/`--bom-hi` (escala de chance, `CelProb`), `--pos`/`--neg`.
+  Nunca cor fixa, e nunca `#fff` sobre `--acento` (no Súmula escuro o acento é branco).
+  Aba nova: ponha o ícone em `ICONES` de `app/ajustes/ajustes.js`.
+- Tabelas: marque a célula do nome com `className="fixa"`. `app/comum/fixarColunas.js` fixa
+  sozinho essa coluna, as anteriores (posição) e os títulos delas ao rolar de lado.
+
 ## Convenções
 
 - Tudo em português: nomes de arquivo, funções, variáveis, textos da tela e commits.

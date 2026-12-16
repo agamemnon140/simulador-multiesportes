@@ -1,0 +1,27 @@
+name: NBA formações
+
+# Refaz os trechos de formação da NBA (jogadas da ESPN) desde 2016 e grava no branch em que
+# rodou. Só à mão (a temporada corrente anda na Action Publicar).
+on:
+  workflow_dispatch:
+  push:
+    branches: [nba/rapm]
+    paths: [.github/workflows/nba-formacoes.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  ingerir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: '24' }
+      - run: node scripts/nba/formacoes.mjs --desde 2016
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/nba/trechos
+          git commit -m "Trechos de formação da NBA (ESPN)" && git pull --rebase origin ${GITHUB_REF_NAME} && git push || echo "nada novo"

@@ -68,7 +68,13 @@ Tiradas numa sessão de perguntas em 16/12/2026. Documento de trabalho com o mes
 - Na simulação, cada time sorteia um desvio de força de 0,8 ponto que vale a temporada (estimado,
   não calibrado). Desempate simplificado: confronto direto, conferência, saldo, sorteio.
 - No backtest, a força usa quem de fato jogou (aproxima saber o relatório de lesões antes).
-- Estudo: plus/minus ajustado por quinteto (RAPM); calibrar o desvio de força da temporada.
+- RAPM por formação testado (16/12/2026), fica como estudo, desligado: trechos de formação das
+  jogadas da ESPN desde 2016 (`engine/nba/trechos.mjs`, `data/nba/trechos/`, 5 MB), ridge com a
+  nota do box score como prior, refeito a cada 14 dias no replay. Com lambda baixo exagera
+  (log 0,75); com lambda 100–150 empata com o box score (0,6084–0,6087 contra 0,6082 em
+  2022–2026) e piora a temporada atual (0,621–0,624 contra 0,617). O ajuste por time já capta
+  boa parte do que a formação traria. Ligar com `replay(..., { rapm: { trechos, lambda } })`.
+- Estudo: calibrar o desvio de força da temporada.
 
 ## Futebol europeu
 
@@ -243,6 +249,15 @@ Tiradas numa sessão de perguntas em 16/12/2026. Documento de trabalho com o mes
   com os 24 de maior rating médio nos três ritmos; Circuit = pontuação atual (Wikipedia, que
   reproduz a FIDE) + média por evento mantida até 12 eventos, com sorte; vagas resolvidas na
   ordem do regulamento.
+- Quem joga pouco (pedido do Henrique, 16/12/2026): (1) a incerteza da força de cada jogador
+  escala com √((1 + mediana/partidas)/2), entre 0,8× e 1,8× o desvio do ritmo (premissa: o
+  histórico não consegue medir isso, porque o rating de quem joga pouco quase não se mexe);
+  (2) chance de parar de jogar medida no histórico das transmissões (top 150, ano seguinte sem
+  partida): no clássico 30% com até 5 partidas no ano, 23% com 6–15, 8% com 16–30, 4% acima;
+  quem termina a temporada sem partida sai do ranking; (3) na corrida ao Candidates, só entra na
+  Copa e no Grand Swiss quem jogou 10 clássicas transmitidas no último ano (Total Chess: 10 nos
+  três ritmos), quem para fica fora de tudo, e pelo Circuit só se classifica quem chega a 8
+  eventos no ciclo (regulamento). A seção Chances abre com o resumo da corrida ao Candidates.
 
 ## Age of Empires II
 
