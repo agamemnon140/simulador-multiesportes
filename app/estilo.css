@@ -105,3 +105,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .fichas button.ativo { background: var(--texto); color: var(--cartao); border-color: var(--texto); }
 
 .rodape { text-align: center; color: var(--discreto); font-size: 12px; padding: 20px 16px calc(20px + env(safe-area-inset-bottom)); }
+
+.botao { background: var(--acento); color: #fff; border: 0; border-radius: 10px; padding: 9px 14px; font-weight: 700; margin: 6px 0 4px; }
+.campeao { margin: 14px 0 6px; font-size: 18px; }
+.chave { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.chave .fase h3 { font-size: 12px; color: var(--discreto); margin: 6px 0; text-transform: uppercase; letter-spacing: .4px; }
+.confronto { display: flex; justify-content: space-between; gap: 6px; background: var(--fundo); border-radius: 8px; padding: 6px 8px; margin-bottom: 6px; font-size: 14px; }
+.confronto .venceu { font-weight: 800; }
+.grade-divisoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.tabela tr.zona-boa td:first-child { box-shadow: inset 3px 0 0 var(--acento); }
+@media (max-width: 640px) { .chave { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tabela tr.zona-media td:first-child { box-shadow: inset 3px 0 0 var(--discreto); }
+.chave-nba { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }

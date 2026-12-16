@@ -1,0 +1,34 @@
+{
+  "_fonte": "Sorteio de 11/12/2026 no Rio de Janeiro (FIFA; RFEF; Netflix Tudum). A ordem em cada grupo é a posição do sorteio (A1..A4), conferida com as datas publicadas dos jogos da Inglaterra (grupo B) e da Irlanda (grupo H). Chave do mata-mata pelos números de jogo do regulamento (49 a 64).",
+  "nome": "Copa do Mundo Feminina 2027",
+  "sede": "Brazil",
+  "inicio": "2027-06-24",
+  "fim": "2027-07-25",
+  "repescagem": [
+    { "id": "R1", "a": "Austria", "b": "El Salvador", "vaga": "A4", "mes": "2027-02" },
+    { "id": "R2", "a": "Venezuela", "b": "South Africa", "vaga": "D4", "mes": "2027-02" },
+    { "id": "R3", "a": "Haiti", "b": "Ghana", "vaga": "E2", "mes": "2027-02" }
+  ],
+  "grupos": {
+    "A": ["Brazil", "New Zealand", "North Korea", "R1"],
+    "B": ["England", "Morocco", "Colombia", "Denmark"],
+    "C": ["Spain", "Australia", "Malawi", "Argentina"],
+    "D": ["Canada", "China", "Italy", "R2"],
+    "E": ["Germany", "R3", "South Korea", "Norway"],
+    "F": ["France", "Iceland", "Cameroon", "Jamaica"],
+    "G": ["Japan", "Mexico", "Netherlands", "Algeria"],
+    "H": ["United States", "Philippines", "Republic of Ireland", "Sweden"]
+  },
+  "oitavas": [
+    { "jogo": 49, "a": "1A", "b": "2B" }, { "jogo": 50, "a": "1C", "b": "2D" },
+    { "jogo": 51, "a": "1B", "b": "2A" }, { "jogo": 52, "a": "1D", "b": "2C" },
+    { "jogo": 53, "a": "1E", "b": "2F" }, { "jogo": 54, "a": "1G", "b": "2H" },
+    { "jogo": 55, "a": "1F", "b": "2E" }, { "jogo": 56, "a": "1H", "b": "2G" }
+  ],
+  "quartas": [
+    { "jogo": 57, "a": 49, "b": 50 }, { "jogo": 58, "a": 53, "b": 54 },
+    { "jogo": 59, "a": 51, "b": 52 }, { "jogo": 60, "a": 55, "b": 56 }
+  ],
+  "semis": [{ "jogo": 61, "a": 57, "b": 58 }, { "jogo": 62, "a": 59, "b": 60 }],
+  "final": { "jogo": 64, "a": 61, "b": 62 }
+}

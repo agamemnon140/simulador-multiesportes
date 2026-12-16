@@ -36,6 +36,21 @@ jobs:
         continue-on-error: true
         run: node scripts/nfl/ingerir.mjs
 
+      - name: Ingestão NBA (ESPN)
+        continue-on-error: true
+        run: node scripts/nba/ingerir.mjs
+
+      - name: Ingestão Copa Feminina (base de jogos de seleções femininas)
+        continue-on-error: true
+        run: node scripts/copa-feminina/ingerir.mjs
+      - name: Ingestão ATP (TennisMyLife e ESPN)
+        continue-on-error: true
+        run: node scripts/atp/ingerir.mjs
+
+      - name: Ingestão futebol europeu (ESPN, football-data.co.uk, UEFA)
+        continue-on-error: true
+        run: node scripts/futebol/ingerir.mjs
+
       - name: Ingestão F1 (Jolpica)
         continue-on-error: true
         run: node scripts/f1/ingerir.mjs

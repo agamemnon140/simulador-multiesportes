@@ -1,0 +1,47 @@
+/* Estilos só da aba da Copa Feminina. */
+.copa .sel { white-space: nowrap; }
+.copa .bandeira { font-size: 1.05em; margin-right: 2px; }
+.copa .bandeira.grande { font-size: 30px; line-height: 1; }
+.copa .podio { padding: 16px 14px 12px; }
+.copa .favoritas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.copa .favorita { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 4px; border-radius: 12px; background: var(--fundo); text-align: center; }
+.copa .favorita.primeira { background: rgba(255, 90, 54, .12); }
+.copa .favorita strong { font-size: 14px; }
+.copa .p-titulo { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.5px; }
+.copa .linha-podio { margin-top: 10px; font-size: 14px; line-height: 1.45; }
+.copa tr.repescada td { opacity: .85; }
+.copa .grade-grupos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 0 12px; }
+.copa .grupo { margin: 6px 0; min-width: 0; }
+.copa .grupo .tabela td:first-child { white-space: normal; }
+.copa .tabela.compacta td, .copa .tabela.compacta th { padding: 6px 5px; }
+.copa .jogos-grupo { margin-top: 8px; }
+.copa .jogo-grupo { display: grid; grid-template-columns: 20px minmax(0, 1fr) 46px minmax(0, 1fr); gap: 4px; align-items: center; padding: 3px 0; font-size: 13px; }
+.copa .jogo-grupo .rodada { color: var(--discreto); font-size: 11px; }
+.copa .res { border: 1px solid var(--linha); background: transparent; border-radius: 8px; padding: 5px 6px; text-align: left; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.copa .res.fora { text-align: right; }
+.copa .res.empate { text-align: center; }
+.copa .res .p { font-weight: 700; font-variant-numeric: tabular-nums; }
+.copa .res.fixo { border-color: var(--acento); background: rgba(255, 90, 54, .12); }
+.copa .placar-real { grid-column: 2 / -1; font-size: 12px; color: var(--discreto); }
+.copa .repescagem { padding: 10px 0; border-bottom: 1px solid var(--linha); }
+.copa .rep-titulo { font-weight: 700; font-size: 13px; color: var(--discreto); margin-bottom: 6px; }
+.copa .rep-lados { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.copa .rep-lado { display: flex; flex-direction: column; align-items: center; gap: 2px; border: 1px solid var(--linha); background: transparent; border-radius: 12px; padding: 10px 6px; }
+.copa .rep-lado.fixo { border-color: var(--acento); background: rgba(255, 90, 54, .12); }
+.copa .rep-90 { margin-top: 6px; font-size: 12px; }
+.copa .forma { display: flex; gap: 3px; align-items: center; }
+.copa .ponto { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.copa .ponto.v { background: var(--pos); }
+.copa .ponto.e { background: var(--discreto); }
+.copa .ponto.d { background: var(--neg); }
+.copa tr.clicavel { cursor: pointer; }
+.copa tr.detalhe td { white-space: normal; background: var(--fundo); font-size: 13px; }
+.copa .ultimo { padding: 2px 0; }
+@media (max-width: 640px) {
+  .copa .favoritas { grid-template-columns: repeat(2, 1fr); }
+  .copa .grade-grupos { grid-template-columns: 1fr; }
+}
+.jogos-sorteados { font-size: 12px; margin: 4px 0 10px; line-height: 1.5; }
+.copa .confronto span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.copa .confronto .discreto { flex: none; }
+@media (max-width: 640px) { .copa .chave { grid-template-columns: minmax(0, 1fr); } }
