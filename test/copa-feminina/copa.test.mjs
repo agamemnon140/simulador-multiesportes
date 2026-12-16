@@ -49,3 +49,17 @@ test('todas as seleções da Copa e da repescagem estão na base de jogos', () =
   const vistos = new Set(jogos.flatMap((j) => [j.casa, j.fora]));
   for (const t of times) assert.ok(vistos.has(t), t);
 });
+
+test('uma Copa sorteada (rastro) é coerente: 48 jogos de grupo, 15 do mata-mata, a campeã venceu a final', () => {
+  const r = simularCopa(forca, torneio, PADRAO, { n: 1, semente: 11, rastro: true }).rastro;
+  assert.equal(r.grupos.length, 48);
+  assert.equal(r.mata_mata.length, 15);
+  assert.equal(r.repescagem.length, 3);
+  const fin = r.mata_mata.at(-1);
+  assert.equal(fin.jogo, torneio.final.jogo);
+  assert.equal(fin.vencedor, r.campeao);
+  for (const [g, l] of Object.entries(r.classificacao)) {
+    assert.equal(l.length, 4, g);
+    assert.equal(l.reduce((a, t) => a + t.J, 0), 12);
+  }
+});

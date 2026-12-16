@@ -41,3 +41,4 @@
   .copa .favoritas { grid-template-columns: repeat(2, 1fr); }
   .copa .grade-grupos { grid-template-columns: 1fr; }
 }
+.jogos-sorteados { font-size: 12px; margin: 4px 0 10px; line-height: 1.5; }
