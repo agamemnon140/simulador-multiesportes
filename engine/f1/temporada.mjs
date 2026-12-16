@@ -2,6 +2,7 @@
 // evoluindo durante o ano. Roda no Node (projeção) e no navegador (worker do "e se").
 import { mulberry32, normal } from '../rng.mjs';
 import { prever, carroDe, pilotoDe, linhagem, chanceCaos } from './modelo.mjs';
+import { simularCorridaVoltas } from './voltas.mjs';
 
 export const PONTOS_CORRIDA = [25, 18, 15, 12, 10, 8, 6, 4, 2, 1];
 export const PONTOS_SPRINT = [8, 7, 6, 5, 4, 3, 2, 1];
@@ -25,10 +26,28 @@ export function simularGP(estado, entrantes, circ, rnd, { desvio = {}, fixo = nu
       pAband: carroDe(estado, e.equipe).quebra + pilotoDe(estado, e.piloto).batida
     };
   });
+  const pv = estado.p.motorVoltas && estado.pistasVoltas?.[circ];
   const sessao = (comQuali) => {
     const eq = base.map(() => normal(rnd));
     const quali = base.map((b, i) => b.mq + sigmaQ * eq[i]);
     const ordemQ = [...Array(n).keys()].sort((a, b) => quali[a] - quali[b]);
+    if (pv) {
+      // volta a volta: ritmo em segundos (nota de corrida × tempo de volta) mais a forma do
+      // fim de semana, ligada à da quali
+      const mediaC = base.reduce((s, b) => s + b.mc, 0) / n;
+      const sf = estado.p.sigmaForma;
+      const grid = []; ordemQ.forEach((i, k) => { grid[i] = k; });
+      const carros = base.map((b, i) => ({
+        ritmo: ((b.mc - mediaC) / 100) * pv.tempo + sf * (rho * eq[i] + Math.sqrt(1 - rho * rho) * normal(rnd)),
+        grid: grid[i], quebra: carroDe(estado, b.e.equipe).quebra * fAband * (comQuali ? 1 : 0.4),
+        batida: pilotoDe(estado, b.e.piloto).batida * fAband * (comQuali ? 1 : 0.4),
+        paradaLenta: estado.paradaLenta?.[linhagem(b.e.equipe)] ?? 0.05
+      }));
+      const pista = { ...pv, chuva: rnd() < pv.chuva, scAleatorio: pv.sc_aleatorio };
+      if (!comQuali) { pista.voltas = Math.round(pv.voltas / 3); pista.paradas = 0; }
+      const r = simularCorridaVoltas(carros, pista, rnd);
+      return { ordemQ, ordem: r.ordem, chegaram: r.chegaram, eventos: r.eventos, chuva: pista.chuva };
+    }
     const ritmo = base.map((b, i) => b.mc + sigmaC * (rho * eq[i] + Math.sqrt(1 - rho * rho) * normal(rnd)));
     const fora = base.map((b) => rnd() < b.pAband * fAband * (comQuali ? 1 : 0.4));
     const chegam = [...Array(n).keys()].filter((i) => !fora[i]).sort((a, b) => ritmo[a] - ritmo[b]);
@@ -42,7 +61,7 @@ export function simularGP(estado, entrantes, circ, rnd, { desvio = {}, fixo = nu
     corrida.chegaram = Math.max(corrida.chegaram, idx.length);
   }
   const sp = sprint ? sessao(false) : null;
-  return { pole: corrida.ordemQ[0], corrida, sprint: sp, caos };
+  return { pole: corrida.ordemQ[0], corrida, sprint: sp, caos, eventos: corrida.eventos ?? null, chuva: corrida.chuva ?? null };
 }
 
 const zeros = (n) => new Array(n).fill(0);

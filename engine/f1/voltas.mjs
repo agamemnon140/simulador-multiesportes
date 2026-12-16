@@ -18,9 +18,9 @@ export const PADRAO_VOLTAS = {
   distanciaPreso: 0.35,    // s: quem não passa fica esse tanto atrás
   erroPorBatida: 4,        // erros (sem abandono) para cada batida
   perdaErro: [1.5, 6],     // s: faixa do tempo perdido num erro
-  scPorBatida: 0.65,       // chance de uma batida chamar safety car
+  scPorBatida: 0.5,        // chance de uma batida chamar safety car
   vermelhaPorBatida: 0.08, // chance de uma batida virar bandeira vermelha
-  scPorQuebra: 0.25,
+  scPorQuebra: 0.15,
   voltasSc: [3, 6],
   tempoSc: 1.4,            // volta de safety car = 1,4× a volta normal
   distanciaSc: 0.8,        // s entre carros na relargada
@@ -46,6 +46,7 @@ export function simularCorridaVoltas(carros, pista, rnd, q = PADRAO_VOLTAS) {
   const sigma = q.sigmaVolta * (pista.chuva ? q.chuvaRuido : 1);
   const total = new Float64Array(n), idadePneu = new Int32Array(n), fora = new Uint8Array(n);
   const plano = carros.map(() => {
+    if (!pista.paradas) return [];
     const k = Math.max(1, pista.paradas + (rnd() < 0.25 ? (rnd() < 0.5 ? -1 : 1) : 0));
     return Array.from({ length: k }, (_, j) => Math.round(((j + 1) * N) / (k + 1) + normal(rnd) * 3));
   });
