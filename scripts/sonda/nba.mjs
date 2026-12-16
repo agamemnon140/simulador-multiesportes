@@ -1,31 +1,25 @@
-// Sonda: quais fontes da NBA respondem de dentro de uma Action (16/12/2026).
-const H = { 'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36', Referer: 'https://www.nba.com/', Origin: 'https://www.nba.com', Accept: 'application/json, text/plain, */*' };
-const alvos = [
-  'https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json',
-  'https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json',
-  'https://cdn.nba.com/static/json/liveData/boxscore/boxscore_0022600300.json',
-  'https://cdn.nba.com/static/json/liveData/boxscore/boxscore_0022500300.json',
-  'https://cdn.nba.com/static/json/liveData/boxscore/boxscore_0022300300.json',
-  'https://cdn.nba.com/static/json/liveData/boxscore/boxscore_0021900300.json',
-  'https://cdn.nba.com/static/json/liveData/boxscore/boxscore_0021500300.json',
-  'https://cdn.nba.com/static/json/liveData/playbyplay/playbyplay_0022600300.json',
-  'https://stats.nba.com/stats/leaguegamelog?Counter=0&Direction=ASC&LeagueID=00&PlayerOrTeam=P&Season=2025-26&SeasonType=Regular%20Season&Sorter=DATE',
-  'https://official.nba.com/nba-injury-report-2026-27-season/',
-  'https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_05PM.pdf',
-  'https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_05PM.pdf',
-  'https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard',
-  'https://www.basketball-reference.com/leagues/NBA_2026_games.html',
-  'https://github.com/shufinskiy/nba_data',
-  'https://raw.githubusercontent.com/shufinskiy/nba_data/main/list_data.txt'
-];
-for (const u of alvos) {
-  const t0 = Date.now();
-  try {
-    const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 20000);
-    const r = await fetch(u, { headers: H, signal: ctl.signal }); clearTimeout(tm);
-    const b = await r.text();
-    console.log(`${r.status} ${b.length}B ${Date.now() - t0}ms ${u}\n   ${b.slice(0, 300).replace(/\s+/g, ' ')}`);
-    if (u.includes('injury-report')) console.log('   PDFs:', [...new Set(b.match(/Injury-Report_[0-9_-]+(AM|PM)\.pdf/g) || [])].slice(-6).join(' '));
-    if (u.includes('list_data')) console.log('   ' + b.slice(0, 3000).replace(/\n/g, ' | '));
-  } catch (e) { console.log(`ERRO ${e.name} ${Date.now() - t0}ms ${u}`); }
-}
+// Sonda 2: formato da ESPN para a NBA (placar por data, box score por jogo, lesões).
+const B = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba';
+const j = async (u) => { const r = await fetch(u); console.log(r.status, u); return r.json(); };
+const sb = await j(`${B}/scoreboard?dates=20261214&limit=100`);
+const ev = sb.events[0];
+console.log('EVENTO', JSON.stringify({ id: ev.id, date: ev.date, season: ev.season, status: ev.status?.type, comp: ev.competitions[0].competitors.map((c) => ({ homeAway: c.homeAway, abbr: c.team.abbreviation, id: c.team.id, score: c.score })), neutral: ev.competitions[0].neutralSite }));
+const s = await j(`${B}/summary?event=${ev.id}`);
+console.log('CHAVES', Object.keys(s).join(','));
+const p = s.boxscore.players[0];
+console.log('TIME', p.team.abbreviation, 'STAT0', JSON.stringify({ names: p.statistics[0].names, keys: p.statistics[0].keys, labels: p.statistics[0].labels }));
+console.log('ATLETA', JSON.stringify(p.statistics[0].athletes[0]).slice(0, 900));
+console.log('DNP', JSON.stringify(p.statistics[0].athletes.find((a) => a.didNotPlay) ?? null).slice(0, 600));
+console.log('INJ-SUMMARY', JSON.stringify(s.injuries ?? null).slice(0, 800));
+const inj = await j(`${B}/injuries`);
+console.log('INJ', JSON.stringify(inj).slice(0, 1500));
+const velho = await j(`${B}/scoreboard?dates=20050115&limit=100`);
+console.log('2005', velho.events.length, JSON.stringify(velho.events[0]?.competitions[0].competitors.map((c) => [c.team.abbreviation, c.score])));
+const s2 = await j(`${B}/summary?event=${velho.events[0].id}`);
+console.log('2005BOX', JSON.stringify(s2.boxscore.players?.[0]?.statistics?.[0]?.keys), s2.boxscore.players?.[0]?.statistics?.[0]?.athletes?.length);
+const s3sb = await j(`${B}/scoreboard?dates=20190115&limit=100`);
+const s3 = await j(`${B}/summary?event=${s3sb.events[0].id}`);
+console.log('2019BOX', JSON.stringify(s3.boxscore.players?.[0]?.statistics?.[0]?.keys), JSON.stringify(s3.boxscore.players?.[0]?.statistics?.[0]?.athletes?.[0]?.stats));
+const t0 = Date.now(); let ok = 0;
+for (let i = 0; i < 30; i++) { const r = await fetch(`${B}/scoreboard?dates=202611${String(1 + i).padStart(2, '0')}`); if (r.ok) ok++; }
+console.log('RITMO', ok, 'de 30 em', Date.now() - t0, 'ms');
