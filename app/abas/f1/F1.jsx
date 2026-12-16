@@ -6,7 +6,7 @@ import { pct, dataCurta } from '../../comum/formatos.js';
 import Evolucao from '../../comum/Evolucao.jsx';
 import './f1.css';
 
-const N_E_SE = 3000;
+const N_E_SE = 800; // cada temporada é simulada volta a volta: o aparelho roda menos vezes
 const VOLTA = 90; // segundos: as notas em % da volta viram segundos numa volta de 1min30
 const NOMES_DIM = { aceleracao: 'Aceleração total', lentas: 'Curvas lentas', rapidas: 'Curvas rápidas', rua: 'Rua' };
 
@@ -242,13 +242,17 @@ function Simular({ escolhas, ajustes }) {
           <h2>GP a GP</h2>
           <div className="rolagem">
             <table className="tabela">
-              <thead><tr><th className="fixa">GP</th><th>Pódio</th><th>Pole</th><th>Sprint</th><th>Abandonos</th></tr></thead>
+              <thead><tr><th className="fixa">GP</th><th>Pódio</th><th>Pole</th><th>Corrida</th><th>Sprint</th><th>Abandonos</th></tr></thead>
               <tbody>
                 {res.gps.map((g) => (
                   <tr key={g.id}>
                     <td className="fixa">{gpPorId[g.id]?.rodada}. {gpPorId[g.id]?.nome.replace(/^GP (d[aoe]s? |de )/, '')}</td>
                     <td>{g.podio.map((p) => pilotoPorId[p]?.codigo).join(' · ')}</td>
                     <td>{pilotoPorId[g.pole]?.codigo}</td>
+                    <td className="discreto">
+                      {[g.chuva && 'chuva', g.safety_car && `SC${g.safety_car > 1 ? ` ×${g.safety_car}` : ''}`, g.bandeira_vermelha && 'vermelha',
+                        g.ultrapassagens != null && `${g.ultrapassagens} ultrap.`].filter(Boolean).join(' · ')}
+                    </td>
                     <td>{g.sprint ? pilotoPorId[g.sprint]?.codigo : '–'}</td>
                     <td className="discreto">{g.abandonos.map((p) => pilotoPorId[p]?.codigo).join(' ') || '–'}</td>
                   </tr>
@@ -419,6 +423,24 @@ function Corridas({ gps, escolhas, setEscolhas }) {
         </div>
       )}
 
+      {gp.corrida && (
+        <>
+          <h2>Como a corrida costuma ser</h2>
+          <div className="f1-destaques f1-corrida">
+            <div className="f1-destaque"><div className="r">Safety car</div><div className="v">{pct(gp.corrida.safety_car)}</div></div>
+            <div className="f1-destaque"><div className="r">Chuva</div><div className="v">{pct(gp.corrida.chuva)}</div></div>
+            <div className="f1-destaque"><div className="r">Bandeira vermelha</div><div className="v">{pct(gp.corrida.bandeira_vermelha)}</div></div>
+            <div className="f1-destaque"><div className="r">Ultrapassagens</div><div className="v">{num(gp.corrida.ultrapassagens)}</div></div>
+            <div className="f1-destaque"><div className="r">Abandonos</div><div className="v">{num(gp.corrida.abandonos, 1)}</div></div>
+            {gp.pista_voltas && <div className="f1-destaque"><div className="r">Perda no pit</div><div className="v">{num(gp.pista_voltas.perdaPit, 0)} s</div></div>}
+          </div>
+          <p className="nota">
+            Médias das simulações volta a volta{gp.pista_voltas ? ` (${gp.pista_voltas.voltas} voltas, ${gp.pista_voltas.paradas} parada(s) típica(s))` : ''}.
+            Ultrapassagens contam só trocas de posição na pista, fora de pit stop e de safety car.
+          </p>
+        </>
+      )}
+
       <h2>Quem a pista favorece</h2>
       <div className="f1-barras">
         {efeitos.map(([t, v]) => (
@@ -580,6 +602,15 @@ function Modelo() {
         Entre temporadas, o carro anda {Math.round(p.regressao * 100)}% do caminho para a média ({Math.round(p.regressaoRegra * 100)}% em ano de
         regulamento novo) e o piloto mantém a nota. Estreante começa um pouco atrás do piloto médio. Na simulação, cada carro sorteia
         quanto vai evoluir ou regredir no ano, e esse ritmo ainda passeia de GP em GP.
+      </p>
+      <p>
+        Cada corrida é simulada volta a volta. Cada carro roda no seu ritmo mais o desgaste do pneu e um ruído de volta. Quem alcança o carro
+        da frente só passa se tiver ritmo de sobra para aquela pista. A dificuldade de cada pista foi calibrada até a simulação reproduzir as
+        ultrapassagens que de fato aconteceram de 2023 a 2026 (Mônaco tem 6 por corrida, Las Vegas mais de 70). Os pit stops têm a perda de tempo
+        medida em cada pista e uma chance de parada lenta por equipe. Erros custam segundos e às vezes viram batida, que pode chamar safety car
+        ou bandeira vermelha; chuva e pista de rua aumentam a chance. Quebras são sorteadas volta a volta. O safety car junta o pelotão e
+        barateia o pit stop. A chance de chuva e de safety car de cada pista vem da OpenF1. Nos 93 GPs de 2023 a 2026, a corrida volta a volta
+        acertou o vencedor melhor que a corrida sorteada de uma vez (perda logarítmica 1,57 contra 1,60) e empatou em pódio e pontos.
       </p>
       <p>
         No backtest de 2016 a 2026 (237 GPs, previsão feita antes do fim de semana), o modelo dá em média 21% de chance ao vencedor

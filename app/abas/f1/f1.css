@@ -34,6 +34,7 @@
 .f1-tabela-gp td.clicavel { cursor: pointer; }
 .f1-tabela-gp tr.fixo td { background: rgba(255,90,54,.08); }
 .f1-pos { display: inline-block; min-width: 26px; text-align: center; border-radius: 6px; background: var(--acento); color: #fff; font-size: 11px; font-weight: 700; padding: 1px 4px; }
+.f1-corrida { grid-template-columns: repeat(6, 1fr); }
 .f1-destaques { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 2px; }
 .f1-destaque { border: 1px solid var(--linha); border-radius: 12px; padding: 10px; }
 .f1-destaque .r { font-size: 11px; color: var(--discreto); text-transform: uppercase; letter-spacing: .4px; }
@@ -47,7 +48,7 @@
   .f1-dims { grid-template-columns: 1fr; }
   .f1-barra { grid-template-columns: 92px 1fr 56px; }
   .f1-ajuste { grid-template-columns: 92px 30px 1fr 30px 58px; }
-  .f1-destaques { grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+  .f1-destaques, .f1-corrida { grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
   .f1-destaque { padding: 8px; }
   .f1-destaque .v { font-size: 17px; }
 }
