@@ -59,6 +59,12 @@ test('temporada: chances somam o que devem e a simulação é determinística', 
   assert.ok(Math.abs(soma('finals') - 8) < 1e-9);
   assert.ok(Math.abs(soma('titulo_finals') - 1) < 1e-9);
   assert.ok(a.jogadores[0].top1 > a.jogadores[39].top1);
+  const esc = simularTemporada(modelo, { n: 200, campeoes: { 0: 30 } });
+  assert.equal(esc.torneios[0].chances.find((c) => c.id === 'j30').campeao, 1);
+  const um = simularTemporada(modelo, { n: 1, rastro: true, semente: 9 });
+  assert.equal(um.rastro.torneios.length, 2);
+  assert.equal(um.rastro.ranking[0].i, um.jogadores.reduce((m, j, i, a) => (j.top1 ? i : m), -1));
+  assert.ok(um.rastro.finals.campeao >= 0 && um.rastro.finals.grupos.flat().length === 8);
   const fora = simularTemporada(modelo, { n: 300, fora: [0] });
   assert.equal(fora.jogadores[0].finals, 0);
   assert.equal(fora.jogadores[0].pontos, 0);

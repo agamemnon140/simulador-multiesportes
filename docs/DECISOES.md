@@ -72,6 +72,11 @@ Tiradas numa sessão de perguntas em 16/12/2026. Documento de trabalho com o mes
   dos 100–150 do ranking, menos 40). Sorteio com cabeças de chave e byes da ATP, pontos da
   tabela de 2024, ATP Finals com os 8 primeiros. A forma de cada jogador varia ±60 pontos de
   Elo entre simulações.
+- Seções (padrão comum): Chances, Classificação (ranking ATP de 52 semanas + corrida da
+  temporada, selo nos 8 do Finals), Torneios (no lugar de Jogos: calendário, chaves e "e se" de
+  escolher o campeão), Uma temporada (campeão de cada torneio, ATP Finals e ranking final de uma
+  temporada sorteada), Elo, Lesões, Evolução (Finals, nº 1, Slams), Modelo. "E se" também tira
+  jogador do ano. Evolução começa em 16/12/2026: a temporada 2027 ainda não tem passado.
 - Fontes: TennisMyLife (base no formato do Sackmann, com ids da ATP, atualizada na temporada;
   o espelho no GitHub parou em jan/2026 e só serve para anos fechados) e ESPN (ranking e
   chaves). A base bruta é de uso não comercial e não é redistribuída: o histórico fica em

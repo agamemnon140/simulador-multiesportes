@@ -3,7 +3,7 @@
 import { simularTemporada } from '../../../engine/atp/temporada.mjs';
 
 self.onmessage = ({ data }) => {
-  const { modelo, fora, n, pedido } = data;
-  const r = simularTemporada(modelo, { n, fora });
-  self.postMessage({ pedido, jogadores: r.jogadores, torneios: r.torneios });
+  const { modelo, fora, campeoes, n, pedido, rastro, semente } = data;
+  const r = simularTemporada(modelo, { n, fora, campeoes, rastro, semente });
+  self.postMessage({ pedido, jogadores: r.jogadores, torneios: r.torneios, rastro: r.rastro ?? null });
 };

@@ -66,7 +66,8 @@ export function sortearChave(entrantes, tamanho, rnd) {
 // Simula uma chave uma vez. `linhas`: índice do jogador em `notas` ou −1 (bye).
 // `notas[i]`: nota do jogador na superfície. `fixos`: Map "rodada|i|j" → vencedor (resultado real).
 // Devolve `vitorias[i]` (rodadas vencidas, bye conta) e o campeão.
-export function simularChave(linhas, notas, { escala, melhorDe, rnd, fixos = null, vitorias = null }) {
+// `forcado`: índice que vence todas as partidas que jogar ("e se" de escolher o campeão).
+export function simularChave(linhas, notas, { escala, melhorDe, rnd, fixos = null, vitorias = null, forcado = -1 }) {
   const v = vitorias ?? new Array(notas.length).fill(0);
   let vivos = linhas.slice();
   let rodada = 0;
@@ -76,6 +77,7 @@ export function simularChave(linhas, notas, { escala, melhorDe, rnd, fixos = nul
       const a = vivos[i], b = vivos[i + 1];
       let g;
       if (a < 0) g = b; else if (b < 0) g = a;
+      else if (a === forcado || b === forcado) g = forcado;
       else {
         const f = fixos?.get(`${rodada}|${a}|${b}`) ?? fixos?.get(`${rodada}|${b}|${a}`);
         g = f !== undefined ? f : rnd() < probRapida(notas[a] - notas[b], escala, melhorDe) ? a : b;

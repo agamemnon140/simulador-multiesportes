@@ -67,8 +67,10 @@ function pontosReais(t) {
   return pts;
 }
 
-export function projetar({ n = 10000 } = {}) {
-  const partidas = prepararPartidas(ler('partidas.csv'), lerCsv);
+// `ate` (AAAA-MM-DD): trata como não disputado tudo de `ate` em diante (para refazer a evolução).
+// O ranking da ESPN não tem histórico; com `ate`, a ordem e a lista de jogadores são as de hoje.
+export function projetar({ n = 10000, ate = null } = {}) {
+  const partidas = prepararPartidas(ler('partidas.csv'), lerCsv).filter((m) => !ate || m.data < ate);
   const { estado } = replay(partidas, PADRAO, { estado: estadoInicial() });
   const ultimo = partidas.at(-1).data;
   const anoUltimo = +ultimo.slice(0, 4);
@@ -218,12 +220,15 @@ export function projetar({ n = 10000 } = {}) {
     });
   }
 
+  // Corrida da temporada: pontos reais dos torneios já terminados.
+  const corrida = new Float64Array(jogadores.length);
+  for (const t of calendario) if (t.real) for (const [i, v] of t.real.pontos) corrida[i] += v;
   const porId = new Map(sim.jogadores.map((x) => [x.id, x]));
   const tabela = jogadores.map((j) => {
     const s = porId.get(j.id);
     const e = estado.jog[j.id];
     return {
-      id: j.id, nome: j.nome, rank: j.rank, pontos_atp: j.pontosAtp, idade: idadeDe(j.id), ajuste_idade: ajusteIdade(j.id),
+      id: j.id, nome: j.nome, rank: j.rank, pontos_atp: j.pontosAtp, corrida: corrida[jogadores.indexOf(j)], idade: idadeDe(j.id), ajuste_idade: ajusteIdade(j.id),
       elo: r1(e.elo), duro: r1(e.sup.duro), saibro: r1(e.sup.saibro), grama: r1(e.sup.grama), partidas: e.n,
       pontos: Math.round(s.pontos), pontos_dp: Math.round(s.pontos_dp), top1: r4(s.top1), top10: r4(s.top10),
       finals: r4(s.finals), titulo_finals: r4(s.titulo_finals), slams: r4(s.slams), titulos: r4(s.titulos)
@@ -255,7 +260,9 @@ export function projetar({ n = 10000 } = {}) {
     esporte: 'atp', temporada, atualizado: ultimo, n: sim.n, ranking_data: dataRanking,
     parametros: { ...PADRAO, ...PARAMS_TEMPORADA },
     curva_idade: PADRAO.curvaIdade,
-    jogadores: tabela, elo, torneios, chaves: chavesSim, saude: saudeTabela, sem_casar: semCasar,
+    jogadores: tabela, elo, torneios,
+    // classificação de hoje: ranking da ATP (52 semanas) e corrida da temporada
+    classificacao: tabela.map(({ id, nome, rank, pontos_atp, corrida, idade }) => ({ id, nome, rank, pontos_atp, corrida, idade })), chaves: chavesSim, saude: saudeTabela, sem_casar: semCasar,
     generico: { duro: r1(generico.notas.duro), saibro: r1(generico.notas.saibro), grama: r1(generico.notas.grama) },
     // para o "e se" no aparelho
     modelo: {

@@ -26,3 +26,4 @@
 .atp-destaques span { font-size: 12px; color: var(--discreto); }
 .atp-eventos { font-size: 12px; color: var(--discreto); white-space: normal; min-width: 220px; }
 .atp-lista .nome { overflow: hidden; text-overflow: ellipsis; }
+.mini.ativo { background: var(--acento); color: #fff; border-color: var(--acento); }

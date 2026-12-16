@@ -35,7 +35,9 @@ const ORDEM_NIVEL = { G: 4, M: 3, '500': 2, '250': 1 };
 //   convidado ou alguém fora da lista), com `generico.notas`.
 // calendario: [{ id, nome, nivel, superficie, tamanho, inicio, semana, melhorDe, real }]
 //   real: { pontos: Map(i → pontos), campeao: i } quando o torneio já acabou.
-export function simularTemporada({ jogadores, generico, calendario, p }, { n = 10000, semente = 2027, fora = [] } = {}) {
+export function simularTemporada({ jogadores, generico, calendario, p }, { n = 10000, semente = 2027, fora = [], campeoes = {}, rastro = false } = {}) {
+  // rastro (com n = 1): devolve também o que aconteceu na temporada sorteada, para "Uma temporada"
+  // campeoes: { índice do torneio no calendário: índice do jogador } ("e se")
   const rnd = mulberry32(semente);
   jogadores = jogadores.map((j) => (j.agenda instanceof Set ? j : { ...j, agenda: new Set(j.agenda) }));
   calendario = calendario.map((t) => (t.real && !(t.real.pontos instanceof Map) ? { ...t, real: { ...t.real, pontos: new Map(t.real.pontos) } } : t));
@@ -59,6 +61,7 @@ export function simularTemporada({ jogadores, generico, calendario, p }, { n = 1
   const porSemana = new Map();
   calendario.forEach((t, k) => { if (!porSemana.has(t.semana)) porSemana.set(t.semana, []); porSemana.get(t.semana).push(k); });
 
+  const trilha = rastro ? { torneios: [], finals: null, ranking: [] } : null;
   for (let s = 0; s < n; s++) {
     for (let i = 0; i < J; i++) {
       const d = normal(rnd) * p.sigmaTemporada;
@@ -81,22 +84,26 @@ export function simularTemporada({ jogadores, generico, calendario, p }, { n = 1
           if (rnd() < chanceDeJogar(t.nivel, j.rank, j.agenda.has(t.nome), t.nome) * (1 - j.desistencia) * volta) escolha[i] = k;
         }
       }
+      for (const k of ks) if (campeoes[k] != null && !calendario[k].real) escolha[campeoes[k]] = k;
       for (const k of ks) {
         const t = calendario[k];
         if (t.real) {
           for (const [i, pts] of t.real.pontos) pontos[i] += pts;
           if (t.real.campeao != null) { acc.camp[k][t.real.campeao]++; acc.titulos[t.real.campeao]++; if (t.nivel === 'G') acc.slam[t.real.campeao]++; }
+          if (trilha) trilha.torneios.push({ k, real: true, campeao: t.real.campeao ?? -1 });
           continue;
         }
         const diretos = Math.round(t.tamanho * 0.8);
         const ent = [];
         for (let i = 0; i < J && ent.length < diretos; i++) if (escolha[i] === k) ent.push(i);
+        const forc = campeoes[k];
+        if (forc != null && !ent.includes(forc)) ent[ent.length - 1] = forc;
         while (ent.length < t.tamanho) ent.push(J);
         const idx = ent.map((_, e) => e);
         const linhas = sortearChave(idx, t.tamanho, rnd);
         const nt = notas[supDe(t.superficie)];
         const notasEnt = ent.map((i) => nt[i]);
-        const { vitorias, campeao } = simularChave(linhas, notasEnt, { escala: p.escala, melhorDe: t.melhorDe, rnd });
+        const { vitorias, campeao } = simularChave(linhas, notasEnt, { escala: p.escala, melhorDe: t.melhorDe, rnd, forcado: forc != null ? ent.indexOf(forc) : -1 });
         const P = potencia2(t.tamanho);
         const rod = nomesRodadas(P);
         const nr = rod.length;
@@ -109,6 +116,12 @@ export function simularTemporada({ jogadores, generico, calendario, p }, { n = 1
           if (w >= nr - 3) acc.qf[k][i]++;
           if (w >= nr - 2) acc.sf[k][i]++;
           if (w >= nr - 1) acc.fin[k][i]++;
+        }
+        if (trilha) {
+          const nr2 = nomesRodadas(potencia2(t.tamanho)).length;
+          const quem = (w) => ent.map((i, e) => ({ i, w: vitorias[e] })).filter((x) => x.w >= w).sort((a, b) => b.w - a.w).map((x) => (x.i === J ? -1 : x.i));
+          const finalistas = quem(nr2 - 1);
+          trilha.torneios.push({ k, campeao: finalistas[0], vice: finalistas[1], semis: quem(nr2 - 2).slice(2), quartas: quem(nr2 - 3).slice(4) });
         }
         const c = ent[campeao];
         if (c !== J) {
@@ -138,10 +151,12 @@ export function simularTemporada({ jogadores, generico, calendario, p }, { n = 1
     const f1 = jogo(semis[0][0], semis[1][1]), f2 = jogo(semis[1][0], semis[0][1]);
     pontos[f1] += 400; pontos[f2] += 400;
     const campeaoF = jogo(f1, f2);
+    if (trilha) trilha.finals = { grupos, semifinalistas: semis, finalistas: [f1, f2], campeao: campeaoF };
     pontos[campeaoF] += 500;
     acc.tituloFinals[campeaoF]++;
 
     const ordem = Array.from({ length: J }, (_, i) => i).sort((a, b) => pontos[b] - pontos[a] || a - b);
+    if (trilha) trilha.ranking = ordem.slice(0, 30).map((i) => ({ i, pontos: pontos[i] }));
     acc.top1[ordem[0]]++;
     for (let r = 0; r < 10; r++) acc.top10[ordem[r]]++;
     for (let i = 0; i < J; i++) { acc.pontos[i] += pontos[i]; acc.pontos2[i] += pontos[i] ** 2; }
@@ -159,5 +174,5 @@ export function simularTemporada({ jogadores, generico, calendario, p }, { n = 1
       .filter((c) => c.campeao > 0 || c.final > 0.002)
       .sort((a, b) => b.campeao - a.campeao || b.final - a.final)
   }));
-  return { n, jogadores: jog, torneios };
+  return trilha ? { n, jogadores: jog, torneios, rastro: trilha } : { n, jogadores: jog, torneios };
 }

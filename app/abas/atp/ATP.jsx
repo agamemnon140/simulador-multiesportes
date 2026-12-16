@@ -14,14 +14,21 @@ const nomeDe = Object.fromEntries(projecao.jogadores.map((j) => [j.id, j.nome]))
 
 export default function ATP() {
   const [vista, setVista] = useState('temporada');
+  const escolherCampeao = (k, id) => setCampeoes((c) => {
+    const n = { ...c };
+    if (n[k] === id) delete n[k]; else n[k] = id;
+    return n;
+  });
   const [fora, setFora] = useState([]);
+  const [campeoes, setCampeoes] = useState({}); // índice do torneio → id do jogador
   const [cenario, setCenario] = useState(null);
   const [calculando, setCalculando] = useState(false);
   const worker = useRef(null);
   const pedido = useRef(0);
 
+  const mexeu = fora.length + Object.keys(campeoes).length > 0;
   useEffect(() => {
-    if (!fora.length) { setCenario(null); return; }
+    if (!mexeu) { setCenario(null); return; }
     worker.current ??= new Worker(new URL('./sim.worker.js', import.meta.url), { type: 'module' });
     const id = ++pedido.current;
     setCalculando(true);
@@ -30,9 +37,10 @@ export default function ATP() {
       setCenario(data);
       setCalculando(false);
     };
-    const indices = fora.map((id) => projecao.modelo.jogadores.findIndex((j) => j.id === id));
-    worker.current.postMessage({ modelo: projecao.modelo, fora: indices, n: N_E_SE, pedido: id });
-  }, [fora]);
+    const indice = (id) => projecao.modelo.jogadores.findIndex((j) => j.id === id);
+    const camp = Object.fromEntries(Object.entries(campeoes).map(([k, id]) => [k, indice(id)]));
+    worker.current.postMessage({ modelo: projecao.modelo, fora: fora.map(indice), campeoes: camp, n: N_E_SE, pedido: id });
+  }, [fora, campeoes]);
 
   const jogadores = useMemo(() => {
     if (!cenario) return projecao.jogadores;
@@ -57,28 +65,33 @@ export default function ATP() {
         </p>
       </section>
 
-      {fora.length > 0 && (
+      {mexeu && (
         <div className="aviso-cenario" role="status">
           <span>
-            {calculando ? 'Recalculando…' : 'Seu cenário'}: {fora.map((id) => nomeDe[id]).join(', ')} fora da temporada.
+            {calculando ? 'Recalculando…' : 'Seu cenário'}:{' '}
+            {[
+              ...fora.map((id) => `${sobrenome(nomeDe[id])} fora da temporada`),
+              ...Object.entries(campeoes).map(([k, id]) => `${sobrenome(nomeDe[id])} campeão em ${projecao.torneios[k].nome}`)
+            ].join('; ')}.
           </span>
-          <button onClick={() => setFora([])}>Desfazer</button>
+          <button onClick={() => { setFora([]); setCampeoes({}); }}>Desfazer</button>
         </div>
       )}
 
       <Segmentado
-        opcoes={[['temporada', 'Temporada'], ['torneios', 'Torneios'], ['elo', 'Elo'], ['saude', 'Lesões'], ['evolucao', 'Evolução'], ['modelo', 'Modelo']]}
+        opcoes={[['temporada', 'Chances'], ['classificacao', 'Classificação'], ['torneios', 'Torneios'], ['uma', 'Uma temporada'],
+          ['elo', 'Elo'], ['saude', 'Lesões'], ['evolucao', 'Evolução'], ['modelo', 'Modelo']]}
         valor={vista}
         mudar={setVista}
       />
 
       {vista === 'temporada' && <Temporada jogadores={jogadores} cenario={!!cenario} fora={fora} alternar={alternar} />}
-      {vista === 'torneios' && <Torneios torneios={torneios} cenario={!!cenario} />}
+      {vista === 'classificacao' && <Classificacao />}
+      {vista === 'torneios' && <Torneios torneios={torneios} cenario={!!cenario} campeoes={campeoes} escolher={escolherCampeao} />}
+      {vista === 'uma' && <UmaTemporada fora={fora} campeoes={campeoes} />}
       {vista === 'elo' && <Elo />}
       {vista === 'saude' && <Saude />}
-      {vista === 'evolucao' && (
-        <Evolucao serie={evolucao} chaves={Object.keys(evolucao.at(-1)?.valores ?? {})} campo="finals" titulo="Chance de ir ao ATP Finals" rotulo={(k) => sobrenome(nomeDe[k] ?? k)} />
-      )}
+      {vista === 'evolucao' && <EvolucaoATP />}
       {vista === 'modelo' && <Modelo />}
     </div>
   );
@@ -148,7 +161,7 @@ function Temporada({ jogadores, cenario, fora, alternar }) {
   );
 }
 
-function Torneios({ torneios, cenario }) {
+function Torneios({ torneios, cenario, campeoes, escolher }) {
   const proximo = torneios.findIndex((t) => !t.terminado);
   const publicadas = projecao.chaves.filter((c) => c.publicada);
   const [sel, setSel] = useState(publicadas.length ? `chave:${publicadas[0].id}` : `t:${Math.max(0, proximo)}`);
@@ -184,13 +197,13 @@ function Torneios({ torneios, cenario }) {
           </ul>
         </div>
       </section>
-      {atual && <Torneio t={atual} cenario={cenario} />}
+      {atual && <Torneio t={atual} k={+sel.slice(2)} cenario={cenario} campeao={campeoes[+sel.slice(2)]} escolher={escolher} />}
       {chave && <ChavePublicada c={chave} />}
     </div>
   );
 }
 
-function Torneio({ t, cenario }) {
+function Torneio({ t, k, cenario, campeao, escolher }) {
   return (
     <section className="cartao">
       <h2><i className={`atp-sup ${t.superficie}`} />{t.nome} <span className="discreto">· {NIVEL_CURTO[t.nivel]}</span></h2>
@@ -201,7 +214,7 @@ function Torneio({ t, cenario }) {
       <div className="rolagem">
         <table className="tabela">
           <thead>
-            <tr><th className="fixa">Jogador</th><th className="num">Joga</th><th className="num">Quartas</th><th className="num">Semi</th><th className="num">Final</th><th className="num">Título</th></tr>
+            <tr><th className="fixa">Jogador</th><th className="num">Joga</th><th className="num">Quartas</th><th className="num">Semi</th><th className="num">Final</th><th className="num">Título</th>{!t.terminado && <th>E se</th>}</tr>
           </thead>
           <tbody>
             {t.chances.map((c) => (
@@ -209,6 +222,7 @@ function Torneio({ t, cenario }) {
                 <td className="fixa"><strong>{c.nome}</strong></td>
                 <td className="num discreto">{c.jogar == null ? '–' : pct(c.jogar)}</td>
                 <CelProb p={c.qf} /><CelProb p={c.sf} /><CelProb p={c.final} /><CelProb p={c.campeao} />
+                {!t.terminado && <td><button className={`mini ${campeao === c.id ? 'ativo' : ''}`} onClick={() => escolher(k, c.id)}>{campeao === c.id ? 'Soltar' : 'Campeão'}</button></td>}
               </tr>
             ))}
           </tbody>
@@ -218,7 +232,8 @@ function Torneio({ t, cenario }) {
         {cenario ? 'No seu cenário. ' : ''}
         Antes de a chave sair, quem joga é sorteado pela agenda do ano anterior e pelo ranking, e a chave é sorteada a cada simulação
         com as regras de cabeças de chave. As chances já contam com a chance de o jogador nem entrar no torneio ("Joga").
-        Quando a chave oficial sai, o torneio passa a ser simulado com ela.
+        Quando a chave oficial sai, o torneio passa a ser simulado com ela. Toque em "Campeão" para fixar quem ganha e ver o efeito no
+        ranking e no ATP Finals.
       </p>
     </section>
   );
@@ -377,5 +392,149 @@ function CurvaIdade({ curva, fator }) {
         </g>
       ))}
     </svg>
+  );
+}
+
+function Classificacao() {
+  const [ordem, setOrdem] = useState('rank');
+  const proj = Object.fromEntries(projecao.jogadores.map((j) => [j.id, j]));
+  const lista = projecao.classificacao.map((c) => ({ ...c, pontos: proj[c.id]?.pontos ?? 0, finals: proj[c.id]?.finals ?? 0 }))
+    .sort((a, b) => (ordem === 'rank' ? a.rank - b.rank : b[ordem] - a[ordem] || a.rank - b.rank));
+  const comecou = lista.some((j) => j.corrida > 0);
+  const naCorrida = new Set([...lista].sort((a, b) => b.corrida - a.corrida || a.rank - b.rank).slice(0, 8).map((j) => j.id));
+  const cab = (k, r) => <th className={`num clicavel ${ordem === k ? 'ordem' : ''}`} onClick={() => setOrdem(k)}>{r}</th>;
+  return (
+    <section className="cartao">
+      <h2>Ranking da ATP hoje e corrida {projecao.temporada}</h2>
+      <div className="rolagem">
+        <table className="tabela">
+          <thead>
+            <tr>
+              {cab('rank', 'Ranking')}
+              <th className="fixa">Jogador</th>
+              <th className="num">Idade</th>
+              {cab('pontos_atp', 'Pontos ATP')}
+              {cab('corrida', `Corrida ${projecao.temporada}`)}
+              {cab('pontos', 'Projeção')}
+              {cab('finals', 'Vai ao Finals')}
+            </tr>
+          </thead>
+          <tbody>
+            {lista.map((j) => (
+              <tr key={j.id}>
+                <td className="num discreto">{j.rank}</td>
+                <td className="fixa"><strong>{j.nome}</strong></td>
+                <td className="num discreto">{j.idade ?? '–'}</td>
+                <td className="num">{mil(j.pontos_atp)}</td>
+                <td className="num">{mil(j.corrida)} {comecou && naCorrida.has(j.id) ? <span className="selo">Finals</span> : null}</td>
+                <td className="num">{mil(j.pontos)}</td>
+                <CelProb p={j.finals} />
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="nota">
+        Ranking e pontos da ATP de {dataCurta(projecao.ranking_data)} (ESPN), somando as últimas 52 semanas. A corrida conta só os pontos
+        de {projecao.temporada} e é ela que leva ao ATP Finals; no fim do ano, ranking e corrida coincidem.
+        {comecou ? ' O selo marca os oito que hoje iriam ao ATP Finals.' : ` A temporada ${projecao.temporada} ainda não começou: todos estão com zero.`} A projeção é a média de pontos
+        nas simulações.
+      </p>
+    </section>
+  );
+}
+
+function EvolucaoATP() {
+  const [campo, setCampo] = useState('finals');
+  const titulos = { finals: 'Chance de ir ao ATP Finals', top1: 'Chance de terminar o ano como nº 1', slams: 'Slams esperados no ano' };
+  return (
+    <>
+      <Segmentado opcoes={[['finals', 'ATP Finals'], ['top1', 'Nº 1'], ['slams', 'Slams']]} valor={campo} mudar={setCampo} />
+      <Evolucao key={campo} serie={evolucao} chaves={Object.keys(evolucao.at(-1)?.valores ?? {})} campo={campo} titulo={titulos[campo]}
+        rotulo={(k) => sobrenome(nomeDe[k] ?? k)} />
+      <p className="nota">Um ponto por dia com partida nova. Os Slams esperados aparecem na mesma escala de porcentagem (1,00 = 100%).</p>
+    </>
+  );
+}
+
+const NOMES_NIVEL = { G: 'Grand Slams', M: 'Masters 1000', '500': 'ATP 500', '250': 'ATP 250' };
+
+function UmaTemporada({ fora, campeoes }) {
+  const [res, setRes] = useState(null);
+  const [rodada, setRodada] = useState(0);
+  const worker = useRef(null);
+  useEffect(() => {
+    worker.current ??= new Worker(new URL('./sim.worker.js', import.meta.url), { type: 'module' });
+    worker.current.onmessage = ({ data }) => setRes(data);
+    const indice = (id) => projecao.modelo.jogadores.findIndex((j) => j.id === id);
+    const camp = Object.fromEntries(Object.entries(campeoes).map(([k, id]) => [k, indice(id)]));
+    setRes(null);
+    worker.current.postMessage({ modelo: projecao.modelo, fora: fora.map(indice), campeoes: camp, n: 1, rastro: true,
+      semente: Math.floor(Math.random() * 2 ** 31), pedido: rodada });
+  }, [rodada]);
+  useEffect(() => () => worker.current?.terminate(), []);
+
+  const nomeI = (i) => (i == null || i < 0 ? 'qualifier/convidado' : projecao.modelo.jogadores[i] ? nomeDe[projecao.modelo.jogadores[i].id] : '?');
+  if (!res) return <section className="cartao"><p className="nota">Sorteando uma temporada…</p></section>;
+  const r = res.rastro;
+  const porNivel = ['G', 'M', '500', '250'].map((nv) => [nv, r.torneios.filter((x) => projecao.torneios[x.k].nivel === nv)]);
+  const f = r.finals;
+  return (
+    <>
+      <div className="aviso-cenario" style={{ background: 'var(--cartao)', color: 'var(--texto)' }}>
+        <span>Um futuro possível, sorteado agora, não o mais provável.{fora.length + Object.keys(campeoes).length ? ' Respeita o seu cenário.' : ''}</span>
+        <button onClick={() => setRodada((x) => x + 1)}>Sortear outra temporada</button>
+      </div>
+      <section className="cartao">
+        <h2>ATP Finals</h2>
+        <p><strong>Campeão: {nomeI(f.campeao)}</strong> · final contra {nomeI(f.finalistas.find((x) => x !== f.campeao))}</p>
+        <p className="nota">
+          Grupo A: {f.grupos[0].map(nomeI).map(sobrenome).join(', ')} · Grupo B: {f.grupos[1].map(nomeI).map(sobrenome).join(', ')}.
+          Semifinais: {sobrenome(nomeI(f.semifinalistas[0][0]))} × {sobrenome(nomeI(f.semifinalistas[1][1]))} e {sobrenome(nomeI(f.semifinalistas[1][0]))} × {sobrenome(nomeI(f.semifinalistas[0][1]))}.
+        </p>
+      </section>
+      <section className="cartao">
+        <h2>Ranking no fim de {projecao.temporada}</h2>
+        <div className="rolagem">
+          <table className="tabela">
+            <thead><tr><th className="num">#</th><th className="fixa">Jogador</th><th className="num">Pontos</th><th className="num">Hoje</th></tr></thead>
+            <tbody>
+              {r.ranking.slice(0, 20).map((x, p) => (
+                <tr key={x.i}>
+                  <td className="num discreto">{p + 1}</td>
+                  <td className="fixa"><strong>{nomeI(x.i)}</strong></td>
+                  <td className="num">{mil(x.pontos)}</td>
+                  <td className="num discreto">{projecao.modelo.jogadores[x.i].rank}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+      {porNivel.map(([nv, lista]) => (
+        <section className="cartao" key={nv}>
+          <h2>{NOMES_NIVEL[nv]}</h2>
+          <div className="rolagem">
+            <table className="tabela">
+              <thead><tr><th>Data</th><th className="fixa">Torneio</th><th>Campeão</th><th>Vice</th>{nv === 'G' || nv === 'M' ? <th>Semifinalistas</th> : null}</tr></thead>
+              <tbody>
+                {lista.map((x) => {
+                  const t = projecao.torneios[x.k];
+                  return (
+                    <tr key={x.k}>
+                      <td className="discreto">{dataCurta(t.inicio)}</td>
+                      <td className="fixa"><i className={`atp-sup ${t.superficie}`} />{t.nome}</td>
+                      <td><strong>{nomeI(x.campeao)}</strong>{x.real ? <span className="discreto"> (real)</span> : null}</td>
+                      <td>{x.real ? '–' : nomeI(x.vice)}</td>
+                      {nv === 'G' || nv === 'M' ? <td className="discreto">{x.real ? '–' : (x.semis ?? []).map((i) => sobrenome(nomeI(i))).join(', ')}</td> : null}
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ))}
+    </>
   );
 }
