@@ -68,6 +68,13 @@ Tiradas numa sessão de perguntas em 16/12/2026. Documento de trabalho com o mes
 - Na simulação, cada time sorteia um desvio de força de 0,8 ponto que vale a temporada (estimado,
   não calibrado). Desempate simplificado: confronto direto, conferência, saldo, sorteio.
 - No backtest, a força usa quem de fato jogou (aproxima saber o relatório de lesões antes).
+- Playoffs (16/12/2026): a rotação encurta. Nos box scores de 2016–2026, quem joga 28+ minutos
+  ganha de 1 a 3 minutos nos playoffs e o banco perde de 3 a 4 (`minutosDePlayoff`). Usar isso nos
+  jogos de playoff melhora o backtest deles (log 0,6122 → 0,6106 em 2017–21; 0,6420 → 0,6408 em
+  2022–26). Os playoffs têm 7 pontos a menos por jogo e mando ganhando 60% (57% na temporada),
+  mas mando maior ou diferença multiplicada nos playoffs não melhoram fora da amostra.
+- Reposição por posição (16/12/2026): os minutos de quem está fora vão primeiro para quem joga
+  na mesma posição (G, F, C da ESPN). Log 0,6133 → 0,6127 (2017–21) e 0,6082 → 0,6078 (2022–26).
 - RAPM por formação testado (16/12/2026), fica como estudo, desligado: trechos de formação das
   jogadas da ESPN desde 2016 (`engine/nba/trechos.mjs`, `data/nba/trechos/`, 5 MB), ridge com a
   nota do box score como prior, refeito a cada 14 dias no replay. Com lambda baixo exagera

@@ -54,10 +54,10 @@ export function simularTemporada(elo, jog, jogos, conf, opcoes = {}) {
   }
   // Força do time numa data: sem quem ainda não voltou. Guardada por conjunto de ausentes.
   const cache = {};
-  const forcaEm = (t, data) => {
+  const forcaEm = (t, data, playoff = false) => {
     const fora = lesionadosDe[t].filter((a) => data === null || volta[a] > data);
-    const chave = `${t}|${fora.join(',')}`;
-    if (cache[chave] === undefined) cache[chave] = forcaTime(jog, t, { fora: new Set([...foraTemporada, ...fora]), volta: voltam[t] });
+    const chave = `${t}|${playoff ? 'po|' : ''}${fora.join(',')}`;
+    if (cache[chave] === undefined) cache[chave] = forcaTime(jog, t, { fora: new Set([...foraTemporada, ...fora]), volta: voltam[t], playoff });
     return cache[chave];
   };
   const forca = { cheio: {}, desfalcado: {} };
@@ -67,7 +67,7 @@ export function simularTemporada(elo, jog, jogos, conf, opcoes = {}) {
   }
   // Playoffs: começam uns dias depois do último jogo da temporada regular.
   const inicioPlayoff = dataMais(reg.at(-1)?.data ?? ref, 4);
-  const forcaPlayoffTime = Object.fromEntries(times.map((t) => [t, forcaEm(t, inicioPlayoff)]));
+  const forcaPlayoffTime = Object.fromEntries(times.map((t) => [t, forcaEm(t, inicioPlayoff, !!elo.p.minutosPlayoff)]));
   // Incerteza da força: em cada simulação cada time recebe um desvio que vale a temporada
   // inteira (troca, lesão longa, evolução de jovem), além da sorte de cada jogo.
   let desvio = {};
@@ -184,7 +184,7 @@ export function simularTemporada(elo, jog, jogos, conf, opcoes = {}) {
       const r = res[t];
       return { time: t, conf: conf[t], vitorias: r.vitorias / n, top6: r.top6 / n, playin: r.playin / n, playoffs: r.playoffs / n,
         seed1: r.seed1 / n, semis: r.semis / n, final_conf: r.final_conf / n, final: r.final / n, titulo: r.titulo / n,
-        seeds: r.seeds.map((x) => x / n), forca: forca.desfalcado[t], forca_cheio: forca.cheio[t] };
+        seeds: r.seeds.map((x) => x / n), forca: forca.desfalcado[t], forca_cheio: forca.cheio[t], forca_playoff: forcaPlayoffTime[t] };
     }),
     proximos: faltam.map((j) => ({ id: j.id, prob_casa: probJogo[j.id] / n })),
     rastro

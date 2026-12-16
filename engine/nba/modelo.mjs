@@ -18,6 +18,9 @@ export const PADRAO = {
   eloPorForca: 70,     // pontos de Elo por ponto de força dos jogadores
   // (os dois calibrados em 2017–2021 e conferidos em 2022–2026, backtest de 16/12/2026)
   dpMargem: 12,
+  minutosPlayoff: true,  // rotação de playoff (minutosDePlayoff) nos jogos de playoff (backtest de 16/12/2026)
+  mandoPlayoff: null,    // mando nos playoffs (null = o mesmo da temporada)
+  multPlayoff: 1,        // multiplica a diferença inteira nos playoffs
   kResiduo: 5,         // ajuste por time aprendido com o erro do modelo com jogadores
   manterResiduo: 0.5   // quanto do ajuste passa de uma temporada para a outra
   // (os três escolhidos em 2022–2024 e conferidos em 2025–2026 e 2027, backtest de 16/12/2026)
@@ -48,7 +51,8 @@ export function diferenca(e, j, forca) {
   const p = e.p;
   let d = eloDe(e, j.casa) - eloDe(e, j.fora);
   if (forca) d = p.pesoElo * d + p.eloPorForca * (forca.casa - forca.fora) + (e.res?.[j.casa] ?? 0) - (e.res?.[j.fora] ?? 0);
-  if (!j.neutro) d += p.mando;
+  if (!j.neutro) d += j.tipo === 'PO' && p.mandoPlayoff !== null ? p.mandoPlayoff : p.mando;
+  if (j.tipo === 'PO' && forca) d *= p.multPlayoff;
   return d;
 }
 
