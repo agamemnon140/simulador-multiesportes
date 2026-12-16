@@ -2,6 +2,7 @@
 // evoluindo durante o ano. Roda no Node (projeção) e no navegador (worker do "e se").
 import { mulberry32, normal } from '../rng.mjs';
 import { prever, carroDe, pilotoDe, linhagem, chanceCaos } from './modelo.mjs';
+import { simularCorridaVoltas } from './voltas.mjs';
 
 export const PONTOS_CORRIDA = [25, 18, 15, 12, 10, 8, 6, 4, 2, 1];
 export const PONTOS_SPRINT = [8, 7, 6, 5, 4, 3, 2, 1];
@@ -25,10 +26,28 @@ export function simularGP(estado, entrantes, circ, rnd, { desvio = {}, fixo = nu
       pAband: carroDe(estado, e.equipe).quebra + pilotoDe(estado, e.piloto).batida
     };
   });
+  const pv = estado.p.motorVoltas && estado.pistasVoltas?.[circ];
   const sessao = (comQuali) => {
     const eq = base.map(() => normal(rnd));
     const quali = base.map((b, i) => b.mq + sigmaQ * eq[i]);
     const ordemQ = [...Array(n).keys()].sort((a, b) => quali[a] - quali[b]);
+    if (pv) {
+      // volta a volta: ritmo em segundos (nota de corrida × tempo de volta) mais a forma do
+      // fim de semana, ligada à da quali
+      const mediaC = base.reduce((s, b) => s + b.mc, 0) / n;
+      const sf = estado.p.sigmaForma;
+      const grid = []; ordemQ.forEach((i, k) => { grid[i] = k; });
+      const carros = base.map((b, i) => ({
+        ritmo: ((b.mc - mediaC) / 100) * pv.tempo + sf * (rho * eq[i] + Math.sqrt(1 - rho * rho) * normal(rnd)),
+        grid: grid[i], quebra: carroDe(estado, b.e.equipe).quebra * fAband * (comQuali ? 1 : 0.4),
+        batida: pilotoDe(estado, b.e.piloto).batida * fAband * (comQuali ? 1 : 0.4),
+        paradaLenta: estado.paradaLenta?.[linhagem(b.e.equipe)] ?? 0.05
+      }));
+      const pista = { ...pv, chuva: rnd() < pv.chuva, scAleatorio: pv.sc_aleatorio };
+      if (!comQuali) { pista.voltas = Math.round(pv.voltas / 3); pista.paradas = 0; }
+      const r = simularCorridaVoltas(carros, pista, rnd);
+      return { ordemQ, ordem: r.ordem, chegaram: r.chegaram, eventos: r.eventos, chuva: pista.chuva };
+    }
     const ritmo = base.map((b, i) => b.mc + sigmaC * (rho * eq[i] + Math.sqrt(1 - rho * rho) * normal(rnd)));
     const fora = base.map((b) => rnd() < b.pAband * fAband * (comQuali ? 1 : 0.4));
     const chegam = [...Array(n).keys()].filter((i) => !fora[i]).sort((a, b) => ritmo[a] - ritmo[b]);
@@ -42,7 +61,7 @@ export function simularGP(estado, entrantes, circ, rnd, { desvio = {}, fixo = nu
     corrida.chegaram = Math.max(corrida.chegaram, idx.length);
   }
   const sp = sprint ? sessao(false) : null;
-  return { pole: corrida.ordemQ[0], corrida, sprint: sp, caos };
+  return { pole: corrida.ordemQ[0], corrida, sprint: sp, caos, eventos: corrida.eventos ?? null, chuva: corrida.chuva ?? null };
 }
 
 const zeros = (n) => new Array(n).fill(0);
@@ -82,7 +101,7 @@ export function simularTemporada(estado, eventos, entrantes, { n = 10000, sement
   const sigmaIni = estado.p.sigma0 / Math.sqrt(1 + feitos.length / 4);
 
   const nG = futuros.length;
-  const gp = futuros.map(() => ({ vit: zeros(nP), pod: zeros(nP), pts: zeros(nP), pole: zeros(nP), posMedia: zeros(nP) }));
+  const gp = futuros.map(() => ({ vit: zeros(nP), pod: zeros(nP), pts: zeros(nP), pole: zeros(nP), posMedia: zeros(nP), sc: 0, vermelha: 0, chuva: 0, ult: 0, aband: 0 }));
   const posCamp = entrantes.map(() => zeros(nP));
   const posCampE = equipes.map(() => zeros(equipes.length));
   const somaPts = zeros(nP), somaVit = zeros(nP), somaPtsE = zeros(equipes.length);
@@ -98,6 +117,9 @@ export function simularTemporada(estado, eventos, entrantes, { n = 10000, sement
       const r = simularGP(estado, entrantes, ev.circuito, rnd, { desvio, fixo: escolhas[ev.id], sprint: ev.sprint });
       const G = gp[g];
       G.pole[r.pole]++;
+      if (r.eventos) { G.sc += r.eventos.sc > 0 ? 1 : 0; G.vermelha += r.eventos.vermelha > 0 ? 1 : 0; G.ult += r.eventos.ultrapassagens; }
+      G.chuva += r.chuva ? 1 : 0;
+      G.aband += nP - r.corrida.chegaram;
       r.corrida.ordem.forEach((i, pos) => {
         G.posMedia[i] += pos + 1;
         if (pos === 0) { G.vit[i]++; vit[i]++; }
@@ -132,7 +154,8 @@ export function simularTemporada(estado, eventos, entrantes, { n = 10000, sement
       equipe: t, pontos_atuais: ptsEqBase[i], pontos: f(somaPtsE[i]), titulo: f(tituloE[i]), posicoes: posCampE[i].map(f)
     })),
     gps: futuros.map((ev, g) => ({
-      id: ev.id,
+      id: ev.id, safety_car: f(gp[g].sc), bandeira_vermelha: f(gp[g].vermelha), chuva: f(gp[g].chuva),
+      ultrapassagens: f(gp[g].ult), abandonos: f(gp[g].aband),
       pilotos: entrantes.map((e, i) => ({
         piloto: e.piloto, vitoria: f(gp[g].vit[i]), podio: f(gp[g].pod[i]), pontos: f(gp[g].pts[i]),
         pole: f(gp[g].pole[i]), pos_media: f(gp[g].posMedia[i])
@@ -183,6 +206,8 @@ export function sortearTemporada(estado, eventos, entrantes, { semente = 1, esco
     gps.push({
       id: ev.id, pole: entrantes[r.pole].piloto, podio: ordem.slice(0, 3),
       abandonos: r.corrida.ordem.slice(r.corrida.chegaram).map((i) => entrantes[i].piloto),
+      safety_car: r.eventos?.sc ?? 0, bandeira_vermelha: r.eventos?.vermelha ?? 0, chuva: !!r.chuva,
+      ultrapassagens: r.eventos?.ultrapassagens ?? null,
       sprint: r.sprint ? entrantes[r.sprint.ordem[0]].piloto : null
     });
   }

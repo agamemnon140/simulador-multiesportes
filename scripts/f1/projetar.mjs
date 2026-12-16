@@ -7,6 +7,7 @@ import { prepararEventos } from '../../engine/f1/dados.mjs';
 import { replay, prepararPistas } from '../../engine/f1/replay.mjs';
 import { virarTemporada, carroDe, pilotoDe, efeitoPista, linhagem, DIMENSOES } from '../../engine/f1/modelo.mjs';
 import { simularTemporada } from '../../engine/f1/temporada.mjs';
+import { paradaLentaPorEquipe } from '../../engine/f1/pistas_voltas.mjs';
 
 const arq = (f) => new URL(`../../data/f1/${f}`, import.meta.url);
 const ler = (f) => readFileSync(arq(f), 'utf8');
@@ -42,6 +43,13 @@ export function projetar({ n = 10000, ate = null } = {}) {
   }
   if (!calendario.length) throw new Error(`F1: sem calendário de ${temporada} (Jolpica ou data/f1/calendario_${temporada}.csv)`);
   virarTemporada(estado, temporada);
+
+  // Corrida volta a volta: parâmetros medidos de cada pista e parada lenta de cada equipe.
+  if (existsSync(arq('pistas_voltas.csv'))) {
+    estado.pistasVoltas = Object.fromEntries(lerCsv(ler('pistas_voltas.csv')).map((l) =>
+      [l.circuito, Object.fromEntries(Object.entries(l).map(([k, v]) => [k, k === 'circuito' ? v : +v]))]));
+    estado.paradaLenta = paradaLentaPorEquipe(lerCsv(ler('pitstops.csv')), lerCsv(ler('resultados.csv')).filter((r) => r.sessao === 'corrida'))(temporada);
+  }
 
   // Grid: o do último GP da temporada; antes do primeiro, o arquivo oficial.
   const feitosT = calendario.filter((e) => e.corrida);
@@ -91,6 +99,9 @@ export function projetar({ n = 10000, ate = null } = {}) {
       dimensoes: b ? Object.fromEntries(DIMENSOES.map((k) => [k, +b[k]])) : null,
       efeito: Object.fromEntries(equipesIds.map((t) => [t, +(efeitoPista(estado, t, ev.circuito)).toFixed(4)])),
       resultado: ev.corrida ? ev.corrida.slice(0, 10).map((r) => r.piloto) : null,
+      corrida: porGp[ev.id] ? { safety_car: +porGp[ev.id].safety_car.toFixed(3), bandeira_vermelha: +porGp[ev.id].bandeira_vermelha.toFixed(3),
+        chuva: +porGp[ev.id].chuva.toFixed(3), ultrapassagens: +porGp[ev.id].ultrapassagens.toFixed(1), abandonos: +porGp[ev.id].abandonos.toFixed(2) } : null,
+      pista_voltas: estado.pistasVoltas?.[ev.circuito] ?? null,
       pilotos: porGp[ev.id]?.pilotos.map(({ piloto, vitoria, podio, pontos, pole, pos_media }) =>
         ({ piloto, vitoria: +vitoria.toFixed(4), podio: +podio.toFixed(4), pontos: +pontos.toFixed(4), pole: +pole.toFixed(4), pos_media: +pos_media.toFixed(2) })) ?? null
     };
@@ -132,7 +143,9 @@ export function projetar({ n = 10000, ate = null } = {}) {
     p: estado.p, temporada,
     carro: Object.fromEntries(equipesIds.map((t) => [t, carroDe(estado, t)])),
     piloto: Object.fromEntries(entrantes.map((e) => [e.piloto, pilotoDe(estado, e.piloto)])),
-    pistas: Object.fromEntries([...circs].map((c) => [c, pistas[c] ?? [0, 0, 0, 0]]))
+    pistas: Object.fromEntries([...circs].map((c) => [c, pistas[c] ?? [0, 0, 0, 0]])),
+    pistasVoltas: estado.pistasVoltas ? Object.fromEntries([...circs].map((c) => [c, estado.pistasVoltas[c]]).filter(([, v]) => v)) : undefined,
+    paradaLenta: estado.paradaLenta, caos: estado.caos
   };
 
   return {

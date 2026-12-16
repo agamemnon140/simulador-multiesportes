@@ -21,9 +21,10 @@ import { simularGP } from '../engine/f1/temporada.mjs';
 const ler = (f) => readFileSync(new URL(`../data/f1/${f}`, import.meta.url), 'utf8');
 const eventos = prepararEventos({ corridas: ler('corridas.csv'), resultados: ler('resultados.csv'), quali: ler('quali.csv'), perturbacoes: existsSync(new URL('../data/f1/perturbacoes.csv', import.meta.url)) ? ler('perturbacoes.csv') : '' });
 const pistas = prepararPistas(lerCsv(ler('pistas.csv')));
-const DE = 2016, N = 3000;
+const DE = 2016, N_PADRAO = 3000;
+let N = N_PADRAO;
 
-export function avaliar(p, { de = DE, ate = 9999 } = {}) {
+export function avaliar(p, { de = DE, ate = 9999, preparar = null, n: N = N_PADRAO } = {}) {
   const rnd = mulberry32(538);
   const m = { gps: 0, logV: 0, logP: 0, brPod: 0, brPts: 0, nPil: 0, calib: Array.from({ length: 10 }, () => [0, 0, 0]) };
   replay(eventos, pistas, p, {
@@ -32,6 +33,7 @@ export function avaliar(p, { de = DE, ate = 9999 } = {}) {
       const entrantes = ev.corrida.filter((r) => r.tipo !== 'nao_largou').map((r) => ({ piloto: r.piloto, equipe: r.equipe }));
       if (entrantes.length < 10) return;
       estado.temporada = ev.temporada; // simula com as notas já viradas para a temporada
+      if (preparar) preparar(estado, ev);
       const vit = new Array(entrantes.length).fill(0), pod = vit.slice(), pts = vit.slice(), pole = vit.slice();
       for (let s = 0; s < N; s++) {
         const r = simularGP(estado, entrantes, ev.circuito, rnd);

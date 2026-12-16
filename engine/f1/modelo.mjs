@@ -41,6 +41,8 @@ export const PADRAO = {
   caosRuido: 1,         // corrida caótica sorteada: ruído de corrida ×caosRuido
   caosAbandono: 1,      // e chance de abandono ×caosAbandono (1 = sem efeito)
   caosLimiar: 0.03,     // perturbação a partir da qual a corrida conta como caótica
+  motorVoltas: true,    // corrida simulada volta a volta quando o estado traz pistasVoltas (engine/f1/voltas.mjs)
+  sigmaForma: 0.35,     // s/volta: forma do carro no fim de semana, no volta a volta
   aAbandono: 0.03,      // média móvel das taxas de quebra e de batida, por largada
   quebraLiga: 0.06, batidaLiga: 0.035
 };
