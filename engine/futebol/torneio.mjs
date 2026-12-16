@@ -101,10 +101,9 @@ export function jogoUnico(f, casa, fora, ctx, rnd, alfa, real = null) {
 
 // Mata-mata de ida e volta (a ida na casa de `ida`): soma dos placares; empate no agregado
 // vai à prorrogação no segundo jogo e aos pênaltis. Sem gol fora (UEFA, desde 2021).
-// reais: { ida: [gc, gf], volta: [gc, gf], penaltis: time }.
+// reais: { ida: [gc, gf], volta: [gc, gf] (com a prorrogação), penaltis: time }.
 export function idaEVolta(f, ida, volta, ctx, rnd, alfa, reais = {}) {
   const [a1, b1] = jogar(f, ida, volta, ctx, rnd, alfa, reais.ida);
-  if (reais.volta && reais.vencedor) return { vencedor: reais.vencedor, perdedor: reais.vencedor === ida ? volta : ida };
   const [b2, a2] = jogar(f, volta, ida, ctx, rnd, alfa, reais.volta);
   let A = a1 + a2, B = b1 + b2;
   if (A === B && !reais.volta) {
