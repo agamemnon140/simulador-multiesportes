@@ -24,6 +24,9 @@ Tiradas numa sessão de perguntas em 16/12/2026. Documento de trabalho com o mes
   conferidos em 2018–2025: média do QB com peso 0,2 por jogo (0,1 no 538) e QB sem histórico
   25 pontos abaixo da média da liga. Mando de 60 não melhora fora da amostra; fica 48.
 - Descanso e viagem só entram se a porteira mostrar ganho (estudo).
+- EPA testado e recusado (16/12/2026): rating de EPA de ataque por jogo (stats_team do nflverse,
+  2004+), somado ou misturado ao Elo + QB. Melhor versão: −0,001 de perda logarítmica em
+  2005–2017 e 2018–2025, +0,002 em 2026. Não paga a complexidade.
 - Jogos futuros sem QB anunciado (todos depois do próximo, e os playoffs) usam o último titular
   conhecido do time. Até 16/12/2026 usavam a média de QB do time, o que ignorava reserva que
   assumiu (NE com DeVito no lugar de Maye ficava com 56% de playoffs; o mercado dava ~42%).
