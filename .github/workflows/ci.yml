@@ -18,6 +18,8 @@ jobs:
       - run: npm test
       - name: Porteira de calibração da NFL
         run: node eval/nfl_backtest.mjs --porteira
+      - name: Porteira de calibração da NBA
+        run: node eval/nba_backtest.mjs --porteira
       - name: Porteira de calibração da Copa Feminina
         run: node eval/copa-feminina_backtest.mjs --porteira
       - name: Porteira de calibração do futebol europeu

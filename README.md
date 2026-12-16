@@ -13,7 +13,7 @@ iPhone, Compartilhar → Adicionar à Tela de Início; no Android, Instalar app)
 | Aba | Situação |
 |---|---|
 | NFL | Com números. Elo do 538 com ajuste de QB, 20.000 simulações da temporada com desempates oficiais e playoffs, "e se" de vencedores e de QB titular. Backtest 2005–2025 na porteira |
-| NBA | Em construção |
+| NBA | Com números. Elo do 538 misturado a uma nota por jogador do box score, rotação projetada e lesões (ESPN), play-in e playoffs, "e se" de vencedores e de jogadores fora. Backtest 2022–2026 na porteira |
 | ATP | Com números. Elo do 538 por superfície (calibrado, com curva de idade) misturado ao modelo de pontos no saque, temporada 2027 inteira em 10.000 simulações: cada torneio, ranking de fim de ano, ATP Finals, chaves oficiais quando saem, lesões tiradas dos resultados e "e se" de tirar jogador. Backtest 2010–2026 na porteira |
 | F1 | Em construção |
 | Copa do Mundo Feminina | Com números. Motor do futebol (força única de ataque e defesa) sobre todos os jogos de seleções desde 1956, 20.000 simulações da repescagem, dos grupos e do mata-mata, "e se" de resultados. Backtest 2007–2025 na porteira |
@@ -35,6 +35,9 @@ node scripts/nfl/ingerir.mjs --desde 1999  # refaz o histórico inteiro
 node scripts/projetar.mjs                # mostra a projeção de cada esporte
 node scripts/projetar.mjs --gravar       # grava projecao.json, previsoes.jsonl e evolucao.json
 node eval/nfl_backtest.mjs --porteira    # backtest da NFL contra Elo puro e Las Vegas
+node scripts/nba/ingerir.mjs             # NBA da temporada corrente (ESPN); --historico refaz desde 2005
+node eval/nba_coeficientes.mjs           # pesos da nota de jogador da NBA (2016–2021)
+node eval/nba_backtest.mjs --porteira    # backtest da NBA, 2022–2026
 node scripts/copa-feminina/ingerir.mjs   # jogos de seleções femininas (base de Mart Jürisoo)
 node eval/copa-feminina_backtest.mjs --porteira  # backtest das seleções femininas
 node scripts/futebol/ingerir.mjs         # futebol europeu da temporada corrente (ESPN, football-data.co.uk, UEFA)

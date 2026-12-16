@@ -115,3 +115,5 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .grade-divisoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
 .tabela tr.zona-boa td:first-child { box-shadow: inset 3px 0 0 var(--acento); }
 @media (max-width: 640px) { .chave { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tabela tr.zona-media td:first-child { box-shadow: inset 3px 0 0 var(--discreto); }
+.chave-nba { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
