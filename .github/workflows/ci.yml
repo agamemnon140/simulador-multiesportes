@@ -35,6 +35,8 @@ jobs:
         run: node eval/f1_backtest.mjs --porteira
       - name: Porteira da F1 volta a volta
         run: node eval/f1_voltas_backtest.mjs --n=300 --porteira
+      - name: Porteira de calibração da F2
+        run: node eval/f2_backtest.mjs --porteira
       - name: Porteira de calibração do xadrez
         run: node eval/xadrez_backtest.mjs --porteira
       - name: Porteira do modelo de partida de AoE2

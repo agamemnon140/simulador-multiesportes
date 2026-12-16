@@ -1,0 +1,29 @@
+temporada,rodada,gp,circuito,pista,local,pais,sprint,data_quali,data_sprint,data
+2026,1,Australian Grand Prix,albert_park,Albert Park Circuit,Melbourne,AU,1,2026-03-06,2026-03-07,2026-03-08
+2026,2,Miami Grand Prix,miami,Miami International Autodrome,"Miami Gardens, Florida",US,1,2026-05-01,2026-05-02,2026-05-03
+2026,3,Canadian Grand Prix,villeneuve,Circuit Gilles Villeneuve,Montreal,CA,1,2026-05-22,2026-05-23,2026-05-24
+2026,4,Monaco Grand Prix,monaco,Circuit de Monaco,Monaco,MC,1,2026-06-05,2026-06-06,2026-06-07
+2026,5,Barcelona-Catalunya Grand Prix,montmelo,Circuit de Barcelona-Catalunya,Montmeló,ES,1,2026-06-12,2026-06-13,2026-06-14
+2026,6,Austrian Grand Prix,red_bull_ring,Red Bull Ring,Spielberg,AT,1,2026-06-26,2026-06-27,2026-06-28
+2026,7,British Grand Prix,silverstone,Silverstone Circuit,Silverstone,GB,1,2026-07-03,2026-07-04,2026-07-05
+2026,8,Belgian Grand Prix,stavelot,Circuit de Spa-Francorchamps,Stavelot,BE,1,2026-07-17,2026-07-18,2026-07-19
+2026,9,Hungarian Grand Prix,mogyorod,Hungaroring,Mogyoród,HU,1,2026-07-24,2026-07-25,2026-07-26
+2026,10,Italian Grand Prix,monza,Autodromo Nazionale di Monza,Monza,IT,1,2026-09-04,2026-09-05,2026-09-06
+2026,11,Spanish Grand Prix,madring,Madring,Madrid,ES,1,2026-09-11,2026-09-12,2026-09-13
+2026,12,Azerbaijan Grand Prix,baku,Baku City Circuit,Baku,AZ,1,,2026-09-25,
+2026,13,Qatar Grand Prix,losail,Lusail International Circuit,Lusail,QA,1,2026-11-27,2026-11-28,2026-11-29
+2026,14,Abu Dhabi Grand Prix,yas_marina,Yas Marina Circuit,Abu Dhabi,AE,1,2026-12-04,2026-12-05,2026-12-06
+2027,1,Bahrain Grand Prix,bahrain,Bahrain International Circuit,Sakhir,BH,1,2027-03-12,2027-03-13,2027-03-14
+2027,2,Saudi Arabian Grand Prix,jeddah,Jeddah Corniche Circuit,Jeddah,SA,1,2027-03-19,2027-03-20,2027-03-21
+2027,3,Australian Grand Prix,albert_park,Albert Park Circuit,Melbourne,AU,1,2027-04-02,2027-04-03,2027-04-04
+2027,4,Canadian Grand Prix,villeneuve,Circuit Gilles Villeneuve,Montreal,CA,1,2027-05-21,2027-05-22,2027-05-23
+2027,5,Monaco Grand Prix,monaco,Circuit de Monaco,Monaco,MC,1,2027-06-04,2027-06-05,2027-06-06
+2027,6,British Grand Prix,silverstone,Silverstone Circuit,Silverstone,GB,1,2027-07-02,2027-07-03,2027-07-04
+2027,7,Austrian Grand Prix,red_bull_ring,Red Bull Ring,Spielberg,AT,1,2027-07-09,2027-07-10,2027-07-11
+2027,8,Italian Grand Prix,monza,Autodromo Nazionale di Monza,Monza,IT,1,2027-09-03,2027-09-04,2027-09-05
+2027,9,Spanish Grand Prix,madring,Madring,Madrid,ES,1,2027-09-10,2027-09-11,2027-09-12
+2027,10,Azerbaijan Grand Prix,baku,Baku City Circuit,Baku,AZ,1,2027-09-24,2027-09-25,2027-09-26
+2027,11,Turkish Grand Prix,istanbul,Istanbul Park,Istanbul,TR,1,2027-10-01,2027-10-02,2027-10-03
+2027,12,Mexico City Grand Prix,rodriguez,Autódromo Hermanos Rodríguez,Mexico City,MX,1,2027-10-29,2027-10-30,2027-10-31
+2027,13,Qatar Grand Prix,losail,Lusail International Circuit,Lusail,QA,1,2027-12-03,2027-12-04,2027-12-05
+2027,14,Abu Dhabi Grand Prix,yas_marina,Yas Marina Circuit,Abu Dhabi,AE,1,2027-12-10,2027-12-11,2027-12-12

@@ -63,6 +63,10 @@ jobs:
         continue-on-error: true
         run: node scripts/f1/ingerir_voltas.mjs --minutos 15 && node scripts/f1/pistas_voltas.mjs
 
+      - name: Ingestão F2 e F3 (Open Sports Data)
+        continue-on-error: true
+        run: node scripts/f2/ingerir.mjs
+
       - name: Ingestão xadrez (Lichess)
         continue-on-error: true
         run: node scripts/xadrez/ingerir.mjs
