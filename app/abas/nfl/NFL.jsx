@@ -49,7 +49,7 @@ export default function NFL() {
       <section className="cabeca">
         <h1>NFL {projecao.temporada}</h1>
         <p className="sub">
-          Elo com ajuste de quarterback, no modelo do FiveThirtyEight. {projecao.n.toLocaleString('pt-BR')} simulações
+          Elo com ajuste de quarterback. {projecao.n.toLocaleString('pt-BR')} simulações
           da temporada, com resultados até {dataCurta(projecao.atualizado)}.
         </p>
       </section>

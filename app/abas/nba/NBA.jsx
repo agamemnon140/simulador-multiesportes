@@ -47,7 +47,7 @@ export default function NBA() {
       <section className="cabeca">
         <h1>NBA {temporadaTxt}</h1>
         <p className="sub">
-          Elo do FiveThirtyEight misturado a uma nota por jogador tirada do box score, com a rotação projetada e a lista de
+          Elo do time misturado a uma nota por jogador tirada do box score, com a rotação projetada e a lista de
           lesões. {projecao.n.toLocaleString('pt-BR')} simulações, com resultados até {dataCurta(projecao.atualizado)}.
         </p>
       </section>

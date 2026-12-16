@@ -64,7 +64,7 @@ export default function ATP() {
       <section className="cabeca">
         <h1>ATP {projecao.temporada}</h1>
         <p className="sub">
-          Elo por superfície no modelo do FiveThirtyEight. {projecao.n.toLocaleString('pt-BR')} simulações da temporada inteira,
+          Elo geral e por superfície. {projecao.n.toLocaleString('pt-BR')} simulações da temporada inteira,
           torneio a torneio, com partidas até {dataCurta(projecao.atualizado)} e o ranking de {dataCurta(projecao.ranking_data)}.
         </p>
       </section>
