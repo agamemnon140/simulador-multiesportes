@@ -5,7 +5,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { lerCsv } from '../../engine/csv.mjs';
 import { prepararPartidas, tipoPlacar, chaveDeNome, NIVEIS } from '../../engine/atp/dados.mjs';
 import { replay } from '../../engine/atp/replay.mjs';
-import { PADRAO, notaEm, probPartida } from '../../engine/atp/modelo.mjs';
+import { PADRAO, notaEm, probPartida, envelhecer, deltaIdade } from '../../engine/atp/modelo.mjs';
 import { simularTemporada, pontosPor } from '../../engine/atp/temporada.mjs';
 import { simularChave, potencia2, nomesRodadas } from '../../engine/atp/torneio.mjs';
 import { mulberry32 } from '../../engine/rng.mjs';
@@ -34,7 +34,7 @@ function estadoInicial() {
   const base = JSON.parse(ler('elo_base.json'));
   const jog = {};
   for (const [id, j] of Object.entries(base.jogadores)) jog[id] = { id, ...j, sup: { ...j.sup }, nSup: { ...j.nSup } };
-  return { p: PADRAO, jog };
+  return { p: PADRAO, jog, nasc: { ...(base.nascimento ?? {}) }, ano: base.ano ?? null };
 }
 
 // Resumo de cada torneio de um ano a partir das partidas: datas, nível, chave, campeão e
@@ -75,6 +75,11 @@ export function projetar({ n = 10000 } = {}) {
   // Em dezembro a temporada que interessa é a seguinte.
   const temporada = ultimo.slice(5, 7) === '12' ? anoUltimo + 1 : anoUltimo;
   const anterior = temporada - 1;
+  // Virada para a temporada ainda sem partidas: a nota anda o que a idade costuma render.
+  const eloAntesIdade = Object.fromEntries(Object.values(estado.jog).map((j) => [j.id, j.elo]));
+  if (estado.ano < temporada) { envelhecer(estado, temporada); estado.ano = temporada; }
+  const idadeDe = (id) => (estado.nasc[id] == null ? null : Math.floor(temporada - estado.nasc[id]));
+  const ajusteIdade = (id) => Math.round((estado.jog[id].elo - eloAntesIdade[id]) * 10) / 10;
 
   // Índice de nomes para casar o ranking da ESPN com os ids da base.
   const porNome = new Map();
@@ -218,7 +223,7 @@ export function projetar({ n = 10000 } = {}) {
     const s = porId.get(j.id);
     const e = estado.jog[j.id];
     return {
-      id: j.id, nome: j.nome, rank: j.rank, pontos_atp: j.pontosAtp,
+      id: j.id, nome: j.nome, rank: j.rank, pontos_atp: j.pontosAtp, idade: idadeDe(j.id), ajuste_idade: ajusteIdade(j.id),
       elo: r1(e.elo), duro: r1(e.sup.duro), saibro: r1(e.sup.saibro), grama: r1(e.sup.grama), partidas: e.n,
       pontos: Math.round(s.pontos), pontos_dp: Math.round(s.pontos_dp), top1: r4(s.top1), top10: r4(s.top10),
       finals: r4(s.finals), titulo_finals: r4(s.titulo_finals), slams: r4(s.slams), titulos: r4(s.titulos)
@@ -228,7 +233,7 @@ export function projetar({ n = 10000 } = {}) {
   // Elo: os 60 melhores na nota geral entre quem jogou nos últimos 12 meses.
   const elo = Object.values(estado.jog).filter((j) => (j.ultima ?? '') >= desde && j.n >= 20)
     .sort((a, b) => b.elo - a.elo).slice(0, 60)
-    .map((j) => ({ id: j.id, nome: j.nome, elo: r1(j.elo), duro: r1(j.sup.duro), saibro: r1(j.sup.saibro), grama: r1(j.sup.grama),
+    .map((j) => ({ id: j.id, nome: j.nome, idade: idadeDe(j.id), ajuste_idade: ajusteIdade(j.id), elo: r1(j.elo), duro: r1(j.sup.duro), saibro: r1(j.sup.saibro), grama: r1(j.sup.grama),
       partidas: j.n, rank: jogadores.find((x) => x.id === j.id)?.rank ?? null }));
 
   const saudeTabela = jogadores.filter((j) => j.saude.abandonos + j.saude.wo > 0 || j.saude.afastado)
@@ -249,6 +254,7 @@ export function projetar({ n = 10000 } = {}) {
   return {
     esporte: 'atp', temporada, atualizado: ultimo, n: sim.n, ranking_data: dataRanking,
     parametros: { ...PADRAO, ...PARAMS_TEMPORADA },
+    curva_idade: PADRAO.curvaIdade,
     jogadores: tabela, elo, torneios, chaves: chavesSim, saude: saudeTabela, sem_casar: semCasar,
     generico: { duro: r1(generico.notas.duro), saibro: r1(generico.notas.saibro), grama: r1(generico.notas.grama) },
     // para o "e se" no aparelho

@@ -2,8 +2,8 @@
 // aquecem o Elo). Compara Elo geral, Elo de superfície, a mistura publicada, a mistura sem o
 // ajuste de melhor de 5 e, como referência, o ranking da ATP (quem está à frente vence).
 //
-// Porteira: o publicado não pode ter perda logarítmica pior que o Elo geral nem que o Elo do
-// 538 sem a calibração, nos dois períodos (2010–2017, onde a calibração foi medida, e 2018 em
+// Porteira: o publicado não pode ter perda logarítmica pior que o Elo geral, que o Elo do 538
+// sem a calibração nem que o modelo sem a curva de idade, nos dois períodos (2010–2017, onde a calibração foi medida, e 2018 em
 // diante, fora da amostra).
 //
 //   node eval/atp_backtest.mjs              tabela por modelo e calibração
@@ -35,6 +35,7 @@ const modelos = {
   'Elo de superfície': { ...PADRAO, pesoSuperficie: 1 },
   'Elo 538 sem calibração': { ...PADRAO, escala: 1 },
   'Sem ajuste de melhor de 5': { ...PADRAO, ajusteMelhorDe5: false },
+  'Sem curva de idade': { ...PADRAO, fatorIdade: 0 },
   'Publicado': PADRAO
 };
 const CORTE = '2018-01-01';
@@ -73,7 +74,7 @@ for (let i = 0; i < faixas.length - 1; i++) {
 if (process.argv.includes('--porteira')) {
   const pub = res['Publicado'];
   const erros = [];
-  for (const ref of ['Elo geral', 'Elo 538 sem calibração']) {
+  for (const ref of ['Elo geral', 'Elo 538 sem calibração', 'Sem curva de idade']) {
     for (const per of ['dentro', 'fora']) {
       if (pub[per].log > res[ref][per].log) erros.push(`publicado (${f(pub[per].log)}) pior que ${ref} (${f(res[ref][per].log)}) em ${per === 'dentro' ? '2010–2017' : '2018+'}`);
     }

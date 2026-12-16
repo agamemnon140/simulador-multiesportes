@@ -18,5 +18,6 @@ const r = (x) => Math.round(x * 10) / 10;
 const jog = Object.fromEntries(Object.values(estado.jog).filter((j) => j.ultima >= corte).map((j) => [j.id, {
   nome: j.nome, elo: r(j.elo), n: j.n, sup: { duro: r(j.sup.duro), saibro: r(j.sup.saibro), grama: r(j.sup.grama) }, nSup: j.nSup, ultima: j.ultima
 }]));
-writeFileSync(new URL('elo_base.json', DIR), JSON.stringify({ ate: `${ANO_BASE}-12-31`, partidas: partidas.length, jogadores: jog }) + '\n');
+const nasc = Object.fromEntries(Object.keys(jog).filter((id) => estado.nasc[id] != null).map((id) => [id, Math.round(estado.nasc[id] * 1000) / 1000]));
+writeFileSync(new URL('elo_base.json', DIR), JSON.stringify({ ate: `${ANO_BASE}-12-31`, ano: estado.ano, partidas: partidas.length, jogadores: jog, nascimento: nasc }) + '\n');
 console.log(`elo_base.json: ${Object.keys(jog).length} jogadores, ${partidas.length} partidas até ${ANO_BASE}`);

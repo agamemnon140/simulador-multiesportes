@@ -1,0 +1,22 @@
+name: Ingestão ATP no ramo (temporária)
+# Roda a ingestão da ATP no ramo de trabalho e guarda o resultado nele, porque as fontes não
+# respondem do ambiente de desenvolvimento. Sai antes do merge.
+on:
+  push:
+    branches: [claude/project-thread-2dk4tp]
+    paths: [.github/workflows/atp-ingestao-ramo.yml]
+permissions:
+  contents: write
+jobs:
+  ingerir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: '24' }
+      - run: node scripts/atp/ingerir.mjs
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/atp
+          git diff --cached --quiet || (git commit -m "Dados da ATP com idade (ingestão no ramo)" && git push)

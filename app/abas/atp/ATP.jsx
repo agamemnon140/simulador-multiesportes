@@ -111,6 +111,7 @@ function Temporada({ jogadores, cenario, fora, alternar }) {
               <tr>
                 <th className="num">Hoje</th>
                 <th className="fixa">Jogador</th>
+                <th className="num">Idade</th>
                 {cab('elo', 'Elo')}
                 {cab('pontos', `Pontos ${projecao.temporada}`)}
                 {COLUNAS.map(([k, r]) => cab(k, r))}
@@ -123,7 +124,8 @@ function Temporada({ jogadores, cenario, fora, alternar }) {
                 <tr key={j.id} className={j.fora ? 'atp-fora' : ''}>
                   <td className="num discreto">{j.rank}</td>
                   <td className="fixa"><strong>{j.nome}</strong></td>
-                  <td className="num">{Math.round(j.elo)}</td>
+                  <td className="num discreto">{j.idade ?? '–'}</td>
+                  <td className="num">{Math.round(j.elo)} <Idade d={j.ajuste_idade} /></td>
                   <td className="num">{mil(j.pontos)} <span className="discreto">±{mil(j.pontos_dp)}</span></td>
                   {COLUNAS.map(([k]) => <CelProb key={k} p={j[k]} />)}
                   <td className="num">{j.slams >= 0.005 ? j.slams.toFixed(2).replace('.', ',') : '–'}</td>
@@ -138,6 +140,7 @@ function Temporada({ jogadores, cenario, fora, alternar }) {
           {cenario ? 'Chances do seu cenário, refeitas no aparelho com menos simulações. ' : ''}
           Pontos: média das simulações (± desvio). No fim do ano o ranking é a soma dos pontos da temporada, então "Nº 1" e "Top 10"
           são as chances de terminar {projecao.temporada} nessas posições. "Slams" é o número esperado de títulos de Grand Slam.
+          O número pequeno ao lado do Elo é o ajuste de idade aplicado na virada para {projecao.temporada}.
           Toque em "Tirar" para ver o ano sem um jogador (lesão, por exemplo).
         </p>
       </section>
@@ -255,12 +258,13 @@ function Elo() {
       <Segmentado opcoes={[['elo', 'Geral'], ['duro', 'Duro'], ['saibro', 'Saibro'], ['grama', 'Grama']]} valor={sup} mudar={setSup} />
       <div className="rolagem">
         <table className="tabela">
-          <thead><tr><th className="num">#</th><th className="fixa">Jogador</th><th className="num">Geral</th><th className="num">Duro</th><th className="num">Saibro</th><th className="num">Grama</th><th className="num">Ranking</th><th className="num">Partidas</th></tr></thead>
+          <thead><tr><th className="num">#</th><th className="fixa">Jogador</th><th className="num">Idade</th><th className="num">Geral</th><th className="num">Duro</th><th className="num">Saibro</th><th className="num">Grama</th><th className="num">Ranking</th><th className="num">Partidas</th></tr></thead>
           <tbody>
             {lista.map((j, i) => (
               <tr key={j.id}>
                 <td className="num discreto">{i + 1}</td>
                 <td className="fixa"><strong>{j.nome}</strong></td>
+                <td className="num discreto">{j.idade ?? '–'}</td>
                 {['elo', 'duro', 'saibro', 'grama'].map((k) => <td key={k} className="num" style={k === sup ? { fontWeight: 700 } : undefined}>{Math.round(j[k])}</td>)}
                 <td className="num discreto">{j.rank ?? '–'}</td>
                 <td className="num discreto">{j.partidas}</td>
@@ -271,7 +275,8 @@ function Elo() {
       </div>
       <p className="nota">
         Nota Elo de quem jogou nos últimos 12 meses, com pelo menos 20 partidas no circuito. A previsão de uma partida usa a média
-        da nota geral com a da superfície; 100 pontos de diferença dão uns 61% de chance ao favorito.
+        da nota geral com a da superfície; 100 pontos de diferença dão uns 61% de chance ao favorito. As notas já
+        incluem o ajuste de idade da virada para {projecao.temporada}.
       </p>
     </section>
   );
@@ -324,6 +329,14 @@ function Modelo() {
         é encolhida em {Math.round((1 - p.escala) * 100)}% (medido de 2010 a 2017 e conferido de 2018 em diante). Nos Grand Slams, a chance é
         convertida de melhor de 3 para melhor de 5 sets, o que favorece o melhor jogador.
       </p>
+      <h2>Idade</h2>
+      <p>
+        Na virada de cada ano, a nota de cada jogador anda o que a idade dele costuma render no ano seguinte. A curva abaixo foi medida na
+        base de 1990 a 2016 (variação média do Elo de 1º de janeiro a 1º de janeiro, por idade) e entra com {Math.round(p.fatorIdade * 100)}% do
+        tamanho, a fração que melhor previu 2010–2017. Fora da amostra (2018 em diante), ela melhora a previsão mais que qualquer outro
+        ajuste do modelo. Jovens sobem rápido até uns 23 anos; o auge fica entre 24 e 25; depois dos 26 a nota cai uns 10 a 25 pontos por ano.
+      </p>
+      <CurvaIdade curva={projecao.curva_idade} fator={p.fatorIdade} />
       <p>
         A temporada é simulada {projecao.n.toLocaleString('pt-BR')} vezes, com o calendário do ano anterior. Em cada simulação, cada
         jogador decide os torneios pela própria agenda do ano passado (Slams e Masters quase sempre), pode desistir, as chaves são
@@ -331,13 +344,37 @@ function Modelo() {
         oito primeiros da corrida jogam o ATP Finals. A forma de cada jogador varia entre simulações (±{p.sigmaTemporada} pontos de Elo).
       </p>
       <p>
-        No backtest de 2010 a 2026 (cerca de 48 mil partidas do circuito), o modelo acerta 66,6% dos vencedores, com perda logarítmica
-        de 0,605 (0,614 sem a calibração; 0,610 só com a nota geral). Seguir o ranking da ATP acerta 65,5%.
+        No backtest de 2010 a 2026 (cerca de 48 mil partidas do circuito), o modelo acerta 67,0% dos vencedores, com perda logarítmica
+        de 0,601 (0,605 sem a curva de idade; 0,609 sem a calibração; 0,607 só com a nota geral). Seguir o ranking da ATP acerta 65,5%.
       </p>
       <p>
         Dados: partidas da base <a href="https://stats.tennismylife.org/tennis-match-database">TennisMyLife</a> (formato da base de
         Jeff Sackmann, uso não comercial), ranking e chaves da ESPN. Próxima etapa: modelo de pontos no saque.
       </p>
     </section>
+  );
+}
+
+const Idade = ({ d }) => (d ? <span className={`discreto ${d > 0 ? 'pos' : 'neg'}`} style={{ fontSize: 12 }}>{d > 0 ? '+' : '−'}{Math.abs(Math.round(d))}</span> : null);
+
+function CurvaIdade({ curva, fator }) {
+  const idades = Object.keys(curva).map(Number).sort((a, b) => a - b);
+  const L = 640, A = 200, m = { e: 40, d: 10, c: 10, b: 28 };
+  const vals = idades.map((k) => curva[k] * fator);
+  const max = Math.max(...vals), min = Math.min(...vals);
+  const x = (i) => m.e + (i / (idades.length - 1)) * (L - m.e - m.d);
+  const y = (v) => m.c + ((max - v) / (max - min)) * (A - m.c - m.b);
+  const bw = (L - m.e - m.d) / idades.length * 0.7;
+  return (
+    <svg viewBox={`0 0 ${L} ${A}`} className="grafico" role="img" aria-label="Ajuste de Elo por idade">
+      <line x1={m.e} x2={L - m.d} y1={y(0)} y2={y(0)} className="grade" />
+      {[max, 0, min].map((v) => <text key={v} x={m.e - 6} y={y(v) + 4} textAnchor="end" className="eixo">{v > 0 ? '+' : ''}{Math.round(v)}</text>)}
+      {idades.map((k, i) => (
+        <g key={k}>
+          <rect x={x(i) - bw / 2} width={bw} y={Math.min(y(0), y(vals[i]))} height={Math.abs(y(vals[i]) - y(0))} fill={vals[i] >= 0 ? 'var(--pos)' : 'var(--neg)'} rx="2" />
+          {(k % 2 === 0) && <text x={x(i)} y={A - 8} textAnchor="middle" className="eixo">{k}</text>}
+        </g>
+      ))}
+    </svg>
   );
 }
