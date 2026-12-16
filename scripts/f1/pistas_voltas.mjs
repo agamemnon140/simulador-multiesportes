@@ -7,7 +7,11 @@ import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { lerCsv, escreverCsv } from '../../engine/csv.mjs';
 import { mulberry32, normal } from '../../engine/rng.mjs';
 import { medirCorrida } from '../../engine/f1/pistas_voltas.mjs';
-import { simularCorridaVoltas, PADRAO_VOLTAS } from '../../engine/f1/voltas.mjs';
+import { simularCorridaVoltas } from '../../engine/f1/voltas.mjs';
+import { prepararEventos } from '../../engine/f1/dados.mjs';
+import { replay, prepararPistas } from '../../engine/f1/replay.mjs';
+import { PADRAO } from '../../engine/f1/modelo.mjs';
+import { simularGP } from '../../engine/f1/temporada.mjs';
 
 const D = new URL('../../data/f1/', import.meta.url);
 const ler = (f) => lerCsv(readFileSync(new URL(f, D), 'utf8'));
@@ -69,8 +73,36 @@ const globalDesg = med(Object.values(porCirc).flat().map((m) => m.desgaste)) + 0
 const globalPit = med(Object.values(perdaPit).flat());
 const globalUlt = med(Object.values(porCirc).flat().map((m) => m.ultrapassagens));
 
+// Corridas reais com voltas medidas: o estado do modelo antes de cada uma e o grid, para
+// calibrar com os carros que de fato estavam na pista.
+const contextos = {};
+{
+  const txt = (f) => readFileSync(new URL(f, D), 'utf8');
+  const evs = prepararEventos({ corridas: txt('corridas.csv'), resultados: txt('resultados.csv'), quali: txt('quali.csv') });
+  replay(evs, prepararPistas(pistasBase), PADRAO, {
+    antes(e, ev) {
+      if (!ev.corrida || !voltasPorCorrida[ev.id]) return;
+      const clone = { ...e, temporada: ev.temporada, carro: structuredClone(e.carro), piloto: structuredClone(e.piloto), caos: {} };
+      const ent = ev.corrida.filter((r) => r.tipo !== 'nao_largou').map((r) => ({ piloto: r.piloto, equipe: r.equipe }));
+      (contextos[ev.circuito] ??= []).push({ estado: clone, ent });
+    }
+  });
+}
+function simularReal(c, pista, n = 40) {
+  let ult = 0, sc = 0, k = 0;
+  for (const ctx of contextos[c]) {
+    ctx.estado.pistasVoltas = { [c]: { ...pista, sc_aleatorio: pista.scAleatorio, chuva: 0 } };
+    for (let s = 0; s < n; s++) {
+      const r = simularGP(ctx.estado, ctx.ent, c, rnd);
+      ult += r.eventos.ultrapassagens; sc += r.eventos.sc + r.eventos.vermelha > 0 ? 1 : 0; k++;
+    }
+  }
+  return { ult: ult / k, sc: sc / k };
+}
+
 // campo genérico para calibrar: 20 carros espaçados como o grid típico (0,1 s por posição)
 const rnd = mulberry32(42);
+const ajusteGenerico = [];
 function campo() {
   const ritmo = Array.from({ length: 20 }, (_, i) => i * 0.1 + 0.25 * normal(rnd));
   const grid = [...ritmo.keys()].sort((a, b) => ritmo[a] + 0.3 * normal(rnd) - ritmo[b]);
@@ -86,7 +118,7 @@ function simular(pista, n = 300) {
   return { ult: ult / n, sc: sc / n };
 }
 
-const linhas = [];
+const linhas = [], pendentes = [];
 for (const b of pistasBase) {
   const c = b.circuito, ms = porCirc[c] ?? [];
   const pista = {
@@ -102,19 +134,34 @@ for (const b of pistasBase) {
     ultrapassagens_alvo: +(ms.length ? media(ms.map((m) => m.ultrapassagens)) : globalUlt * (1 - 0.5 * +b.rua)).toFixed(1),
     corridas_medidas: ms.length
   };
-  // dificuldade de ultrapassar: bissecção até a simulação bater as ultrapassagens observadas
-  let lo = -0.5, hi = 6;
-  for (let it = 0; it < 12; it++) {
-    const u = (lo + hi) / 2;
-    const r = simular({ ...pista, ultrapassar: u, scAleatorio: 0 }, 150);
-    if (r.ult > pista.ultrapassagens_alvo) lo = u; else hi = u;
-  }
-  pista.ultrapassar = +((lo + hi) / 2).toFixed(3);
-  const r0 = simular({ ...pista, scAleatorio: 0 }, 400);
+  // dificuldade de ultrapassar: bissecção até a simulação bater as ultrapassagens observadas,
+  // com os grids reais onde houver voltas medidas; nas outras, com um grid genérico corrigido
+  // pela diferença média entre os dois jeitos
+  const bissecao = (sim) => {
+    let lo = -0.5, hi = 6;
+    for (let it = 0; it < 12; it++) {
+      const u = (lo + hi) / 2;
+      if (sim({ ...pista, ultrapassar: u, scAleatorio: 0 }).ult > pista.ultrapassagens_alvo) lo = u; else hi = u;
+    }
+    return (lo + hi) / 2;
+  };
+  const uGen = bissecao((x) => simular(x, 150));
+  pista.ultrapassar = contextos[c] ? bissecao((x) => simularReal(c, x)) : null;
+  pista._gen = uGen;
+  if (pista.ultrapassar == null) { pendentes.push(pista); linhas.push(pista); continue; }
+  pista.ultrapassar = +pista.ultrapassar.toFixed(3);
+  const r0 = contextos[c] ? simularReal(c, { ...pista, scAleatorio: 0 }, 100) : simular({ ...pista, scAleatorio: 0 }, 400);
   pista.sc_aleatorio = +Math.max(0, 1 - (1 - pista.sc_alvo) / Math.max(0.01, 1 - r0.sc)).toFixed(3);
   linhas.push(pista);
   console.log(c.padEnd(15), `${pista.corridas_medidas} corridas`, `ultrap. ${pista.ultrapassagens_alvo} → dificuldade ${pista.ultrapassar} s`,
     `pit ${pista.perdaPit} s`, `desgaste ${pista.desgaste}`, `SC ${pista.sc_alvo} (sem batida ${pista.sc_aleatorio})`, `chuva ${pista.chuva}`);
+}
+const desvio = med(linhas.filter((l) => l.ultrapassar != null).map((l) => l._gen - l.ultrapassar));
+for (const pista of pendentes) {
+  pista.ultrapassar = +(pista._gen - desvio).toFixed(3);
+  const r0 = simular({ ...pista, ultrapassar: pista._gen, scAleatorio: 0 }, 400);
+  pista.sc_aleatorio = +Math.max(0, 1 - (1 - pista.sc_alvo) / Math.max(0.01, 1 - r0.sc)).toFixed(3);
+  console.log(pista.circuito.padEnd(15), `sem voltas: dificuldade ${pista.ultrapassar} (genérica ${pista._gen.toFixed(3)} − ${desvio.toFixed(3)})`);
 }
 writeFileSync(new URL('pistas_voltas.csv', D), escreverCsv(linhas, ['circuito', 'voltas', 'tempo', 'perdaPit', 'desgaste', 'paradas', 'rua',
   'ultrapassar', 'ultrapassagens_alvo', 'sc_alvo', 'sc_aleatorio', 'chuva', 'corridas_medidas']));

@@ -18,9 +18,9 @@ export const PADRAO_VOLTAS = {
   distanciaPreso: 0.35,    // s: quem não passa fica esse tanto atrás
   erroPorBatida: 4,        // erros (sem abandono) para cada batida
   perdaErro: [1.5, 6],     // s: faixa do tempo perdido num erro
-  scPorBatida: 0.5,        // chance de uma batida chamar safety car
+  scPorBatida: 0.3,        // chance de uma batida chamar safety car
   vermelhaPorBatida: 0.08, // chance de uma batida virar bandeira vermelha
-  scPorQuebra: 0.15,
+  scPorQuebra: 0.08,
   voltasSc: [3, 6],
   tempoSc: 1.4,            // volta de safety car = 1,4× a volta normal
   distanciaSc: 0.8,        // s entre carros na relargada

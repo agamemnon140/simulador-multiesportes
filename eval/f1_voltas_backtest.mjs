@@ -1,4 +1,4 @@
-// Backtest da corrida volta a volta contra a corrida de uma tacada (o modelo publicado), nos GPs
+// Backtest da corrida volta a volta (o modelo publicado) contra a corrida de uma tacada, nos GPs
 // de 2023 a 2026 (os anos com voltas na base). Mesmas notas, mesma quali; muda só como a
 // corrida é sorteada.
 //
@@ -19,9 +19,13 @@ const N = +(process.argv.find((a) => a.startsWith('--n='))?.slice(4) ?? 1000);
 
 const preparar = (estado, ev) => { estado.pistasVoltas = pistasVoltas; estado.paradaLenta = lentas(ev.temporada); };
 const linhas = [
-  ['uma tacada (publicado)', avaliar(PADRAO, { de: 2023, n: N })],
+  ['uma tacada', avaliar({ ...PADRAO, motorVoltas: false }, { de: 2023, n: N })],
   ...JSON.parse(process.argv.find((a) => a.startsWith('--variantes='))?.slice(12) ?? '[{}]').map((v) =>
-    [`volta a volta ${JSON.stringify(v)}`, avaliar({ ...PADRAO, motorVoltas: true, ...v }, { de: 2023, n: N, preparar })])
+    [`volta a volta (publicado) ${JSON.stringify(v)}`, avaliar({ ...PADRAO, motorVoltas: true, ...v }, { de: 2023, n: N, preparar })])
 ];
+if (process.argv.includes('--porteira') && linhas[1][1].logV > linhas[0][1].logV) {
+  console.error('Porteira aberta: volta a volta pior que a corrida de uma tacada no vencedor');
+  process.exitCode = 1;
+}
 console.log(`F1 2023–2026, ${linhas[0][1].gps} GPs, ${N} simulações por GP`);
 for (const [nome, r] of linhas) console.log(nome.padEnd(48), r.logV.toFixed(4), r.brPod.toFixed(4), r.brPts.toFixed(4));

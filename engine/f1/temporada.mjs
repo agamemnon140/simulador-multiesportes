@@ -101,7 +101,7 @@ export function simularTemporada(estado, eventos, entrantes, { n = 10000, sement
   const sigmaIni = estado.p.sigma0 / Math.sqrt(1 + feitos.length / 4);
 
   const nG = futuros.length;
-  const gp = futuros.map(() => ({ vit: zeros(nP), pod: zeros(nP), pts: zeros(nP), pole: zeros(nP), posMedia: zeros(nP) }));
+  const gp = futuros.map(() => ({ vit: zeros(nP), pod: zeros(nP), pts: zeros(nP), pole: zeros(nP), posMedia: zeros(nP), sc: 0, vermelha: 0, chuva: 0, ult: 0, aband: 0 }));
   const posCamp = entrantes.map(() => zeros(nP));
   const posCampE = equipes.map(() => zeros(equipes.length));
   const somaPts = zeros(nP), somaVit = zeros(nP), somaPtsE = zeros(equipes.length);
@@ -117,6 +117,9 @@ export function simularTemporada(estado, eventos, entrantes, { n = 10000, sement
       const r = simularGP(estado, entrantes, ev.circuito, rnd, { desvio, fixo: escolhas[ev.id], sprint: ev.sprint });
       const G = gp[g];
       G.pole[r.pole]++;
+      if (r.eventos) { G.sc += r.eventos.sc > 0 ? 1 : 0; G.vermelha += r.eventos.vermelha > 0 ? 1 : 0; G.ult += r.eventos.ultrapassagens; }
+      G.chuva += r.chuva ? 1 : 0;
+      G.aband += nP - r.corrida.chegaram;
       r.corrida.ordem.forEach((i, pos) => {
         G.posMedia[i] += pos + 1;
         if (pos === 0) { G.vit[i]++; vit[i]++; }
@@ -151,7 +154,8 @@ export function simularTemporada(estado, eventos, entrantes, { n = 10000, sement
       equipe: t, pontos_atuais: ptsEqBase[i], pontos: f(somaPtsE[i]), titulo: f(tituloE[i]), posicoes: posCampE[i].map(f)
     })),
     gps: futuros.map((ev, g) => ({
-      id: ev.id,
+      id: ev.id, safety_car: f(gp[g].sc), bandeira_vermelha: f(gp[g].vermelha), chuva: f(gp[g].chuva),
+      ultrapassagens: f(gp[g].ult), abandonos: f(gp[g].aband),
       pilotos: entrantes.map((e, i) => ({
         piloto: e.piloto, vitoria: f(gp[g].vit[i]), podio: f(gp[g].pod[i]), pontos: f(gp[g].pts[i]),
         pole: f(gp[g].pole[i]), pos_media: f(gp[g].posMedia[i])
@@ -202,6 +206,8 @@ export function sortearTemporada(estado, eventos, entrantes, { semente = 1, esco
     gps.push({
       id: ev.id, pole: entrantes[r.pole].piloto, podio: ordem.slice(0, 3),
       abandonos: r.corrida.ordem.slice(r.corrida.chegaram).map((i) => entrantes[i].piloto),
+      safety_car: r.eventos?.sc ?? 0, bandeira_vermelha: r.eventos?.vermelha ?? 0, chuva: !!r.chuva,
+      ultrapassagens: r.eventos?.ultrapassagens ?? null,
       sprint: r.sprint ? entrantes[r.sprint.ordem[0]].piloto : null
     });
   }
