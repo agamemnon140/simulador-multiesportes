@@ -5,6 +5,8 @@ import { CelProb, BarraJogo, Segmentado } from '../../comum/Prob.jsx';
 import { pct, dataCurta, sinal } from '../../comum/formatos.js';
 import Evolucao from '../../comum/Evolucao.jsx';
 
+const nome = (t) => projecao.times.find((x) => x.time === t)?.nome ?? t;
+
 const NOMES_TIPO = { REG: 'Semana', WC: 'Wild card', DIV: 'Divisional', CON: 'Final de conferência', SB: 'Super Bowl' };
 const N_E_SE = 4000;
 
@@ -61,19 +63,120 @@ export default function NFL() {
       )}
 
       <Segmentado
-        opcoes={[['chances', 'Chances'], ['jogos', 'Jogos'], ['qbs', 'Quarterbacks'], ['evolucao', 'Evolução'], ['modelo', 'Modelo']]}
+        opcoes={[['chances', 'Chances'], ['classificacao', 'Classificação'], ['jogos', 'Jogos'], ['temporada', 'Uma temporada'], ['qbs', 'Quarterbacks'], ['evolucao', 'Evolução'], ['modelo', 'Modelo']]}
         valor={vista}
         mudar={setVista}
       />
 
       {vista === 'chances' && <Chances times={times} cenario={!!cenario} />}
+      {vista === 'classificacao' && <Classificacao />}
+      {vista === 'temporada' && <UmaTemporada escolhas={escolhas} qbs={qbs} />}
       {vista === 'jogos' && <Jogos escolhas={escolhas} setEscolhas={setEscolhas} qbs={qbs} />}
       {vista === 'qbs' && <Quarterbacks qbs={qbs} setQbs={setQbs} />}
       {vista === 'evolucao' && (
-        <Evolucao serie={evolucao} chaves={projecao.times.map((t) => t.time)} campo="titulo" titulo="Chance de título" rotulo={(k) => k} />
+        <Evolucao serie={evolucao} chaves={projecao.times.map((t) => t.time)} campos={[['titulo', 'Título'], ['playoffs', 'Playoffs']]} rotulo={(k) => k} />
       )}
       {vista === 'modelo' && <Modelo />}
     </div>
+  );
+}
+
+const reg = (a) => `${a[0]}-${a[1]}${a[2] ? `-${a[2]}` : ''}`;
+
+function Classificacao() {
+  const [conf, setConf] = useState('AFC');
+  const c = projecao.classificacao;
+  return (
+    <section className="cartao">
+      <Segmentado opcoes={[['AFC', 'AFC'], ['NFC', 'NFC']]} valor={conf} mudar={setConf} />
+      <p className="nota">Só jogos disputados. O número à esquerda é o seed se a temporada acabasse hoje (1 a 4: líderes de divisão; 5 a 7: wild cards).</p>
+      {Object.entries(c.divisoes).filter(([d]) => d.startsWith(conf)).map(([d, linhas]) => (
+        <div key={d} className="rolagem">
+          <h2 style={{ marginTop: 14 }}>{d}</h2>
+          <table className="tabela">
+            <thead>
+              <tr><th className="num">Seed</th><th className="fixa">Time</th><th className="num">V</th><th className="num">D</th><th className="num">E</th><th className="num">%</th>
+                <th>Casa</th><th>Fora</th><th>Div.</th><th>Conf.</th><th className="num">PP</th><th className="num">PC</th><th className="num">Saldo</th><th>Seq.</th></tr>
+            </thead>
+            <tbody>
+              {linhas.map((r) => (
+                <tr key={r.time} className={r.seed ? 'zona-boa' : ''}>
+                  <td className="num">{r.seed ?? ''}</td>
+                  <td className="fixa"><strong>{r.time}</strong> <span className="discreto">{r.nome}</span></td>
+                  <td className="num">{r.v}</td><td className="num">{r.d}</td><td className="num">{r.e}</td>
+                  <td className="num">{r.pct.toFixed(3).replace(/^0/, '')}</td>
+                  <td>{reg(r.casa)}</td><td>{reg(r.fora)}</td><td>{reg(r.div)}</td><td>{reg(r.conf)}</td>
+                  <td className="num">{r.pp}</td><td className="num">{r.pc}</td>
+                  <td className={`num ${r.pp - r.pc >= 0 ? 'pos' : 'neg'}`}>{sinal(r.pp - r.pc, 0)}</td>
+                  <td>{r.seq}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ))}
+    </section>
+  );
+}
+
+const FASES = { WC: 'Wild card', DIV: 'Divisional', CON: 'Final de conferência', SB: 'Super Bowl' };
+
+function UmaTemporada({ escolhas, qbs }) {
+  const [semente, setSemente] = useState(() => Math.floor(Math.random() * 1e9));
+  const [r, setR] = useState(null);
+  const worker = useRef(null);
+  useEffect(() => {
+    worker.current ??= new Worker(new URL('./sim.worker.js', import.meta.url), { type: 'module' });
+    worker.current.onmessage = ({ data }) => setR(data.rastro);
+    worker.current.postMessage({ estado: projecao.estado, jogos: projecao.jogos_temporada, escolhas, qbs, n: 1, rastro: true, semente });
+  }, [semente]);
+  const [conf, setConf] = useState('AFC');
+  return (
+    <section className="cartao">
+      <p className="nota">
+        Uma temporada sorteada, do próximo jogo ao Super Bowl. É um dos futuros possíveis, não o mais provável: as chances saem de
+        {' '}{projecao.n.toLocaleString('pt-BR')} destas. Respeita o seu cenário de "e se".
+      </p>
+      <button className="botao" onClick={() => setSemente(Math.floor(Math.random() * 1e9))}>Sortear outra temporada</button>
+      {r && (
+        <>
+          <div className="campeao">🏆 Campeão: <strong>{nome(r.campeao)}</strong></div>
+          <h2>Playoffs</h2>
+          <div className="chave">
+            {['WC', 'DIV', 'CON', 'SB'].map((f) => (
+              <div key={f} className="fase">
+                <h3>{FASES[f]}</h3>
+                {r.mata_mata.filter((j) => j.fase === f).map((j) => (
+                  <div key={j.casa + j.fora} className="confronto">
+                    <span className={j.vencedor === j.fora ? 'venceu' : ''}>{j.fora}</span>
+                    <span className="discreto">{Math.abs(j.margem)} pts</span>
+                    <span className={j.vencedor === j.casa ? 'venceu' : ''}>{j.casa}</span>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+          <h2>Classificação final</h2>
+          <Segmentado opcoes={[['AFC', 'AFC'], ['NFC', 'NFC']]} valor={conf} mudar={setConf} />
+          <div className="grade-divisoes">
+            {Object.entries(r.divisoes).filter(([d]) => d.startsWith(conf)).map(([d, l]) => (
+              <table key={d} className="tabela">
+                <thead><tr><th>{d.split(' ')[1]}</th><th className="num">V-D</th><th className="num">Seed</th></tr></thead>
+                <tbody>
+                  {l.map((t) => (
+                    <tr key={t}>
+                      <td><strong>{t}</strong></td>
+                      <td className="num">{r.tabela[t].v}-{r.tabela[t].d}{r.tabela[t].e ? `-${r.tabela[t].e}` : ''}</td>
+                      <td className="num">{(r.seeds[conf].indexOf(t) + 1 || 99) <= 7 ? r.seeds[conf].indexOf(t) + 1 : ''}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ))}
+          </div>
+        </>
+      )}
+    </section>
   );
 }
 
