@@ -300,22 +300,28 @@ function Pilotos({ pilotos, cenario }) {
         ['3º', pct(fav[2].titulo), fav[2].nome]
       ]} />
       <div className="rolagem">
-        <table className="tabela">
+        <table className="tabela f1-tabela-chances">
           <thead>
             <tr>
+              <th className="num">#</th>
               <th className="fixa">Piloto</th>
               {col('pontos', 'Pontos')}
+              {col('poles', 'Poles')}
               {col('vitorias', 'Vitórias')}
+              {col('podios', 'Pódios')}
               {col('top3', 'Top 3')}
               {col('titulo', 'Título')}
             </tr>
           </thead>
           <tbody>
-            {lista.map((p) => (
+            {lista.map((p, k) => (
               <tr key={p.piloto}>
-                <td className="fixa"><Piloto id={p.piloto} /></td>
-                <td className="num">{num(p.pontos)}{p.pontos_atuais ? <span className="discreto"> ({p.pontos_atuais})</span> : null}</td>
+                <td className="num discreto">{k + 1}</td>
+                <td className="fixa"><Piloto id={p.piloto} curto /> <span className="discreto">{pilotoPorId[p.piloto]?.nome.split(' ').slice(-1)}</span></td>
+                <td className="num"><strong>{num(p.pontos)}</strong>{p.pontos_atuais ? <span className="discreto"> ({p.pontos_atuais})</span> : null}</td>
+                <td className="num">{num(p.poles ?? 0, 1)}</td>
                 <td className="num">{num(p.vitorias, 1)}</td>
+                <td className="num">{num(p.podios ?? 0, 1)}</td>
                 <CelProb p={p.top3} />
                 <CelProb p={p.titulo} casas={p.titulo > 0 && p.titulo < 0.1 ? 1 : 0} />
               </tr>
@@ -325,7 +331,7 @@ function Pilotos({ pilotos, cenario }) {
       </div>
       <p className="nota">
         {cenario ? 'Chances do seu cenário, refeitas no aparelho. ' : ''}
-        Pontos e vitórias são a média das simulações{pilotos.some((p) => p.pontos_atuais) ? '; entre parênteses, os pontos já marcados' : ''}.
+        Pontos, poles, vitórias e pódios são a média das simulações; toque no título de uma coluna para ordenar{pilotos.some((p) => p.pontos_atuais) ? '; entre parênteses, os pontos já marcados' : ''}.
         A pontuação inclui as {projecao.gps.filter((g) => g.sprint).length} sprints.
       </p>
     </section>

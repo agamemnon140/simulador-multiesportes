@@ -134,9 +134,12 @@ export function simularTemporada(estado, eventos, entrantes, { n = 10000, sement
   const eqDe = entrantes.map((e) => idxE[linhagem(e.equipe)]);
 
   // pontos já marcados
-  const ptsBase = zeros(nP), vitBase = zeros(nP), ptsEqBase = zeros(equipes.length);
+  const ptsBase = zeros(nP), vitBase = zeros(nP), podBase = zeros(nP), poleBase = zeros(nP), ptsEqBase = zeros(equipes.length);
   const feitos = eventos.filter((ev) => ev.corrida);
   for (const ev of feitos) {
+    const pole = (ev.quali ?? []).find((r) => r.posicao === 1);
+    if (pole && idxP[pole.piloto] != null) poleBase[idxP[pole.piloto]]++;
+    for (const r of ev.corrida) if (r.posicao <= 3 && idxP[r.piloto] != null) podBase[idxP[r.piloto]]++;
     for (const s of [ev.corrida, ev.sprint_res]) {
       for (const r of s ?? []) {
         const t = idxE[linhagem(r.equipe)];
@@ -198,6 +201,10 @@ export function simularTemporada(estado, eventos, entrantes, { n = 10000, sement
     pilotos: entrantes.map((e, i) => ({
       piloto: e.piloto, equipe: e.equipe, pontos_atuais: ptsBase[i], vitorias_atuais: vitBase[i],
       pontos: f(somaPts[i]), vitorias: f(somaVit[i]), titulo: f(titulo[i]),
+      // poles e pódios esperados: os já feitos + a soma das chances de cada GP que falta
+      poles_atuais: poleBase[i], podios_atuais: podBase[i],
+      poles: poleBase[i] + gp.reduce((a, G) => a + G.pole[i], 0) / n,
+      podios: podBase[i] + gp.reduce((a, G) => a + G.pod[i], 0) / n,
       top3: f(posCamp[i][0] + posCamp[i][1] + posCamp[i][2]), posicoes: posCamp[i].map(f)
     })),
     equipes: equipes.map((t, i) => ({

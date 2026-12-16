@@ -94,3 +94,7 @@
 .f1-lances li.atual { background: color-mix(in srgb, var(--acento) 10%, transparent); }
 .f1-lances li.sc, .f1-lances li.vsc, .f1-lances li.detrito, .f1-lances li.relargada, .f1-lances li.fimVsc { font-weight: 700; }
 .f1-lances li.vermelha, .f1-lances li.batida { color: var(--neg); }
+
+/* chances por piloto: coluna do nome só do tamanho do nome, para a tabela rolar de lado */
+.f1-tabela-chances td.fixa, .f1-tabela-chances th.fixa { width: auto; }
+.f1-tabela-chances td.fixa .discreto { font-size: 12px; }
