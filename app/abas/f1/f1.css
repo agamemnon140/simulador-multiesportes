@@ -58,7 +58,13 @@
 .f1-estrategia .rot { display: flex; justify-content: space-between; font-size: 14px; }
 .f1-estrategia .voltas { font-size: 12px; }
 .f1-stints { position: relative; height: 10px; border-radius: 5px; background: color-mix(in srgb, var(--acento) 22%, transparent); margin: 4px 0 2px; }
-.f1-stints .pit { position: absolute; top: -2px; width: 3px; height: 14px; margin-left: -1.5px; background: var(--texto); border-radius: 2px; }
+.f1-stints { overflow: hidden; }
+.f1-stints .stint { position: absolute; top: 0; height: 100%; border-right: 2px solid var(--cartao); box-sizing: border-box; }
+.f1-pneu { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; border: 3px solid; font-size: 10px; font-weight: 800; box-sizing: border-box; vertical-align: middle; }
+.f1-tabela-pneus td { white-space: nowrap; }
+.f1-caiu { color: var(--neg); }
+.f1-melhor { font-weight: 800; }
+.f1-linha-corte td { border-bottom: 2px solid var(--texto); }
 
 /* corrida volta a volta */
 .f1-grafico-voltas { border: 1px solid var(--linha); border-radius: 12px; padding: 6px; margin-top: 10px; }
@@ -66,6 +72,7 @@
 .f1-grafico-voltas polyline { cursor: pointer; }
 .f1-grafico-voltas .faixa-sc { fill: #f5c518; opacity: .22; }
 .f1-grafico-voltas .faixa-vermelha { fill: #e10600; opacity: .35; }
+.f1-grafico-voltas .faixa-vsc { fill: #f5c518; opacity: .12; }
 .f1-grafico-voltas .eixo { font-size: 11px; fill: var(--discreto); }
 .f1-grafico-voltas .abandono { font-size: 15px; font-weight: 800; }
 .f1-grafico-voltas .cursor { stroke: var(--texto); stroke-width: 1; opacity: .5; }
@@ -75,6 +82,7 @@
 .f1-bandeira { border-radius: 8px; padding: 4px 10px; font-weight: 700; font-size: 13px; display: inline-block; margin-bottom: 6px; }
 .f1-bandeira.sc { background: #f5c518; color: #111; }
 .f1-bandeira.vermelha { background: #e10600; color: #fff; }
+.f1-bandeira.vsc { background: repeating-linear-gradient(45deg, #f5c518 0 8px, #111 8px 12px); color: #111; text-shadow: 0 0 3px #f5c518; }
 .f1-tabela-volta tr { cursor: pointer; }
 .f1-tabela-volta tr.marcado td { background: color-mix(in srgb, var(--acento) 12%, transparent); }
 .f1-sobe { color: var(--pos); font-size: 11px; }
@@ -84,5 +92,5 @@
 .f1-lances li:last-child { border-bottom: 0; }
 .f1-lances li .v { min-width: 34px; color: var(--discreto); font-variant-numeric: tabular-nums; font-size: 12px; }
 .f1-lances li.atual { background: color-mix(in srgb, var(--acento) 10%, transparent); }
-.f1-lances li.sc, .f1-lances li.detrito, .f1-lances li.relargada { font-weight: 700; }
+.f1-lances li.sc, .f1-lances li.vsc, .f1-lances li.detrito, .f1-lances li.relargada, .f1-lances li.fimVsc { font-weight: 700; }
 .f1-lances li.vermelha, .f1-lances li.batida { color: var(--neg); }

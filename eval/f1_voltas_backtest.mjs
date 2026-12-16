@@ -13,7 +13,7 @@ import { avaliar } from './f1_backtest.mjs';
 import { paradaLentaPorEquipe } from '../engine/f1/pistas_voltas.mjs';
 
 const ler = (f) => lerCsv(readFileSync(new URL(`../data/f1/${f}`, import.meta.url), 'utf8'));
-const pistasVoltas = Object.fromEntries(ler('pistas_voltas.csv').map((l) => [l.circuito, Object.fromEntries(Object.entries(l).map(([k, v]) => [k, k === 'circuito' || k === 'estrategias' ? v : +v]))]));
+const pistasVoltas = Object.fromEntries(ler('pistas_voltas.csv').map((l) => [l.circuito, Object.fromEntries(Object.entries(l).map(([k, v]) => [k, ['circuito', 'estrategias', 'compostos'].includes(k) ? v : +v]))]));
 const lentas = paradaLentaPorEquipe(ler('pitstops.csv'), ler('resultados.csv').filter((r) => r.sessao === 'corrida'));
 const N = +(process.argv.find((a) => a.startsWith('--n='))?.slice(4) ?? 1000);
 

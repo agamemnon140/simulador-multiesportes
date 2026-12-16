@@ -217,8 +217,29 @@ Tiradas numa sessão de perguntas em 16/12/2026. Documento de trabalho com o mes
   das vezes; a bandeira vermelha vale como a próxima parada. No backtest fica dentro do ruído
   (vencedor 1,559–1,581 conforme variações, contra 1,598 da corrida de uma tacada): é realismo da
   corrida mostrada, não ganho de previsão.
-- A seção Corridas sorteia um GP volta a volta e mostra posição por volta, diferença para o
-  líder, paradas feitas/planejadas e os lances (`corridaVoltaAVolta` em `engine/f1/temporada.mjs`).
+- Pneus (16/12, pedido do Henrique): composto de cada stint da OpenF1 (`data/f1/stints.csv`,
+  2023+). Em cada corrida seca, regressão do tempo de volta limpa em piloto + volta (combustível)
+  + composto + composto × idade; por pista, a mediana das corridas puxada para a da F1 com 2
+  corridas fictícias e posta na ordem física (macio mais rápido novo e com mais desgaste; com
+  poucas corridas a medição às vezes inverte). Achado: no ritmo de corrida o macio quase não é
+  mais rápido que o médio (mediana da F1 ≈ 0), e o duro fica ~0,1 s atrás; a diferença está no
+  desgaste. As estratégias passam a ser sequências de compostos (p. ex. médio → duro) com a
+  chance e as voltas de parada vistas nas corridas limpas da pista, encolhidas para a F1 com 15
+  pilotos fictícios; a regra de dois compostos no seco vem junto, porque os dados a seguem. Na
+  chuva, um pneu genérico.
+- Safety car e VSC (16/12, pedido do Henrique): o safety car compacta o pelotão na 1ª volta
+  (sobra 35% da diferença acima de 0,8 s) e forma a fila na 2ª; o VSC não compacta (todos andam
+  no delta, 1,35× a volta) e o pit custa 60%. Só antecipa a parada sob SC/VSC quem tem pneu com
+  meio stint ou mais. O que uma batida chama: vermelha 5%, SC 30%, VSC 12%; carro quebrado na
+  pista: SC 6%, VSC 15%; o resto vem de SC e VSC "sem batida" calibrados por pista até bater
+  com a OpenF1 (VSC 28% das corridas simuladas contra 29% observado).
+- Classificação em três etapas (16/12, pedido do Henrique): Q1, Q2 e Q3 (e SQ1–SQ3 na sprint),
+  cada uma uma volta nova com 75% da variância comum ao dia; Q1 e Q2 cortam (n − 10)/2 carros.
+- Backtest 2023–2026 (n = 1000) com pneus, VSC e compactação: vencedor 1,572 contra 1,596 da
+  corrida de uma tacada; as mudanças ficam dentro do ruído (1,57–1,58). É realismo da corrida
+  mostrada, não ganho de previsão.
+- A seção Corridas sorteia um fim de semana: Q1–Q3 e a corrida volta a volta (e a sprint), com
+  posição por volta, diferença para o líder, pneu, paradas feitas/planejadas e os lances (`corridaVoltaAVolta` em `engine/f1/temporada.mjs`).
 - Estudos: nota de chuva por piloto, estratégia de pneus por composto, dimensões de pista aprendidas.
 
 ## Copa do Mundo Feminina

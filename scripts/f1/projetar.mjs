@@ -47,7 +47,7 @@ export function projetar({ n = 10000, ate = null } = {}) {
   // Corrida volta a volta: parâmetros medidos de cada pista e parada lenta de cada equipe.
   if (existsSync(arq('pistas_voltas.csv'))) {
     estado.pistasVoltas = Object.fromEntries(lerCsv(ler('pistas_voltas.csv')).map((l) =>
-      [l.circuito, Object.fromEntries(Object.entries(l).map(([k, v]) => [k, k === 'circuito' || k === 'estrategias' ? v : +v]))]));
+      [l.circuito, Object.fromEntries(Object.entries(l).map(([k, v]) => [k, ['circuito', 'estrategias', 'compostos'].includes(k) ? v : +v]))]));
     estado.paradaLenta = paradaLentaPorEquipe(lerCsv(ler('pitstops.csv')), lerCsv(ler('resultados.csv')).filter((r) => r.sessao === 'corrida'))(temporada);
   }
 

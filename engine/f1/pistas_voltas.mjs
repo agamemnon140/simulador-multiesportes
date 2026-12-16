@@ -74,45 +74,121 @@ export function paradaLentaPorEquipe(paradas, resultados) {
   };
 }
 
-// Costume de paradas de UMA pista: de cada corrida limpa (sem safety car, VSC, bandeira
-// vermelha nem chuva, quando se sabe), quantas paradas fez cada piloto que terminou e em que
-// fração da prova parou. Paradas na volta 1–2 ou com mais de 60 s são reparo, não estratégia.
-// `corridas` = [{ voltas, chegaram: [piloto], paradas: [{ piloto, volta, duracao_ms }] }].
-// Devolve { contagem: { k: pilotos }, janelas: { k: [[frações da 1ª], [da 2ª], ...] } }.
-export function medirParadas(corridas) {
-  const contagem = {}, janelas = {};
-  for (const c of corridas) {
-    const porPiloto = {};
-    for (const p of c.paradas) {
-      if (p.volta <= 2 || p.duracao_ms > 60000) continue;
-      (porPiloto[p.piloto] ??= []).push(p.volta);
-    }
-    for (const pil of c.chegaram) {
-      const vs = (porPiloto[pil] ?? []).sort((a, b) => a - b);
-      const k = vs.length;
-      if (k < 1 || k > 4) continue; // 0 parada só com chuva/vermelha; 5+ é corrida atípica
-      contagem[k] = (contagem[k] ?? 0) + 1;
-      const j = (janelas[k] ??= Array.from({ length: k }, () => []));
-      vs.forEach((v, i) => j[i].push(v / c.voltas));
+// Pneus de UMA corrida seca: regressão do tempo de volta limpa em piloto + volta (combustível)
+// + composto + composto × idade do pneu. Fora: volta 1, voltas de entrada e saída do box,
+// voltas lentas (safety car, VSC, problema) e pneus de chuva.
+// `voltas` = [{ piloto, volta, t (s) }]; `stints` = [{ piloto, stint, composto, volta_ini,
+// volta_fim, idade_ini }]. Devolve { S, M, H: { ritmo (s, contra o médio), desgaste (s/volta),
+// voltas } } só dos compostos com voltas suficientes, ou null.
+export function medirPneus(voltas, stints) {
+  const porPiloto = {};
+  for (const s of stints) (porPiloto[s.piloto] ??= []).push(s);
+  const porVolta = {};
+  for (const x of voltas) (porVolta[x.volta] ??= []).push(x.t);
+  const medVolta = Object.fromEntries(Object.entries(porVolta).map(([k, ts]) => [k, med(ts)]));
+  const medCorrida = med(Object.values(medVolta));
+  const medPiloto = {};
+  for (const x of voltas) (medPiloto[x.piloto] ??= []).push(x.t);
+  for (const k in medPiloto) medPiloto[k] = med(medPiloto[k]);
+  const linhas = [];
+  for (const x of voltas) {
+    if (x.volta <= 1 || medVolta[x.volta] > medCorrida * 1.04 || x.t > medPiloto[x.piloto] * 1.05) continue;
+    const ss = porPiloto[x.piloto] ?? [];
+    const s = ss.find((y) => x.volta >= y.volta_ini && x.volta <= (y.volta_fim || 999));
+    if (!s || !'SMH'.includes(s.composto[0]) || !['SOFT', 'MEDIUM', 'HARD'].includes(s.composto)) continue;
+    if (x.volta === s.volta_ini && s.stint > 1) continue; // saída do box
+    if (x.volta === s.volta_fim && ss.some((y) => y.stint === s.stint + 1)) continue; // entrada
+    linhas.push({ p: x.piloto, v: x.volta, c: s.composto[0], idade: (s.idade_ini || 0) + x.volta - s.volta_ini, t: x.t });
+  }
+  const cont = { S: 0, M: 0, H: 0 };
+  for (const l of linhas) cont[l.c]++;
+  const cs = Object.keys(cont).filter((c) => cont[c] >= 40);
+  if (cs.length < 2) return null;
+  const ref = cs.includes('M') ? 'M' : cs[0];
+  const pil = [...new Set(linhas.filter((l) => cs.includes(l.c)).map((l) => l.p))];
+  // colunas: um nível por piloto, volta, ritmo dos compostos fora a referência, desgaste de cada
+  const col = [...pil.map((x) => `p:${x}`), 'v', ...cs.filter((c) => c !== ref).map((c) => `c:${c}`), ...cs.map((c) => `d:${c}`)];
+  const ix = Object.fromEntries(col.map((c, k) => [c, k]));
+  const K = col.length;
+  const A = Array.from({ length: K }, () => new Float64Array(K)), b = new Float64Array(K);
+  for (const l of linhas) {
+    if (!cs.includes(l.c)) continue;
+    const x = [[ix[`p:${l.p}`], 1], [ix.v, l.v], [ix[`d:${l.c}`], l.idade]];
+    if (l.c !== ref) x.push([ix[`c:${l.c}`], 1]);
+    for (const [a, va] of x) { b[a] += va * l.t; for (const [c, vc] of x) A[a][c] += va * vc; }
+  }
+  for (let k = 0; k < K; k++) A[k][k] += 1e-6;
+  const beta = resolver(A, b);
+  if (!beta) return null;
+  const out = {};
+  for (const c of cs) out[c] = { ritmo: c === ref ? 0 : beta[ix[`c:${c}`]], desgaste: beta[ix[`d:${c}`]], voltas: cont[c] };
+  if (ref !== 'M') for (const c of cs) out[c].semMedio = true;
+  return out;
+}
+
+// Eliminação de Gauss com pivô parcial; null se o sistema for singular.
+function resolver(A, b) {
+  const n = b.length, M = A.map((r, i) => [...r, b[i]]);
+  for (let c = 0; c < n; c++) {
+    let p = c;
+    for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+    if (Math.abs(M[p][c]) < 1e-9) return null;
+    [M[c], M[p]] = [M[p], M[c]];
+    for (let r = 0; r < n; r++) {
+      if (r === c) continue;
+      const f = M[r][c] / M[c][c];
+      if (f) for (let k = c; k <= n; k++) M[r][k] -= f * M[c][k];
     }
   }
-  return { contagem, janelas };
+  return M.map((r, i) => r[n] / r[i]);
 }
 
-// Estratégias de uma pista em texto ("k:chance:fração1/fração2|..."), encolhendo a contagem da
-// pista para a da liga com `kEncolhe` pilotos fictícios. Janela sem dado usa paradas iguais.
-export function estrategiasDe(m, liga, kEncolhe = 15) {
-  const total = Object.values(m.contagem).reduce((s, x) => s + x, 0);
-  const totalLiga = Object.values(liga.contagem).reduce((s, x) => s + x, 0);
-  const ks = [1, 2, 3];
-  const ch = ks.map((k) => ((m.contagem[k] ?? 0) + kEncolhe * ((liga.contagem[k] ?? 0) / totalLiga)) / (total + kEncolhe));
-  const soma = ch.reduce((s, x) => s + x, 0);
-  return ks.map((k, i) => {
+// Estratégias de UMA corrida: a sequência de compostos (S, M, H) e as voltas de parada de cada
+// piloto que terminou na volta do líder. Pilotos com pneu de chuva ficam de fora.
+// `stints` como em medirPneus; `chegaram` = [piloto]. Devolve [{ compostos: 'MH', janelas }].
+export function estrategiasDaCorrida(stints, chegaram, voltas) {
+  const porPiloto = {};
+  for (const s of stints) (porPiloto[s.piloto] ??= []).push(s);
+  const out = [];
+  for (const p of chegaram) {
+    const ss = (porPiloto[p] ?? []).sort((a, b) => a.stint - b.stint);
+    if (!ss.length || ss.some((s) => !['SOFT', 'MEDIUM', 'HARD'].includes(s.composto))) continue;
+    // stints seguidos do mesmo composto sem parada (a OpenF1 às vezes divide) viram um só
+    const js = [], cs = [ss[0].composto[0]];
+    for (let k = 1; k < ss.length; k++) {
+      if (ss[k].volta_ini <= 2) continue;
+      js.push(ss[k].volta_ini - 1);
+      cs.push(ss[k].composto[0]);
+    }
+    if (js.length < 1 || js.length > 4) continue;
+    out.push({ compostos: cs.join(''), janelas: js.map((v) => v / voltas) });
+  }
+  return out;
+}
+
+// Junta as estratégias das corridas de uma pista e as da F1 toda em texto para
+// pistas_voltas.csv ("compostos:chance:fração1/fração2|..."). A chance de cada sequência é
+// encolhida para a da liga com `kEncolhe` pilotos fictícios; ficam as `max` mais comuns. A
+// volta de cada parada é a mediana da pista para aquela sequência (3+ casos), senão a da pista
+// com o mesmo número de paradas, senão a da liga, senão paradas iguais.
+export function resumirEstrategias(daPista, daLiga, { kEncolhe = 15, max = 6 } = {}) {
+  const contar = (xs) => { const c = {}; for (const x of xs) c[x.compostos] = (c[x.compostos] ?? 0) + 1; return c; };
+  const cp = contar(daPista), cl = contar(daLiga);
+  const np = daPista.length, nl = daLiga.length || 1;
+  const chance = Object.fromEntries([...new Set([...Object.keys(cp), ...Object.keys(cl)])].map((k) =>
+    [k, ((cp[k] ?? 0) + kEncolhe * ((cl[k] ?? 0) / nl)) / (np + kEncolhe)]));
+  const top = Object.entries(chance).sort((a, b) => b[1] - a[1]).slice(0, max);
+  const soma = top.reduce((s, [, c]) => s + c, 0);
+  const janelas = (xs, k, j) => xs.filter((x) => x.janelas.length === k).map((x) => x.janelas[j]);
+  return top.map(([seq, c]) => {
+    const k = seq.length - 1;
     const js = Array.from({ length: k }, (_, j) => {
-      const xs = m.janelas[k]?.[j] ?? [];
-      return xs.length >= 3 ? med(xs) : (j + 1) / (k + 1);
+      for (const xs of [daPista.filter((x) => x.compostos === seq), daPista, daLiga.filter((x) => x.compostos === seq)]) {
+        const v = janelas(xs, k, j);
+        if (v.length >= 3) return med(v);
+      }
+      return (j + 1) / (k + 1);
     });
-    return `${k}:${(ch[i] / soma).toFixed(3)}:${js.map((x) => x.toFixed(2)).join('/')}`;
+    return `${seq}:${(c / soma).toFixed(3)}:${js.map((x) => x.toFixed(2)).join('/')}`;
   }).join('|');
 }
-
