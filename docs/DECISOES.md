@@ -79,7 +79,14 @@ Tiradas numa sessão de perguntas em 16/12/2026. Documento de trabalho com o mes
   de semana): perda logarítmica do vencedor 1,563 (base, uma nota só) → 1,547 (publicado);
   pole 1,582 → 1,532; Brier de zona de pontos 0,1663 → 0,1656. A pista ajuda muito na
   classificação e pouco na corrida, por isso vale metade na corrida.
-- Estudos: ritmo volta a volta, dimensões de pista aprendidas, efeito de posição de largada.
+- Safety car, safety car virtual e chuva exatos da OpenF1 (`data/f1/perturbacoes.csv`, 2023+)
+  substituem a detecção pelos tempos onde existem. No backtest ficou empatado com a detecção
+  (vencedor 1,548 contra 1,547, dentro do ruído). A bandeira vermelha da OpenF1 não é
+  confiável (ela marca vermelha antes da largada em quase toda sessão) e quase não pesa.
+- Corrida caótica por pista na simulação (chance histórica da pista; no caos, mais ruído e
+  mais abandono) foi testada e não melhorou o backtest de forma clara: está no motor, desligada
+  (`caosRuido = caosAbandono = 1`).
+- Estudos: simulação volta a volta (PR próprio), dimensões de pista aprendidas, efeito de posição de largada.
 
 ## Copa do Mundo Feminina
 

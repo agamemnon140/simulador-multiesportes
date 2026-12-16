@@ -40,6 +40,10 @@ jobs:
         continue-on-error: true
         run: node scripts/f1/ingerir.mjs
 
+      - name: Ingestão F1 (OpenF1, safety car e chuva)
+        continue-on-error: true
+        run: node scripts/f1/ingerir_openf1.mjs
+
       - name: Projeções
         run: node scripts/projetar.mjs --gravar
       - run: npm test

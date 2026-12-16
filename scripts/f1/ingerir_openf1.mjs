@@ -59,8 +59,9 @@ for (let ano = desde; ano <= corrente; ano++) {
       corrida: id, sessao: SESSOES[s.session_name],
       safety_car: rc.filter((m) => /^SAFETY CAR DEPLOYED/.test(msg(m))).length,
       vsc: rc.filter((m) => /VIRTUAL SAFETY CAR DEPLOYED/.test(msg(m))).length,
-      bandeira_vermelha: rc.filter((m) => m.flag === 'RED' || /RED FLAG/.test(msg(m))).length > 0
-        ? Math.max(1, new Set(rc.filter((m) => m.flag === 'RED').map((m) => m.lap_number ?? m.date)).size) : 0,
+      // a OpenF1 marca uma bandeira vermelha antes da largada em quase toda sessão (pit lane
+      // fechado): conta as voltas distintas com vermelha e descarta essa primeira
+      bandeira_vermelha: Math.max(0, new Set(rc.filter((m) => m.flag === 'RED').map((m) => m.lap_number ?? m.date)).size - 1),
       chuva: tempo.length ? +(tempo.filter((w) => +w.rainfall > 0).length / tempo.length).toFixed(3) : ''
     });
     n++;
