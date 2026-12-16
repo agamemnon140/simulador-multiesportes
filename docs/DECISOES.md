@@ -159,7 +159,25 @@ Tiradas numa sessão de perguntas em 16/12/2026. Documento de trabalho com o mes
   bandeira vermelha pesam menos; abandono vira chance à parte.
 - Pista como 4 dimensões rotuladas (aceleração total, curvas lentas, curvas rápidas, rua).
 - 2027 começa com o carro de 2026 puxado à média, piloto mantido.
-- Fonte: API Jolpica (sucessora do Ergast).
+- Fonte: API Jolpica (sucessora do Ergast); calendário e grid de 2027 do site oficial da F1
+  (`data/f1/calendario_2027.csv`, `data/f1/grid_2027.csv`).
+- Como ficou (16/12/2026): a Jolpica não traz clima nem safety car, então a perturbação é
+  lida dos tempos (média de volta do vencedor contra a volta mais rápida; pole contra a típica
+  da pista) e reduz o peso da sessão até 0,3. Desde 2024 a Jolpica só diz "Retired": esses
+  abandonos contam meio para quebra, meio para batida. Os rótulos das pistas
+  (`data/f1/pistas.csv`) são estimativas a revisar.
+- Backtest de 16/12/2026 (`eval/f1_backtest.mjs`, 237 GPs de 2016–2026, previsão antes do fim
+  de semana): perda logarítmica do vencedor 1,563 (base, uma nota só) → 1,547 (publicado);
+  pole 1,582 → 1,532; Brier de zona de pontos 0,1663 → 0,1656. A pista ajuda muito na
+  classificação e pouco na corrida, por isso vale metade na corrida.
+- Safety car, safety car virtual e chuva exatos da OpenF1 (`data/f1/perturbacoes.csv`, 2023+)
+  substituem a detecção pelos tempos onde existem. No backtest ficou empatado com a detecção
+  (vencedor 1,548 contra 1,547, dentro do ruído). A bandeira vermelha da OpenF1 não é
+  confiável (ela marca vermelha antes da largada em quase toda sessão) e quase não pesa.
+- Corrida caótica por pista na simulação (chance histórica da pista; no caos, mais ruído e
+  mais abandono) foi testada e não melhorou o backtest de forma clara: está no motor, desligada
+  (`caosRuido = caosAbandono = 1`).
+- Estudos: simulação volta a volta (PR próprio), dimensões de pista aprendidas, efeito de posição de largada.
 
 ## Copa do Mundo Feminina
 

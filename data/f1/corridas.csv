@@ -1,0 +1,276 @@
+id,temporada,rodada,nome,circuito,circuito_nome,local,pais,data,sprint
+2014_01,2014,1,Australian Grand Prix,albert_park,Albert Park Grand Prix Circuit,Melbourne,Australia,2014-03-16,0
+2014_02,2014,2,Malaysian Grand Prix,sepang,Sepang International Circuit,Kuala Lumpur,Malaysia,2014-03-30,0
+2014_03,2014,3,Bahrain Grand Prix,bahrain,Bahrain International Circuit,Sakhir,Bahrain,2014-04-06,0
+2014_04,2014,4,Chinese Grand Prix,shanghai,Shanghai International Circuit,Shanghai,China,2014-04-20,0
+2014_05,2014,5,Spanish Grand Prix,catalunya,Circuit de Barcelona-Catalunya,Barcelona,Spain,2014-05-11,0
+2014_06,2014,6,Monaco Grand Prix,monaco,Circuit de Monaco,Monte Carlo,Monaco,2014-05-25,0
+2014_07,2014,7,Canadian Grand Prix,villeneuve,Circuit Gilles Villeneuve,Montreal,Canada,2014-06-08,0
+2014_08,2014,8,Austrian Grand Prix,red_bull_ring,Red Bull Ring,Spielberg,Austria,2014-06-22,0
+2014_09,2014,9,British Grand Prix,silverstone,Silverstone Circuit,Silverstone,UK,2014-07-06,0
+2014_10,2014,10,German Grand Prix,hockenheimring,Hockenheimring,Hockenheim,Germany,2014-07-20,0
+2014_11,2014,11,Hungarian Grand Prix,hungaroring,Hungaroring,Budapest,Hungary,2014-07-27,0
+2014_12,2014,12,Belgian Grand Prix,spa,Circuit de Spa-Francorchamps,Spa,Belgium,2014-08-24,0
+2014_13,2014,13,Italian Grand Prix,monza,Autodromo Nazionale di Monza,Monza,Italy,2014-09-07,0
+2014_14,2014,14,Singapore Grand Prix,marina_bay,Marina Bay Street Circuit,Marina Bay,Singapore,2014-09-21,0
+2014_15,2014,15,Japanese Grand Prix,suzuka,Suzuka Circuit,Suzuka,Japan,2014-10-05,0
+2014_16,2014,16,Russian Grand Prix,sochi,Sochi Autodrom,Sochi,Russia,2014-10-12,0
+2014_17,2014,17,United States Grand Prix,americas,Circuit of the Americas,Austin,USA,2014-11-02,0
+2014_18,2014,18,Brazilian Grand Prix,interlagos,Autódromo José Carlos Pace,São Paulo,Brazil,2014-11-09,0
+2014_19,2014,19,Abu Dhabi Grand Prix,yas_marina,Yas Marina Circuit,Abu Dhabi,UAE,2014-11-23,0
+2015_01,2015,1,Australian Grand Prix,albert_park,Albert Park Grand Prix Circuit,Melbourne,Australia,2015-03-15,0
+2015_02,2015,2,Malaysian Grand Prix,sepang,Sepang International Circuit,Kuala Lumpur,Malaysia,2015-03-29,0
+2015_03,2015,3,Chinese Grand Prix,shanghai,Shanghai International Circuit,Shanghai,China,2015-04-12,0
+2015_04,2015,4,Bahrain Grand Prix,bahrain,Bahrain International Circuit,Sakhir,Bahrain,2015-04-19,0
+2015_05,2015,5,Spanish Grand Prix,catalunya,Circuit de Barcelona-Catalunya,Barcelona,Spain,2015-05-10,0
+2015_06,2015,6,Monaco Grand Prix,monaco,Circuit de Monaco,Monte Carlo,Monaco,2015-05-24,0
+2015_07,2015,7,Canadian Grand Prix,villeneuve,Circuit Gilles Villeneuve,Montreal,Canada,2015-06-07,0
+2015_08,2015,8,Austrian Grand Prix,red_bull_ring,Red Bull Ring,Spielberg,Austria,2015-06-21,0
+2015_09,2015,9,British Grand Prix,silverstone,Silverstone Circuit,Silverstone,UK,2015-07-05,0
+2015_10,2015,10,Hungarian Grand Prix,hungaroring,Hungaroring,Budapest,Hungary,2015-07-26,0
+2015_11,2015,11,Belgian Grand Prix,spa,Circuit de Spa-Francorchamps,Spa,Belgium,2015-08-23,0
+2015_12,2015,12,Italian Grand Prix,monza,Autodromo Nazionale di Monza,Monza,Italy,2015-09-06,0
+2015_13,2015,13,Singapore Grand Prix,marina_bay,Marina Bay Street Circuit,Marina Bay,Singapore,2015-09-20,0
+2015_14,2015,14,Japanese Grand Prix,suzuka,Suzuka Circuit,Suzuka,Japan,2015-09-27,0
+2015_15,2015,15,Russian Grand Prix,sochi,Sochi Autodrom,Sochi,Russia,2015-10-11,0
+2015_16,2015,16,United States Grand Prix,americas,Circuit of the Americas,Austin,USA,2015-10-25,0
+2015_17,2015,17,Mexican Grand Prix,rodriguez,Autódromo Hermanos Rodríguez,Mexico City,Mexico,2015-11-01,0
+2015_18,2015,18,Brazilian Grand Prix,interlagos,Autódromo José Carlos Pace,São Paulo,Brazil,2015-11-15,0
+2015_19,2015,19,Abu Dhabi Grand Prix,yas_marina,Yas Marina Circuit,Abu Dhabi,UAE,2015-11-29,0
+2016_01,2016,1,Australian Grand Prix,albert_park,Albert Park Grand Prix Circuit,Melbourne,Australia,2016-03-20,0
+2016_02,2016,2,Bahrain Grand Prix,bahrain,Bahrain International Circuit,Sakhir,Bahrain,2016-04-03,0
+2016_03,2016,3,Chinese Grand Prix,shanghai,Shanghai International Circuit,Shanghai,China,2016-04-17,0
+2016_04,2016,4,Russian Grand Prix,sochi,Sochi Autodrom,Sochi,Russia,2016-05-01,0
+2016_05,2016,5,Spanish Grand Prix,catalunya,Circuit de Barcelona-Catalunya,Barcelona,Spain,2016-05-15,0
+2016_06,2016,6,Monaco Grand Prix,monaco,Circuit de Monaco,Monte Carlo,Monaco,2016-05-29,0
+2016_07,2016,7,Canadian Grand Prix,villeneuve,Circuit Gilles Villeneuve,Montreal,Canada,2016-06-12,0
+2016_08,2016,8,European Grand Prix,baku,Baku City Circuit,Baku,Azerbaijan,2016-06-19,0
+2016_09,2016,9,Austrian Grand Prix,red_bull_ring,Red Bull Ring,Spielberg,Austria,2016-07-03,0
+2016_10,2016,10,British Grand Prix,silverstone,Silverstone Circuit,Silverstone,UK,2016-07-10,0
+2016_11,2016,11,Hungarian Grand Prix,hungaroring,Hungaroring,Budapest,Hungary,2016-07-24,0
+2016_12,2016,12,German Grand Prix,hockenheimring,Hockenheimring,Hockenheim,Germany,2016-07-31,0
+2016_13,2016,13,Belgian Grand Prix,spa,Circuit de Spa-Francorchamps,Spa,Belgium,2016-08-28,0
+2016_14,2016,14,Italian Grand Prix,monza,Autodromo Nazionale di Monza,Monza,Italy,2016-09-04,0
+2016_15,2016,15,Singapore Grand Prix,marina_bay,Marina Bay Street Circuit,Marina Bay,Singapore,2016-09-18,0
+2016_16,2016,16,Malaysian Grand Prix,sepang,Sepang International Circuit,Kuala Lumpur,Malaysia,2016-10-02,0
+2016_17,2016,17,Japanese Grand Prix,suzuka,Suzuka Circuit,Suzuka,Japan,2016-10-09,0
+2016_18,2016,18,United States Grand Prix,americas,Circuit of the Americas,Austin,USA,2016-10-23,0
+2016_19,2016,19,Mexican Grand Prix,rodriguez,Autódromo Hermanos Rodríguez,Mexico City,Mexico,2016-10-30,0
+2016_20,2016,20,Brazilian Grand Prix,interlagos,Autódromo José Carlos Pace,São Paulo,Brazil,2016-11-13,0
+2016_21,2016,21,Abu Dhabi Grand Prix,yas_marina,Yas Marina Circuit,Abu Dhabi,UAE,2016-11-27,0
+2017_01,2017,1,Australian Grand Prix,albert_park,Albert Park Grand Prix Circuit,Melbourne,Australia,2017-03-26,0
+2017_02,2017,2,Chinese Grand Prix,shanghai,Shanghai International Circuit,Shanghai,China,2017-04-09,0
+2017_03,2017,3,Bahrain Grand Prix,bahrain,Bahrain International Circuit,Sakhir,Bahrain,2017-04-16,0
+2017_04,2017,4,Russian Grand Prix,sochi,Sochi Autodrom,Sochi,Russia,2017-04-30,0
+2017_05,2017,5,Spanish Grand Prix,catalunya,Circuit de Barcelona-Catalunya,Barcelona,Spain,2017-05-14,0
+2017_06,2017,6,Monaco Grand Prix,monaco,Circuit de Monaco,Monte Carlo,Monaco,2017-05-28,0
+2017_07,2017,7,Canadian Grand Prix,villeneuve,Circuit Gilles Villeneuve,Montreal,Canada,2017-06-11,0
+2017_08,2017,8,Azerbaijan Grand Prix,baku,Baku City Circuit,Baku,Azerbaijan,2017-06-25,0
+2017_09,2017,9,Austrian Grand Prix,red_bull_ring,Red Bull Ring,Spielberg,Austria,2017-07-09,0
+2017_10,2017,10,British Grand Prix,silverstone,Silverstone Circuit,Silverstone,UK,2017-07-16,0
+2017_11,2017,11,Hungarian Grand Prix,hungaroring,Hungaroring,Budapest,Hungary,2017-07-30,0
+2017_12,2017,12,Belgian Grand Prix,spa,Circuit de Spa-Francorchamps,Spa,Belgium,2017-08-27,0
+2017_13,2017,13,Italian Grand Prix,monza,Autodromo Nazionale di Monza,Monza,Italy,2017-09-03,0
+2017_14,2017,14,Singapore Grand Prix,marina_bay,Marina Bay Street Circuit,Marina Bay,Singapore,2017-09-17,0
+2017_15,2017,15,Malaysian Grand Prix,sepang,Sepang International Circuit,Kuala Lumpur,Malaysia,2017-10-01,0
+2017_16,2017,16,Japanese Grand Prix,suzuka,Suzuka Circuit,Suzuka,Japan,2017-10-08,0
+2017_17,2017,17,United States Grand Prix,americas,Circuit of the Americas,Austin,USA,2017-10-22,0
+2017_18,2017,18,Mexican Grand Prix,rodriguez,Autódromo Hermanos Rodríguez,Mexico City,Mexico,2017-10-29,0
+2017_19,2017,19,Brazilian Grand Prix,interlagos,Autódromo José Carlos Pace,São Paulo,Brazil,2017-11-12,0
+2017_20,2017,20,Abu Dhabi Grand Prix,yas_marina,Yas Marina Circuit,Abu Dhabi,UAE,2017-11-26,0
+2018_01,2018,1,Australian Grand Prix,albert_park,Albert Park Grand Prix Circuit,Melbourne,Australia,2018-03-25,0
+2018_02,2018,2,Bahrain Grand Prix,bahrain,Bahrain International Circuit,Sakhir,Bahrain,2018-04-08,0
+2018_03,2018,3,Chinese Grand Prix,shanghai,Shanghai International Circuit,Shanghai,China,2018-04-15,0
+2018_04,2018,4,Azerbaijan Grand Prix,baku,Baku City Circuit,Baku,Azerbaijan,2018-04-29,0
+2018_05,2018,5,Spanish Grand Prix,catalunya,Circuit de Barcelona-Catalunya,Barcelona,Spain,2018-05-13,0
+2018_06,2018,6,Monaco Grand Prix,monaco,Circuit de Monaco,Monte Carlo,Monaco,2018-05-27,0
+2018_07,2018,7,Canadian Grand Prix,villeneuve,Circuit Gilles Villeneuve,Montreal,Canada,2018-06-10,0
+2018_08,2018,8,French Grand Prix,ricard,Circuit Paul Ricard,Le Castellet,France,2018-06-24,0
+2018_09,2018,9,Austrian Grand Prix,red_bull_ring,Red Bull Ring,Spielberg,Austria,2018-07-01,0
+2018_10,2018,10,British Grand Prix,silverstone,Silverstone Circuit,Silverstone,UK,2018-07-08,0
+2018_11,2018,11,German Grand Prix,hockenheimring,Hockenheimring,Hockenheim,Germany,2018-07-22,0
+2018_12,2018,12,Hungarian Grand Prix,hungaroring,Hungaroring,Budapest,Hungary,2018-07-29,0
+2018_13,2018,13,Belgian Grand Prix,spa,Circuit de Spa-Francorchamps,Spa,Belgium,2018-08-26,0
+2018_14,2018,14,Italian Grand Prix,monza,Autodromo Nazionale di Monza,Monza,Italy,2018-09-02,0
+2018_15,2018,15,Singapore Grand Prix,marina_bay,Marina Bay Street Circuit,Marina Bay,Singapore,2018-09-16,0
+2018_16,2018,16,Russian Grand Prix,sochi,Sochi Autodrom,Sochi,Russia,2018-09-30,0
+2018_17,2018,17,Japanese Grand Prix,suzuka,Suzuka Circuit,Suzuka,Japan,2018-10-07,0
+2018_18,2018,18,United States Grand Prix,americas,Circuit of the Americas,Austin,USA,2018-10-21,0
+2018_19,2018,19,Mexican Grand Prix,rodriguez,Autódromo Hermanos Rodríguez,Mexico City,Mexico,2018-10-28,0
+2018_20,2018,20,Brazilian Grand Prix,interlagos,Autódromo José Carlos Pace,São Paulo,Brazil,2018-11-11,0
+2018_21,2018,21,Abu Dhabi Grand Prix,yas_marina,Yas Marina Circuit,Abu Dhabi,UAE,2018-11-25,0
+2019_01,2019,1,Australian Grand Prix,albert_park,Albert Park Grand Prix Circuit,Melbourne,Australia,2019-03-17,0
+2019_02,2019,2,Bahrain Grand Prix,bahrain,Bahrain International Circuit,Sakhir,Bahrain,2019-03-31,0
+2019_03,2019,3,Chinese Grand Prix,shanghai,Shanghai International Circuit,Shanghai,China,2019-04-14,0
+2019_04,2019,4,Azerbaijan Grand Prix,baku,Baku City Circuit,Baku,Azerbaijan,2019-04-28,0
+2019_05,2019,5,Spanish Grand Prix,catalunya,Circuit de Barcelona-Catalunya,Barcelona,Spain,2019-05-12,0
+2019_06,2019,6,Monaco Grand Prix,monaco,Circuit de Monaco,Monte Carlo,Monaco,2019-05-26,0
+2019_07,2019,7,Canadian Grand Prix,villeneuve,Circuit Gilles Villeneuve,Montreal,Canada,2019-06-09,0
+2019_08,2019,8,French Grand Prix,ricard,Circuit Paul Ricard,Le Castellet,France,2019-06-23,0
+2019_09,2019,9,Austrian Grand Prix,red_bull_ring,Red Bull Ring,Spielberg,Austria,2019-06-30,0
+2019_10,2019,10,British Grand Prix,silverstone,Silverstone Circuit,Silverstone,UK,2019-07-14,0
+2019_11,2019,11,German Grand Prix,hockenheimring,Hockenheimring,Hockenheim,Germany,2019-07-28,0
+2019_12,2019,12,Hungarian Grand Prix,hungaroring,Hungaroring,Budapest,Hungary,2019-08-04,0
+2019_13,2019,13,Belgian Grand Prix,spa,Circuit de Spa-Francorchamps,Spa,Belgium,2019-09-01,0
+2019_14,2019,14,Italian Grand Prix,monza,Autodromo Nazionale di Monza,Monza,Italy,2019-09-08,0
+2019_15,2019,15,Singapore Grand Prix,marina_bay,Marina Bay Street Circuit,Marina Bay,Singapore,2019-09-22,0
+2019_16,2019,16,Russian Grand Prix,sochi,Sochi Autodrom,Sochi,Russia,2019-09-29,0
+2019_17,2019,17,Japanese Grand Prix,suzuka,Suzuka Circuit,Suzuka,Japan,2019-10-13,0
+2019_18,2019,18,Mexican Grand Prix,rodriguez,Autódromo Hermanos Rodríguez,Mexico City,Mexico,2019-10-27,0
+2019_19,2019,19,United States Grand Prix,americas,Circuit of the Americas,Austin,USA,2019-11-03,0
+2019_20,2019,20,Brazilian Grand Prix,interlagos,Autódromo José Carlos Pace,São Paulo,Brazil,2019-11-17,0
+2019_21,2019,21,Abu Dhabi Grand Prix,yas_marina,Yas Marina Circuit,Abu Dhabi,UAE,2019-12-01,0
+2020_01,2020,1,Austrian Grand Prix,red_bull_ring,Red Bull Ring,Spielberg,Austria,2020-07-05,0
+2020_02,2020,2,Styrian Grand Prix,red_bull_ring,Red Bull Ring,Spielberg,Austria,2020-07-12,0
+2020_03,2020,3,Hungarian Grand Prix,hungaroring,Hungaroring,Budapest,Hungary,2020-07-19,0
+2020_04,2020,4,British Grand Prix,silverstone,Silverstone Circuit,Silverstone,UK,2020-08-02,0
+2020_05,2020,5,70th Anniversary Grand Prix,silverstone,Silverstone Circuit,Silverstone,UK,2020-08-09,0
+2020_06,2020,6,Spanish Grand Prix,catalunya,Circuit de Barcelona-Catalunya,Barcelona,Spain,2020-08-16,0
+2020_07,2020,7,Belgian Grand Prix,spa,Circuit de Spa-Francorchamps,Spa,Belgium,2020-08-30,0
+2020_08,2020,8,Italian Grand Prix,monza,Autodromo Nazionale di Monza,Monza,Italy,2020-09-06,0
+2020_09,2020,9,Tuscan Grand Prix,mugello,Autodromo Internazionale del Mugello,Mugello,Italy,2020-09-13,0
+2020_10,2020,10,Russian Grand Prix,sochi,Sochi Autodrom,Sochi,Russia,2020-09-27,0
+2020_11,2020,11,Eifel Grand Prix,nurburgring,Nürburgring,Nürburg,Germany,2020-10-11,0
+2020_12,2020,12,Portuguese Grand Prix,portimao,Autódromo Internacional do Algarve,Portimão,Portugal,2020-10-25,0
+2020_13,2020,13,Emilia Romagna Grand Prix,imola,Autodromo Enzo e Dino Ferrari,Imola,Italy,2020-11-01,0
+2020_14,2020,14,Turkish Grand Prix,istanbul,Istanbul Park,Istanbul,Turkey,2020-11-15,0
+2020_15,2020,15,Bahrain Grand Prix,bahrain,Bahrain International Circuit,Sakhir,Bahrain,2020-11-29,0
+2020_16,2020,16,Sakhir Grand Prix,bahrain,Bahrain International Circuit,Sakhir,Bahrain,2020-12-06,0
+2020_17,2020,17,Abu Dhabi Grand Prix,yas_marina,Yas Marina Circuit,Abu Dhabi,UAE,2020-12-13,0
+2021_01,2021,1,Bahrain Grand Prix,bahrain,Bahrain International Circuit,Sakhir,Bahrain,2021-03-28,0
+2021_02,2021,2,Emilia Romagna Grand Prix,imola,Autodromo Enzo e Dino Ferrari,Imola,Italy,2021-04-18,0
+2021_03,2021,3,Portuguese Grand Prix,portimao,Autódromo Internacional do Algarve,Portimão,Portugal,2021-05-02,0
+2021_04,2021,4,Spanish Grand Prix,catalunya,Circuit de Barcelona-Catalunya,Barcelona,Spain,2021-05-09,0
+2021_05,2021,5,Monaco Grand Prix,monaco,Circuit de Monaco,Monte Carlo,Monaco,2021-05-23,0
+2021_06,2021,6,Azerbaijan Grand Prix,baku,Baku City Circuit,Baku,Azerbaijan,2021-06-06,0
+2021_07,2021,7,French Grand Prix,ricard,Circuit Paul Ricard,Le Castellet,France,2021-06-20,0
+2021_08,2021,8,Styrian Grand Prix,red_bull_ring,Red Bull Ring,Spielberg,Austria,2021-06-27,0
+2021_09,2021,9,Austrian Grand Prix,red_bull_ring,Red Bull Ring,Spielberg,Austria,2021-07-04,0
+2021_10,2021,10,British Grand Prix,silverstone,Silverstone Circuit,Silverstone,UK,2021-07-18,1
+2021_11,2021,11,Hungarian Grand Prix,hungaroring,Hungaroring,Budapest,Hungary,2021-08-01,0
+2021_12,2021,12,Belgian Grand Prix,spa,Circuit de Spa-Francorchamps,Spa,Belgium,2021-08-29,0
+2021_13,2021,13,Dutch Grand Prix,zandvoort,Circuit Park Zandvoort,Zandvoort,Netherlands,2021-09-05,0
+2021_14,2021,14,Italian Grand Prix,monza,Autodromo Nazionale di Monza,Monza,Italy,2021-09-12,1
+2021_15,2021,15,Russian Grand Prix,sochi,Sochi Autodrom,Sochi,Russia,2021-09-26,0
+2021_16,2021,16,Turkish Grand Prix,istanbul,Istanbul Park,Istanbul,Turkey,2021-10-10,0
+2021_17,2021,17,United States Grand Prix,americas,Circuit of the Americas,Austin,USA,2021-10-24,0
+2021_18,2021,18,Mexico City Grand Prix,rodriguez,Autódromo Hermanos Rodríguez,Mexico City,Mexico,2021-11-07,0
+2021_19,2021,19,São Paulo Grand Prix,interlagos,Autódromo José Carlos Pace,São Paulo,Brazil,2021-11-14,1
+2021_20,2021,20,Qatar Grand Prix,losail,Lusail International Circuit,Lusail,Qatar,2021-11-21,0
+2021_21,2021,21,Saudi Arabian Grand Prix,jeddah,Jeddah Corniche Circuit,Jeddah,Saudi Arabia,2021-12-05,0
+2021_22,2021,22,Abu Dhabi Grand Prix,yas_marina,Yas Marina Circuit,Abu Dhabi,UAE,2021-12-12,0
+2022_01,2022,1,Bahrain Grand Prix,bahrain,Bahrain International Circuit,Sakhir,Bahrain,2022-03-20,0
+2022_02,2022,2,Saudi Arabian Grand Prix,jeddah,Jeddah Corniche Circuit,Jeddah,Saudi Arabia,2022-03-27,0
+2022_03,2022,3,Australian Grand Prix,albert_park,Albert Park Grand Prix Circuit,Melbourne,Australia,2022-04-10,0
+2022_04,2022,4,Emilia Romagna Grand Prix,imola,Autodromo Enzo e Dino Ferrari,Imola,Italy,2022-04-24,1
+2022_05,2022,5,Miami Grand Prix,miami,Miami International Autodrome,Miami,USA,2022-05-08,0
+2022_06,2022,6,Spanish Grand Prix,catalunya,Circuit de Barcelona-Catalunya,Barcelona,Spain,2022-05-22,0
+2022_07,2022,7,Monaco Grand Prix,monaco,Circuit de Monaco,Monte Carlo,Monaco,2022-05-29,0
+2022_08,2022,8,Azerbaijan Grand Prix,baku,Baku City Circuit,Baku,Azerbaijan,2022-06-12,0
+2022_09,2022,9,Canadian Grand Prix,villeneuve,Circuit Gilles Villeneuve,Montreal,Canada,2022-06-19,0
+2022_10,2022,10,British Grand Prix,silverstone,Silverstone Circuit,Silverstone,UK,2022-07-03,0
+2022_11,2022,11,Austrian Grand Prix,red_bull_ring,Red Bull Ring,Spielberg,Austria,2022-07-10,1
+2022_12,2022,12,French Grand Prix,ricard,Circuit Paul Ricard,Le Castellet,France,2022-07-24,0
+2022_13,2022,13,Hungarian Grand Prix,hungaroring,Hungaroring,Budapest,Hungary,2022-07-31,0
+2022_14,2022,14,Belgian Grand Prix,spa,Circuit de Spa-Francorchamps,Spa,Belgium,2022-08-28,0
+2022_15,2022,15,Dutch Grand Prix,zandvoort,Circuit Park Zandvoort,Zandvoort,Netherlands,2022-09-04,0
+2022_16,2022,16,Italian Grand Prix,monza,Autodromo Nazionale di Monza,Monza,Italy,2022-09-11,0
+2022_17,2022,17,Singapore Grand Prix,marina_bay,Marina Bay Street Circuit,Marina Bay,Singapore,2022-10-02,0
+2022_18,2022,18,Japanese Grand Prix,suzuka,Suzuka Circuit,Suzuka,Japan,2022-10-09,0
+2022_19,2022,19,United States Grand Prix,americas,Circuit of the Americas,Austin,USA,2022-10-23,0
+2022_20,2022,20,Mexico City Grand Prix,rodriguez,Autódromo Hermanos Rodríguez,Mexico City,Mexico,2022-10-30,0
+2022_21,2022,21,São Paulo Grand Prix,interlagos,Autódromo José Carlos Pace,São Paulo,Brazil,2022-11-13,1
+2022_22,2022,22,Abu Dhabi Grand Prix,yas_marina,Yas Marina Circuit,Abu Dhabi,UAE,2022-11-20,0
+2023_01,2023,1,Bahrain Grand Prix,bahrain,Bahrain International Circuit,Sakhir,Bahrain,2023-03-05,0
+2023_02,2023,2,Saudi Arabian Grand Prix,jeddah,Jeddah Corniche Circuit,Jeddah,Saudi Arabia,2023-03-19,0
+2023_03,2023,3,Australian Grand Prix,albert_park,Albert Park Grand Prix Circuit,Melbourne,Australia,2023-04-02,0
+2023_04,2023,4,Azerbaijan Grand Prix,baku,Baku City Circuit,Baku,Azerbaijan,2023-04-30,1
+2023_05,2023,5,Miami Grand Prix,miami,Miami International Autodrome,Miami,USA,2023-05-07,0
+2023_06,2023,6,Monaco Grand Prix,monaco,Circuit de Monaco,Monte Carlo,Monaco,2023-05-28,0
+2023_07,2023,7,Spanish Grand Prix,catalunya,Circuit de Barcelona-Catalunya,Barcelona,Spain,2023-06-04,0
+2023_08,2023,8,Canadian Grand Prix,villeneuve,Circuit Gilles Villeneuve,Montreal,Canada,2023-06-18,0
+2023_09,2023,9,Austrian Grand Prix,red_bull_ring,Red Bull Ring,Spielberg,Austria,2023-07-02,1
+2023_10,2023,10,British Grand Prix,silverstone,Silverstone Circuit,Silverstone,UK,2023-07-09,0
+2023_11,2023,11,Hungarian Grand Prix,hungaroring,Hungaroring,Budapest,Hungary,2023-07-23,0
+2023_12,2023,12,Belgian Grand Prix,spa,Circuit de Spa-Francorchamps,Spa,Belgium,2023-07-30,1
+2023_13,2023,13,Dutch Grand Prix,zandvoort,Circuit Park Zandvoort,Zandvoort,Netherlands,2023-08-27,0
+2023_14,2023,14,Italian Grand Prix,monza,Autodromo Nazionale di Monza,Monza,Italy,2023-09-03,0
+2023_15,2023,15,Singapore Grand Prix,marina_bay,Marina Bay Street Circuit,Marina Bay,Singapore,2023-09-17,0
+2023_16,2023,16,Japanese Grand Prix,suzuka,Suzuka Circuit,Suzuka,Japan,2023-09-24,0
+2023_17,2023,17,Qatar Grand Prix,losail,Lusail International Circuit,Lusail,Qatar,2023-10-08,1
+2023_18,2023,18,United States Grand Prix,americas,Circuit of the Americas,Austin,USA,2023-10-22,1
+2023_19,2023,19,Mexico City Grand Prix,rodriguez,Autódromo Hermanos Rodríguez,Mexico City,Mexico,2023-10-29,0
+2023_20,2023,20,São Paulo Grand Prix,interlagos,Autódromo José Carlos Pace,São Paulo,Brazil,2023-11-05,1
+2023_21,2023,21,Las Vegas Grand Prix,vegas,Las Vegas Strip Street Circuit,Las Vegas,USA,2023-11-19,0
+2023_22,2023,22,Abu Dhabi Grand Prix,yas_marina,Yas Marina Circuit,Abu Dhabi,UAE,2023-11-26,0
+2024_01,2024,1,Bahrain Grand Prix,bahrain,Bahrain International Circuit,Sakhir,Bahrain,2024-03-02,0
+2024_02,2024,2,Saudi Arabian Grand Prix,jeddah,Jeddah Corniche Circuit,Jeddah,Saudi Arabia,2024-03-09,0
+2024_03,2024,3,Australian Grand Prix,albert_park,Albert Park Grand Prix Circuit,Melbourne,Australia,2024-03-24,0
+2024_04,2024,4,Japanese Grand Prix,suzuka,Suzuka Circuit,Suzuka,Japan,2024-04-07,0
+2024_05,2024,5,Chinese Grand Prix,shanghai,Shanghai International Circuit,Shanghai,China,2024-04-21,1
+2024_06,2024,6,Miami Grand Prix,miami,Miami International Autodrome,Miami,USA,2024-05-05,1
+2024_07,2024,7,Emilia Romagna Grand Prix,imola,Autodromo Enzo e Dino Ferrari,Imola,Italy,2024-05-19,0
+2024_08,2024,8,Monaco Grand Prix,monaco,Circuit de Monaco,Monte Carlo,Monaco,2024-05-26,0
+2024_09,2024,9,Canadian Grand Prix,villeneuve,Circuit Gilles Villeneuve,Montreal,Canada,2024-06-09,0
+2024_10,2024,10,Spanish Grand Prix,catalunya,Circuit de Barcelona-Catalunya,Barcelona,Spain,2024-06-23,0
+2024_11,2024,11,Austrian Grand Prix,red_bull_ring,Red Bull Ring,Spielberg,Austria,2024-06-30,1
+2024_12,2024,12,British Grand Prix,silverstone,Silverstone Circuit,Silverstone,UK,2024-07-07,0
+2024_13,2024,13,Hungarian Grand Prix,hungaroring,Hungaroring,Budapest,Hungary,2024-07-21,0
+2024_14,2024,14,Belgian Grand Prix,spa,Circuit de Spa-Francorchamps,Spa,Belgium,2024-07-28,0
+2024_15,2024,15,Dutch Grand Prix,zandvoort,Circuit Park Zandvoort,Zandvoort,Netherlands,2024-08-25,0
+2024_16,2024,16,Italian Grand Prix,monza,Autodromo Nazionale di Monza,Monza,Italy,2024-09-01,0
+2024_17,2024,17,Azerbaijan Grand Prix,baku,Baku City Circuit,Baku,Azerbaijan,2024-09-15,0
+2024_18,2024,18,Singapore Grand Prix,marina_bay,Marina Bay Street Circuit,Marina Bay,Singapore,2024-09-22,0
+2024_19,2024,19,United States Grand Prix,americas,Circuit of the Americas,Austin,USA,2024-10-20,1
+2024_20,2024,20,Mexico City Grand Prix,rodriguez,Autódromo Hermanos Rodríguez,Mexico City,Mexico,2024-10-27,0
+2024_21,2024,21,São Paulo Grand Prix,interlagos,Autódromo José Carlos Pace,São Paulo,Brazil,2024-11-03,1
+2024_22,2024,22,Las Vegas Grand Prix,vegas,Las Vegas Strip Street Circuit,Las Vegas,USA,2024-11-23,0
+2024_23,2024,23,Qatar Grand Prix,losail,Lusail International Circuit,Lusail,Qatar,2024-12-01,1
+2024_24,2024,24,Abu Dhabi Grand Prix,yas_marina,Yas Marina Circuit,Abu Dhabi,UAE,2024-12-08,0
+2025_01,2025,1,Australian Grand Prix,albert_park,Albert Park Grand Prix Circuit,Melbourne,Australia,2025-03-16,0
+2025_02,2025,2,Chinese Grand Prix,shanghai,Shanghai International Circuit,Shanghai,China,2025-03-23,1
+2025_03,2025,3,Japanese Grand Prix,suzuka,Suzuka Circuit,Suzuka,Japan,2025-04-06,0
+2025_04,2025,4,Bahrain Grand Prix,bahrain,Bahrain International Circuit,Sakhir,Bahrain,2025-04-13,0
+2025_05,2025,5,Saudi Arabian Grand Prix,jeddah,Jeddah Corniche Circuit,Jeddah,Saudi Arabia,2025-04-20,0
+2025_06,2025,6,Miami Grand Prix,miami,Miami International Autodrome,Miami,USA,2025-05-04,1
+2025_07,2025,7,Emilia Romagna Grand Prix,imola,Autodromo Enzo e Dino Ferrari,Imola,Italy,2025-05-18,0
+2025_08,2025,8,Monaco Grand Prix,monaco,Circuit de Monaco,Monte Carlo,Monaco,2025-05-25,0
+2025_09,2025,9,Spanish Grand Prix,catalunya,Circuit de Barcelona-Catalunya,Barcelona,Spain,2025-06-01,0
+2025_10,2025,10,Canadian Grand Prix,villeneuve,Circuit Gilles Villeneuve,Montreal,Canada,2025-06-15,0
+2025_11,2025,11,Austrian Grand Prix,red_bull_ring,Red Bull Ring,Spielberg,Austria,2025-06-29,0
+2025_12,2025,12,British Grand Prix,silverstone,Silverstone Circuit,Silverstone,UK,2025-07-06,0
+2025_13,2025,13,Belgian Grand Prix,spa,Circuit de Spa-Francorchamps,Spa,Belgium,2025-07-27,1
+2025_14,2025,14,Hungarian Grand Prix,hungaroring,Hungaroring,Budapest,Hungary,2025-08-03,0
+2025_15,2025,15,Dutch Grand Prix,zandvoort,Circuit Park Zandvoort,Zandvoort,Netherlands,2025-08-31,0
+2025_16,2025,16,Italian Grand Prix,monza,Autodromo Nazionale di Monza,Monza,Italy,2025-09-07,0
+2025_17,2025,17,Azerbaijan Grand Prix,baku,Baku City Circuit,Baku,Azerbaijan,2025-09-21,0
+2025_18,2025,18,Singapore Grand Prix,marina_bay,Marina Bay Street Circuit,Marina Bay,Singapore,2025-10-05,0
+2025_19,2025,19,United States Grand Prix,americas,Circuit of the Americas,Austin,USA,2025-10-19,1
+2025_20,2025,20,Mexico City Grand Prix,rodriguez,Autódromo Hermanos Rodríguez,Mexico City,Mexico,2025-10-26,0
+2025_21,2025,21,São Paulo Grand Prix,interlagos,Autódromo José Carlos Pace,São Paulo,Brazil,2025-11-09,1
+2025_22,2025,22,Las Vegas Grand Prix,vegas,Las Vegas Strip Street Circuit,Las Vegas,USA,2025-11-23,0
+2025_23,2025,23,Qatar Grand Prix,losail,Lusail International Circuit,Lusail,Qatar,2025-11-30,1
+2025_24,2025,24,Abu Dhabi Grand Prix,yas_marina,Yas Marina Circuit,Abu Dhabi,UAE,2025-12-07,0
+2026_01,2026,1,Australian Grand Prix,albert_park,Albert Park Grand Prix Circuit,Melbourne,Australia,2026-03-08,0
+2026_02,2026,2,Chinese Grand Prix,shanghai,Shanghai International Circuit,Shanghai,China,2026-03-15,1
+2026_03,2026,3,Japanese Grand Prix,suzuka,Suzuka Circuit,Suzuka,Japan,2026-03-29,0
+2026_04,2026,4,Miami Grand Prix,miami,Miami International Autodrome,Miami,USA,2026-05-03,1
+2026_05,2026,5,Canadian Grand Prix,villeneuve,Circuit Gilles Villeneuve,Montreal,Canada,2026-05-24,1
+2026_06,2026,6,Monaco Grand Prix,monaco,Circuit de Monaco,Monte Carlo,Monaco,2026-06-07,0
+2026_07,2026,7,Barcelona Grand Prix,catalunya,Circuit de Barcelona-Catalunya,Barcelona,Spain,2026-06-14,0
+2026_08,2026,8,Austrian Grand Prix,red_bull_ring,Red Bull Ring,Spielberg,Austria,2026-06-28,0
+2026_09,2026,9,British Grand Prix,silverstone,Silverstone Circuit,Silverstone,UK,2026-07-05,1
+2026_10,2026,10,Belgian Grand Prix,spa,Circuit de Spa-Francorchamps,Spa,Belgium,2026-07-19,0
+2026_11,2026,11,Hungarian Grand Prix,hungaroring,Hungaroring,Budapest,Hungary,2026-07-26,0
+2026_12,2026,12,Dutch Grand Prix,zandvoort,Circuit Park Zandvoort,Zandvoort,Netherlands,2026-08-23,1
+2026_13,2026,13,Italian Grand Prix,monza,Autodromo Nazionale di Monza,Monza,Italy,2026-09-06,0
+2026_14,2026,14,Spanish Grand Prix,madring,Madring,Madrid,Spain,2026-09-13,0
+2026_15,2026,15,Azerbaijan Grand Prix,baku,Baku City Circuit,Baku,Azerbaijan,2026-09-26,0
+2026_16,2026,16,Bahrain Grand Prix in Malaysia,sepang,Sepang International Circuit,Kuala Lumpur,Malaysia,2026-10-04,0
+2026_17,2026,17,Singapore Grand Prix,marina_bay,Marina Bay Street Circuit,Marina Bay,Singapore,2026-10-11,1
+2026_18,2026,18,United States Grand Prix,americas,Circuit of the Americas,Austin,USA,2026-10-25,0
+2026_19,2026,19,Mexico City Grand Prix,rodriguez,Autódromo Hermanos Rodríguez,Mexico City,Mexico,2026-11-01,0
+2026_20,2026,20,Brazilian Grand Prix,interlagos,Autódromo José Carlos Pace,São Paulo,Brazil,2026-11-08,0
+2026_21,2026,21,Las Vegas Grand Prix,vegas,Las Vegas Strip Street Circuit,Las Vegas,USA,2026-11-22,0
+2026_22,2026,22,Qatar Grand Prix,losail,Lusail International Circuit,Lusail,Qatar,2026-11-29,0
+2026_23,2026,23,Abu Dhabi Grand Prix,yas_marina,Yas Marina Circuit,Abu Dhabi,UAE,2026-12-06,0

@@ -1,0 +1,25 @@
+id,temporada,rodada,nome,circuito,data,sprint
+2027_01,2027,1,GP do Bahrein,bahrain,2027-03-14,1
+2027_02,2027,2,GP da Arábia Saudita,jeddah,2027-03-21,0
+2027_03,2027,3,GP da Austrália,albert_park,2027-04-04,1
+2027_04,2027,4,GP do Japão,suzuka,2027-04-11,1
+2027_05,2027,5,GP da China,shanghai,2027-04-18,0
+2027_06,2027,6,GP de Miami,miami,2027-05-02,0
+2027_07,2027,7,GP do Canadá,villeneuve,2027-05-23,1
+2027_08,2027,8,GP de Mônaco,monaco,2027-06-06,1
+2027_09,2027,9,GP de Portugal,portimao,2027-06-20,0
+2027_10,2027,10,GP da Grã-Bretanha,silverstone,2027-07-04,1
+2027_11,2027,11,GP da Áustria,red_bull_ring,2027-07-11,0
+2027_12,2027,12,GP da Bélgica,spa,2027-07-25,0
+2027_13,2027,13,GP da Hungria,hungaroring,2027-08-01,0
+2027_14,2027,14,GP da Itália,monza,2027-09-05,1
+2027_15,2027,15,GP da Espanha,madring,2027-09-12,0
+2027_16,2027,16,GP do Azerbaijão,baku,2027-09-26,0
+2027_17,2027,17,GP da Turquia,istanbul,2027-10-03,0
+2027_18,2027,18,GP de Singapura,marina_bay,2027-10-10,0
+2027_19,2027,19,GP dos Estados Unidos,americas,2027-10-24,0
+2027_20,2027,20,GP da Cidade do México,rodriguez,2027-10-31,0
+2027_21,2027,21,GP de São Paulo,interlagos,2027-11-07,1
+2027_22,2027,22,GP de Las Vegas,vegas,2027-11-20,0
+2027_23,2027,23,GP do Catar,losail,2027-12-05,1
+2027_24,2027,24,GP de Abu Dhabi,yas_marina,2027-12-12,1

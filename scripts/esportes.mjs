@@ -9,5 +9,6 @@ export const ESPORTES = {
   nba: () => import('./nba/projetar.mjs'),
   'copa-feminina': () => import('./copa-feminina/projetar.mjs'),
   futebol: () => import('./futebol/projetar.mjs'),
-  atp: () => import('./atp/projetar.mjs')
+  atp: () => import('./atp/projetar.mjs'),
+  f1: () => import('./f1/projetar.mjs')
 };
