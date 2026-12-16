@@ -114,7 +114,10 @@ const ultimaConhecida = new Map();
 for (const p of partidas.values()) {
   for (const id of [p.perfilA, p.perfilB]) if (!ultimaConhecida.has(id) || ultimaConhecida.get(id) < p.data) ultimaConhecida.set(id, p.data);
 }
-for (const perfil of acompanhar) {
+// Partidas só das contas do topo de hoje (as secundárias e as que caíram do topo ficam só com o
+// perfil); quem já tem partidas guardadas baixa só as novas.
+const comPartidas = ranking.slice(0, TOPO).map((r) => String(r.perfil));
+for (const perfil of comPartidas) {
   const ate = ultimaConhecida.get(String(perfil)) ?? limite.slice(0, 10);
   for (let pag = 1; pag <= PAGINAS; pag++) {
     const j = await buscar(`/matches?profile_ids=${perfil}&leaderboard_ids=rm_1v1&page=${pag}`);
