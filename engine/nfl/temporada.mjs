@@ -68,6 +68,15 @@ function playoffs(e, seeds, rnd, escolhas, qbs, res, rastro) {
 // seeds e mata-mata), para a seção "Uma temporada".
 export function simularTemporada(estado, jogos, { n = 10000, semente = 2027, escolhas = {}, qbs = {}, rastro: querRastro = false } = {}) {
   const rnd = mulberry32(semente);
+  // QB titular dos jogos sem QB anunciado (todos depois do próximo, e os playoffs): o último
+  // titular conhecido do time, como na tela. Sem isso o jogo usava a média de QB do time, e um
+  // reserva que assumiu de vez (ou um titular que voltou) não contava.
+  const ultimo = {};
+  for (const j of [...jogos].sort((a, b) => (a.data < b.data ? -1 : a.data > b.data ? 1 : 0))) {
+    if (j.qb_casa_id) ultimo[j.casa] = j.qb_casa_id;
+    if (j.qb_fora_id) ultimo[j.fora] = j.qb_fora_id;
+  }
+  qbs = { ...ultimo, ...qbs };
   const reg = jogos.filter((j) => j.tipo === 'REG');
   const feitos = reg.filter((j) => j.placar_casa !== null).map((j) => ({ casa: j.casa, fora: j.fora, pc: j.placar_casa, pf: j.placar_fora }));
   const faltam = reg.filter((j) => j.placar_casa === null);
