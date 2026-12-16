@@ -5,6 +5,7 @@ import { CelProb, Segmentado } from '../../comum/Prob.jsx';
 import { pct, dataCurta, sinal } from '../../comum/formatos.js';
 import Evolucao from '../../comum/Evolucao.jsx';
 import './futebol.css';
+import Escudo, { logoClube } from '../../comum/Escudo.jsx';
 
 const N_E_SE = 3000;
 const NOMES = projecao.nomes;
@@ -137,7 +138,7 @@ function Destaques() {
           <div className="fichas-ucl">
             {ucl.times.slice(0, 6).map((t) => (
               <div key={t.clube} className="ficha-ucl">
-                <span className="bandeira">{BANDEIRA[PAIS_DA_LIGA[t.liga]] ?? '🏳️'}</span>
+                <Escudo src={logoClube(t.clube)} tam={32} reserva={<span className="bandeira">{BANDEIRA[PAIS_DA_LIGA[t.liga]] ?? '🏳️'}</span>} />
                 <strong>{curto(t.clube)}</strong>
                 <span className="p-grande">{pct(t.titulo)}</span>
               </div>
@@ -150,7 +151,7 @@ function Destaques() {
         {lideres.map(({ l, t }) => (
           <div key={l.id} className="lider">
             <span className="bandeira">{BANDEIRA[l.pais]}</span>
-            <span className="lider-nome">{curto(t.clube)}</span>
+            <span className="lider-nome"><Escudo src={logoClube(t.clube)} tam={18} />{curto(t.clube)}</span>
             <span className="lider-p">{pct(t.titulo)}</span>
           </div>
         ))}
@@ -199,7 +200,7 @@ function TabelaLiga({ liga, cenario }) {
               <Fragment key={t.clube}>
                 <tr className={`clicavel ${i < z.topo ? 'zona-topo' : ''} ${z.rebaixa && i >= N - z.rebaixa ? 'zona-queda' : ''}`} onClick={() => setAberto(aberto === t.clube ? null : t.clube)}>
                   <td className="num discreto">{i + 1}</td>
-                  <td className="fixa"><strong>{curto(t.clube)}</strong></td>
+                  <td className="fixa"><Escudo src={logoClube(t.clube)} tam={18} /><strong>{curto(t.clube)}</strong></td>
                   <td className="num">{t.atual.J}</td>
                   <td className="num">{t.atual.P}</td>
                   <td className="num">{Math.round(t.pontos)}</td>
@@ -263,7 +264,7 @@ function TabelaUefa({ c }) {
           <tbody>
             {lista.map((t) => (
               <tr key={t.clube}>
-                <td className="fixa"><span className="bandeira">{BANDEIRA[PAIS_DA_LIGA[t.liga]] ?? '🏳️'}</span> <strong>{curto(t.clube)}</strong></td>
+                <td className="fixa"><span className="bandeira">{BANDEIRA[PAIS_DA_LIGA[t.liga]] ?? '🏳️'}</span> <Escudo src={logoClube(t.clube)} tam={18} /><strong>{curto(t.clube)}</strong></td>
                 <td className="num">{t.atual.P}</td>
                 <td className="num">{sinal(t.atual.GP - t.atual.GC, 0)}</td>
                 <td className="num">{decimal(t.pos_media)}</td>
@@ -305,9 +306,9 @@ function Jogos({ c, escolhas, escolher, probSim }) {
               : <span className={`res ${className}`}>{children}</span>;
             return (
               <div key={j.id} className="jogo-fut">
-                <Lado r="casa" className="casa"><span className="nome">{curto(j.casa)}</span> <span className="p">{pct(pr[0])}</span></Lado>
+                <Lado r="casa" className="casa"><span className="nome"><Escudo src={logoClube(j.casa)} tam={18} />{curto(j.casa)}</span> <span className="p">{pct(pr[0])}</span></Lado>
                 <Lado r="empate" className="empate"><span className="p">{pct(pr[1])}</span></Lado>
-                <Lado r="fora" className="fora"><span className="p">{pct(pr[2])}</span> <span className="nome">{curto(j.fora)}</span></Lado>
+                <Lado r="fora" className="fora"><span className="p">{pct(pr[2])}</span> <span className="nome"><Escudo src={logoClube(j.fora)} tam={18} />{curto(j.fora)}</span></Lado>
                 <span className="gols discreto">{decimal(j.gols[0])} × {decimal(j.gols[1])} gols esperados</span>
               </div>
             );
@@ -320,9 +321,9 @@ function Jogos({ c, escolhas, escolher, probSim }) {
           {c.ultimos.map((r) => (
             <div key={r.id} className="resultado-fut">
               <span className="discreto">{dataCurta(r.data)}</span>
-              <span className={r.gc > r.gf ? 'venceu' : ''}>{curto(r.casa)}</span>
+              <span className={r.gc > r.gf ? 'venceu' : ''}><Escudo src={logoClube(r.casa)} tam={16} />{curto(r.casa)}</span>
               <strong>{r.gc}–{r.gf}</strong>
-              <span className={r.gf > r.gc ? 'venceu' : ''}>{curto(r.fora)}</span>
+              <span className={r.gf > r.gc ? 'venceu' : ''}><Escudo src={logoClube(r.fora)} tam={16} />{curto(r.fora)}</span>
             </div>
           ))}
         </div>
@@ -352,7 +353,7 @@ function Classificacao({ comp }) {
             {linhas.map((t) => (
               <tr key={t.clube} className={ZONA_CLASSE[t.zona] ?? ''}>
                 <td className="num">{t.pos}</td>
-                <td className="fixa"><strong>{curto(t.clube)}</strong></td>
+                <td className="fixa"><Escudo src={logoClube(t.clube)} tam={18} /><strong>{curto(t.clube)}</strong></td>
                 <td className="num"><strong>{t.P}</strong></td>
                 <td className="num">{t.J}</td><td className="num">{t.V}</td><td className="num">{t.E}</td><td className="num">{t.D}</td>
                 <td className="num">{t.GP}</td><td className="num">{t.GC}</td>
@@ -389,7 +390,7 @@ function UmaTemporada({ comp, escolhas }) {
       <button className="botao" onClick={() => setSemente(Math.floor(Math.random() * 1e9))}>Sortear outra temporada</button>
       {r && (
         <>
-          <div className="campeao">🏆 Campeão: <strong>{nome(r.campeao)}</strong></div>
+          <div className="campeao">🏆 Campeão: <Escudo src={logoClube(r.campeao)} tam={24} /><strong>{nome(r.campeao)}</strong></div>
           {uefa && (
             <>
               <h2>Mata-mata</h2>
@@ -399,9 +400,9 @@ function UmaTemporada({ comp, escolhas }) {
                     <h3>{rot}</h3>
                     {r.mata_mata.filter((j) => j.fase === f).map((j) => (
                       <div key={j.a + j.b} className="confronto">
-                        <span className={j.vencedor === j.a ? 'venceu' : ''}>{curto(j.a)}</span>
+                        <span className={j.vencedor === j.a ? 'venceu' : ''}><Escudo src={logoClube(j.a)} tam={16} />{curto(j.a)}</span>
                         <span className="discreto">{f === 'final' ? `${j.placares[0][0]}–${j.placares[0][1]}${j.penaltis ? ' pên.' : ''}` : ''}</span>
-                        <span className={j.vencedor === j.b ? 'venceu' : ''}>{curto(j.b)}</span>
+                        <span className={j.vencedor === j.b ? 'venceu' : ''}><Escudo src={logoClube(j.b)} tam={16} />{curto(j.b)}</span>
                       </div>
                     ))}
                   </div>
@@ -417,7 +418,7 @@ function UmaTemporada({ comp, escolhas }) {
                 {r.classificacao.map((t, i) => (
                   <tr key={t.clube}>
                     <td className="num">{i + 1}</td>
-                    <td className="fixa"><strong>{curto(t.clube)}</strong></td>
+                    <td className="fixa"><Escudo src={logoClube(t.clube)} tam={18} /><strong>{curto(t.clube)}</strong></td>
                     <td className="num"><strong>{t.P}</strong></td>
                     <td className="num">{t.V}</td><td className="num">{t.E}</td><td className="num">{t.D}</td>
                     <td className="num">{sinal(t.GP - t.GC, 0)}</td>
@@ -490,7 +491,7 @@ function Vagas() {
                 {m.clubes.map((c, i) => (
                   <tr key={c.clube}>
                     <td className="num discreto">{i + 1}</td>
-                    <td className="fixa"><span className="bandeira">{bandeiraPais(c.pais)}</span> <strong>{curto(c.clube)}</strong>{c.ja ? <span className="discreto"> campeão</span> : null}</td>
+                    <td className="fixa"><span className="bandeira">{bandeiraPais(c.pais)}</span> <Escudo src={logoClube(c.clube)} tam={18} /><strong>{curto(c.clube)}</strong>{c.ja ? <span className="discreto"> campeão</span> : null}</td>
                     <td className="num">{c.real}</td>
                     <td className="num"><strong>{decimal(c.pontos, 1)}</strong></td>
                     <CelProb p={c.ja ? 1 : c.vaga} />
@@ -531,7 +532,7 @@ function Ranking() {
             {projecao.ranking.map((t, i) => (
               <tr key={t.clube}>
                 <td className="num discreto">{i + 1}</td>
-                <td className="fixa"><span className="bandeira">{BANDEIRA[PAIS_DA_LIGA[t.liga]] ?? '🏳️'}</span> <strong>{curto(t.clube)}</strong></td>
+                <td className="fixa"><span className="bandeira">{BANDEIRA[PAIS_DA_LIGA[t.liga]] ?? '🏳️'}</span> <Escudo src={logoClube(t.clube)} tam={18} /><strong>{curto(t.clube)}</strong></td>
                 <td className={`num ${t.forca >= 0 ? 'pos' : 'neg'}`}>{sinal(t.forca, 2)}</td>
                 <td className="num">{decimal(t.ataque, 2)}</td>
                 <td className="num">{decimal(t.defesa, 2)}</td>

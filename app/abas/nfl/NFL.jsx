@@ -4,6 +4,7 @@ import evolucao from '../../../data/nfl/evolucao.json';
 import { CelProb, BarraJogo, Segmentado } from '../../comum/Prob.jsx';
 import { pct, dataCurta, sinal } from '../../comum/formatos.js';
 import Evolucao from '../../comum/Evolucao.jsx';
+import Escudo, { logoNFL } from '../../comum/Escudo.jsx';
 
 const nome = (t) => projecao.times.find((x) => x.time === t)?.nome ?? t;
 
@@ -102,7 +103,7 @@ function Classificacao() {
               {linhas.map((r) => (
                 <tr key={r.time} className={r.seed ? 'zona-boa' : ''}>
                   <td className="num">{r.seed ?? ''}</td>
-                  <td className="fixa"><strong>{r.time}</strong> <span className="discreto">{r.nome}</span></td>
+                  <td className="fixa"><Escudo src={logoNFL(r.time)} /><strong>{r.time}</strong> <span className="discreto">{r.nome}</span></td>
                   <td className="num">{r.v}</td><td className="num">{r.d}</td><td className="num">{r.e}</td>
                   <td className="num">{r.pct.toFixed(3).replace(/^0/, '')}</td>
                   <td>{reg(r.casa)}</td><td>{reg(r.fora)}</td><td>{reg(r.div)}</td><td>{reg(r.conf)}</td>
@@ -140,7 +141,7 @@ function UmaTemporada({ escolhas, qbs }) {
       <button className="botao" onClick={() => setSemente(Math.floor(Math.random() * 1e9))}>Sortear outra temporada</button>
       {r && (
         <>
-          <div className="campeao">🏆 Campeão: <strong>{nome(r.campeao)}</strong></div>
+          <div className="campeao">🏆 Campeão: <Escudo src={logoNFL(r.campeao)} tam={24} /><strong>{nome(r.campeao)}</strong></div>
           <h2>Playoffs</h2>
           <div className="chave">
             {['WC', 'DIV', 'CON', 'SB'].map((f) => (
@@ -148,9 +149,9 @@ function UmaTemporada({ escolhas, qbs }) {
                 <h3>{FASES[f]}</h3>
                 {r.mata_mata.filter((j) => j.fase === f).map((j) => (
                   <div key={j.casa + j.fora} className="confronto">
-                    <span className={j.vencedor === j.fora ? 'venceu' : ''}>{j.fora}</span>
+                    <span className={j.vencedor === j.fora ? 'venceu' : ''}><Escudo src={logoNFL(j.fora)} tam={16} />{j.fora}</span>
                     <span className="discreto">{Math.abs(j.margem)} pts</span>
-                    <span className={j.vencedor === j.casa ? 'venceu' : ''}>{j.casa}</span>
+                    <span className={j.vencedor === j.casa ? 'venceu' : ''}><Escudo src={logoNFL(j.casa)} tam={16} />{j.casa}</span>
                   </div>
                 ))}
               </div>
@@ -165,7 +166,7 @@ function UmaTemporada({ escolhas, qbs }) {
                 <tbody>
                   {l.map((t) => (
                     <tr key={t}>
-                      <td><strong>{t}</strong></td>
+                      <td><Escudo src={logoNFL(t)} tam={16} /><strong>{t}</strong></td>
                       <td className="num">{r.tabela[t].v}-{r.tabela[t].d}{r.tabela[t].e ? `-${r.tabela[t].e}` : ''}</td>
                       <td className="num">{(r.seeds[conf].indexOf(t) + 1 || 99) <= 7 ? r.seeds[conf].indexOf(t) + 1 : ''}</td>
                     </tr>
@@ -263,13 +264,13 @@ function Jogos({ escolhas, setEscolhas }) {
               <div key={j.id} className="jogo">
                 <span className="data">{dataCurta(j.data)}</span>
                 <button className={`lado ${escolhas[j.id] === 'fora' ? 'fixo' : ''}`} onClick={() => escolher(j.id, 'fora')}>
-                  <strong>{j.fora}</strong> <span className="discreto">{j.qb_fora}</span>
+                  <Escudo src={logoNFL(j.fora)} /><strong>{j.fora}</strong> <span className="discreto">{j.qb_fora}</span>
                   <span className="p">{pct(pFora)}</span>
                 </button>
                 <BarraJogo pFora={pFora} />
                 <button className={`lado casa ${escolhas[j.id] === 'casa' ? 'fixo' : ''}`} onClick={() => escolher(j.id, 'casa')}>
                   <span className="p">{pct(j.prob_elo)}</span>
-                  <strong>{j.casa}</strong> <span className="discreto">{j.qb_casa}</span>
+                  <Escudo src={logoNFL(j.casa)} /><strong>{j.casa}</strong> <span className="discreto">{j.qb_casa}</span>
                 </button>
                 <span className="linha" title="Linha do Elo e de Las Vegas">
                   {fav} {sinal(-Math.abs(j.linha_elo), 1)}
@@ -286,9 +287,9 @@ function Jogos({ escolhas, setEscolhas }) {
           {ultimos.map((r) => (
             <div key={r.id} className="jogo resultado">
               <span className="data">{dataCurta(r.data)}</span>
-              <span className={r.placar_fora > r.placar_casa ? 'venceu' : ''}>{r.fora} {r.placar_fora}</span>
+              <span className={r.placar_fora > r.placar_casa ? 'venceu' : ''}><Escudo src={logoNFL(r.fora)} tam={16} />{r.fora} {r.placar_fora}</span>
               <span className="discreto">@</span>
-              <span className={r.placar_casa > r.placar_fora ? 'venceu' : ''}>{r.casa} {r.placar_casa}</span>
+              <span className={r.placar_casa > r.placar_fora ? 'venceu' : ''}><Escudo src={logoNFL(r.casa)} tam={16} />{r.casa} {r.placar_casa}</span>
             </div>
           ))}
         </div>

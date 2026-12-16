@@ -36,6 +36,17 @@ em `data/<id>/projecao.json`, que a aba importa direto:
 Para o "e se", inclua no `projecao.json` o estado do modelo e os jogos da temporada, e rode no
 worker a mesma função de simulação do motor.
 
+## Escudos e ajustes
+
+- `app/comum/Escudo.jsx`: `<Escudo src={logoNBA(sigla)} />` põe o logo ao lado do nome. As URLs
+  apontam para as fontes (CDN da ESPN para NFL, NBA e clubes; mídia da F1; flagcdn para as
+  bandeiras, tirado do emoji); nada é copiado para o repo. `src` aceita uma lista, tentada em
+  ordem; se nada carrega, fica um espaço do mesmo tamanho (ou `reserva`).
+- `app/ajustes/`: aba de Ajustes (engrenagem no fim da barra), salva no localStorage. Mexe em
+  variáveis CSS (`--acento`, `--cor-prob`, `--barra`, `--fonte`, `--escala`) e em `data-tema`.
+  Por isso as cores das abas usam `var(--acento)` (tons com `color-mix`), nunca o laranja fixo.
+  Aba nova: ponha o ícone em `ICONES` de `app/ajustes/ajustes.js`.
+
 ## Convenções
 
 - Tudo em português: nomes de arquivo, funções, variáveis, textos da tela e commits.

@@ -4,6 +4,7 @@ import evolucao from '../../../data/copa-feminina/evolucao.json';
 import { CelProb, Segmentado } from '../../comum/Prob.jsx';
 import { pct, dataCurta, sinal } from '../../comum/formatos.js';
 import Evolucao from '../../comum/Evolucao.jsx';
+import { Bandeira } from '../../comum/Escudo.jsx';
 import './copa.css';
 
 const N_E_SE = 4000;
@@ -15,7 +16,7 @@ const rotuloVaga = (id) => {
 const Sel = ({ t, curto }) => (
   /^R\d$/.test(t)
     ? <span className="discreto">{rotuloVaga(t)}</span>
-    : <span className="sel"><span className="bandeira" aria-hidden="true">{NOMES[t].bandeira}</span>{curto ? null : ' '}{NOMES[t].nome}</span>
+    : <span className="sel"><Bandeira emoji={NOMES[t].bandeira} />{curto ? null : ' '}{NOMES[t].nome}</span>
 );
 const mes = (m) => ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'][+m.split('-')[1] - 1] + ' ' + m.split('-')[0];
 
@@ -223,7 +224,7 @@ function Podio({ times, finais }) {
       <div className="favoritas">
         {top.map((t, i) => (
           <div key={t.time} className={`favorita ${i === 0 ? 'primeira' : ''}`}>
-            <span className="bandeira grande" aria-hidden="true">{t.bandeira}</span>
+            <Bandeira emoji={t.bandeira} tam={26} grande />
             <strong>{t.nome}</strong>
             <span className="p-titulo">{pct(t.titulo)}</span>
             <span className="discreto">de título</span>
@@ -360,7 +361,7 @@ function Repescagem({ times, escolhas, escolher }) {
           <div className="rep-lados">
             {[r.a, r.b].map((t) => (
               <button key={t} className={`rep-lado ${escolhas[r.id] === t ? 'fixo' : ''}`} onClick={() => escolher(r.id, t)}>
-                <span className="bandeira grande" aria-hidden="true">{NOMES[t].bandeira}</span>
+                <Bandeira emoji={NOMES[t].bandeira} tam={26} grande />
                 <strong>{NOMES[t].nome}</strong>
                 <span className="p-titulo">{pct(por[t].vaga)}</span>
                 <span className="discreto">de vaga · {pct(por[t].oitavas)} nas oitavas</span>

@@ -7,7 +7,7 @@
 .atp-lista { list-style: none; margin: 0; padding: 0; }
 .atp-lista li { border-bottom: 1px solid var(--linha); }
 .atp-lista button { width: 100%; text-align: left; background: none; border: 0; padding: 10px 2px; display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; gap: 8px; align-items: center; }
-.atp-lista button.ativo { background: rgba(255,90,54,.08); border-radius: 8px; }
+.atp-lista button.ativo { background: color-mix(in srgb, var(--acento) 8%, transparent); border-radius: 8px; }
 .atp-lista .data { color: var(--discreto); font-size: 13px; }
 .atp-lista .fav { font-size: 13px; color: var(--discreto); text-align: right; }
 .atp-lista .nome { font-weight: 600; }
