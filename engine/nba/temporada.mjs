@@ -1,0 +1,155 @@
+// Monte Carlo da temporada da NBA: o que falta da temporada regular, play-in (7º a 10º de
+// cada conferência) e playoffs em melhor de sete (mando 2-2-1-1-1, chave fixa sem
+// reclassificação, final com mando de quem fez mais vitórias).
+//
+// Força de cada jogo: Elo do time (que anda dentro da simulação) misturado à força dos
+// jogadores. Quem está "Out" na lista de lesões fica fora dos jogos dos próximos `diasLesao`
+// dias; depois volta (a lista não traz data de retorno). Jogadores tirados no "e se" ficam
+// fora da temporada inteira.
+//
+// Desempate (simplificado): confronto direto entre os empatados, campanha na conferência,
+// saldo de pontos, sorteio.
+import { mulberry32, normal } from '../rng.mjs';
+import { diferenca, probElo, atualizarElo } from './modelo.mjs';
+import { forcaTime } from './jogadores.mjs';
+import { ehFinalDaCopa } from './replay.mjs';
+
+function dataMais(d, dias) {
+  const x = new Date(`${d}T12:00:00Z`);
+  x.setUTCDate(x.getUTCDate() + dias);
+  return x.toISOString().slice(0, 10);
+}
+
+function sortearMargem(e, d, rnd) {
+  const casaVence = rnd() < probElo(d);
+  const mu = d / e.p.eloPorPonto;
+  for (let i = 0; i < 20; i++) {
+    const m = Math.round(mu + e.p.dpMargem * normal(rnd));
+    if (m !== 0 && (m > 0) === casaVence) return m;
+  }
+  return casaVence ? 4 : -4;
+}
+
+// conf: { idTime: 'Leste' | 'Oeste' }
+export function simularTemporada(elo, jog, jogos, conf, opcoes = {}) {
+  const { n = 10000, semente = 2027, escolhas = {}, lesionados = [], tirados = [], hoje, diasLesao = 7 } = opcoes;
+  const rnd = mulberry32(semente);
+  const times = Object.keys(conf);
+  const reg = jogos.filter((j) => j.tipo === 'REG' && !ehFinalDaCopa(j));
+  const feitos = reg.filter((j) => j.placar_casa !== null);
+  const faltam = reg.filter((j) => j.placar_casa === null);
+  const ref = hoje ?? feitos.at(-1)?.data ?? faltam[0]?.data;
+  const limiteLesao = dataMais(ref, diasLesao);
+
+  const foraTemporada = new Set(tirados);
+  const foraAgora = new Set([...tirados, ...lesionados]);
+  const forca = { cheio: {}, desfalcado: {} };
+  for (const t of times) {
+    forca.cheio[t] = forcaTime(jog, t, { fora: foraTemporada });
+    forca.desfalcado[t] = forcaTime(jog, t, { fora: foraAgora });
+  }
+  const forcaDoJogo = (j) => {
+    const f = j.data && j.data <= limiteLesao ? forca.desfalcado : forca.cheio;
+    return { casa: f[j.casa], fora: f[j.fora] };
+  };
+  const forcaPlayoff = (casa, fora) => ({ casa: forca.cheio[casa], fora: forca.cheio[fora] });
+
+  const res = Object.fromEntries(times.map((t) => [t, {
+    vitorias: 0, top6: 0, playin: 0, playoffs: 0, seed1: 0, semis: 0, final_conf: 0, final: 0, titulo: 0, seeds: Array(15).fill(0)
+  }]));
+  const probJogo = Object.fromEntries(faltam.map((j) => [j.id, 0]));
+
+  for (let i = 0; i < n; i++) {
+    const e = { ...elo, elo: { ...elo.elo } };
+    const v = Object.fromEntries(times.map((t) => [t, 0]));
+    const vConf = Object.fromEntries(times.map((t) => [t, 0]));
+    const saldo = Object.fromEntries(times.map((t) => [t, 0]));
+    const h2h = {};
+    const registrar = (j, m) => {
+      const [venc, perd] = m > 0 ? [j.casa, j.fora] : [j.fora, j.casa];
+      v[venc]++;
+      if (conf[j.casa] === conf[j.fora]) vConf[venc]++;
+      saldo[j.casa] += m; saldo[j.fora] -= m;
+      h2h[`${venc}|${perd}`] = (h2h[`${venc}|${perd}`] ?? 0) + 1;
+    };
+    for (const j of feitos) registrar(j, j.placar_casa - j.placar_fora);
+    for (const j of faltam) {
+      const d = diferenca(e, j, forcaDoJogo(j));
+      let m;
+      if (escolhas[j.id] === 'casa') m = Math.max(1, Math.abs(sortearMargem(e, Math.abs(d), rnd)));
+      else if (escolhas[j.id] === 'fora') m = -Math.max(1, Math.abs(sortearMargem(e, Math.abs(d), rnd)));
+      else m = sortearMargem(e, d, rnd);
+      if (m > 0) probJogo[j.id]++;
+      atualizarElo(e, j, m);
+      registrar(j, m);
+    }
+
+    const sorteio = Object.fromEntries(times.map((t) => [t, rnd()]));
+    const ordenar = (lista) => {
+      const grupos = {};
+      for (const t of lista) (grupos[v[t]] ??= []).push(t);
+      return Object.keys(grupos).map(Number).sort((a, b) => b - a).flatMap((w) => {
+        const g = grupos[w];
+        if (g.length === 1) return g;
+        const direto = (t) => g.reduce((s, o) => s + (o === t ? 0 : (h2h[`${t}|${o}`] ?? 0) - (h2h[`${o}|${t}`] ?? 0)), 0);
+        return [...g].sort((a, b) => direto(b) - direto(a) || vConf[b] - vConf[a] || saldo[b] - saldo[a] || sorteio[b] - sorteio[a]);
+      });
+    };
+
+    const jogoUnico = (casa, fora) => {
+      const j = { casa, fora, neutro: false };
+      const m = sortearMargem(e, diferenca(e, j, forcaPlayoff(casa, fora)), rnd);
+      atualizarElo(e, j, m);
+      return m > 0 ? casa : fora;
+    };
+    const serie = (alto, baixo) => {
+      let va = 0, vb = 0, k = 0;
+      const mandos = [alto, alto, baixo, baixo, alto, baixo, alto];
+      while (va < 4 && vb < 4) {
+        const casa = mandos[k++];
+        const venc = jogoUnico(casa, casa === alto ? baixo : alto);
+        if (venc === alto) va++; else vb++;
+      }
+      return va === 4 ? alto : baixo;
+    };
+
+    const campeoes = {};
+    for (const c of ['Leste', 'Oeste']) {
+      const ord = ordenar(times.filter((t) => conf[t] === c));
+      ord.forEach((t, k) => { res[t].seeds[k]++; });
+      for (const t of ord.slice(0, 6)) res[t].top6++;
+      for (const t of ord.slice(6, 10)) res[t].playin++;
+      res[ord[0]].seed1++;
+      // play-in
+      const v78 = jogoUnico(ord[6], ord[7]);
+      const p78 = v78 === ord[6] ? ord[7] : ord[6];
+      const v910 = jogoUnico(ord[8], ord[9]);
+      const oitavo = jogoUnico(p78, v910);
+      const seeds = [...ord.slice(0, 6), v78, oitavo];
+      for (const t of seeds) res[t].playoffs++;
+      const sd = (t) => seeds.indexOf(t);
+      const par = (a, b) => (sd(a) < sd(b) ? serie(a, b) : serie(b, a));
+      const r1 = [par(seeds[0], seeds[7]), par(seeds[3], seeds[4]), par(seeds[2], seeds[5]), par(seeds[1], seeds[6])];
+      for (const t of r1) res[t].semis++;
+      const r2 = [par(r1[0], r1[1]), par(r1[2], r1[3])];
+      for (const t of r2) res[t].final_conf++;
+      campeoes[c] = par(r2[0], r2[1]);
+      res[campeoes[c]].final++;
+    }
+    const [a, b] = [campeoes.Leste, campeoes.Oeste];
+    const melhor = v[a] > v[b] || (v[a] === v[b] && sorteio[a] > sorteio[b]) ? a : b;
+    res[serie(melhor, melhor === a ? b : a)].titulo++;
+    for (const t of times) res[t].vitorias += v[t];
+  }
+
+  return {
+    n,
+    times: times.map((t) => {
+      const r = res[t];
+      return { time: t, conf: conf[t], vitorias: r.vitorias / n, top6: r.top6 / n, playin: r.playin / n, playoffs: r.playoffs / n,
+        seed1: r.seed1 / n, semis: r.semis / n, final_conf: r.final_conf / n, final: r.final / n, titulo: r.titulo / n,
+        seeds: r.seeds.map((x) => x / n), forca: forca.desfalcado[t], forca_cheio: forca.cheio[t] };
+    }),
+    proximos: faltam.map((j) => ({ id: j.id, prob_casa: probJogo[j.id] / n }))
+  };
+}

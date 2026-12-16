@@ -4,7 +4,7 @@ import { lazy } from 'react';
 
 export const ABAS = [
   { id: 'nfl', nome: 'NFL', pronto: true, Componente: lazy(() => import('./abas/nfl/NFL.jsx')) },
-  { id: 'nba', nome: 'NBA', pronto: false },
+  { id: 'nba', nome: 'NBA', pronto: true, Componente: lazy(() => import('./abas/nba/NBA.jsx')) },
   { id: 'atp', nome: 'ATP', pronto: false },
   { id: 'f1', nome: 'F1', pronto: false },
   { id: 'copa-feminina', nome: 'Copa Feminina', pronto: false },
