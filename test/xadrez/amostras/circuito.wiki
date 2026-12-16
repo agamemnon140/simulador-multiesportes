@@ -1,0 +1,77 @@
+===2026–2027 FIDE Circuit Standings===
+At the end of 2027, the top two finishers in the Circuit will qualify for the [[Candidates Tournament 2028]],<ref>{{Cite web |title=FIDE Council approves qualification paths for 2028 Candidates Tournaments – International Chess Federation |url=https://www.fide.com/fide-council-approves-qualification-paths-for-2028-candidates-tournaments/ |access-date=2026-07-14 |language=en-US}}</ref> provided that they play in at least 8 tournaments (including at least 5 in standard time controls) and play at least 4 standard tournaments with participation of more than 50 players (if they played in 11 or 12 tournaments) or at least 3 standard tournament with participation of more than 50 players (if they played in 10 tournaments).<ref name=":1">{{Cite web |title=FIDE Circuit 2026 – 2027 – International Chess Federation |url=https://www.fide.com/fide-circuit-2026-2027/ |access-date=2026-01-06 |language=en-US}}</ref>
+
+Tournament results which can't be counted for qualification for the Candidates Tournament 2028 are marked in {{colorbox|#ffb6c1}} pink.
+
+"(M)" denotes the Masters section of tournaments while "(Ch)" denotes the Challengers section.
+* {{colorbox|#ccffcc}}: Current leaders – set to qualify for [[Candidates Tournament|Candidates Tournament 2028]] (Next top leader if the current top player has already qualified through another route)
+* {{colorbox|gold}}: [[World Chess Championship 2026|Current World Champion]] – ineligible for [[Candidates Tournament|Candidates Tournament 2028]] qualification
+* {{colorbox|#cfcfff}}: Player qualified for [[Candidates Tournament 2028]] via another path
+* {{colorbox|#ffb6c1}}: Player ineligible for [[Candidates Tournament 2028]] qualification
+{| class="wikitable" style="text-align:center"
+|+[https://www.fide.com/fide-circuit-2026-2027/ Top 50 Standings] as of 15 December 2026
+! No.
+! Player
+! Points
+! Events
+! 1
+! 2
+! 3
+! 4
+! 5
+! 6
+! 7
+! 8
+! 9
+! 10
+! 11
+! 12
+|-
+!1
+| style="text-align:left;background:gold" |{{flagicon|UZB}} [[Javokhir Sindarov]]
+!93.89
+!9
+|{{flagicon|NED}} [[Tata Steel Chess Tournament 2026#Masters|Tata Steel]] (M)
+<span style="font-size:85%">{{nowrap|2nd – 18.75}}</span>
+| {{flagicon|FIDE}} [[Candidates Tournament 2026|Candidates]]
+<span style="font-size:85%">{{nowrap|1st – 27.42}}</span>
+|{{flagicon|POL}} [[Grand Chess Tour 2026#Super Rapid & Blitz Poland|GCT Poland]]
+<span style="font-size:85%">{{nowrap|T 7th-9th – 0.00}}</span>
+|{{flagicon|ROU}} [[Grand Chess Tour 2026#Super Chess Classic Romania|GCT Romania]]
+<span style="font-size:85%">{{nowrap|T 3rd-4th – 8.53}}</span>
+|{{flagicon|USA}} [[Naroditsky Memorial 2026#Rapid tournament results|Naroditsky Memorial – Rapid]]
+<span style="font-size:85%">{{nowrap|1st – 11.30}}</span>
+|{{flagicon|USA}} [[Naroditsky Memorial 2026#Blitz tournament results|Naroditsky Memorial – Blitz]]
+<span style="font-size:85%">{{nowrap|1st – 9.28}}</span>
+|{{flagicon|USA}} [[Grand Chess Tour 2026#Saint Louis Rapid & Blitz|GCT St. Louis]]
+<span style="font-size:85%">{{nowrap|2nd – 9.94}}</span>
+|{{flagicon|USA}} [[Sinquefield Cup#2026|Sinquefield Cup]]
+<span style="font-size:85%">{{nowrap|T 3rd-4th – 8.67}}</span>
+| style="background:gold" | {{flagicon|FIDE}} [[World Chess Championship 2026]]
+<span style="font-size:85%">{{nowrap|1st – 0.00}}</span>
+| colspan="3" |Optional
+|-
+!2
+| style="text-align:left;background:#ccffcc" |{{flagicon|USA}} [[Wesley So]]
+!93.11
+!9
+|{{flagicon|POL}} [[Grand Chess Tour 2026#Super Rapid & Blitz Poland|GCT Poland]]
+<span style="font-size:85%">{{nowrap|3rd – 8.25}}</span>
+|{{flagicon|ROU}} [[Grand Chess Tour 2026#Super Chess Classic Romania|GCT Romania]]
+<span style="font-size:85%">{{nowrap|T 3rd-4th – 8.53}}</span>
+|{{flagicon|NOR}} [[Norway Chess 2026|Norway Chess]]
+<span style="font-size:85%">{{nowrap|2nd – 18.92}}</span>
+|{{flagicon|USA}} [[Naroditsky Memorial 2026#Rapid tournament results|Naroditsky Memorial – Rapid]]
+<span style="font-size:85%">{{nowrap|T 7th-15th – 0.66}}</span>
+|{{flagicon|USA}} [[Naroditsky Memorial 2026#Blitz tournament results|Naroditsky Memorial – Blitz]]
+<span style="font-size:85%">{{nowrap|2nd – 6.75}}</span>
+|{{flagicon|USA}} [[Grand Chess Tour 2026#Saint Louis Rapid & Blitz|GCT St. Louis]]
+<span style="font-size:85%">{{nowrap|3rd – 8.70}}</span>
+|{{flagicon|USA}} [[Sinquefield Cup#2026|Sinquefield Cup]]
+<span style="font-size:85%">{{nowrap|1st – 23.54}}</span>
+| {{flagicon|USA}} [[2026 United States Chess Championship|U.S. Championship]]
+<span style="font-size:85%">{{nowrap|1st – 17.76}}</span>
+|{{flagicon|FIDE}} [[Total Chess World Championship 2026|Total Chess 2026 Pilot]]
+<span style="font-size:85%">{{nowrap|13th – 0.00}}</span>
+| colspan="3" |Optional
+|}
