@@ -10,7 +10,7 @@ export const PONTOS_SPRINT = [8, 7, 6, 5, 4, 3, 2, 1];
 // Um GP. `entrantes` = [{ piloto, equipe }]; `desvio` = { equipeLinhagem: % } soma ao carro
 // (evolução sorteada da temporada e ajustes do "e se"). `fixo` = pilotos nas primeiras
 // posições da corrida, na ordem (o "e se" de resultado).
-export function simularGP(estado, entrantes, circ, rnd, { desvio = {}, fixo = null, sprint = false } = {}) {
+export function simularGP(estado, entrantes, circ, rnd, { desvio = {}, fixo = null, sprint = false, registro = null } = {}) {
   const { sigmaQ, rho } = estado.p;
   const n = entrantes.length;
   // corrida caótica (chuva, safety car, bandeira vermelha), na chance histórica da pista
@@ -45,7 +45,8 @@ export function simularGP(estado, entrantes, circ, rnd, { desvio = {}, fixo = nu
       }));
       const pista = { ...pv, chuva: rnd() < pv.chuva, scAleatorio: pv.sc_aleatorio };
       if (!comQuali) { pista.voltas = Math.round(pv.voltas / 3); pista.paradas = 0; }
-      const r = simularCorridaVoltas(carros, pista, rnd);
+      const r = simularCorridaVoltas(carros, pista, rnd, undefined, comQuali ? registro : null);
+      if (registro && comQuali) registro.chuva = pista.chuva;
       return { ordemQ, ordem: r.ordem, chegaram: r.chegaram, eventos: r.eventos, chuva: pista.chuva };
     }
     const ritmo = base.map((b, i) => b.mc + sigmaC * (rho * eq[i] + Math.sqrt(1 - rho * rho) * normal(rnd)));
@@ -62,6 +63,24 @@ export function simularGP(estado, entrantes, circ, rnd, { desvio = {}, fixo = nu
   }
   const sp = sprint ? sessao(false) : null;
   return { pole: corrida.ordemQ[0], corrida, sprint: sp, caos, eventos: corrida.eventos ?? null, chuva: corrida.chuva ?? null };
+}
+
+// Uma corrida sorteada volta a volta, para mostrar na tela: grid, ordem e diferença para o
+// líder a cada volta, bandeiras e lances (paradas, erros, batidas, quebras, ultrapassagens),
+// com os índices trocados pelos ids dos pilotos. `desvio` = { equipeLinhagem: % } (ajustes).
+export function corridaVoltaAVolta(estado, entrantes, circ, { semente = 1, desvio = {} } = {}) {
+  if (!estado.p.motorVoltas || !estado.pistasVoltas?.[circ]) return null;
+  const reg = {};
+  simularGP(estado, entrantes, circ, mulberry32(semente), { desvio, registro: reg });
+  const id = (i) => entrantes[i].piloto;
+  return {
+    chuva: reg.chuva, grid: reg.grid.map(id),
+    paradasPlanejadas: Object.fromEntries(reg.plano.map((k, i) => [id(i), k])),
+    voltas: reg.voltas.map((x) => ({
+      v: x.v, ordem: x.ordem.map(id), dif: x.dif, bandeira: x.bandeira,
+      lances: x.lances.map((l) => ({ ...l, i: l.i != null ? id(l.i) : undefined, j: l.j != null ? id(l.j) : undefined }))
+    }))
+  };
 }
 
 const zeros = (n) => new Array(n).fill(0);

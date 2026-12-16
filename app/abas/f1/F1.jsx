@@ -121,7 +121,7 @@ export default function F1() {
       {vista === 'chances' && <Segmentado opcoes={[['pilotos', 'Pilotos'], ['construtores', 'Construtores']]} valor={lado} mudar={setLado} />}
       {vista === 'chances' && lado === 'pilotos' && <Pilotos pilotos={dados.pilotos} cenario={!!cenario} />}
       {vista === 'chances' && lado === 'construtores' && <Construtores equipes={dados.equipes} cenario={!!cenario} />}
-      {vista === 'corridas' && <Corridas gps={dados.gps} escolhas={escolhas} setEscolhas={setEscolhas} />}
+      {vista === 'corridas' && <Corridas gps={dados.gps} escolhas={escolhas} setEscolhas={setEscolhas} ajustes={ajustes} />}
       {vista === 'carros' && <Carros ajustes={ajustes} setAjustes={setAjustes} />}
       {vista === 'evolucao' && <EvolucaoF1 />}
       {vista === 'modelo' && <Modelo />}
@@ -369,7 +369,7 @@ function Construtores({ equipes, cenario }) {
   );
 }
 
-function Corridas({ gps, escolhas, setEscolhas }) {
+function Corridas({ gps, escolhas, setEscolhas, ajustes }) {
   const inicial = gps.find((g) => !g.resultado)?.id ?? gps[0].id;
   const [id, setId] = useState(inicial);
   const gp = gps.find((g) => g.id === id);
@@ -436,11 +436,14 @@ function Corridas({ gps, escolhas, setEscolhas }) {
             {gp.pista_voltas && <div className="f1-destaque"><div className="r">Perda no pit</div><div className="v">{num(gp.pista_voltas.perdaPit, 0)} s</div></div>}
           </div>
           <p className="nota">
-            Médias das simulações volta a volta{gp.pista_voltas ? ` (${gp.pista_voltas.voltas} voltas, ${gp.pista_voltas.paradas} parada(s) típica(s))` : ''}.
+            Médias das simulações volta a volta{gp.pista_voltas ? ` (${gp.pista_voltas.voltas} voltas)` : ''}.
             Ultrapassagens contam só trocas de posição na pista, fora de pit stop e de safety car.
           </p>
+          <Estrategias gp={gp} />
         </>
       )}
+
+      {!gp.resultado && projecao.estado.pistasVoltas?.[gp.circuito] && <CorridaSorteada key={gp.id} gp={gp} ajustes={ajustes} />}
 
       <h2>Quem a pista favorece</h2>
       <div className="f1-barras">
@@ -503,6 +506,210 @@ function Corridas({ gps, escolhas, setEscolhas }) {
         </>
       )}
     </section>
+  );
+}
+
+// Costume de paradas da pista: quantos pilotos fizeram 1, 2 ou 3 paradas nas corridas limpas
+// recentes e em que volta, que é de onde cada carro sorteia a sua estratégia.
+function Estrategias({ gp }) {
+  const pv = projecao.estado.pistasVoltas?.[gp.circuito];
+  if (!pv?.estrategias) return null;
+  const es = pv.estrategias.split('|').map((x) => { const [k, c, j] = x.split(':'); return { k: +k, c: +c, j: j.split('/').map(Number) }; });
+  return (
+    <>
+      <h2>Estratégia de pit</h2>
+      <div className="f1-estrategias">
+        {es.map((e) => (
+          <div key={e.k} className="f1-estrategia">
+            <div className="rot"><span>{e.k} parada{e.k > 1 ? 's' : ''}</span><strong>{pct(e.c)}</strong></div>
+            <div className="f1-stints">
+              {e.j.map((f) => <span key={f} className="pit" style={{ left: `${f * 100}%` }} title={`volta ${Math.round(f * pv.voltas)}`} />)}
+            </div>
+            <div className="discreto voltas">{e.j.map((f) => `V${Math.round(f * pv.voltas)}`).join(' · ')}</div>
+          </div>
+        ))}
+      </div>
+      <p className="nota">
+        Cada carro sorteia quantas vezes para e em que volta (±4 voltas) pelo costume desta pista
+        {pv.corridas_limpas ? `, medido em ${pv.corridas_limpas} corrida(s) limpa(s) desde 2023 (sem safety car, VSC, vermelha nem chuva)` : ', medido nas corridas desde 2022'},
+        puxado para a média da F1 quando há pouco dado. Sob safety car, quem está perto da janela antecipa a parada pela metade do custo e refaz o plano;
+        quem não tem mais parada pode trocar pneu de graça; a bandeira vermelha vale como uma parada.
+      </p>
+    </>
+  );
+}
+
+const TEXTO_LANCE = {
+  parada: (l) => `${l.motivo === 'sc' ? 'antecipa a parada sob safety car' : l.motivo === 'extra' ? 'aproveita o safety car para trocar pneu' : 'para nos boxes'} (${num(l.s, 1)} s${l.lenta ? ', parada lenta' : ''}; pneu de ${l.pneu} voltas)`,
+  erro: (l) => `erra e perde ${num(l.s, 1)} s`,
+  batida: (l) => `bate e abandona${l.chama === 'sc' ? ': safety car' : l.chama === 'vermelha' ? ': bandeira vermelha' : ''}`,
+  quebra: (l) => `abandona com problema mecânico${l.chama ? ': safety car' : ''}`,
+  passa: (l) => `passa ${pilotoPorId[l.j]?.codigo ?? l.j}`,
+  detrito: () => 'Safety car por detritos na pista',
+  sc: (l) => `Safety car na pista (${l.voltas} voltas)`,
+  relargada: () => 'Relargada',
+  vermelha: () => 'Bandeira vermelha: carros param, trocam pneu e relargam juntos'
+};
+
+// Um GP sorteado volta a volta: gráfico de posição por volta, a ordem em qualquer volta e os
+// lances da corrida. Cada toque em "sortear" é uma corrida diferente.
+function CorridaSorteada({ gp, ajustes }) {
+  const [res, setRes] = useState(null);
+  const [rodando, setRodando] = useState(false);
+  const [volta, setVolta] = useState(0);
+  const [marcados, setMarcados] = useState([]);
+  const [tudo, setTudo] = useState(false);
+  const worker = useRef(null);
+  useEffect(() => () => worker.current?.terminate(), []);
+  const sortear = () => {
+    worker.current ??= new Worker(new URL('./sim.worker.js', import.meta.url), { type: 'module' });
+    setRodando(true);
+    worker.current.onmessage = ({ data }) => {
+      const r = data.corrida;
+      setRes(r); setRodando(false);
+      setVolta(r ? r.voltas.length : 0);
+      setMarcados(r ? r.voltas.at(-1).ordem.slice(0, 3) : []);
+    };
+    worker.current.postMessage({
+      estado: projecao.estado, entrantes: projecao.entrantes, ajustes, corrida: gp.circuito,
+      semente: 1 + Math.floor(Math.random() * 2 ** 31)
+    });
+  };
+
+  const d = useMemo(() => {
+    if (!res) return null;
+    const N = res.voltas.length, n = res.grid.length;
+    const pos = {}; // piloto → [posição no grid, na volta 1, ...] (null depois de abandonar)
+    res.grid.forEach((p, k) => { pos[p] = [k + 1]; });
+    const paradas = {}, abandono = {};
+    for (const x of res.voltas) {
+      const na = new Set(x.ordem);
+      for (const p of res.grid) pos[p].push(na.has(p) ? x.ordem.indexOf(p) + 1 : null);
+      for (const l of x.lances) {
+        if (l.t === 'parada') (paradas[l.i] ??= []).push(x.v);
+        if (l.t === 'batida' || l.t === 'quebra') abandono[l.i] = { v: x.v, t: l.t };
+      }
+    }
+    const ultima = res.voltas.at(-1);
+    const sc = res.voltas.filter((x) => x.lances.some((l) => l.t === 'sc')).length;
+    const vermelhas = res.voltas.filter((x) => x.bandeira === 'vermelha').map((x) => x.v);
+    const ultrap = res.voltas.reduce((s, x) => s + x.lances.filter((l) => l.t === 'passa').length, 0);
+    // companheiro de equipe com linha tracejada
+    const vistos = {}, tracejado = {};
+    for (const e of projecao.entrantes) { tracejado[e.piloto] = !!vistos[e.equipe]; vistos[e.equipe] = true; }
+    return { N, n, pos, paradas, abandono, ultima, sc, vermelhas, ultrap, tracejado };
+  }, [res]);
+
+  const marcar = (p) => setMarcados((m) => (m.includes(p) ? m.filter((x) => x !== p) : [...m, p]));
+  const equipeDe = (p) => projecao.entrantes.find((e) => e.piloto === p)?.equipe;
+
+  return (
+    <>
+      <h2>Uma corrida volta a volta</h2>
+      <p className="nota">Sorteia este GP uma vez, com o mesmo motor das chances: largada, estratégia, tráfego, erros, quebras e safety car volta a volta.</p>
+      <button className="f1-botao" onClick={sortear} disabled={rodando}>{rodando ? 'Sorteando…' : res ? 'Sortear outra corrida' : 'Sortear uma corrida'}</button>
+      {res && d && (() => {
+        const W = 640, H = 300, mx = 26, my = 10;
+        const x = (v) => mx + (v / d.N) * (W - mx - 8);
+        const y = (p) => my + ((p - 1) / (d.n - 1)) * (H - 2 * my);
+        const atual = volta === 0 ? { ordem: res.grid, dif: null, lances: [] } : res.voltas[volta - 1];
+        const linhas = res.grid.map((p) => {
+          const pts = d.pos[p].map((q, v) => (q == null ? null : `${x(v).toFixed(1)},${y(q).toFixed(1)}`)).filter(Boolean);
+          return { p, pts: pts.join(' '), mar: marcados.includes(p) };
+        }).sort((a, b) => a.mar - b.mar);
+        const lances = res.voltas.flatMap((xv) => xv.lances.map((l) => ({ ...l, v: xv.v, posI: l.i ? xv.ordem.indexOf(l.i) + 1 : 0 })))
+          .filter((l) => tudo || (l.t === 'passa' ? l.posI <= 6 : l.t !== 'parada' || l.lenta || l.motivo !== 'plano' || marcados.includes(l.i)));
+        return (
+          <>
+            <div className="f1-destaques f1-corrida">
+              <div className="f1-destaque"><div className="r">Vencedor</div><div className="v"><Piloto id={d.ultima.ordem[0]} curto /></div></div>
+              <div className="f1-destaque"><div className="r">Pista</div><div className="v">{res.chuva ? 'Chuva' : 'Seca'}</div></div>
+              <div className="f1-destaque"><div className="r">Safety car</div><div className="v">{d.sc}{d.vermelhas.length ? ` + ${d.vermelhas.length} verm.` : ''}</div></div>
+              <div className="f1-destaque"><div className="r">Abandonos</div><div className="v">{Object.keys(d.abandono).length}</div></div>
+              <div className="f1-destaque"><div className="r">Ultrapassagens</div><div className="v">{d.ultrap}</div></div>
+              <div className="f1-destaque"><div className="r">Voltas</div><div className="v">{d.N}</div></div>
+            </div>
+
+            <div className="f1-grafico-voltas">
+              <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Posição de cada piloto volta a volta">
+                {res.voltas.map((xv) => xv.bandeira === 'sc' || xv.bandeira === 'vermelha'
+                  ? <rect key={xv.v} x={x(xv.v - 1)} y={0} width={x(xv.v) - x(xv.v - 1)} height={H} className={xv.bandeira === 'sc' ? 'faixa-sc' : 'faixa-vermelha'} />
+                  : null)}
+                {[1, 5, 10, 15, 20].filter((p) => p <= d.n).map((p) => <text key={p} x={2} y={y(p) + 4} className="eixo">{p}</text>)}
+                {linhas.map(({ p, pts, mar }) => (
+                  <polyline key={p} points={pts} fill="none" stroke={cor(equipeDe(p))} strokeWidth={mar ? 2.6 : 1.2}
+                    strokeDasharray={d.tracejado[p] ? '5 3' : undefined} opacity={mar ? 1 : 0.22} onClick={() => marcar(p)} />
+                ))}
+                {marcados.flatMap((p) => (d.paradas[p] ?? []).map((v) => {
+                  const q = d.pos[p][v];
+                  return q ? <circle key={`${p}${v}`} cx={x(v)} cy={y(q)} r={3.5} fill="var(--cartao)" stroke={cor(equipeDe(p))} strokeWidth={2} /> : null;
+                }))}
+                {marcados.map((p) => {
+                  const a = d.abandono[p];
+                  if (!a) return null;
+                  const q = d.pos[p][a.v - 1];
+                  return q ? <text key={`x${p}`} x={x(a.v - 1) - 4} y={y(q) + 4} className="abandono" fill={cor(equipeDe(p))}>×</text> : null;
+                })}
+                <line x1={x(volta)} x2={x(volta)} y1={0} y2={H} className="cursor" />
+              </svg>
+            </div>
+            <p className="nota">
+              Posição de cada piloto por volta (o companheiro de equipe vem tracejado). Faixa amarela = safety car, vermelha = bandeira vermelha;
+              círculo = pit stop, × = abandono. Toque nos pilotos da tabela para destacar.
+            </p>
+
+            <div className="f1-volta-controle">
+              <button className="mini" onClick={() => setVolta((v) => Math.max(0, v - 1))} aria-label="Volta anterior">◀</button>
+              <input type="range" min={0} max={d.N} value={volta} onChange={(e) => setVolta(+e.target.value)} aria-label="Volta" />
+              <button className="mini" onClick={() => setVolta((v) => Math.min(d.N, v + 1))} aria-label="Próxima volta">▶</button>
+              <strong>{volta === 0 ? 'Grid' : `Volta ${volta}/${d.N}`}</strong>
+            </div>
+            {atual.bandeira && <div className={`f1-bandeira ${atual.bandeira}`}>{atual.bandeira === 'sc' ? 'Safety car' : 'Bandeira vermelha'}</div>}
+
+            <div className="rolagem">
+              <table className="tabela f1-tabela-volta">
+                <thead><tr><th className="num">#</th><th className="fixa">Piloto</th><th className="num">Dif.</th><th className="num">Grid</th><th className="num">Paradas</th></tr></thead>
+                <tbody>
+                  {atual.ordem.map((p, k) => {
+                    const g = res.grid.indexOf(p) + 1;
+                    const nPar = (d.paradas[p] ?? []).filter((v) => v <= volta).length;
+                    return (
+                      <tr key={p} className={marcados.includes(p) ? 'marcado' : ''} onClick={() => marcar(p)}>
+                        <td className="num discreto">{k + 1}</td>
+                        <td className="fixa clicavel"><Piloto id={p} curto /> <span className="discreto">{pilotoPorId[p]?.nome.split(' ').slice(-1)}</span></td>
+                        <td className="num">{atual.dif ? (k === 0 ? 'Líder' : `+${num(atual.dif[k], 1)}`) : ''}</td>
+                        <td className="num discreto">{g}{volta > 0 && g !== k + 1 ? <span className={g > k + 1 ? 'f1-sobe' : 'f1-desce'}> {g > k + 1 ? '▲' : '▼'}{Math.abs(g - k - 1)}</span> : ''}</td>
+                        <td className="num">{volta > 0 ? `${nPar}/${res.paradasPlanejadas[p]}` : res.paradasPlanejadas[p]}</td>
+                      </tr>
+                    );
+                  })}
+                  {volta > 0 && res.grid.filter((p) => !atual.ordem.includes(p)).map((p) => (
+                    <tr key={p} className="discreto">
+                      <td className="num">–</td>
+                      <td className="fixa"><Piloto id={p} curto /> <span className="discreto">{pilotoPorId[p]?.nome.split(' ').slice(-1)}</span></td>
+                      <td className="num" colSpan={3}>{d.abandono[p]?.t === 'quebra' ? 'quebra' : 'batida'}, volta {d.abandono[p]?.v}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="nota">Paradas = feitas/planejadas antes da largada (o plano muda com safety car e bandeira vermelha).</p>
+
+            <h2>Lances</h2>
+            <Segmentado opcoes={[['principais', 'Principais'], ['tudo', 'Tudo']]} valor={tudo ? 'tudo' : 'principais'} mudar={(v) => setTudo(v === 'tudo')} />
+            <ol className="f1-lances">
+              {lances.map((l, k) => (
+                <li key={k} className={`${l.t} ${l.v === volta ? 'atual' : ''}`} onClick={() => setVolta(l.v)}>
+                  <span className="v">V{l.v}</span>
+                  <span>{l.i ? <><Piloto id={l.i} curto /> {TEXTO_LANCE[l.t](l)}</> : TEXTO_LANCE[l.t](l)}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="nota">Principais: safety car, bandeiras, erros, batidas, quebras, paradas lentas ou fora do plano, as paradas dos pilotos destacados e ultrapassagens entre os 6 primeiros. Toque num lance para ir à volta.</p>
+          </>
+        );
+      })()}
+    </>
   );
 }
 

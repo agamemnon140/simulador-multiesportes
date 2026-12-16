@@ -6,7 +6,7 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { lerCsv, escreverCsv } from '../../engine/csv.mjs';
 import { mulberry32, normal } from '../../engine/rng.mjs';
-import { medirCorrida } from '../../engine/f1/pistas_voltas.mjs';
+import { medirCorrida, medirParadas, estrategiasDe } from '../../engine/f1/pistas_voltas.mjs';
 import { simularCorridaVoltas } from '../../engine/f1/voltas.mjs';
 import { prepararEventos } from '../../engine/f1/dados.mjs';
 import { replay, prepararPistas } from '../../engine/f1/replay.mjs';
@@ -49,6 +49,27 @@ for (const [id, ps] of Object.entries(pitsPorCorrida)) {
   const cont = agrupar(ps.filter((p) => chegaram.includes(p.piloto)), (p) => p.piloto);
   (paradas[circ[id]] ??= []).push(med(chegaram.map((p) => cont[p]?.length ?? 0)));
 }
+// costume de estratégia: corridas limpas (perturbações exatas, 2023+); a pista sem corrida
+// limpa usa todas as de 2022+
+const pertPorCorrida = Object.fromEntries(pert.map((l) => [l.corrida, l]));
+const limpa = (id) => { const l = pertPorCorrida[id]; return l && +l.safety_car === 0 && +l.vsc === 0 && +l.bandeira_vermelha === 0 && +l.chuva < 0.1; };
+const corridasParadas = {};
+for (const [id, ps] of Object.entries(pitsPorCorrida)) {
+  if (!recentes(id)) continue;
+  const rs = resPorCorrida[id] ?? [];
+  const v = rs.find((r) => +r.posicao === 1);
+  if (!v) continue;
+  (corridasParadas[circ[id]] ??= []).push({
+    id, limpa: limpa(id), voltas: +v.voltas,
+    chegaram: rs.filter((r) => /^\d+$/.test(r.pos_texto) && +r.voltas === +v.voltas).map((r) => r.piloto),
+    paradas: ps.map((p) => ({ piloto: p.piloto, volta: +p.volta, duracao_ms: +p.duracao_ms }))
+  });
+}
+const paradasDaPista = (c) => {
+  const cs = corridasParadas[c] ?? [];
+  return medirParadas(cs.some((x) => x.limpa) ? cs.filter((x) => x.limpa) : cs);
+};
+const ligaParadas = medirParadas(Object.values(corridasParadas).flat().filter((x) => x.limpa));
 const voltasCorrida = {};
 for (const [id, rs] of Object.entries(resPorCorrida)) {
   if (+id.slice(0, 4) < 2018) continue;
@@ -128,6 +149,8 @@ for (const b of pistasBase) {
     perdaPit: +(med(perdaPit[c] ?? []) || globalPit).toFixed(1),
     desgaste: +Math.min(0.15, Math.max(0.02, ms.length ? med(ms.map((m) => m.desgaste)) + 0.06 : globalDesg)).toFixed(3),
     paradas: Math.max(1, Math.round(med(paradas[c] ?? [])) || 1),
+    estrategias: estrategiasDe(paradasDaPista(c), ligaParadas),
+    corridas_limpas: (corridasParadas[c] ?? []).filter((x) => x.limpa).length,
     rua: +b.rua,
     sc_alvo: +encolher(scPorCirc[c], ligaSc).toFixed(3),
     chuva: +encolher(chuvaPorCirc[c], ligaChuva).toFixed(3),
@@ -163,5 +186,5 @@ for (const pista of pendentes) {
   pista.sc_aleatorio = +Math.max(0, 1 - (1 - pista.sc_alvo) / Math.max(0.01, 1 - r0.sc)).toFixed(3);
   console.log(pista.circuito.padEnd(15), `sem voltas: dificuldade ${pista.ultrapassar} (genérica ${pista._gen.toFixed(3)} − ${desvio.toFixed(3)})`);
 }
-writeFileSync(new URL('pistas_voltas.csv', D), escreverCsv(linhas, ['circuito', 'voltas', 'tempo', 'perdaPit', 'desgaste', 'paradas', 'rua',
-  'ultrapassar', 'ultrapassagens_alvo', 'sc_alvo', 'sc_aleatorio', 'chuva', 'corridas_medidas']));
+writeFileSync(new URL('pistas_voltas.csv', D), escreverCsv(linhas, ['circuito', 'voltas', 'tempo', 'perdaPit', 'desgaste', 'paradas', 'estrategias', 'rua',
+  'ultrapassar', 'ultrapassagens_alvo', 'sc_alvo', 'sc_aleatorio', 'chuva', 'corridas_medidas', 'corridas_limpas']));
