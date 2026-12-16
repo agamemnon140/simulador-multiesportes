@@ -9,6 +9,7 @@ import { projetarLadder, forcaERitmo } from '../../engine/aoe2/ladder.mjs';
 import { tabelaDeMapas, pesosDoMapa, normalizarMapa } from '../../engine/aoe2/dados.mjs';
 import { tipoDoMapa } from '../../engine/aoe2/modelo.mjs';
 import { montarTorneios } from '../../engine/aoe2/montar.mjs';
+import { simularTemporadaS } from '../../engine/aoe2/temporada.mjs';
 
 const arq = (f) => new URL(`../../data/aoe2/${f}`, import.meta.url);
 const csv = (f) => (existsSync(arq(f)) ? lerCsv(readFileSync(arq(f), 'utf8')) : []);
@@ -158,6 +159,15 @@ export function projetar({ n = 4000, ate = null } = {}) {
   const paginas = ate ? null : json('liquipedia/paginas.json', null);
   const torneios = paginas ? montarTorneios(paginas, { jogadores, mapas, civs, n }) : { torneios: [], elo: [], aviso: 'aguardando a coleta da Liquipedia' };
 
+  // ---- temporada S-Tier: torneios do calendário (data/aoe2/calendario.csv) sem chave ainda ----
+  const comChave = new Set((torneios.torneios ?? []).map((t) => t.nome));
+  const calendario = csv('calendario.csv').map((e) => ({ ...e, premio: Number(e.premio) || null, participantes: Number(e.participantes) || null }))
+    .filter((e) => e.fim >= atualizado);
+  const futuros = calendario.filter((e) => !comChave.has(e.nome));
+  const temporadaS = futuros.length && jogadores.length
+    ? simularTemporadaS(futuros, jogadores, { mapas, civs }, { n: Math.min(n, 2000) }).slice(0, 40)
+    : [];
+
   const civsSaida = {};
   for (const [tipo, tab] of Object.entries(civs)) if (tipo !== 'patch') civsSaida[tipo] = Object.fromEntries(Object.entries(tab).map(([c, v]) => [c, Math.round(v * 1000) / 1000]));
   const jogosPorTipo = {};
@@ -175,6 +185,7 @@ export function projetar({ n = 4000, ate = null } = {}) {
     mapas,
     jogadores,
     ...torneios,
+    calendario, temporadaS,
     backtest: json('backtest.json', null),
     previsoes: [],
     evolucao

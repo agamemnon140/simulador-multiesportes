@@ -160,3 +160,13 @@ test('montagem: coleta da Liquipedia vira Elo e torneio simulável', async () =>
   assert.ok(t.jogadores.find((j) => j.id === 'Hera').titulo > t.jogadores.find((j) => j.id === 'MbL').titulo);
   assert.ok(Math.abs(t.jogadores.reduce((s, j) => s + j.premio, 0) - 1000) < 1e-6);
 });
+
+test('temporada S-Tier: um campeão por torneio e prêmio distribuído', async () => {
+  const { simularTemporadaS, ordemCabecas } = await import('../../engine/aoe2/temporada.mjs');
+  assert.deepEqual(ordemCabecas(4), [1, 4, 2, 3]);
+  const jogadores = Array.from({ length: 30 }, (_, i) => ({ id: `j${i}`, nome: `j${i}`, forca: 3000 - 40 * i }));
+  const r = simularTemporadaS([{ id: 'a', participantes: 24, premio: 1000 }, { id: 'b', premio: null }], jogadores, ctx, { n: 300 });
+  assert.ok(Math.abs(r.reduce((s, j) => s + j.titulos, 0) - 2) < 1e-9);
+  assert.ok(Math.abs(r.reduce((s, j) => s + j.premio, 0) - 1000) < 1e-6);
+  assert.equal(r[0].id, 'j0');
+});
