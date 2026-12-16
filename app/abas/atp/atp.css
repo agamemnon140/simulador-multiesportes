@@ -26,7 +26,7 @@
 .atp-destaques span { font-size: 12px; color: var(--discreto); }
 .atp-eventos { font-size: 12px; color: var(--discreto); white-space: normal; min-width: 220px; }
 .atp-lista .nome { overflow: hidden; text-overflow: ellipsis; }
-.mini.ativo { background: var(--acento); color: #fff; border-color: var(--acento); }
+.mini.ativo { background: var(--acento); color: var(--sobre-acento); border-color: var(--acento); }
 .atp-g2b { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .atp-g2b label, .atp-check { font-size: 13px; color: var(--discreto); display: block; }
 .atp-check { margin: 8px 0; display: flex; gap: 8px; align-items: center; }

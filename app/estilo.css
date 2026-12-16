@@ -1,82 +1,121 @@
+/* Cores por esquema (Ajustes > Esquema de cores), cada um em claro e escuro, no molde do
+   brasileirao-2027. Cada cor tem um ofício: --marinho é a ESTRUTURA (topo), --acento a MARCA
+   (onde você está, botões, o que está fixado), --bom-lo/--bom-hi a escala das chances,
+   --pos/--neg o que sobe e desce. O tema "automático" vira claro ou escuro em ajustes.js. */
 :root {
-  --fundo: #f4f5f7;
-  --cartao: #ffffff;
-  --texto: #14202e;
-  --discreto: #6b7a90;
-  --linha: #e3e7ee;
-  --acento: #ff5a36;
-  --marinho: #0e1a2b;
-  --pos: #12855e;
-  --neg: #c2410c;
-  --raio: 14px;
-  color-scheme: light;
-  --fonte: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
-  --barra: var(--marinho);
-  --cor-prob: #ff6a2e;
+  --fundo: #eef0f3; --cartao: #ffffff; --texto: #0b0c0e; --discreto: #4f5661; --linha: #d3d7dd;
+  --marinho: #0b0c0e; --sobre-estrutura: #ffffff; --apagado-estrutura: #a9b0bb;
+  --acento: #0b0c0e; --sobre-acento: #ffffff;
+  --bom-lo: #e8f4ee; --bom-hi: #00704a; --sobre-hi: #ffffff;
+  --pos: #00704a; --neg: #c8102e;
+  --raio: 10px;
+  --fonte: 'Archivo Variable', Archivo, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --escala: 1;
+  color-scheme: light;
   font-family: var(--fonte);
   -webkit-text-size-adjust: 100%;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --fundo: #0b1420; --cartao: #121e2e; --texto: #e8edf4; --discreto: #8c9ab0; --linha: #223147;
-    --pos: #3ecf98; --neg: #ff8a5c; color-scheme: dark;
-  }
+:root[data-tema='escuro'] {
+  --fundo: #000000; --cartao: #15171b; --texto: #ffffff; --discreto: #a9b0bb; --linha: #343941;
+  --marinho: #15171b; --acento: #ffffff; --sobre-acento: #000000;
+  --bom-lo: #10231b; --bom-hi: #6ee7b0; --sobre-hi: #000000; --pos: #6ee7b0; --neg: #ff8085;
+  color-scheme: dark;
 }
-/* Tema escolhido em Ajustes (sem escolha, segue o aparelho) */
-:root[data-tema="escuro"] {
-  --fundo: #0b1420; --cartao: #121e2e; --texto: #e8edf4; --discreto: #8c9ab0; --linha: #223147;
-  --pos: #3ecf98; --neg: #ff8a5c; color-scheme: dark;
+:root[data-esquema='gramado'] {
+  --fundo: #e9eee6; --cartao: #fbfcf8; --texto: #0d2118; --discreto: #4c6156; --linha: #cbd6c9;
+  --marinho: #0e4a33; --sobre-estrutura: #f5f8ee; --apagado-estrutura: #a9cdb9; --acento: #0e4a33; --sobre-acento: #f5f8ee;
+  --bom-lo: #e2f1e4; --bom-hi: #177245; --sobre-hi: #ffffff; --pos: #177245; --neg: #bf2f1f;
 }
-:root[data-tema="claro"] {
+:root[data-esquema='gramado'][data-tema='escuro'] {
+  --fundo: #07130d; --cartao: #102018; --texto: #eef5ea; --discreto: #9fb6a7; --linha: #284034;
+  --marinho: #0c3323; --sobre-estrutura: #eef5ea; --apagado-estrutura: #8fb39f; --acento: #c9f0a8; --sobre-acento: #07130d;
+  --bom-lo: #12301f; --bom-hi: #7fe3a2; --sobre-hi: #07130d; --pos: #7fe3a2; --neg: #ff9480;
+}
+:root[data-esquema='canarinho'] {
+  --fundo: #ecf0f7; --cartao: #ffffff; --texto: #0c1a40; --discreto: #4a577a; --linha: #cfd7e6;
+  --marinho: #0f2260; --sobre-estrutura: #ffffff; --apagado-estrutura: #a8b6e0; --acento: #0f2260; --sobre-acento: #ffffff;
+  --bom-lo: #fff6cc; --bom-hi: #b38f00; --sobre-hi: #ffffff; --pos: #00704a; --neg: #c5112f;
+}
+:root[data-esquema='canarinho'][data-tema='escuro'] {
+  --fundo: #060c1f; --cartao: #0f1936; --texto: #f1f4fc; --discreto: #a3aed1; --linha: #2a3763;
+  --marinho: #0b163d; --sobre-estrutura: #ffffff; --apagado-estrutura: #9aa7d4; --acento: #f5c400; --sobre-acento: #0c1a40;
+  --bom-lo: #2a2a14; --bom-hi: #f5c400; --sobre-hi: #0c1a40; --pos: #63e3a6; --neg: #ff8f9c;
+}
+:root[data-esquema='laranja'] {
   --fundo: #f4f5f7; --cartao: #ffffff; --texto: #14202e; --discreto: #6b7a90; --linha: #e3e7ee;
-  --pos: #12855e; --neg: #c2410c; color-scheme: light;
+  --marinho: #0e1a2b; --sobre-estrutura: #ffffff; --apagado-estrutura: #c9d3e0; --acento: #ff5a36; --sobre-acento: #ffffff;
+  --bom-lo: #fff1ea; --bom-hi: #f0541c; --sobre-hi: #ffffff; --pos: #12855e; --neg: #c2410c;
+}
+:root[data-esquema='laranja'][data-tema='escuro'] {
+  --fundo: #0b1420; --cartao: #121e2e; --texto: #e8edf4; --discreto: #8c9ab0; --linha: #223147;
+  --marinho: #0e1a2b; --acento: #ff6a3d; --sobre-acento: #ffffff;
+  --bom-lo: #1a2333; --bom-hi: #ff6a2e; --sobre-hi: #ffffff; --pos: #3ecf98; --neg: #ff8a5c;
+}
+:root[data-esquema='vinho'] {
+  --fundo: #f4eff0; --cartao: #ffffff; --texto: #24111a; --discreto: #6e5560; --linha: #e2d6da;
+  --marinho: #5c1130; --sobre-estrutura: #ffffff; --apagado-estrutura: #e0b4c4; --acento: #8c1d45; --sobre-acento: #ffffff;
+  --bom-lo: #f8e9ef; --bom-hi: #8c1d45; --sobre-hi: #ffffff; --pos: #1d7a4f; --neg: #b3261e;
+}
+:root[data-esquema='vinho'][data-tema='escuro'] {
+  --fundo: #120609; --cartao: #1f0d14; --texto: #f7ecf0; --discreto: #c19fac; --linha: #3d2029;
+  --marinho: #3a0a1e; --sobre-estrutura: #ffffff; --apagado-estrutura: #d49ab0; --acento: #ff8fb4; --sobre-acento: #120609;
+  --bom-lo: #2a1019; --bom-hi: #ff7aa6; --sobre-hi: #120609; --pos: #6ee7b0; --neg: #ff8a80;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--fundo); color: var(--texto); }
-a { color: var(--acento); }
+body { margin: 0; background: var(--fundo); color: var(--texto); font-size: 15px; line-height: 1.45; }
+h1, h2, h3 { font-stretch: 118%; font-weight: 750; letter-spacing: -0.01em; line-height: 1.15; }
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+a { color: inherit; text-underline-offset: 3px; }
 button { font: inherit; color: inherit; cursor: pointer; }
 
 .topo {
-  position: sticky; top: 0; z-index: 10; background: var(--barra); color: #fff;
+  position: sticky; top: 0; z-index: 10; background: var(--marinho); color: var(--sobre-estrutura);
   padding: env(safe-area-inset-top) 0 0; box-shadow: 0 2px 10px rgba(0,0,0,.15);
 }
-.marca { display: flex; align-items: center; gap: 10px; padding: 10px 16px 4px; font-weight: 700; font-size: 17px; letter-spacing: .2px; }
+.marca { display: flex; align-items: center; gap: 10px; padding: 10px 16px 2px; font-weight: 800; font-size: 20px; font-stretch: 125%; letter-spacing: -0.01em; }
 .marca img { border-radius: 7px; }
-.abas { display: flex; gap: 4px; overflow-x: auto; padding: 6px 12px 10px; scrollbar-width: none; }
+.abas { display: flex; gap: 16px; overflow-x: auto; padding: 4px 16px 0; scrollbar-width: none; }
 .abas::-webkit-scrollbar { display: none; }
 .abas a {
-  flex: none; color: #c9d3e0; text-decoration: none; padding: 7px 13px; border-radius: 999px; font-size: 14px; font-weight: 600;
+  flex: none; color: var(--apagado-estrutura); text-decoration: none; padding: 8px 0 7px; border-bottom: 3px solid transparent; font-size: 15px; font-weight: 650; white-space: nowrap;
 }
-.abas a.ativa { background: #fff; color: #14202e; }
-.abas .icone { margin-right: 5px; }
+.abas a.ativa { color: var(--sobre-estrutura); border-bottom-color: var(--sobre-estrutura); }
+.abas .icone { margin-right: 5px; filter: saturate(.85); }
 .abas a.engrenagem { margin-left: auto; }
 .abas a.breve { opacity: .55; }
 
-.conteudo { zoom: var(--escala); max-width: 1040px; margin: 0 auto; padding: 16px 12px 40px; }
+.conteudo { zoom: var(--escala); max-width: 1040px; margin: 0 auto; padding: 12px 16px 40px; }
 .carregando { color: var(--discreto); }
-.cabeca h1 { margin: 6px 0 4px; font-size: 28px; letter-spacing: -.4px; }
+.cabeca h1 { margin: 6px 0 4px; font-size: 26px; font-stretch: 120%; }
 .sub { margin: 0 0 14px; color: var(--discreto); line-height: 1.45; }
 
-.cartao { background: var(--cartao); border-radius: var(--raio); padding: 14px; margin: 12px 0; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
-.cartao h2 { font-size: 16px; margin: 4px 0 10px; }
+.cartao { background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--raio); padding: 14px; margin: 12px 0; }
+/* Celular: o cartão vai de borda a borda, como no Brasileirão, e a tabela ganha a largura toda */
+@media (max-width: 600px) {
+  .cartao { margin-left: -16px; margin-right: -16px; border-radius: 0; border-left: 0; border-right: 0; padding: 12px 16px; }
+}
+.cartao h2 { font-size: 18px; margin: 4px 0 10px; }
 .texto p { line-height: 1.55; }
 .nota { color: var(--discreto); font-size: 13px; line-height: 1.45; margin: 8px 2px; }
-.selo { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--acento) 14%, transparent); color: var(--acento); }
+.selo { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--acento); color: var(--sobre-acento); }
 .em-breve h1 { margin: 4px 0 8px; }
 .em-breve p { line-height: 1.5; }
 
-.segmentado { display: flex; gap: 4px; overflow-x: auto; background: var(--linha); padding: 3px; border-radius: 10px; width: fit-content; max-width: 100%; margin: 4px 0 8px; }
-.segmentado button { border: 0; background: transparent; padding: 6px 12px; border-radius: 8px; font-size: 14px; font-weight: 600; white-space: nowrap; color: var(--discreto); }
-.segmentado button.ativo { background: var(--cartao); color: var(--texto); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.segmentado { display: flex; overflow-x: auto; scrollbar-width: none; border: 1.5px solid var(--linha); background: var(--cartao); border-radius: 8px; width: fit-content; max-width: 100%; margin: 4px 0 8px; }
+.segmentado button { flex: none; border: 0; background: transparent; padding: 7px 12px; font-size: 14px; font-weight: 600; white-space: nowrap; color: var(--discreto); }
+.segmentado button.ativo { background: var(--acento); color: var(--sobre-acento); }
 
 .rolagem { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -14px; padding: 0 14px; }
-.tabela { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
-.tabela th { text-align: left; font-size: 12px; color: var(--discreto); font-weight: 600; padding: 8px 8px; border-bottom: 1px solid var(--linha); white-space: nowrap; }
-.tabela td { padding: 8px 8px; border-bottom: 1px solid var(--linha); white-space: nowrap; }
+@media (max-width: 600px) { .rolagem { margin: 0 -16px; padding: 0; } }
+.tabela { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; font-stretch: 88%; }
+.tabela th { text-align: left; font-size: 12px; color: var(--discreto); font-weight: 650; padding: 7px 6px; border-bottom: 2px solid var(--texto); white-space: nowrap; vertical-align: bottom; background: var(--cartao); }
+.tabela td { padding: 7px 6px; border-bottom: 1px solid var(--linha); white-space: nowrap; }
 .tabela .num { text-align: right; }
-.tabela .prob { font-weight: 600; min-width: 58px; }
-.tabela .fixa { position: sticky; left: 0; background: var(--cartao); z-index: 1; }
+.tabela .prob { font-weight: 600; min-width: 3.2em; border-left: 2px solid var(--cartao); }
+/* Colunas fixas: a do nome (td.fixa) e as que vêm antes dela, mais os títulos delas; app/comum/fixarColunas.js
+   marca as células e calcula o deslocamento. O fundo opaco e a sombra impedem o texto de vazar por trás. */
+.tabela .fixa, .tabela .fixa-col { position: sticky; left: var(--esq, 0); background: var(--cartao); z-index: 2; }
+.tabela .fixa-ult { box-shadow: 1px 0 0 var(--linha), 6px 0 6px -6px rgba(0,0,0,.25); }
 .tabela th.clicavel { cursor: pointer; }
 .tabela th.ordem { color: var(--texto); }
 .tabela th.ordem::after { content: ' ↓'; }
@@ -85,10 +124,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .pos { color: var(--pos); font-weight: 600; }
 .neg { color: var(--neg); font-weight: 600; }
 .mini { border: 1px solid var(--linha); background: transparent; border-radius: 8px; padding: 3px 8px; font-size: 12px; }
-.mini.fixo { border-color: var(--acento); background: rgba(255,90,54,.12); font-weight: 700; }
+.mini.fixo { border-color: var(--acento); background: color-mix(in srgb, var(--acento) 12%, transparent); font-weight: 700; }
 
-.aviso-cenario { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--marinho); color: #fff; padding: 10px 14px; border-radius: 12px; margin: 8px 0; font-size: 14px; position: sticky; top: 98px; z-index: 5; }
-.aviso-cenario button { background: var(--acento); border: 0; color: #fff; border-radius: 8px; padding: 6px 12px; font-weight: 700; }
+.aviso-cenario { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--marinho); color: var(--sobre-estrutura); padding: 10px 14px; border-radius: 10px; margin: 8px 0; font-size: 14px; position: sticky; top: 98px; z-index: 5; }
+.aviso-cenario button { background: var(--sobre-estrutura); border: 0; color: var(--marinho); border-radius: 8px; padding: 6px 12px; font-weight: 700; }
 
 .bloco-jogos h2 { margin: 18px 0 6px; }
 .jogo { display: grid; grid-template-columns: 48px 1fr 70px 1fr 110px; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--linha); font-size: 14px; }
@@ -101,9 +140,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .jogo .linha { font-size: 12px; text-align: right; font-variant-numeric: tabular-nums; }
 .jogo.resultado { grid-template-columns: 48px auto auto auto 1fr; justify-content: start; }
 .jogo .venceu { font-weight: 700; }
-.barra-jogo { height: 8px; border-radius: 999px; background: var(--marinho); overflow: hidden; }
-@media (prefers-color-scheme: dark) { .barra-jogo { background: #4a6285; } }
-.barra-jogo span { display: block; height: 100%; background: var(--acento); }
+.barra-jogo { height: 8px; border-radius: 999px; background: var(--texto); overflow: hidden; }
+.barra-jogo span { display: block; height: 100%; background: var(--bom-hi); }
 @media (max-width: 640px) {
   .jogo { grid-template-columns: 1fr 44px 1fr; }
   .jogo .data, .jogo .linha { grid-column: 1 / -1; }
@@ -118,15 +156,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .grafico .rotulo { font-size: 12px; font-weight: 700; }
 .fichas { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
 .fichas button { border: 1px solid var(--linha); background: transparent; border-radius: 999px; padding: 3px 9px; font-size: 12px; }
-.fichas button.ativo { background: var(--texto); color: var(--cartao); border-color: var(--texto); }
+.fichas button.ativo { background: var(--acento); color: var(--sobre-acento); border-color: var(--acento); }
 
 .rodape { text-align: center; color: var(--discreto); font-size: 12px; padding: 20px 16px calc(20px + env(safe-area-inset-bottom)); }
 
-.botao { background: var(--acento); color: #fff; border: 0; border-radius: 10px; padding: 9px 14px; font-weight: 700; margin: 6px 0 4px; }
+.botao { background: var(--acento); color: var(--sobre-acento); border: 0; border-radius: 8px; padding: 9px 14px; font-weight: 700; margin: 6px 0 4px; }
 .campeao { margin: 14px 0 6px; font-size: 18px; }
 .chave { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 .chave .fase h3 { font-size: 12px; color: var(--discreto); margin: 6px 0; text-transform: uppercase; letter-spacing: .4px; }
-.confronto { display: flex; justify-content: space-between; gap: 6px; background: var(--fundo); border-radius: 8px; padding: 6px 8px; margin-bottom: 6px; font-size: 14px; }
+.confronto { display: flex; justify-content: space-between; gap: 6px; background: var(--fundo); border: 1px solid var(--linha); border-radius: 8px; padding: 6px 8px; margin-bottom: 6px; font-size: 14px; }
 .confronto .venceu { font-weight: 800; }
 .grade-divisoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
 .tabela tr.zona-boa td:first-child { box-shadow: inset 3px 0 0 var(--acento); }
@@ -137,3 +175,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* Escudos e logos ao lado do nome (app/comum/Escudo.jsx); some com o ajuste "sem escudos" */
 .sem-escudos .escudo { display: none; }
 .escudo { display: inline-block; vertical-align: middle; object-fit: contain; margin-right: 5px; flex: none; align-self: center; }
+@media (max-width: 600px) {
+  /* no celular o nome fixo não passa de ~45% da tela; o resto rola ao lado */
+  .tabela td.fixa, .tabela th.fixa { max-width: 45vw; overflow: hidden; text-overflow: ellipsis; }
+  .tabela { font-size: 13.5px; }
+}

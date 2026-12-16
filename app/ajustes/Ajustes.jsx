@@ -1,6 +1,6 @@
 import { ABAS } from '../esportes.js';
 import { Segmentado } from '../comum/Prob.jsx';
-import { useAjustes, PADRAO, ICONES, CORES, BARRAS, FONTES, TAMANHOS } from './ajustes.js';
+import { useAjustes, PADRAO, ICONES, ESQUEMAS, FONTES, TAMANHOS } from './ajustes.js';
 import Escudo, { logoClube, logoNBA } from '../comum/Escudo.jsx';
 import './ajustes.css';
 
@@ -49,18 +49,15 @@ export default function Ajustes() {
         <h2>Tema</h2>
         <Segmentado opcoes={[['auto', 'Automático'], ['claro', 'Claro'], ['escuro', 'Escuro']]} valor={a.tema} mudar={(tema) => mudar({ tema })} />
 
-        <h2 style={{ marginTop: 16 }}>Cor de destaque</h2>
-        <div className="aj-cores">
-          {CORES.map(([cor, nome]) => (
-            <button key={cor} className={`aj-cor ${a.acento === cor ? 'ativo' : ''}`} style={{ background: cor }} aria-label={nome} title={nome} onClick={() => mudar({ acento: cor })} />
+        <h2 style={{ marginTop: 16 }}>Esquema de cores</h2>
+        <div className="aj-esquemas">
+          {ESQUEMAS.map(([id, nome, desc, amostra]) => (
+            <button key={id} className="aj-esquema" aria-pressed={a.esquema === id} onClick={() => mudar({ esquema: id })}>
+              <span className="amostra">{amostra.map((c) => <i key={c} style={{ background: c }} />)}</span>
+              <span className="nome">{nome}<small>{desc}</small></span>
+            </button>
           ))}
-          <label className="aj-cor livre" title="Outra cor">
-            <input type="color" value={a.acento} onChange={(e) => mudar({ acento: e.target.value })} aria-label="Outra cor" />
-          </label>
         </div>
-
-        <h2 style={{ marginTop: 16 }}>Barra do topo</h2>
-        <Segmentado opcoes={BARRAS} valor={a.barra} mudar={(barra) => mudar({ barra })} />
       </section>
 
       <section className="cartao">

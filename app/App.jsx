@@ -1,7 +1,8 @@
-import { Suspense, lazy, useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { ABAS } from './esportes.js';
 import EmBreve from './comum/EmBreve.jsx';
 import { useAjustes, abasVisiveis, ICONES } from './ajustes/ajustes.js';
+import { fixarColunas } from './comum/fixarColunas.js';
 
 const Ajustes = lazy(() => import('./ajustes/Ajustes.jsx'));
 
@@ -21,6 +22,8 @@ export default function App() {
     return () => removeEventListener('hashchange', f);
   }, [ajustes]);
   const atual = ABAS.find((a) => a.id === aba);
+  const conteudo = useRef(null);
+  useEffect(() => fixarColunas(conteudo.current), []);
 
   return (
     <>
@@ -40,7 +43,7 @@ export default function App() {
           </a>
         </nav>
       </header>
-      <main className="conteudo">
+      <main className="conteudo" ref={conteudo}>
         <Suspense fallback={<p className="carregando">Carregando…</p>}>
           {aba === 'ajustes' ? <Ajustes /> : atual.pronto ? <atual.Componente /> : <EmBreve aba={atual} />}
         </Suspense>
