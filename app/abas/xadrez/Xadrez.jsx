@@ -27,7 +27,7 @@ export default function Xadrez() {
         </p>
       </section>
       <Segmentado
-        opcoes={[['chances', 'Chances'], ['classificacao', 'Classificação'], ['torneios', 'Torneios'], ['temporada', 'Uma temporada'], ['evolucao', 'Evolução'], ['modelo', 'Modelo']]}
+        opcoes={[['chances', 'Chances'], ['classificacao', 'Classificação'], ['torneios', 'Torneios'], ['temporada', 'Uma temporada'], ['candidatos', 'Candidates'], ['evolucao', 'Evolução'], ['modelo', 'Modelo']]}
         valor={vista}
         mudar={setVista}
       />
@@ -36,6 +36,7 @@ export default function Xadrez() {
       {vista === 'classificacao' && <Classificacao />}
       {vista === 'torneios' && <Torneios />}
       {vista === 'temporada' && <UmaTemporada />}
+      {vista === 'candidatos' && <Candidatos />}
       {vista === 'evolucao' && <EvolucaoXadrez />}
       {vista === 'modelo' && <Modelo />}
     </div>
@@ -420,19 +421,84 @@ function UmaTemporada() {
   );
 }
 
+// ---------------------------------------------------------------- candidatos
+const CAMINHOS = [['total', 'Vaga'], ['vence', 'Vence'], ['grand_swiss', 'Grand Swiss'], ['total_chess', 'Total Chess'], ['copa', 'Copa'], ['circuito', 'Circuit']];
+
+function Candidatos() {
+  const c = projecao.candidatos;
+  const [ordem, setOrdem] = useState('total');
+  const [mostrar, setMostrar] = useState(30);
+  if (!c) return <section className="cartao"><p className="nota">Sem dados de jogadores ainda.</p></section>;
+  const lista = [...c.jogadores].sort((a, b) => b[ordem] - a[ordem] || b.total - a.total);
+  return (
+    <section className="cartao">
+      <h2>Corrida ao Candidates 2028</h2>
+      <p className="nota">
+        Oito vagas, duas por caminho, todas decididas em 2027. A coluna Vaga é a chance total de chegar ao Candidates, por
+        qualquer caminho; Vence é a chance de ganhar o Candidates e desafiar {nome(c.campeao)}, campeão mundial, que não disputa.
+      </p>
+      <div className="rolagem">
+        <table className="tabela">
+          <thead>
+            <tr>
+              <th className="fixa">Jogador</th>
+              <th className="num">Rating</th>
+              <th className="num">Circuit</th>
+              {CAMINHOS.map(([k, r]) => (
+                <th key={k} className={`num clicavel ${ordem === k ? 'ordem' : ''}`} onClick={() => setOrdem(k)}>{r}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {lista.slice(0, mostrar).map((j) => (
+              <tr key={j.id}>
+                <td className="fixa"><strong>{nome(j.nome)}</strong> <span className="discreto">{j.federacao}</span></td>
+                <td className="num">{j.classico || '–'}</td>
+                <td className="num">{j.circuito ? <>{j.circuito.toFixed(1)} <span className="discreto">{j.posicao_circuito}º</span></> : '–'}</td>
+                {CAMINHOS.map(([k]) => <CelProb key={k} p={j[k]} />)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {mostrar < lista.length && <button className="mini xz-mais" onClick={() => setMostrar((m) => m + 30)}>Mostrar mais</button>}
+      <p className="nota">
+        {c.n.toLocaleString('pt-BR')} simulações de 2027 inteiro. Em cada uma, a força de cada jogador é sorteada em torno do rating e
+        vale para todos os eventos: a Copa do Mundo (mata-mata dos {c.parametros.copa} de maior rating; os finalistas se classificam),
+        o Grand Swiss ({c.parametros.suico} jogadores, {c.parametros.suicoRodadas} rodadas; 1º e 2º), as três etapas do Total Chess
+        ({c.parametros.totalChess} jogadores pelo rating médio dos três ritmos, grupos e chaves com a pontuação do regulamento, final entre
+        os quatro primeiros) e o FIDE Circuit, que parte da pontuação{c.circuito_em ? ` de ${dataCurta(c.circuito_em)}` : ''} e soma
+        o ritmo de pontos de 2026 com sorte. Vaga de quem já está classificado passa adiante, como manda o regulamento. {c.nao_disputam.map(nome).join(', ')} joga
+        o Total Chess, mas não fica com vaga: não disputa o ciclo do título desde 2023.
+      </p>
+      <p className="nota">
+        Regras: <a href="https://handbook.fide.com/files/handbook/FIDE_Candidates_Tournament_2028_Qualification_Paths.pdf">regulamento da FIDE</a>,{' '}
+        <a href="https://www.fide.com/wp-content/uploads/Total-Chess-WCT-Regulations.pdf">Total Chess</a>. Pontuação do Circuit pela{' '}
+        <a href="https://en.wikipedia.org/wiki/2026%E2%80%932027_FIDE_Circuit">Wikipedia</a>, que reproduz a da FIDE.
+      </p>
+    </section>
+  );
+}
+
 // ---------------------------------------------------------------- evolução
 function EvolucaoXadrez() {
-  const [ritmo, setRitmo] = useRitmo();
+  const [ritmo, setRitmo] = useState(ritmoAtual);
   const [campo, setCampo] = useState('primeiro');
   const nomes = {};
   for (const r of RITMOS.map(([k]) => k)) for (const j of projecao.rankings[r] ?? []) nomes[`${r}:${j.id}`] = nome(j.nome).split(' ').at(-1);
-  const chaves = Object.keys(nomes).filter((k) => k.startsWith(`${ritmo}:`));
+  for (const j of projecao.candidatos?.jogadores ?? []) nomes[`cand:${j.id}`] = nome(j.nome).split(' ').at(-1);
+  const grupo = ritmo === 'cand' ? 'cand' : ritmo;
+  const chaves = Object.keys(nomes).filter((k) => k.startsWith(`${grupo}:`));
+  const campos = grupo === 'cand' ? [['total', 'Vaga'], ['vence', 'Vence']] : [['primeiro', 'Nº 1'], ['topo', 'Top 10']];
+  const campoOk = campos.some(([k]) => k === campo) ? campo : campos[0][0];
   return (
     <>
-      <Segmentado opcoes={RITMOS} valor={ritmo} mudar={setRitmo} />
-      <Segmentado opcoes={[['primeiro', 'Nº 1'], ['topo', 'Top 10']]} valor={campo} mudar={setCampo} />
-      <Evolucao key={ritmo + campo} serie={evolucao} chaves={chaves} campo={campo}
-        titulo={`Chance de terminar ${projecao.temporada} ${campo === 'primeiro' ? 'como nº 1' : 'no top 10'} (${NOME_RITMO[ritmo].toLowerCase()})`} rotulo={(k) => nomes[k]} />
+      <Segmentado opcoes={[...RITMOS, ['cand', 'Candidates']]} valor={ritmo} mudar={setRitmo} />
+      <Segmentado opcoes={campos} valor={campoOk} mudar={setCampo} />
+      <Evolucao key={ritmo + campoOk} serie={evolucao} chaves={chaves} campo={campoOk}
+        titulo={grupo === 'cand'
+          ? `Chance de ${campoOk === 'total' ? 'vaga no' : 'vencer o'} Candidates 2028`
+          : `Chance de terminar ${projecao.temporada} ${campoOk === 'primeiro' ? 'como nº 1' : 'no top 10'} (${NOME_RITMO[ritmo].toLowerCase()})`} rotulo={(k) => nomes[k]} />
     </>
   );
 }
