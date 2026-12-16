@@ -191,7 +191,17 @@ Tiradas numa sessão de perguntas em 16/12/2026. Documento de trabalho com o mes
 - Corrida caótica por pista na simulação (chance histórica da pista; no caos, mais ruído e
   mais abandono) foi testada e não melhorou o backtest de forma clara: está no motor, desligada
   (`caosRuido = caosAbandono = 1`).
-- Estudos: simulação volta a volta (PR próprio), dimensões de pista aprendidas, efeito de posição de largada.
+- Corrida volta a volta (16/12, pedido do Henrique): ritmo do carro (nota de corrida × tempo de
+  volta) mais forma do fim de semana, desgaste do pneu, ruído de volta; tráfego (quem alcança só
+  passa com ritmo de sobra para a pista); pit stops com a perda medida em cada pista e parada
+  lenta por equipe; erros que custam segundos e às vezes viram batida, safety car ou bandeira
+  vermelha (chuva e rua aumentam); quebra volta a volta; safety car junta o pelotão e barateia o
+  pit. Parâmetros de cada pista medidos nas voltas e pit stops da Jolpica (2023–2026) e
+  calibrados com os grids reais até a simulação bater com o observado (`data/f1/pistas_voltas.csv`;
+  safety car 51% contra 47%, abandonos 2,4 contra 2,4 por corrida). Backtest 2023–2026 (93 GPs):
+  vencedor 1,564 contra 1,598 da corrida de uma tacada; pódio 0,0830 contra 0,0835. Atenção:
+  os parâmetros das pistas saem desses mesmos anos.
+- Estudos: nota de chuva por piloto, estratégia de pneus por composto, dimensões de pista aprendidas.
 
 ## Copa do Mundo Feminina
 
