@@ -47,6 +47,38 @@ Tiradas numa sessão de perguntas em 16/12/2026. Documento de trabalho com o mes
 - Motor do Brasileirão: força única por clube, todos os jogos alimentam a força, jogos
   europeus ligam as ligas. Clube de liga não simulada parte do coeficiente da UEFA.
 - Fontes: football-data.co.uk (ligas) e JSON públicos da ESPN (copas), conferidos.
+- Feito em 16/12/2026 (`engine/futebol/`). Como o football-data.co.uk não tem o calendário
+  futuro, a ESPN (`scoreboard?dates=AAAAMM`, um pedido por competição e mês) é a fonte de todos
+  os jogos e o id dela identifica os clubes; o football-data.co.uk confere cada placar das 11
+  ligas (placar diferente trava a liga) e traz as odds para o backtest contra o mercado.
+  Coeficiente de clubes da UEFA pela API pública da UEFA.
+- Replay desde 2021-22 com 11 ligas, segundas divisões das cinco grandes, as três copas da UEFA
+  com fases prévias e as copas nacionais que a ESPN tem (Bélgica, Turquia e Grécia ainda sem o
+  endereço certo). Alfas "conservador" e mando do Brasileirão; degrau de partida por país e
+  competição em 2021; clube de liga não simulada parte de ρ = −1,014 + 0,33 × ln(1 + pontos do
+  coeficiente), reta ajustada nos 347 clubes das 11 ligas que têm coeficiente.
+- Backtest (`eval/futebol_backtest.mjs`, ajuste 2022-23 e 2023-24, conferência desde 2024-25):
+  nas ligas, perda logarítmica 0,983, igual ao motor sem ajuste; nas copas da UEFA 0,948 contra
+  0,976; nas copas nacionais 0,943 contra 0,969. O mercado ainda é melhor nas ligas (0,966
+  contra 0,984 em 4.883 jogos). A normalização pelo par, que a Copa Feminina usa, não melhorou
+  aqui e ficou desligada.
+- Tela: 11 ligas (título, topo, rebaixamento, chance de cada posição), Champions, Europa
+  League e Conference (fase de liga de 36 e mata-mata com a árvore do regulamento), ranking
+  europeu, "e se" de resultados de liga. Escócia com a divisão depois da 33ª rodada; Bélgica e
+  Grécia só na fase de liga (os playoffs ainda não são simulados).
+- Falta: copas nacionais jogo a jogo e a cascata de vagas europeias de 2027-28.
+- Vaga extra na Champions (European Performance Spots): o coeficiente de cada país na temporada
+  é somado dentro de cada simulação das três copas da UEFA (vitória 2, empate 1, prévias pela
+  metade, bônus de participação, de colocação na fase de liga e de cada rodada do mata-mata,
+  regras de 2024-25 a 2026-27), dividido pelos clubes do país. Refeito dos jogos, o de
+  2025-26 dá Inglaterra 28,681 (UEFA: 28,680) e Espanha 21,969 (UEFA: 22,093).
+- Mundial de Clubes 2029: ranking da FIFA refeito dos jogos da Champions de 2024-25 em diante
+  (vitória 3, empate 1, 3 por fase alcançada, 12 para quem vai direto às oitavas), com o limite
+  de dois por país. Mostrado como se fechasse no fim de 2026-27, guardando a vaga do campeão de
+  2027-28. Arsenal soma 105 em 2024-25 e 2025-26 aqui; a FIFA mostrava 103 em abril de 2026.
+- Seções padrão: classificação real, uma temporada sorteada (`rastro`) e evolução preenchida
+  semana a semana desde agosto (`datasDeCorte`, `projetar({ ate })`). Na evolução do passado o
+  calendário da fase de liga já é o sorteado, mesmo em datas anteriores ao sorteio.
 
 ## ATP
 
