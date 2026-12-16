@@ -1,0 +1,37 @@
+name: AoE2 coleta (temporária)
+
+# Temporária, só no branch da aba de AoE2: roda a coleta das fontes (que o ambiente de
+# desenvolvimento não alcança) e guarda o resultado no próprio branch. Sai antes do merge.
+
+on:
+  push:
+    branches: [claude/project-thread-ucicc5]
+    paths: ['scripts/aoe2/**', '.github/workflows/aoe2-coleta.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aoe2-coleta
+  cancel-in-progress: false
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - run: node scripts/aoe2/sonda.mjs
+      - name: Guardar
+        run: |
+          git add data/aoe2
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "AoE2: coleta $(date -u '+%Y-%m-%d %H:%M')"
+            git pull --rebase origin ${{ github.ref_name }}
+            git push
+          fi
