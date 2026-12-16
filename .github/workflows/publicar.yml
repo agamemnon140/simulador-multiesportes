@@ -1,0 +1,67 @@
+name: Publicar
+
+# Ingestão de resultados, projeção e publicação no GitHub Pages, num fluxo só (um push feito
+# pela própria Action não dispara outra). Roda a cada push em main, a cada 3 horas e à mão.
+# A ingestão de cada esporte é um passo próprio que pode falhar sem derrubar os outros: a
+# projeção daquele esporte fica com os dados da véspera.
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+
+      - name: Ingestão NFL (nflverse)
+        continue-on-error: true
+        run: node scripts/nfl/ingerir.mjs
+
+      - name: Projeções
+        run: node scripts/projetar.mjs --gravar
+      - run: npm test
+
+      - name: Guardar dados e projeções, se mudaram
+        run: |
+          git add data
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Dados e projeções de $(TZ=America/Sao_Paulo date '+%d/%m/%Y %H:%M')"
+            git pull --rebase --autostash origin main
+            git push
+          fi
+
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  publicar:
+    needs: compilar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pub.outputs.page_url }}
+    steps:
+      - id: pub
+        uses: actions/deploy-pages@v4

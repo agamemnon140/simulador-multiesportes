@@ -1,0 +1,22 @@
+name: Testes
+
+on:
+  push:
+    branches-ignore: [main]
+  pull_request:
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Porteira de calibração da NFL
+        run: node eval/nfl_backtest.mjs --porteira
+      - name: A interface compila
+        run: npm run build

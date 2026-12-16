@@ -1,0 +1,13 @@
+// As abas do app, na ordem da barra. Cada esporte entra com UMA linha aqui e mora em
+// app/abas/<id>/; `pronto: false` mostra a aba como "em breve".
+import { lazy } from 'react';
+
+export const ABAS = [
+  { id: 'nfl', nome: 'NFL', pronto: true, Componente: lazy(() => import('./abas/nfl/NFL.jsx')) },
+  { id: 'nba', nome: 'NBA', pronto: false },
+  { id: 'atp', nome: 'ATP', pronto: false },
+  { id: 'f1', nome: 'F1', pronto: false },
+  { id: 'copa-feminina', nome: 'Copa Feminina', pronto: false },
+  { id: 'futebol', nome: 'Futebol europeu', pronto: false },
+  { id: 'xadrez', nome: 'Xadrez', pronto: false }
+];

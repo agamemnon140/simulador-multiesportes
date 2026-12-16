@@ -1,0 +1,88 @@
+// Projeção da NFL: replay de 1999 até hoje, Monte Carlo do que falta da temporada e o que a
+// tela precisa (inclusive o estado do modelo, para o "e se" no navegador).
+import { readFileSync } from 'node:fs';
+import { prepararJogos, prepararQbs } from '../../engine/nfl/dados.mjs';
+import { replay } from '../../engine/nfl/replay.mjs';
+import { simularTemporada } from '../../engine/nfl/temporada.mjs';
+import { valorQb, ajusteQb, diferenca, probElo } from '../../engine/nfl/modelo.mjs';
+import { nome } from '../../engine/nfl/times.mjs';
+
+const ler = (f) => readFileSync(new URL(`../../data/nfl/${f}`, import.meta.url), 'utf8');
+
+export function projetar({ n = 20000 } = {}) {
+  const jogos = prepararJogos(ler('jogos.csv'));
+  const qbs = prepararQbs(ler('qbs.csv'));
+  const { estado } = replay(jogos, qbs);
+  const temporada = estado.temporada;
+  const daTemporada = jogos.filter((j) => j.temporada === temporada);
+  const sim = simularTemporada(estado, daTemporada, { n });
+  const disputados = daTemporada.filter((j) => j.placar_casa !== null);
+  const ultimo = disputados.at(-1)?.data ?? null;
+
+  // QB titular previsto: o do próximo jogo do time; sem próximo jogo, o do último.
+  const titular = {};
+  for (const j of daTemporada) {
+    if (j.placar_casa !== null) { titular[j.casa] = [j.qb_casa_id, j.qb_casa]; titular[j.fora] = [j.qb_fora_id, j.qb_fora]; }
+  }
+  for (const j of [...daTemporada].reverse()) {
+    if (j.placar_casa === null) { titular[j.casa] = [j.qb_casa_id, j.qb_casa]; titular[j.fora] = [j.qb_fora_id, j.qb_fora]; }
+  }
+
+  const recorde = {};
+  for (const j of disputados.filter((x) => x.tipo === 'REG')) {
+    for (const [t, m] of [[j.casa, j.placar_casa - j.placar_fora], [j.fora, j.placar_fora - j.placar_casa]]) {
+      const r = (recorde[t] ??= { v: 0, d: 0, e: 0, pp: 0, pc: 0 });
+      if (m > 0) r.v++; else if (m < 0) r.d++; else r.e++;
+    }
+  }
+
+  const times = sim.times.map((t) => {
+    const [qbId, qbNome] = titular[t.time] ?? [];
+    return {
+      ...t, nome: nome(t.time), elo: estado.elo[t.time], recorde: recorde[t.time] ?? { v: 0, d: 0, e: 0 },
+      qb: qbId ? { id: qbId, nome: qbNome, valor: valorQb(estado, qbId), ajuste: ajusteQb(estado, t.time, qbId) } : null
+    };
+  });
+
+  const porId = Object.fromEntries(sim.proximos.map((p) => [p.id, p.prob_casa]));
+  const proximos = daTemporada.filter((j) => j.placar_casa === null).map((j) => {
+    const diff = diferenca(estado, j);
+    return {
+      id: j.id, tipo: j.tipo, semana: j.semana, data: j.data, casa: j.casa, fora: j.fora,
+      qb_casa: j.qb_casa, qb_fora: j.qb_fora, qb_casa_id: j.qb_casa_id, qb_fora_id: j.qb_fora_id,
+      prob_elo: probElo(diff), linha_elo: Math.round(diff / estado.p.pontosPorElo * 2) / 2,
+      prob_sim: porId[j.id] ?? null, linha_vegas: j.linha_vegas
+    };
+  });
+
+  const resultados = disputados.map((j) => ({
+    id: j.id, tipo: j.tipo, semana: j.semana, data: j.data, casa: j.casa, fora: j.fora,
+    placar_casa: j.placar_casa, placar_fora: j.placar_fora
+  }));
+
+  // QBs com jogo nesta temporada ou na anterior, do melhor para o pior.
+  const recentes = new Set();
+  for (const j of jogos.filter((x) => x.temporada >= temporada - 1)) { recentes.add(j.qb_casa_id); recentes.add(j.qb_fora_id); }
+  const tabelaQbs = Object.entries(estado.qb).filter(([id, q]) => recentes.has(id) && q.jogos >= 3)
+    .map(([id, q]) => ({ id, nome: q.nome, time: q.time, valor: q.valor, jogos: q.jogos, relativo: q.valor - estado.liga }))
+    .sort((a, b) => b.valor - a.valor);
+
+  return {
+    esporte: 'nfl', temporada, atualizado: ultimo, n: sim.n,
+    times, proximos, resultados, qbs: tabelaQbs,
+    estado: { elo: estado.elo, timeQb: estado.timeQb, liga: estado.liga, p: estado.p,
+      qb: Object.fromEntries(tabelaQbs.map((q) => [q.id, { valor: q.valor, nome: q.nome }])), temporada },
+    jogos_temporada: daTemporada.map(({ id, tipo, semana, data, casa, fora, neutro, placar_casa, placar_fora, qb_casa_id, qb_fora_id }) =>
+      ({ id, tipo, semana, data, casa, fora, neutro, placar_casa, placar_fora, qb_casa_id, qb_fora_id })),
+    // o que entra no arquivo de previsões: jogos dos próximos 8 dias
+    previsoes: proximos.filter((p) => p.data <= dataMais(ultimo ?? p.data, 8)).map((p) => ({ jogo: p.id, data_jogo: p.data, casa: p.casa, fora: p.fora, prob_casa: +p.prob_elo.toFixed(4) })),
+    // o que entra na evolução: chance de playoffs e de título de cada time
+    evolucao: Object.fromEntries(times.map((t) => [t.time, { playoffs: +t.playoffs.toFixed(4), titulo: +t.titulo.toFixed(4) }]))
+  };
+}
+
+function dataMais(d, dias) {
+  const x = new Date(`${d}T12:00:00Z`);
+  x.setUTCDate(x.getUTCDate() + dias);
+  return x.toISOString().slice(0, 10);
+}

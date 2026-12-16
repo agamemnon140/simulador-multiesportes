@@ -1,0 +1,107 @@
+:root {
+  --fundo: #f4f5f7;
+  --cartao: #ffffff;
+  --texto: #14202e;
+  --discreto: #6b7a90;
+  --linha: #e3e7ee;
+  --acento: #ff5a36;
+  --marinho: #0e1a2b;
+  --pos: #12855e;
+  --neg: #c2410c;
+  --raio: 14px;
+  color-scheme: light;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #0b1420; --cartao: #121e2e; --texto: #e8edf4; --discreto: #8c9ab0; --linha: #223147;
+    --pos: #3ecf98; --neg: #ff8a5c; color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fundo); color: var(--texto); }
+a { color: var(--acento); }
+button { font: inherit; color: inherit; cursor: pointer; }
+
+.topo {
+  position: sticky; top: 0; z-index: 10; background: var(--marinho); color: #fff;
+  padding: env(safe-area-inset-top) 0 0; box-shadow: 0 2px 10px rgba(0,0,0,.15);
+}
+.marca { display: flex; align-items: center; gap: 10px; padding: 10px 16px 4px; font-weight: 700; font-size: 17px; letter-spacing: .2px; }
+.marca img { border-radius: 7px; }
+.abas { display: flex; gap: 4px; overflow-x: auto; padding: 6px 12px 10px; scrollbar-width: none; }
+.abas::-webkit-scrollbar { display: none; }
+.abas a {
+  flex: none; color: #c9d3e0; text-decoration: none; padding: 7px 13px; border-radius: 999px; font-size: 14px; font-weight: 600;
+}
+.abas a.ativa { background: #fff; color: var(--marinho); }
+.abas a.breve { opacity: .55; }
+
+.conteudo { max-width: 1040px; margin: 0 auto; padding: 16px 12px 40px; }
+.carregando { color: var(--discreto); }
+.cabeca h1 { margin: 6px 0 4px; font-size: 28px; letter-spacing: -.4px; }
+.sub { margin: 0 0 14px; color: var(--discreto); line-height: 1.45; }
+
+.cartao { background: var(--cartao); border-radius: var(--raio); padding: 14px; margin: 12px 0; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+.cartao h2 { font-size: 16px; margin: 4px 0 10px; }
+.texto p { line-height: 1.55; }
+.nota { color: var(--discreto); font-size: 13px; line-height: 1.45; margin: 8px 2px; }
+.selo { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(255,90,54,.14); color: var(--acento); }
+.em-breve h1 { margin: 4px 0 8px; }
+.em-breve p { line-height: 1.5; }
+
+.segmentado { display: flex; gap: 4px; overflow-x: auto; background: var(--linha); padding: 3px; border-radius: 10px; width: fit-content; max-width: 100%; margin: 4px 0 8px; }
+.segmentado button { border: 0; background: transparent; padding: 6px 12px; border-radius: 8px; font-size: 14px; font-weight: 600; white-space: nowrap; color: var(--discreto); }
+.segmentado button.ativo { background: var(--cartao); color: var(--texto); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+
+.rolagem { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -14px; padding: 0 14px; }
+.tabela { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+.tabela th { text-align: left; font-size: 12px; color: var(--discreto); font-weight: 600; padding: 8px 8px; border-bottom: 1px solid var(--linha); white-space: nowrap; }
+.tabela td { padding: 8px 8px; border-bottom: 1px solid var(--linha); white-space: nowrap; }
+.tabela .num { text-align: right; }
+.tabela .prob { font-weight: 600; min-width: 58px; }
+.tabela .fixa { position: sticky; left: 0; background: var(--cartao); z-index: 1; }
+.tabela th.clicavel { cursor: pointer; }
+.tabela th.ordem { color: var(--texto); }
+.tabela th.ordem::after { content: ' ↓'; }
+.tabela .qb { font-size: 13px; }
+.discreto { color: var(--discreto); font-weight: 400; font-size: 12px; }
+.pos { color: var(--pos); font-weight: 600; }
+.neg { color: var(--neg); font-weight: 600; }
+.mini { border: 1px solid var(--linha); background: transparent; border-radius: 8px; padding: 3px 8px; font-size: 12px; }
+
+.aviso-cenario { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--marinho); color: #fff; padding: 10px 14px; border-radius: 12px; margin: 8px 0; font-size: 14px; position: sticky; top: 98px; z-index: 5; }
+.aviso-cenario button { background: var(--acento); border: 0; color: #fff; border-radius: 8px; padding: 6px 12px; font-weight: 700; }
+
+.bloco-jogos h2 { margin: 18px 0 6px; }
+.jogo { display: grid; grid-template-columns: 48px 1fr 70px 1fr 110px; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--linha); font-size: 14px; }
+.jogo .data { color: var(--discreto); font-size: 12px; }
+.jogo .lado { display: flex; gap: 6px; align-items: baseline; justify-content: flex-start; border: 1px solid transparent; background: transparent; border-radius: 9px; padding: 6px 8px; text-align: left; min-width: 0; }
+.jogo .lado.casa { justify-content: flex-end; text-align: right; }
+.jogo .lado .discreto { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jogo .lado .p { font-weight: 700; font-variant-numeric: tabular-nums; }
+.jogo .lado.fixo { border-color: var(--acento); background: rgba(255,90,54,.1); }
+.jogo .linha { font-size: 12px; text-align: right; font-variant-numeric: tabular-nums; }
+.jogo.resultado { grid-template-columns: 48px auto auto auto 1fr; justify-content: start; }
+.jogo .venceu { font-weight: 700; }
+.barra-jogo { height: 8px; border-radius: 999px; background: var(--marinho); overflow: hidden; }
+@media (prefers-color-scheme: dark) { .barra-jogo { background: #4a6285; } }
+.barra-jogo span { display: block; height: 100%; background: var(--acento); }
+@media (max-width: 640px) {
+  .jogo { grid-template-columns: 1fr 44px 1fr; }
+  .jogo .data, .jogo .linha { grid-column: 1 / -1; }
+  .jogo .linha { text-align: left; order: 10; }
+  .jogo .lado .discreto { display: none; }
+  .aviso-cenario { top: 92px; }
+}
+
+.grafico { width: 100%; height: auto; }
+.grafico .grade { stroke: var(--linha); }
+.grafico .eixo { fill: var(--discreto); font-size: 11px; }
+.grafico .rotulo { font-size: 12px; font-weight: 700; }
+.fichas { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.fichas button { border: 1px solid var(--linha); background: transparent; border-radius: 999px; padding: 3px 9px; font-size: 12px; }
+.fichas button.ativo { background: var(--texto); color: var(--cartao); border-color: var(--texto); }
+
+.rodape { text-align: center; color: var(--discreto); font-size: 12px; padding: 20px 16px calc(20px + env(safe-area-inset-bottom)); }
