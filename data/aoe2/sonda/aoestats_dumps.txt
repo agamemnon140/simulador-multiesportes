@@ -1,2 +1,0 @@
-404 https://aoestats.io/api/db_dumps
-{"status":404,"message":"Page not found"}

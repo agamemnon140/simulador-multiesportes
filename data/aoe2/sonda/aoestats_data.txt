@@ -1,2 +1,0 @@
-404 https://aoestats.io/data
-{"status":404,"message":"Page not found"}
