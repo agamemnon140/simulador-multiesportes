@@ -1,0 +1,27 @@
+name: NBA histórico
+
+# Baixa o histórico da NBA (ESPN) uma vez e grava no próprio branch. Dispara quando o
+# ingestor muda num branch aba/nba ou à mão.
+on:
+  push:
+    branches: ['aba/nba']
+    paths: ['scripts/nba/ingerir.mjs']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ingerir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: '24' }
+      - run: node scripts/nba/ingerir.mjs --historico
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/nba
+          git commit -m "Histórico da NBA (ESPN)" && git pull --rebase origin ${GITHUB_REF_NAME} && git push || echo "nada novo"
