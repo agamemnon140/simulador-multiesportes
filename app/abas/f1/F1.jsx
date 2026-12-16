@@ -11,8 +11,10 @@ const VOLTA = 90; // segundos: as notas em % da volta viram segundos numa volta 
 const NOMES_DIM = { aceleracao: 'Aceleração total', lentas: 'Curvas lentas', rapidas: 'Curvas rápidas', rua: 'Rua' };
 
 const equipePorId = Object.fromEntries(projecao.equipes.map((e) => [e.equipe, e]));
-const pilotoPorId = Object.fromEntries(projecao.pilotos.map((p) => [p.piloto, p]));
-const cor = (equipe) => equipePorId[equipe]?.cor ?? '#888';
+const pilotoPorId = Object.fromEntries([...projecao.classificacao.pilotos, ...projecao.pilotos].map((p) => [p.piloto, p]));
+const corClass = Object.fromEntries(projecao.classificacao.equipes.map((e) => [e.equipe, e.cor]));
+const cor = (equipe) => equipePorId[equipe]?.cor ?? corClass[equipe] ?? '#888';
+const nomeEquipe = (t) => equipePorId[t]?.nome ?? projecao.classificacao.equipes.find((e) => e.equipe === t)?.nome ?? t;
 const seg = (pctVolta, casas = 2) => {
   const s = (pctVolta * VOLTA) / 100;
   const t = Math.abs(s).toFixed(casas).replace('.', ',');
@@ -30,7 +32,7 @@ function Piloto({ id, curto }) {
         <>
           <strong className="f1-longo">{p.nome}</strong>
           <strong className="f1-curto">{p.nome.split(' ').slice(-1)[0]}</strong>
-          <span className="discreto f1-longo">{equipePorId[p.equipe]?.nome}</span>
+          <span className="discreto f1-longo">{nomeEquipe(p.equipe)}</span>
         </>
       )}
     </span>
@@ -38,7 +40,8 @@ function Piloto({ id, curto }) {
 }
 
 export default function F1() {
-  const [vista, setVista] = useState('pilotos');
+  const [vista, setVista] = useState('chances');
+  const [lado, setLado] = useState('pilotos');
   const [escolhas, setEscolhas] = useState({});
   const [ajustes, setAjustes] = useState({});
   const [cenario, setCenario] = useState(null);
@@ -107,21 +110,165 @@ export default function F1() {
       )}
 
       <Segmentado
-        opcoes={[['pilotos', 'Pilotos'], ['construtores', 'Construtores'], ['corridas', 'Corridas'], ['carros', 'Carros e pilotos'], ['evolucao', 'Evolução'], ['modelo', 'Modelo']]}
+        opcoes={[['chances', 'Chances'], ['classificacao', 'Classificação'], ['corridas', 'Corridas'], ['simular', 'Uma temporada'], ['carros', 'Carros e pilotos'], ['evolucao', 'Evolução'], ['modelo', 'Modelo']]}
         valor={vista}
         mudar={setVista}
       />
 
-      {vista === 'pilotos' && <Pilotos pilotos={dados.pilotos} cenario={!!cenario} />}
-      {vista === 'construtores' && <Construtores equipes={dados.equipes} cenario={!!cenario} />}
+      {vista === 'classificacao' && <Classificacao />}
+      {vista === 'simular' && <Simular escolhas={escolhas} ajustes={ajustes} />}
+      {vista === 'chances' && <Segmentado opcoes={[['pilotos', 'Pilotos'], ['construtores', 'Construtores']]} valor={lado} mudar={setLado} />}
+      {vista === 'chances' && lado === 'pilotos' && <Pilotos pilotos={dados.pilotos} cenario={!!cenario} />}
+      {vista === 'chances' && lado === 'construtores' && <Construtores equipes={dados.equipes} cenario={!!cenario} />}
       {vista === 'corridas' && <Corridas gps={dados.gps} escolhas={escolhas} setEscolhas={setEscolhas} />}
       {vista === 'carros' && <Carros ajustes={ajustes} setAjustes={setAjustes} />}
-      {vista === 'evolucao' && (
-        <Evolucao serie={evolucao} chaves={projecao.pilotos.map((p) => p.piloto)} campo="titulo" titulo="Chance de título de pilotos"
-          rotulo={(k) => pilotoPorId[k]?.codigo ?? k} />
-      )}
+      {vista === 'evolucao' && <EvolucaoF1 />}
       {vista === 'modelo' && <Modelo />}
     </div>
+  );
+}
+
+function EvolucaoF1() {
+  const [campo, setCampo] = useState('titulo');
+  const [quem, setQuem] = useState('pilotos');
+  const chaves = quem === 'pilotos' ? projecao.pilotos.map((p) => p.piloto) : projecao.equipes.map((e) => `eq_${e.equipe}`);
+  const nomeCampo = { titulo: 'título', top3: 'top 3' };
+  return (
+    <>
+      <Segmentado opcoes={[['pilotos', 'Pilotos'], ['equipes', 'Construtores']]} valor={quem} mudar={(v) => { setQuem(v); setCampo('titulo'); }} />
+      {quem === 'pilotos' && <Segmentado opcoes={[['titulo', 'Título'], ['top3', 'Top 3']]} valor={campo} mudar={setCampo} />}
+      <Evolucao key={quem + campo} serie={evolucao} chaves={chaves} campo={campo}
+        titulo={`Chance de ${nomeCampo[campo]} (${quem === 'pilotos' ? 'pilotos' : 'construtores'})`}
+        rotulo={(k) => (k.startsWith('eq_') ? nomeEquipe(k.slice(3)) : pilotoPorId[k]?.codigo ?? k)} />
+    </>
+  );
+}
+
+function Classificacao() {
+  const c = projecao.classificacao;
+  const [qual, setQual] = useState('pilotos');
+  const anterior = c.temporada !== projecao.temporada;
+  return (
+    <section className="cartao">
+      <p className="nota">
+        {anterior
+          ? `A temporada de ${projecao.temporada} ainda não começou: esta é a classificação final de ${c.temporada} (${c.gps} GPs). As chances de ${projecao.temporada} estão em Chances.`
+          : `Depois de ${c.gps} GP(s).`}
+      </p>
+      <Segmentado opcoes={[['pilotos', 'Pilotos'], ['equipes', 'Construtores']]} valor={qual} mudar={setQual} />
+      <div className="rolagem">
+        <table className="tabela">
+          <thead>
+            <tr>
+              <th className="num">#</th>
+              <th className="fixa">{qual === 'pilotos' ? 'Piloto' : 'Equipe'}</th>
+              <th className="num">Pontos</th>
+              <th className="num">Vitórias</th>
+              {qual === 'pilotos' && <th className="num">Pódios</th>}
+            </tr>
+          </thead>
+          <tbody>
+            {qual === 'pilotos'
+              ? c.pilotos.map((p, i) => (
+                <tr key={p.piloto}>
+                  <td className="num discreto">{i + 1}</td>
+                  <td className="fixa"><Piloto id={p.piloto} /></td>
+                  <td className="num"><strong>{p.pontos}</strong></td>
+                  <td className="num">{p.vitorias}</td>
+                  <td className="num">{p.podios}</td>
+                </tr>
+              ))
+              : c.equipes.map((e, i) => (
+                <tr key={e.equipe}>
+                  <td className="num discreto">{i + 1}</td>
+                  <td className="fixa"><span className="f1-piloto"><span className="f1-cor" style={{ background: e.cor }} /><strong>{e.nome}</strong></span></td>
+                  <td className="num"><strong>{e.pontos}</strong></td>
+                  <td className="num">{e.vitorias}</td>
+                </tr>
+              ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+// Uma temporada sorteada, do jeito que poderia acontecer: cada toque sorteia outra.
+function Simular({ escolhas, ajustes }) {
+  const [res, setRes] = useState(null);
+  const [rodando, setRodando] = useState(false);
+  const worker = useRef(null);
+  const sortear = () => {
+    worker.current ??= new Worker(new URL('./sim.worker.js', import.meta.url), { type: 'module' });
+    setRodando(true);
+    worker.current.onmessage = ({ data }) => { setRes(data.rastro); setRodando(false); };
+    worker.current.postMessage({
+      estado: projecao.estado, eventos: projecao.eventos_temporada, entrantes: projecao.entrantes,
+      escolhas, ajustes, n: 1, rastro: true, semente: 1 + Math.floor(Math.random() * 2 ** 31)
+    });
+  };
+  const gpPorId = Object.fromEntries(projecao.gps.map((g) => [g.id, g]));
+  const mexeu = Object.keys(escolhas).length + Object.values(ajustes).filter(Boolean).length > 0;
+  return (
+    <section className="cartao">
+      <p className="nota">
+        Sorteia o resto da temporada uma vez, GP a GP, com o mesmo modelo das chances{mexeu ? ' e o seu cenário' : ''}. É um futuro
+        possível, não o mais provável: cada toque é um ano diferente.
+      </p>
+      <button className="f1-botao" onClick={sortear} disabled={rodando}>{rodando ? 'Sorteando…' : res ? 'Sortear outra temporada' : 'Simular temporada'}</button>
+      {res && (
+        <>
+          <Destaques itens={[
+            ['Campeão', res.pilotos[0].pontos, pilotoPorId[res.pilotos[0].piloto]?.nome],
+            ['Vice', res.pilotos[1].pontos, pilotoPorId[res.pilotos[1].piloto]?.nome],
+            ['Construtores', res.equipes[0].pontos, nomeEquipe(res.equipes[0].equipe)]
+          ]} />
+          <div className="rolagem">
+            <table className="tabela">
+              <thead><tr><th className="num">#</th><th className="fixa">Piloto</th><th className="num">Pontos</th><th className="num">Vitórias</th><th className="num">Pódios</th></tr></thead>
+              <tbody>
+                {res.pilotos.map((p, i) => (
+                  <tr key={p.piloto}>
+                    <td className="num discreto">{i + 1}</td>
+                    <td className="fixa"><Piloto id={p.piloto} /></td>
+                    <td className="num"><strong>{p.pontos}</strong></td>
+                    <td className="num">{p.vitorias}</td>
+                    <td className="num">{p.podios}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <h2>GP a GP</h2>
+          <div className="rolagem">
+            <table className="tabela">
+              <thead><tr><th className="fixa">GP</th><th>Pódio</th><th>Pole</th><th>Sprint</th><th>Abandonos</th></tr></thead>
+              <tbody>
+                {res.gps.map((g) => (
+                  <tr key={g.id}>
+                    <td className="fixa">{gpPorId[g.id]?.rodada}. {gpPorId[g.id]?.nome.replace(/^GP (d[aoe]s? |de )/, '')}</td>
+                    <td>{g.podio.map((p) => pilotoPorId[p]?.codigo).join(' · ')}</td>
+                    <td>{pilotoPorId[g.pole]?.codigo}</td>
+                    <td>{g.sprint ? pilotoPorId[g.sprint]?.codigo : '–'}</td>
+                    <td className="discreto">{g.abandonos.map((p) => pilotoPorId[p]?.codigo).join(' ') || '–'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <h2>Construtores</h2>
+          <div className="f1-barras">
+            {res.equipes.map((e) => (
+              <div key={e.equipe} className="f1-barra">
+                <span>{nomeEquipe(e.equipe)}</span>
+                <span className="trilho"><span style={{ left: 0, width: `${(e.pontos / Math.max(1, res.equipes[0].pontos)) * 100}%`, background: cor(e.equipe) }} /></span>
+                <span className="val">{e.pontos}</span>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+    </section>
   );
 }
 
@@ -364,7 +511,7 @@ function Carros({ ajustes, setAjustes }) {
 
       <section className="cartao">
         <h2>E se o carro mudar?</h2>
-        <p className="nota">Mexa no ritmo de cada carro (em segundos por volta, negativo = mais rápido) e veja as chances refeitas nas abas Pilotos e Construtores.</p>
+        <p className="nota">Mexa no ritmo de cada carro (em segundos por volta, negativo = mais rápido) e veja as chances refeitas nas seção Chances.</p>
         {equipes.map((e) => {
           const v = ajustes[e.equipe] ?? 0;
           return (

@@ -39,6 +39,8 @@
 .f1-destaque .r { font-size: 11px; color: var(--discreto); text-transform: uppercase; letter-spacing: .4px; }
 .f1-destaque .v { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
 .f1-destaque .n { font-size: 13px; }
+.f1-botao { background: var(--acento); color: #fff; border: 0; border-radius: 12px; padding: 12px 18px; font-weight: 700; font-size: 15px; width: 100%; margin: 4px 0 8px; }
+.f1-botao:disabled { opacity: .6; }
 @media (max-width: 640px) {
   .f1-longo { display: none; }
   .f1-curto { display: inline; }

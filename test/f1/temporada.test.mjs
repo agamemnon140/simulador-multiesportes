@@ -44,3 +44,15 @@ test('"e se": carro mais rápido sobe', () => {
   const pa = a.equipes.find((x) => x.equipe === 't4').pontos, pb = b.equipes.find((x) => x.equipe === 't4').pontos;
   assert.ok(pb > pa + 20);
 });
+
+test('temporada sorteada: pontos batem com as ordens de chegada', async () => {
+  const { sortearTemporada, simularTemporada } = await import('../../engine/f1/temporada.mjs');
+  assert.ok(simularTemporada(cenario().e, cenario().eventos, cenario().entrantes, { n: 1, rastro: true, semente: 3 }).rastro.gps.length === 4);
+  const { e, entrantes, eventos } = cenario();
+  const r = sortearTemporada(e, eventos, entrantes, { semente: 7 });
+  assert.equal(r.gps.length, 4);
+  const total = r.pilotos.reduce((s, p) => s + p.pontos, 0);
+  assert.ok(total <= 4 * 101 + 36 && total >= 4 * 80);
+  assert.equal(r.pilotos.reduce((s, p) => s + p.vitorias, 0), 4);
+  assert.deepEqual(r, sortearTemporada(e, eventos, entrantes, { semente: 7 }));
+});

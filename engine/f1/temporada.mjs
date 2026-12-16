@@ -44,7 +44,13 @@ const zeros = (n) => new Array(n).fill(0);
 // Temporada inteira. `eventos` = GPs da temporada (com ou sem resultado), `entrantes` = grid
 // para os GPs que faltam. `escolhas` = { idGP: [piloto1, piloto2, ...] }; `ajustes` =
 // { equipe: % } (negativo = carro mais rápido).
-export function simularTemporada(estado, eventos, entrantes, { n = 10000, semente = 2027, escolhas = {}, ajustes = {} } = {}) {
+// Com `rastro: true` (use n = 1), devolve também `rastro`: uma temporada sorteada GP a GP
+// (sortearTemporada, com a mesma semente), para a seção "Uma temporada".
+export function simularTemporada(estado, eventos, entrantes, { n = 10000, semente = 2027, escolhas = {}, ajustes = {}, rastro = false } = {}) {
+  if (rastro) {
+    const r = sortearTemporada(estado, eventos, entrantes, { semente, escolhas, ajustes });
+    return { ...simularTemporada(estado, eventos, entrantes, { n, semente, escolhas, ajustes }), rastro: r };
+  }
   const rnd = mulberry32(semente);
   const nP = entrantes.length;
   const idxP = Object.fromEntries(entrantes.map((e, i) => [e.piloto, i]));
@@ -127,4 +133,55 @@ export function simularTemporada(estado, eventos, entrantes, { n = 10000, sement
       }))
     }))
   };
+}
+
+// Uma temporada sorteada, GP a GP (o botão "Simular" da aba): ordem de chegada de cada GP
+// que falta e a classificação final que sai dela.
+export function sortearTemporada(estado, eventos, entrantes, { semente = 1, escolhas = {}, ajustes = {} } = {}) {
+  const rnd = mulberry32(semente);
+  const equipes = [...new Set(entrantes.map((e) => linhagem(e.equipe)))];
+  const pts = {}, vit = {}, pod = {}, ptsE = {};
+  for (const e of entrantes) { pts[e.piloto] = 0; vit[e.piloto] = 0; pod[e.piloto] = 0; }
+  for (const t of equipes) ptsE[t] = 0;
+  const somar = (piloto, equipe, p) => {
+    if (pts[piloto] == null) return;
+    pts[piloto] += p;
+    ptsE[linhagem(equipe)] = (ptsE[linhagem(equipe)] ?? 0) + p;
+  };
+  for (const ev of eventos.filter((x) => x.corrida)) {
+    for (const r of ev.corrida) {
+      somar(r.piloto, r.equipe, r.pontos);
+      if (r.tipo === 'chegou' && r.posicao === 1 && vit[r.piloto] != null) vit[r.piloto]++;
+      if (r.tipo === 'chegou' && r.posicao <= 3 && pod[r.piloto] != null) pod[r.piloto]++;
+    }
+    for (const r of ev.sprint_res ?? []) somar(r.piloto, r.equipe, r.pontos);
+  }
+  const feitos = eventos.filter((x) => x.corrida).length;
+  const desvio = {};
+  const sigmaIni = estado.p.sigma0 / Math.sqrt(1 + feitos / 4);
+  for (const t of equipes) desvio[t] = (ajustes[t] ?? 0) + sigmaIni * normal(rnd);
+  const gps = [];
+  for (const ev of eventos.filter((x) => !x.corrida)) {
+    for (const t of equipes) desvio[t] += estado.p.sigmaDeriva * normal(rnd);
+    const r = simularGP(estado, entrantes, ev.circuito, rnd, { desvio, fixo: escolhas[ev.id], sprint: ev.sprint });
+    const ordem = r.corrida.ordem.map((i) => entrantes[i].piloto);
+    r.corrida.ordem.forEach((i, pos) => {
+      const e = entrantes[i];
+      if (pos < 10 && pos < r.corrida.chegaram) somar(e.piloto, e.equipe, PONTOS_CORRIDA[pos]);
+      if (pos === 0) vit[e.piloto]++;
+      if (pos < 3) pod[e.piloto]++;
+    });
+    if (r.sprint) r.sprint.ordem.forEach((i, pos) => {
+      if (pos < 8 && pos < r.sprint.chegaram) somar(entrantes[i].piloto, entrantes[i].equipe, PONTOS_SPRINT[pos]);
+    });
+    gps.push({
+      id: ev.id, pole: entrantes[r.pole].piloto, podio: ordem.slice(0, 3),
+      abandonos: r.corrida.ordem.slice(r.corrida.chegaram).map((i) => entrantes[i].piloto),
+      sprint: r.sprint ? entrantes[r.sprint.ordem[0]].piloto : null
+    });
+  }
+  const pilotos = entrantes.map((e) => ({ piloto: e.piloto, equipe: linhagem(e.equipe), pontos: pts[e.piloto], vitorias: vit[e.piloto], podios: pod[e.piloto] }))
+    .sort((a, b) => b.pontos - a.pontos || b.vitorias - a.vitorias);
+  const tabelaE = equipes.map((t) => ({ equipe: t, pontos: ptsE[t] })).sort((a, b) => b.pontos - a.pontos);
+  return { gps, pilotos, equipes: tabelaE };
 }

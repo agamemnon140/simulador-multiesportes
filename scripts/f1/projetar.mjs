@@ -20,8 +20,10 @@ const CORES_EQUIPE = {
   alpine: '#ff87bc', haas: '#b6babd', audi: '#bb0a30', williams: '#64c4ff', aston_martin: '#229971', cadillac: '#a7a9ac'
 };
 
-export function projetar({ n = 10000 } = {}) {
+// `ate` (AAAA-MM-DD): trata como não disputado todo GP dessa data em diante (evolução retroativa).
+export function projetar({ n = 10000, ate = null } = {}) {
   const eventos = prepararEventos({ corridas: ler('corridas.csv'), resultados: ler('resultados.csv'), quali: ler('quali.csv') });
+  if (ate) for (const e of eventos) if (e.data >= ate) { e.corrida = null; e.quali = null; e.sprint_res = null; }
   const pistasBrutas = lerCsv(ler('pistas.csv'));
   const pistas = prepararPistas(pistasBrutas);
   const estado = replay(eventos, pistas);
@@ -94,6 +96,33 @@ export function projetar({ n = 10000 } = {}) {
     };
   });
 
+  // Classificação atual: a da temporada projetada; antes da primeira largada, a final da anterior.
+  const tClass = feitosT.length ? temporada : ultimo.temporada;
+  const cp = {}, ce = {};
+  for (const ev of eventos.filter((e) => e.temporada === tClass && e.corrida)) {
+    for (const [sessao, lista] of [['corrida', ev.corrida], ['sprint', ev.sprint_res ?? []]]) {
+      for (const r of lista) {
+        const t = linhagem(r.equipe);
+        const x = (cp[r.piloto] ??= { piloto: r.piloto, equipe: t, pontos: 0, vitorias: 0, podios: 0, gps: 0 });
+        x.equipe = t; x.pontos += r.pontos;
+        if (sessao === 'corrida') {
+          x.gps++;
+          if (r.tipo === 'chegou' && r.posicao === 1) x.vitorias++;
+          if (r.tipo === 'chegou' && r.posicao <= 3) x.podios++;
+        }
+        const y = (ce[t] ??= { equipe: t, nome: NOMES_EQUIPE[t] ?? r.equipe_nome ?? t, cor: CORES_EQUIPE[t] ?? '#888', pontos: 0, vitorias: 0 });
+        y.pontos += r.pontos;
+        if (sessao === 'corrida' && r.tipo === 'chegou' && r.posicao === 1) y.vitorias++;
+      }
+    }
+  }
+  const ordemClass = (a, b) => b.pontos - a.pontos || b.vitorias - a.vitorias;
+  const classificacao = {
+    temporada: tClass, gps: eventos.filter((e) => e.temporada === tClass && e.corrida).length,
+    pilotos: Object.values(cp).map((x) => ({ ...x, nome: nomes[x.piloto]?.nome ?? x.piloto, codigo: nomes[x.piloto]?.codigo || x.piloto.slice(0, 3).toUpperCase() })).sort(ordemClass),
+    equipes: Object.values(ce).sort(ordemClass)
+  };
+
   const proximo = gps.find((g) => !g.resultado);
   const atualizado = ultimo.data;
 
@@ -108,12 +137,12 @@ export function projetar({ n = 10000 } = {}) {
 
   return {
     esporte: 'f1', temporada, atualizado, n: sim.n, ultimo_gp: { id: ultimo.id, nome: ultimo.nome, data: ultimo.data },
-    pilotos, equipes, gps, dimensoes: DIMENSOES,
+    pilotos, equipes, gps, dimensoes: DIMENSOES, classificacao,
     estado: estadoEnxuto, entrantes,
     eventos_temporada: calendario.map(({ id, circuito, sprint, corrida, sprint_res }) => ({ id, circuito, sprint, corrida: corrida ?? null, sprint_res: sprint_res ?? null })),
     previsoes: proximo ? proximo.pilotos.map((p) => ({ jogo: `${proximo.id}:${p.piloto}`, data_jogo: proximo.data, vitoria: p.vitoria, podio: p.podio, pontos: p.pontos })) : [],
     evolucao: {
-      ...Object.fromEntries(pilotos.map((p) => [p.piloto, { titulo: +p.titulo.toFixed(4), pontos: +p.pontos.toFixed(1) }])),
+      ...Object.fromEntries(pilotos.map((p) => [p.piloto, { titulo: +p.titulo.toFixed(4), top3: +p.top3.toFixed(4), pontos: +p.pontos.toFixed(1) }])),
       ...Object.fromEntries(equipes.map((e) => [`eq_${e.equipe}`, { titulo: +e.titulo.toFixed(4), pontos: +e.pontos.toFixed(1) }]))
     }
   };
