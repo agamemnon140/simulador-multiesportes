@@ -1,0 +1,48 @@
+87405
+{{Infobox sports season
+| name = 2026–2027 FIDE Circuit
+| logo = Javokhir Sindarov (cropped).jpg
+| caption = FIDE Circuit leader [[Javokhir Sindarov]]
+| sport = [[Chess]]
+| prev_season_year = 2025
+| duration = 5 January 2026 – December 2027
+| season_champ_name = Winner
+| season_champs = 
+| first_record = 
+| prev_season_link = 2025 FIDE Circuit
+| next_season_link = 
+| next_season_year = 
+}}The '''2026–2027 FIDE Circuit''' is a system comprising the top [[Chess tournament|chess tournaments]] in 2026 and 2027, which will serve as a qualification path for the [[Candidates Tournament 2028]]. Players receive points based on their performance and the strength of the tournament. A player's final Circuit score will be the sum of their twelve best results of the years.<ref name=":0" />
+
+It also includes a sub-ranking list which consists scores of only tournaments with more than 50 participants, serving as a qualification path for [[Total Chess World Championship Tour]] events.
+
+Unlike every year before 2026, this FIDE Circuit will be combined of tournaments played in 2026 and 2027. All Circuits till [[2025 FIDE Circuit|2025]] included events of the year itself only.
+
+This is an open category equivalent to [[2026-2027 FIDE Women's Circuit]] (as in women category).
+
+== Eligible tournaments ==
+As per regulation 2.1 of FIDE Circuit 2026–2027 Regulations,<ref name=":0">{{Cite web |title=Regulations for FIDE Circuit 2026-2027|url=https://handbook.fide.com/files/handbook/Regulations_for_FIDE_Circuit_2026.pdf |website=[[FIDE]]}}</ref> eligible tournaments are :-
+
+* FIDE‐rated individual over‐the‐board standard tournaments
+* [[World Rapid Chess Championship|World Rapid Championships]], 2026 and 2027
+* [[World Blitz Chess Championship|World Blitz Championships]], 2026 and 2027
+* Continental over‐the‐board Rapid and Blitz Championships 2026 and 2027
+* Other over‐the‐board FIDE‐rated Rapid & Blitz tournaments
+* Other pre‐approved FIDE‐rated tournaments
+
+None of those mentioned above (except [[World Chess Championship 2026]] and World Rapid and Blitz Championships, 2026 and 2027) are eligible tournaments if they do not follow any of the conditions mentioned below. World Chess Championship 2026 and World Rapid and Blitz Championships, 2026 and 2027 shall be considered irrespective of the conditions below.
+
+* The tournaments must finish between
+** 1 January 2026 and 21 December 2026 or 1 January 2027 and 21 December 2027 (for National Championships, zonal and continental tournaments and traditional open tournaments with at least 50 players).
+** 1 January 2026 and 15 December 2026 or 1 January 2027 and 15 December 2027 (for all other tournaments).
+* The tournament must have at least
+** 6 players with TAR of at least 2700 (for double [[Round-robin tournament|round robin tournaments]])
+** 8 players (for all other formats)
+* The number of rounds in the tournament must be at least
+** 4 (for [[Knockout tournament|knockout tournaments]])
+** 7 (for all other formats)
+* TAR of the rated tournaments not pre-approved by FIDE must not be less than
+** 2550 (for FIDE Rated Individual standard tournaments, World Rapid and Blitz Championships and Continental Rapid and Blitz Championships.)
+** 2650 (for other over‐the‐board FIDE‐rated Rapid & Blitz tournaments.)
+* The TAR is the average rating of top 12 players in the tournament (If less than 12 players in the tournament, then the average rating of all the players in the tournament).
+* Players must represent at least 3 differe
