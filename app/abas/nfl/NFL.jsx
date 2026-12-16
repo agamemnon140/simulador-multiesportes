@@ -4,6 +4,7 @@ import evolucao from '../../../data/nfl/evolucao.json';
 import { CelProb, BarraJogo, Segmentado } from '../../comum/Prob.jsx';
 import { pct, dataCurta, sinal } from '../../comum/formatos.js';
 import Evolucao from '../../comum/Evolucao.jsx';
+import { simularPlayoffs, probPlayoff } from '../../../engine/nfl/temporada.mjs';
 import Escudo, { logoNFL } from '../../comum/Escudo.jsx';
 
 const nome = (t) => projecao.times.find((x) => x.time === t)?.nome ?? t;
@@ -64,13 +65,14 @@ export default function NFL() {
       )}
 
       <Segmentado
-        opcoes={[['chances', 'Chances'], ['classificacao', 'Classificação'], ['jogos', 'Jogos'], ['temporada', 'Uma temporada'], ['qbs', 'Quarterbacks'], ['evolucao', 'Evolução'], ['modelo', 'Modelo']]}
+        opcoes={[['chances', 'Chances'], ['classificacao', 'Classificação'], ['playoffs', 'Playoffs'], ['jogos', 'Jogos'], ['temporada', 'Uma temporada'], ['qbs', 'Quarterbacks'], ['evolucao', 'Evolução'], ['modelo', 'Modelo']]}
         valor={vista}
         mudar={setVista}
       />
 
       {vista === 'chances' && <Chances times={times} cenario={!!cenario} />}
       {vista === 'classificacao' && <Classificacao />}
+      {vista === 'playoffs' && <SimPlayoffs />}
       {vista === 'temporada' && <UmaTemporada escolhas={escolhas} qbs={qbs} />}
       {vista === 'jogos' && <Jogos escolhas={escolhas} setEscolhas={setEscolhas} qbs={qbs} />}
       {vista === 'qbs' && <Quarterbacks qbs={qbs} setQbs={setQbs} />}
@@ -200,7 +202,6 @@ function Chances({ times, cenario }) {
               <th className="fixa">Time</th>
               <th>Campanha</th>
               <th className="num">Elo</th>
-              <th>QB titular</th>
               {COLUNAS.map(([k, r]) => (
                 <th key={k} className={`num clicavel ${ordem === k ? 'ordem' : ''}`} onClick={() => setOrdem(k)}>{r}</th>
               ))}
@@ -214,9 +215,6 @@ function Chances({ times, cenario }) {
                 </td>
                 <td>{t.recorde.v}-{t.recorde.d}{t.recorde.e ? `-${t.recorde.e}` : ''}</td>
                 <td className="num">{Math.round(t.elo)}</td>
-                <td className="qb">
-                  {t.qb ? <>{t.qb.nome} <span className={t.qb.ajuste >= 0 ? 'pos' : 'neg'}>{sinal(t.qb.ajuste, 0)}</span></> : '–'}
-                </td>
                 <td className="num">{t.vitorias.toFixed(1)}</td>
                 {COLUNAS.slice(1).map(([k]) => (
                   <CelProb key={k} p={t[k]} />
@@ -228,7 +226,145 @@ function Chances({ times, cenario }) {
       </div>
       <p className="nota">
         {cenario ? 'Chances do seu cenário, refeitas no aparelho. ' : ''}
-        O número ao lado do QB é quanto ele soma ou tira do Elo do time em relação ao QB médio do time.
+        O Elo já inclui o QB titular; o valor de cada QB está em Quarterbacks.
+      </p>
+    </section>
+  );
+}
+
+// Simulador da chave: escolha quem fica em cada seed (começa com os seeds se a temporada
+// acabasse hoje), fixe vencedores clicando nos times e veja as chances de cada um.
+const QBS_TITULARES = Object.fromEntries(projecao.times.filter((t) => t.qb?.id).map((t) => [t.time, t.qb.id]));
+
+function seedsMaisProvaveis() {
+  const out = {};
+  for (const c of ['AFC', 'NFC']) {
+    const usados = new Set();
+    out[c] = [];
+    for (let i = 0; i < 7; i++) {
+      const t = projecao.times.filter((x) => x.conf === c && !usados.has(x.time)).sort((a, b) => b.seeds[i] - a.seeds[i])[0];
+      usados.add(t.time);
+      out[c].push(t.time);
+    }
+  }
+  return out;
+}
+
+function SimPlayoffs() {
+  const deHoje = projecao.classificacao.seeds;
+  const [seeds, setSeeds] = useState(deHoje);
+  const [escolhas, setEscolhas] = useState({});
+  const chances = useMemo(() => simularPlayoffs(projecao.estado, seeds, { n: 20000, escolhas, qbs: QBS_TITULARES }), [seeds, escolhas]);
+
+  const trocar = (c, i, t) => {
+    const novo = [...seeds[c]];
+    const j = novo.indexOf(t);
+    if (j >= 0) novo[j] = novo[i];
+    novo[i] = t;
+    setSeeds({ ...seeds, [c]: novo });
+    setEscolhas({});
+  };
+  const fixar = (id, lado) => setEscolhas((e) => {
+    const n = { ...e };
+    if (n[id] === lado) delete n[id]; else n[id] = lado;
+    return n;
+  });
+
+  // Chave com o que já está decidido pelas escolhas; rodada sem todos os times fica "a definir".
+  const idJogo = (tipo, casa, fora) => `PO_${tipo}_${casa}_${fora}`;
+  const vencedor = (tipo, casa, fora) => {
+    const e = escolhas[idJogo(tipo, casa, fora)];
+    return e === 'casa' ? casa : e === 'fora' ? fora : null;
+  };
+  const rodadas = { AFC: {}, NFC: {} };
+  const finalistas = {};
+  for (const c of ['AFC', 'NFC']) {
+    const s = seeds[c];
+    const seed = (t) => s.indexOf(t);
+    const wc = [[s[1], s[6]], [s[2], s[5]], [s[3], s[4]]];
+    rodadas[c].WC = wc;
+    const vWc = wc.map(([a, b]) => vencedor('WC', a, b));
+    if (vWc.every(Boolean)) {
+      const v = [s[0], ...vWc].sort((a, b) => seed(a) - seed(b));
+      const div = [[v[0], v[3]], [v[1], v[2]]];
+      rodadas[c].DIV = div;
+      const vDiv = div.map(([a, b]) => vencedor('DIV', a, b));
+      if (vDiv.every(Boolean)) {
+        const [a, b] = vDiv.sort((x, y) => seed(x) - seed(y));
+        rodadas[c].CON = [[a, b]];
+        finalistas[c] = vencedor('CON', a, b);
+      }
+    }
+  }
+  const sb = finalistas.AFC && finalistas.NFC ? [finalistas.AFC, finalistas.NFC] : null;
+
+  const Jogo = ({ tipo, casa, fora }) => {
+    const id = idJogo(tipo, casa, fora);
+    const p = probPlayoff(projecao.estado, casa, fora, tipo, QBS_TITULARES);
+    return (
+      <div className="confronto">
+        <button className={`mini ${escolhas[id] === 'fora' ? 'fixo' : ''}`} onClick={() => fixar(id, 'fora')}><Escudo src={logoNFL(fora)} tam={16} />{fora} {pct(1 - p)}</button>
+        <button className={`mini ${escolhas[id] === 'casa' ? 'fixo' : ''}`} onClick={() => fixar(id, 'casa')}><Escudo src={logoNFL(casa)} tam={16} />{casa} {pct(p)}</button>
+      </div>
+    );
+  };
+  const Fase = ({ titulo, jogos, tipo }) => (
+    <div className="fase">
+      <h3>{titulo}</h3>
+      {jogos ? jogos.map(([a, b]) => <Jogo key={a + b} tipo={tipo} casa={a} fora={b} />) : <p className="discreto">a definir</p>}
+    </div>
+  );
+  const opcoes = (c) => projecao.times.filter((t) => t.conf === c).sort((a, b) => a.time.localeCompare(b.time));
+
+  return (
+    <section className="cartao">
+      <p className="sub">
+        Monte a chave: escolha o time de cada seed e clique num time para fixá-lo como vencedor. As chances usam o Elo de hoje
+        com o QB titular, {(20000).toLocaleString('pt-BR')} simulações.
+      </p>
+      <div className="fichas">
+        <button onClick={() => { setSeeds(deHoje); setEscolhas({}); }}>Seeds de hoje</button>
+        <button onClick={() => { setSeeds(seedsMaisProvaveis()); setEscolhas({}); }}>Seeds mais prováveis</button>
+        {Object.keys(escolhas).length > 0 && <button onClick={() => setEscolhas({})}>Desfazer vencedores</button>}
+      </div>
+      {['AFC', 'NFC'].map((c) => (
+        <div key={c}>
+          <h2 style={{ marginTop: 16 }}>{c}</h2>
+          <div className="rolagem">
+            <table className="tabela">
+              <thead><tr><th>Seed</th><th className="fixa">Time</th><th className="num">Divisional</th><th className="num">Final conf.</th><th className="num">Super Bowl</th><th className="num">Título</th></tr></thead>
+              <tbody>
+                {seeds[c].map((t, i) => (
+                  <tr key={i}>
+                    <td>{i + 1}</td>
+                    <td className="fixa">
+                      <Escudo src={logoNFL(t)} />
+                      <select value={t} onChange={(ev) => trocar(c, i, ev.target.value)}>
+                        {opcoes(c).map((x) => <option key={x.time} value={x.time}>{x.time}</option>)}
+                      </select>
+                    </td>
+                    <CelProb p={chances[t].divisional} />
+                    <CelProb p={chances[t].final_conf} />
+                    <CelProb p={chances[t].super_bowl} />
+                    <CelProb p={chances[t].titulo} />
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="chave" style={{ marginTop: 10 }}>
+            <Fase titulo="Wild card" jogos={rodadas[c].WC} tipo="WC" />
+            <Fase titulo="Divisional" jogos={rodadas[c].DIV} tipo="DIV" />
+            <Fase titulo="Final de conferência" jogos={rodadas[c].CON} tipo="CON" />
+            <div className="fase"><h3>Bye</h3><div className="confronto"><span><Escudo src={logoNFL(seeds[c][0])} tam={16} />{seeds[c][0]}</span></div></div>
+          </div>
+        </div>
+      ))}
+      <h2 style={{ marginTop: 16 }}>Super Bowl</h2>
+      <div className="chave"><Fase titulo="Campo neutro" jogos={sb ? [sb] : null} tipo="SB" /></div>
+      <p className="nota">
+        Na rodada divisional o seed 1 enfrenta o pior seed que sobrou (reclassificação). O Elo anda dentro de cada simulação, então
+        quem vence com folga chega mais forte à rodada seguinte.
       </p>
     </section>
   );
