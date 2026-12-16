@@ -23,14 +23,15 @@ const COL_RESULTADOS = ['corrida', 'sessao', 'piloto', 'codigo', 'nome', 'equipe
   'pos_texto', 'voltas', 'situacao', 'tempo_ms', 'volta_rapida_ms', 'pontos'];
 const COL_QUALI = ['corrida', 'piloto', 'equipe', 'posicao', 'q1_ms', 'q2_ms', 'q3_ms'];
 
+const CABECALHO = { 'User-Agent': 'simulador-multiesportes (+https://github.com/agamemnon140/simulador-multiesportes)', Accept: 'application/json' };
 const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
 
 async function pedir(caminho) {
   for (let tentativa = 1; tentativa <= 5; tentativa++) {
     await espera(400);
-    const r = await fetch(`${BASE}/${caminho}`);
+    const r = await fetch(`${BASE}/${caminho}`, { headers: CABECALHO });
     if (r.ok) return (await r.json()).MRData;
-    if (tentativa === 5) throw new Error(`${caminho}: HTTP ${r.status}`);
+    if (tentativa === 5) throw new Error(`${caminho}: HTTP ${r.status} ${(await r.text()).slice(0, 300)}`);
     await espera(r.status === 429 ? 20000 * tentativa : 3000 * tentativa);
   }
 }
