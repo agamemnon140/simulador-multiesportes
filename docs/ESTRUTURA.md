@@ -42,3 +42,28 @@ worker a mesma função de simulação do motor.
 - Simulação determinística (semente fixa): os mesmos dados dão os mesmos arquivos, e a
   Action não grava nada.
 - Fonte que recusa ou muda de formato falha a ingestão daquele esporte; não se contorna.
+
+## Seções padrão de cada aba
+
+Toda aba tem, nesta ordem, as seções abaixo (no seletor `Segmentado` do topo), como no
+`brasileirao-2027`. Seções próprias do esporte (QBs, Elencos, Chave, Pilotos…) entram entre
+"Uma temporada" e "Evolução".
+
+| Seção | O que mostra | De onde vem |
+|---|---|---|
+| Chances | A projeção: cada time/jogador com as chances de cada fase, colunas ordenáveis, células coloridas (`CelProb`). Reflete o "e se" quando há cenário | `projecao.json` ou o worker |
+| Classificação | A tabela real de hoje, só com resultados disputados, no formato oficial do esporte (divisões, conferências, ranking, pontos do campeonato). Marca as zonas (playoffs, play-in, rebaixamento, vagas) | `projecao.classificacao`, calculada em `projetar()` |
+| Jogos | Próximos jogos com a chance de cada lado e o "e se" (tocar para fixar o vencedor); últimos resultados | `projecao.proximos`, `projecao.resultados` |
+| Uma temporada | Uma temporada sorteada inteira, do jogo de hoje ao campeão: classificação final e o caminho do mata-mata. Botão "Sortear outra temporada". Avisa que é um futuro possível, não o mais provável | o worker roda a simulação com `n = 1` e `rastro: true` e semente aleatória |
+| Evolução | Linha da chance de cada time ao longo da temporada (título, playoffs…), com seletor de campo e de times | `evolucao.json`. Ao estrear a aba, preencha o passado com `projetar({ ate })` semana a semana, para o gráfico já nascer com a temporada inteira |
+| Modelo | Como funciona, números do backtest, fontes | texto |
+
+Contrato extra para isso:
+
+- `projetar({ ate })`: com `ate` (AAAA-MM-DD), trata como não disputado tudo de `ate` em diante.
+  É o que `node scripts/evolucao_retro.mjs <id>` usa para preencher `evolucao.json`.
+- A função de simulação do motor aceita `rastro: true` (com `n: 1`) e devolve, além das chances,
+  `rastro`: os resultados sorteados de cada jogo que faltava, a classificação final e as fases do
+  mata-mata, para a seção "Uma temporada".
+- `evolucao` pode ter mais de um campo por time (ex.: `{ playoffs, titulo }`); a seção deixa
+  escolher qual.
