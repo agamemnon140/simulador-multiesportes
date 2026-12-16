@@ -7,7 +7,7 @@ import { lerCsv } from '../../engine/csv.mjs';
 import { prepararJogos, rodar, PADRAO } from '../../engine/futebol/modelo.mjs';
 import { previsao } from '../../engine/futebol/forca.mjs';
 import { simularLiga, simularUefa } from '../../engine/futebol/temporada.mjs';
-import { LIGAS, COMPETICOES, porId, temporadaDe, vagasDaLiga } from '../../engine/futebol/competicoes.mjs';
+import { LIGAS, COMPETICOES, porId, temporadaDe, vagasDaLiga, vagasPorRanking } from '../../engine/futebol/competicoes.mjs';
 import { coeficienteDe } from '../../engine/futebol/coeficiente.mjs';
 import { novaLinha, somar, ordenar } from '../../engine/futebol/torneio.mjs';
 import { pontosReais, clubesPorPais, pontosFifaReais } from '../../engine/futebol/pontuacao.mjs';
@@ -138,7 +138,7 @@ export function projetar({ n = 10000, ate = null } = {}) {
   // Vaga extra: coeficiente do país na temporada = pontos de todos os clubes dele nas três
   // copas (prévias pela metade) / número de clubes. Os dois maiores levam uma vaga a mais na
   // Champions de 2027-28.
-  let vagas_extra = null;
+  let vagas_extra = null, acesso = null;
   const epsSim = new Array(n);
   if (Object.keys(somaPais).length) {
     const reais = pontosReais(jogos, temporada, ordemReal(temporada));
@@ -159,6 +159,23 @@ export function projetar({ n = 10000, ate = null } = {}) {
       epsSim[s] = [o[0][0], o[1][0]];
     }
     const quantil = (arr, q) => { const a = Float64Array.from(arr).sort(); return a[Math.floor(q * (a.length - 1))]; };
+    // Lista de acesso de 2028-29: ranking de 5 anos no fim desta temporada (2022-23 a 2026-27),
+    // com as quatro temporadas já fechadas (data/futebol/ranking_paises.csv) e esta simulada.
+    if (existsSync(arq('ranking_paises.csv'))) {
+      const rk = lerCsv(ler('ranking_paises.csv')).map((r) => ({ pais: r.pais, nome: r.nome, antes: +r.c2022 + +r.c2023 + +r.c2024 + +r.c2025 }));
+      const conta = Object.fromEntries(rk.map((r) => [r.pais, { pos: 0, cl: { 4: 0, 3: 0, 2: 0 }, top: 0, soma: 0 }]));
+      for (let s = 0; s < n; s++) {
+        const tot = rk.map((r) => [r.pais, r.antes + (coefSim[r.pais]?.[s] ?? 0)]).sort((x, y) => y[1] - x[1]);
+        tot.forEach(([pa, v], i) => {
+          const c = conta[pa]; c.pos += i + 1; c.soma += v; c.cl[vagasPorRanking(i + 1).champions]++;
+        });
+      }
+      acesso = rk.map((r) => ({
+        pais: r.pais, anteriores: +r.antes.toFixed(3), atual: +(r.antes + (atual[r.pais] ?? 0) / (clubesP[r.pais]?.size || 1)).toFixed(3),
+        projetado: +(conta[r.pais].soma / n).toFixed(3), pos_media: +(conta[r.pais].pos / n).toFixed(2),
+        champions: { 4: r3(conta[r.pais].cl[4] / n), 3: r3(conta[r.pais].cl[3] / n), 2: r3(conta[r.pais].cl[2] / n) }
+      })).sort((x, y) => x.pos_media - y.pos_media);
+    }
     vagas_extra = paises.map((pa) => ({
       pais: pa, clubes: clubesP[pa].size, vivos: [...clubesP[pa]].filter((c) => uefa.some((u) => u.times?.some((t) => t.clube === c))).length,
       atual: +((atual[pa] ?? 0) / clubesP[pa].size).toFixed(3),
@@ -261,7 +278,7 @@ export function projetar({ n = 10000, ate = null } = {}) {
 
   return {
     esporte: 'futebol', temporada: `${temporada}-${String((temporada + 1) % 100).padStart(2, '0')}`, atualizado, n,
-    ligas, uefa, ranking, nomes, vagas_extra, mundial_clubes, classificacao,
+    ligas, uefa, ranking, nomes, vagas_extra, acesso_2028: acesso, mundial_clubes, classificacao,
     jogos_base: jogos.filter((j) => j.gc !== null).length,
     copas: COMPETICOES.filter((c) => c.tipo === 'copa').map((c) => ({ id: c.id, nome: c.nome, jogos: daTemp.filter((j) => j.comp === c.id).length })),
     estado: {

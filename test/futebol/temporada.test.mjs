@@ -92,3 +92,12 @@ test('vagas europeias: Champions, Europa League e Conference somam a faixa de po
   assert.ok(Math.abs(soma('conference') - 1) < 1e-9);
   for (const t of r.times) assert.ok(t.champions + t.europa + t.conference <= 1 + 1e-9);
 });
+
+test('vagas pela posição do país no ranking (lista de acesso padrão)', async () => {
+  const { vagasPorRanking } = await import('../../engine/futebol/competicoes.mjs');
+  assert.equal(vagasPorRanking(5).champions, 4);
+  assert.equal(vagasPorRanking(6).champions, 3);
+  assert.equal(vagasPorRanking(7).champions, 2);
+  assert.equal(porId.portugal.zonas.champions, 3); // 6º no ranking de 2021-22 a 2025-26
+  assert.equal(porId.holanda.zonas.champions, 2); // 7º
+});

@@ -232,7 +232,7 @@ function TabelaLiga({ liga, cenario }) {
         {cenario ? 'Chances do seu cenário, refeitas no aparelho. ' : ''}
         Toque num clube para ver a chance de cada posição; toque no título de uma coluna para ordenar por ela. Vagas de 2027-28 pela
         posição na liga ({V.champions === 4 ? '1º ao 4º' : `1º ao ${V.champions}º`} Champions, até o {V.europa}º Europa League, até o {V.conference}º
-        Conference), pela lista de acesso de 2026-27, contando a vaga do campeão da copa nacional como a próxima posição da liga
+        Conference), pela lista de acesso de 2027-28, já fechada pelo ranking de países até 2025-26, contando a vaga do campeão da copa nacional como a próxima posição da liga
         (a cascata das copas ainda não é simulada); com a vaga extra na Champions quando o país a leva na simulação.{' '} {liga.split ? 'Depois de 33 rodadas a liga se divide em duas metades de 6, que jogam mais 5 rodadas; a divisão é simulada. ' : ''}
         {liga.playoffs ? 'Esta liga tem uma fase final (playoffs) que o modelo ainda não simula: os números são da fase de liga. ' : ''}
         {liga.conferencia?.football_data ? `Placares conferidos com o football-data.co.uk (${liga.conferencia.football_data} jogos).` : ''}
@@ -365,7 +365,7 @@ function Classificacao({ comp }) {
         Só jogos disputados, até {dataCurta(projecao.atualizado)}.{' '}
         {uefa
           ? 'Fase de liga: do 1º ao 8º direto às oitavas (verde), do 9º ao 24º no playoff (amarelo), do 25º em diante fora.'
-          : 'Verde: vaga na Champions; amarelo: Europa League e Conference (pela lista de acesso de 2026-27, sem a cascata das copas); vermelho: rebaixamento.'}
+          : 'Verde: vaga na Champions; amarelo: Europa League e Conference (pela lista de acesso de 2027-28, sem a cascata das copas); vermelho: rebaixamento.'}
       </p>
       <div className="rolagem">
         <table className="tabela">
@@ -465,7 +465,7 @@ function Vagas() {
   const [vista, setVista] = useState('extra');
   return (
     <>
-      <Segmentado opcoes={[['extra', 'Vaga extra'], ['mundial', 'Mundial 2029'], ['evolucao', 'Evolução']]} valor={vista} mudar={setVista} />
+      <Segmentado opcoes={[['extra', 'Vaga extra'], ['acesso', 'Acesso 2028-29'], ['mundial', 'Mundial 2029'], ['evolucao', 'Evolução']]} valor={vista} mudar={setVista} />
       {vista === 'extra' && (
         <section className="cartao">
           <p className="nota">
@@ -493,6 +493,35 @@ function Vagas() {
             </table>
           </div>
           <p className="nota">Clubes: os que disputaram alguma das três copas nesta temporada (x/y: ainda vivos na fase de liga / total). Em 2025-26 as vagas foram da Inglaterra e da Espanha.</p>
+        </section>
+      )}
+      {vista === 'acesso' && projecao.acesso_2028 && (
+        <section className="cartao">
+          <p className="nota">
+            Quantas vagas cada país terá em 2028-29 sai do ranking de países de cinco anos no fim desta temporada (2022-23 a 2026-27): do
+            1º ao 5º, 4 vagas na Champions; o 6º, 3; do 7º em diante, 2. As quatro temporadas fechadas vêm da UEFA; esta é a simulada.
+            A lista de 2027-28 já está fechada: Portugal (6º) tem 3 vagas, Holanda (7º) 2.
+          </p>
+          <div className="rolagem">
+            <table className="tabela">
+              <thead><tr><th className="num">#</th><th className="fixa">País</th><th className="num" title="2022-23 a 2025-26">4 anos</th><th className="num">Hoje</th><th className="num">Projetado</th><th className="num">4 vagas</th><th className="num">3 vagas</th><th className="num">2 vagas</th></tr></thead>
+              <tbody>
+                {projecao.acesso_2028.slice(0, 16).map((x, i) => (
+                  <tr key={x.pais} className={x.pos_media <= 5.5 ? 'zona-topo' : x.pos_media <= 6.5 ? 'zona-meio' : ''}>
+                    <td className="num discreto">{decimal(x.pos_media, 1)}</td>
+                    <td className="fixa"><span className="bandeira">{bandeiraPais(x.pais)}</span> <strong>{PAISES[x.pais] ?? x.pais}</strong></td>
+                    <td className="num">{decimal(x.anteriores, 1)}</td>
+                    <td className="num">{decimal(x.atual, 1)}</td>
+                    <td className="num"><strong>{decimal(x.projetado, 1)}</strong></td>
+                    <CelProb p={x.champions[4]} />
+                    <CelProb p={x.champions[3]} />
+                    <CelProb p={x.champions[2]} />
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="nota"># é a posição média no ranking nas simulações. "Hoje" soma o que esta temporada já rendeu; "Projetado", a média das simulações até o fim das três copas.</p>
         </section>
       )}
       {vista === 'mundial' && m && (
