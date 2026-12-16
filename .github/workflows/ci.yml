@@ -18,5 +18,7 @@ jobs:
       - run: npm test
       - name: Porteira de calibração da NFL
         run: node eval/nfl_backtest.mjs --porteira
+      - name: Porteira de calibração da F1
+        run: node eval/f1_backtest.mjs --porteira
       - name: A interface compila
         run: npm run build

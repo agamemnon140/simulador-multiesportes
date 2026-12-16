@@ -6,7 +6,7 @@ export const ABAS = [
   { id: 'nfl', nome: 'NFL', pronto: true, Componente: lazy(() => import('./abas/nfl/NFL.jsx')) },
   { id: 'nba', nome: 'NBA', pronto: false },
   { id: 'atp', nome: 'ATP', pronto: false },
-  { id: 'f1', nome: 'F1', pronto: false },
+  { id: 'f1', nome: 'F1', pronto: true, Componente: lazy(() => import('./abas/f1/F1.jsx')) },
   { id: 'copa-feminina', nome: 'Copa Feminina', pronto: false },
   { id: 'futebol', nome: 'Futebol europeu', pronto: false },
   { id: 'xadrez', nome: 'Xadrez', pronto: false }

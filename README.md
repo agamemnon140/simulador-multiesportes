@@ -15,7 +15,7 @@ iPhone, Compartilhar → Adicionar à Tela de Início; no Android, Instalar app)
 | NFL | Com números. Elo do 538 com ajuste de QB, 20.000 simulações da temporada com desempates oficiais e playoffs, "e se" de vencedores e de QB titular. Backtest 2005–2025 na porteira |
 | NBA | Em construção |
 | ATP | Em construção |
-| F1 | Em construção |
+| F1 | Com números. Carro e piloto separados, ritmo de quali e de corrida em tempo, pistas em 4 dimensões, abandonos à parte; 10.000 simulações de 2027 (pilotos, construtores, cada GP), "e se" de resultado e de ritmo do carro. Backtest 2016–2026 na porteira |
 | Copa do Mundo Feminina | Em construção |
 | Futebol europeu | Em construção |
 | Xadrez | Em construção |
@@ -35,6 +35,9 @@ node scripts/nfl/ingerir.mjs --desde 1999  # refaz o histórico inteiro
 node scripts/projetar.mjs                # mostra a projeção de cada esporte
 node scripts/projetar.mjs --gravar       # grava projecao.json, previsoes.jsonl e evolucao.json
 node eval/nfl_backtest.mjs --porteira    # backtest da NFL contra Elo puro e Las Vegas
+node scripts/f1/ingerir.mjs              # F1: temporada corrente (Jolpica)
+node scripts/f1/ingerir.mjs --desde 2014 # F1: refaz o histórico (~250 pedidos, uns 10 min)
+node eval/f1_backtest.mjs --porteira     # backtest da F1 contra o modelo base
 python3 scripts/icone/gerar.py           # refaz o logo e os ícones (precisa de Pillow)
 ```
 

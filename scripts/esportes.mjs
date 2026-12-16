@@ -5,5 +5,6 @@
 //   evolucao    { chave: {...} }     o que entra em data/<id>/evolucao.json, uma vez por data
 //   ...                              o resto vai inteiro para data/<id>/projecao.json
 export const ESPORTES = {
-  nfl: () => import('./nfl/projetar.mjs')
+  nfl: () => import('./nfl/projetar.mjs'),
+  f1: () => import('./f1/projetar.mjs')
 };

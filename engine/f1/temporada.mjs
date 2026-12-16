@@ -1,0 +1,130 @@
+// Monte Carlo da F1: cada GP (quali, sprint e corrida) e a temporada inteira, com o carro
+// evoluindo durante o ano. Roda no Node (projeção) e no navegador (worker do "e se").
+import { mulberry32, normal } from '../rng.mjs';
+import { prever, carroDe, pilotoDe, linhagem } from './modelo.mjs';
+
+export const PONTOS_CORRIDA = [25, 18, 15, 12, 10, 8, 6, 4, 2, 1];
+export const PONTOS_SPRINT = [8, 7, 6, 5, 4, 3, 2, 1];
+
+// Um GP. `entrantes` = [{ piloto, equipe }]; `desvio` = { equipeLinhagem: % } soma ao carro
+// (evolução sorteada da temporada e ajustes do "e se"). `fixo` = pilotos nas primeiras
+// posições da corrida, na ordem (o "e se" de resultado).
+export function simularGP(estado, entrantes, circ, rnd, { desvio = {}, fixo = null, sprint = false } = {}) {
+  const { sigmaQ, sigmaC, rho } = estado.p;
+  const n = entrantes.length;
+  const base = entrantes.map((e) => {
+    const dv = desvio[linhagem(e.equipe)] ?? 0;
+    return {
+      e, mq: prever(estado, e.piloto, e.equipe, circ, 'q') + dv, mc: prever(estado, e.piloto, e.equipe, circ, 'c') + dv,
+      pAband: carroDe(estado, e.equipe).quebra + pilotoDe(estado, e.piloto).batida
+    };
+  });
+  const sessao = (comQuali) => {
+    const eq = base.map(() => normal(rnd));
+    const quali = base.map((b, i) => b.mq + sigmaQ * eq[i]);
+    const ordemQ = [...Array(n).keys()].sort((a, b) => quali[a] - quali[b]);
+    const ritmo = base.map((b, i) => b.mc + sigmaC * (rho * eq[i] + Math.sqrt(1 - rho * rho) * normal(rnd)));
+    const fora = base.map((b) => rnd() < b.pAband * (comQuali ? 1 : 0.4));
+    const chegam = [...Array(n).keys()].filter((i) => !fora[i]).sort((a, b) => ritmo[a] - ritmo[b]);
+    const abandonos = [...Array(n).keys()].filter((i) => fora[i]);
+    return { ordemQ, ordem: [...chegam, ...abandonos], chegaram: chegam.length };
+  };
+  const corrida = sessao(true);
+  if (fixo?.length) {
+    const idx = fixo.map((d) => entrantes.findIndex((e) => e.piloto === d)).filter((i) => i >= 0);
+    corrida.ordem = [...idx, ...corrida.ordem.filter((i) => !idx.includes(i))];
+    corrida.chegaram = Math.max(corrida.chegaram, idx.length);
+  }
+  const sp = sprint ? sessao(false) : null;
+  return { pole: corrida.ordemQ[0], corrida, sprint: sp };
+}
+
+const zeros = (n) => new Array(n).fill(0);
+
+// Temporada inteira. `eventos` = GPs da temporada (com ou sem resultado), `entrantes` = grid
+// para os GPs que faltam. `escolhas` = { idGP: [piloto1, piloto2, ...] }; `ajustes` =
+// { equipe: % } (negativo = carro mais rápido).
+export function simularTemporada(estado, eventos, entrantes, { n = 10000, semente = 2027, escolhas = {}, ajustes = {} } = {}) {
+  const rnd = mulberry32(semente);
+  const nP = entrantes.length;
+  const idxP = Object.fromEntries(entrantes.map((e, i) => [e.piloto, i]));
+  const equipes = [...new Set(entrantes.map((e) => linhagem(e.equipe)))];
+  const idxE = Object.fromEntries(equipes.map((t, i) => [t, i]));
+  const eqDe = entrantes.map((e) => idxE[linhagem(e.equipe)]);
+
+  // pontos já marcados
+  const ptsBase = zeros(nP), vitBase = zeros(nP), ptsEqBase = zeros(equipes.length);
+  const feitos = eventos.filter((ev) => ev.corrida);
+  for (const ev of feitos) {
+    for (const s of [ev.corrida, ev.sprint_res]) {
+      for (const r of s ?? []) {
+        const t = idxE[linhagem(r.equipe)];
+        if (t != null) ptsEqBase[t] += r.pontos;
+        if (idxP[r.piloto] == null) continue;
+        ptsBase[idxP[r.piloto]] += r.pontos;
+        if (s === ev.corrida && r.posicao === 1) vitBase[idxP[r.piloto]]++;
+      }
+    }
+  }
+  const futuros = eventos.filter((ev) => !ev.corrida);
+  const sigmaIni = estado.p.sigma0 / Math.sqrt(1 + feitos.length / 4);
+
+  const nG = futuros.length;
+  const gp = futuros.map(() => ({ vit: zeros(nP), pod: zeros(nP), pts: zeros(nP), pole: zeros(nP), posMedia: zeros(nP) }));
+  const posCamp = entrantes.map(() => zeros(nP));
+  const posCampE = equipes.map(() => zeros(equipes.length));
+  const somaPts = zeros(nP), somaVit = zeros(nP), somaPtsE = zeros(equipes.length);
+  const titulo = zeros(nP), tituloE = zeros(equipes.length);
+
+  for (let s = 0; s < n; s++) {
+    const desvio = {};
+    for (const t of equipes) desvio[t] = (ajustes[t] ?? 0) + sigmaIni * normal(rnd);
+    const pts = ptsBase.slice(), vit = vitBase.slice(), ptsE = ptsEqBase.slice();
+    for (let g = 0; g < nG; g++) {
+      const ev = futuros[g];
+      for (const t of equipes) desvio[t] += estado.p.sigmaDeriva * normal(rnd);
+      const r = simularGP(estado, entrantes, ev.circuito, rnd, { desvio, fixo: escolhas[ev.id], sprint: ev.sprint });
+      const G = gp[g];
+      G.pole[r.pole]++;
+      r.corrida.ordem.forEach((i, pos) => {
+        G.posMedia[i] += pos + 1;
+        if (pos === 0) { G.vit[i]++; vit[i]++; }
+        if (pos < 3) G.pod[i]++;
+        if (pos < 10 && pos < r.corrida.chegaram) {
+          G.pts[i]++; pts[i] += PONTOS_CORRIDA[pos]; ptsE[eqDe[i]] += PONTOS_CORRIDA[pos];
+        }
+      });
+      if (r.sprint) r.sprint.ordem.forEach((i, pos) => {
+        if (pos < 8 && pos < r.sprint.chegaram) { pts[i] += PONTOS_SPRINT[pos]; ptsE[eqDe[i]] += PONTOS_SPRINT[pos]; }
+      });
+    }
+    const ordem = [...Array(nP).keys()].sort((a, b) => pts[b] - pts[a] || vit[b] - vit[a] || rnd() - 0.5);
+    ordem.forEach((i, pos) => posCamp[i][pos]++);
+    titulo[ordem[0]]++;
+    const ordemE = [...equipes.keys()].sort((a, b) => ptsE[b] - ptsE[a] || rnd() - 0.5);
+    ordemE.forEach((t, pos) => posCampE[t][pos]++);
+    tituloE[ordemE[0]]++;
+    for (let i = 0; i < nP; i++) { somaPts[i] += pts[i]; somaVit[i] += vit[i]; }
+    for (let t = 0; t < equipes.length; t++) somaPtsE[t] += ptsE[t];
+  }
+
+  const f = (x) => x / n;
+  return {
+    n,
+    pilotos: entrantes.map((e, i) => ({
+      piloto: e.piloto, equipe: e.equipe, pontos_atuais: ptsBase[i], vitorias_atuais: vitBase[i],
+      pontos: f(somaPts[i]), vitorias: f(somaVit[i]), titulo: f(titulo[i]),
+      top3: f(posCamp[i][0] + posCamp[i][1] + posCamp[i][2]), posicoes: posCamp[i].map(f)
+    })),
+    equipes: equipes.map((t, i) => ({
+      equipe: t, pontos_atuais: ptsEqBase[i], pontos: f(somaPtsE[i]), titulo: f(tituloE[i]), posicoes: posCampE[i].map(f)
+    })),
+    gps: futuros.map((ev, g) => ({
+      id: ev.id,
+      pilotos: entrantes.map((e, i) => ({
+        piloto: e.piloto, vitoria: f(gp[g].vit[i]), podio: f(gp[g].pod[i]), pontos: f(gp[g].pts[i]),
+        pole: f(gp[g].pole[i]), pos_media: f(gp[g].posMedia[i])
+      }))
+    }))
+  };
+}
