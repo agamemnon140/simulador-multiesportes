@@ -13,7 +13,8 @@ export const PADRAO_JOG = {
   minutosPrior: 1200,  // quanto pesa a nota anterior, em minutos (backtest de 16/12/2026)
   reposicao: -2.5,     // nota de quem não tem histórico (por 48 min)
   regressaoAnual: 0.8, // a nota anterior entra encolhida para a média
-  alfaMinutos: 0.2     // peso do jogo novo nos minutos projetados
+  alfaMinutos: 0.2,    // peso do jogo novo nos minutos projetados
+  porPosicao: true     // minutos de quem está fora vão primeiro para a mesma posição (backtest de 16/12/2026)
 };
 
 // Resolve (A)x = b por eliminação de Gauss com pivô parcial.
@@ -107,6 +108,7 @@ export function registrarLinha(e, l) {
   s.min += l.min;
   for (const k of ESTATS) s[k] += l[k];
   e.nomes[l.atleta] = l.nome;
+  if (l.pos) (e.pos ??= {})[l.atleta] = grupoDaPosicao(l.pos);
   // minutos projetados: média móvel no time atual; trocou de time, recomeça
   if (e.timeDe[l.atleta] !== l.time) {
     if (e.timeDe[l.atleta] && e.minutos[e.timeDe[l.atleta]]) delete e.minutos[e.timeDe[l.atleta]][l.atleta];
@@ -135,12 +137,51 @@ export function registrarAusencias(e, time, presentes) {
 
 // Saldo esperado por 48 minutos do time com quem está disponível. `fora` = atletas fora;
 // `so` = se dado, só estes jogam (o backtest usa quem de fato entrou em quadra).
+// Grupo de posição para a reposição de minutos: armador/ala-armador (G), ala (F), pivô (C).
+export const grupoDaPosicao = (pos) => (/C/.test(pos) && !/F-C|C-F/.test(pos) ? 'C' : /F/.test(pos) ? 'F' : /G/.test(pos) ? 'G' : '');
+
+// Os minutos de quem está fora vão primeiro para quem joga na mesma posição, na proporção dos
+// minutos de cada um; o que não couber (teto de 40) se espalha pelo resto na hora de fechar 240.
+function reporPorPosicao(e, proj, ausentes) {
+  if (!e.pos || !ausentes.length) return proj;
+  const out = { ...proj };
+  for (const [a, m] of ausentes) {
+    const g = e.pos[a];
+    const mesmos = Object.keys(out).filter((b) => g && e.pos[b] === g);
+    const total = mesmos.reduce((s, b) => s + out[b], 0);
+    if (!total) continue;
+    for (const b of mesmos) out[b] = Math.min(40, out[b] + (m * out[b]) / total);
+  }
+  return out;
+}
+
+// Nos playoffs a rotação encurta: quem joga 28+ minutos ganha de 1 a 3 minutos e o banco perde
+// de 3 a 4 (box scores de 2016–2026, jogadores com 40+ jogos na temporada e 4+ nos playoffs).
+const DELTA_PLAYOFF = [[6, -3.4], [10, -3.3], [14, -3.6], [18, -3.9], [22, -2.9], [26, -1.3], [30, 1.2], [34, 2.6], [38, 2.2]];
+export function minutosDePlayoff(m) {
+  const t = DELTA_PLAYOFF;
+  if (m <= t[0][0]) return Math.max(0, m + t[0][1]);
+  for (let i = 1; i < t.length; i++) {
+    if (m <= t[i][0]) {
+      const f = (m - t[i - 1][0]) / (t[i][0] - t[i - 1][0]);
+      return Math.max(0, m + t[i - 1][1] + f * (t[i][1] - t[i - 1][1]));
+    }
+  }
+  return m + t.at(-1)[1];
+}
+
 // `volta` = { atleta: minutos } de lesionados que devem voltar: entram com os minutos de
 // quando jogavam, mesmo que a média de agora já os tenha tirado da rotação.
-export function forcaTime(e, time, { fora = new Set(), so = null, volta = null } = {}) {
-  const proj = comVolta(e.minutos[time] ?? {}, volta);
-  let lista = Object.entries(proj).filter(([a]) => !fora.has(a) && (!so || so.has(a)));
+export function forcaTime(e, time, { fora = new Set(), so = null, volta = null, playoff = false } = {}) {
+  let proj = comVolta(e.minutos[time] ?? {}, volta);
+  if (playoff) proj = Object.fromEntries(Object.entries(proj).map(([a, m]) => [a, minutosDePlayoff(m)]));
+  const entra = ([a]) => !fora.has(a) && (!so || so.has(a));
+  let lista = Object.entries(proj).filter(entra);
   if (so) for (const a of so) if (!proj[a]) lista.push([a, 12]);
+  if (e.p.porPosicao) {
+    const ausentes = Object.entries(proj).filter((x) => !entra(x));
+    lista = Object.entries(reporPorPosicao(e, Object.fromEntries(lista), ausentes));
+  }
   lista.sort((x, y) => y[1] - x[1]);
   lista = lista.slice(0, 13);
   const total = lista.reduce((s, [, m]) => s + m, 0);

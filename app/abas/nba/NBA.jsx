@@ -5,6 +5,7 @@ import { CelProb, BarraJogo, Segmentado } from '../../comum/Prob.jsx';
 import { pct, dataCurta, sinal } from '../../comum/formatos.js';
 import Evolucao from '../../comum/Evolucao.jsx';
 import Escudo, { logoNBA } from '../../comum/Escudo.jsx';
+import { simularChave, probSerie, probJogo, idSerie } from '../../../engine/nba/chave.mjs';
 
 const N_E_SE = 3000;
 const sigla = Object.fromEntries(projecao.times.map((t) => [t.time, t.sigla]));
@@ -62,12 +63,13 @@ export default function NBA() {
       )}
 
       <Segmentado
-        opcoes={[['chances', 'Chances'], ['classificacao', 'Classificação'], ['jogos', 'Jogos'], ['temporada', 'Uma temporada'], ['elencos', 'Elencos'], ['jogadores', 'Jogadores'], ['evolucao', 'Evolução'], ['modelo', 'Modelo']]}
+        opcoes={[['chances', 'Chances'], ['classificacao', 'Classificação'], ['playoffs', 'Playoffs'], ['jogos', 'Jogos'], ['temporada', 'Uma temporada'], ['elencos', 'Elencos'], ['jogadores', 'Jogadores'], ['evolucao', 'Evolução'], ['modelo', 'Modelo']]}
         valor={vista}
         mudar={setVista}
       />
       {vista === 'chances' && <Chances times={times} cenario={!!cenario} />}
       {vista === 'classificacao' && <Classificacao />}
+      {vista === 'playoffs' && <><ChanceSeeds times={times} cenario={!!cenario} /><SimChave /></>}
       {vista === 'temporada' && <UmaTemporada escolhas={escolhas} tirados={tirados} />}
       {vista === 'jogos' && <Jogos escolhas={escolhas} setEscolhas={setEscolhas} />}
       {vista === 'elencos' && <Elencos tirados={tirados} alternar={alternarJogador} />}
@@ -370,3 +372,191 @@ function Modelo() {
     </section>
   );
 }
+
+// ---- Playoffs: chance de cada seed e simulador da chave ----
+const porId = Object.fromEntries(projecao.times.map((t) => [t.time, t]));
+const siglaDe = (id) => porId[id]?.sigla ?? id;
+const Time = ({ id, tam = 16 }) => <><Escudo src={logoNBA(siglaDe(id))} tam={tam} />{siglaDe(id)}</>;
+
+function ChanceSeeds({ times, cenario }) {
+  const [conf, setConf] = useState('Leste');
+  const peso = (t) => t.seeds.slice(0, 10).reduce((s, p, i) => s + p * (10 - i), 0);
+  const lista = times.filter((t) => t.conf === conf).sort((a, b) => peso(b) - peso(a));
+  return (
+    <section className="cartao">
+      <h2>Chance de cada seed</h2>
+      <Segmentado opcoes={[['Leste', 'Leste'], ['Oeste', 'Oeste']]} valor={conf} mudar={setConf} />
+      <div className="rolagem">
+        <table className="tabela">
+          <thead>
+            <tr>
+              <th className="fixa">Time</th><th>Campanha</th>
+              {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((i) => <th key={i} className="num">{i}º</th>)}
+              <th className="num">Fora</th>
+            </tr>
+          </thead>
+          <tbody>
+            {lista.map((t) => (
+              <tr key={t.time}>
+                <td className="fixa"><strong><Time id={t.time} /></strong></td>
+                <td>{t.recorde.v}-{t.recorde.d}</td>
+                {t.seeds.slice(0, 10).map((p, i) => <CelProb key={i} p={p} />)}
+                <td className="num discreto">{pct(1 - t.seeds.slice(0, 10).reduce((s, p) => s + p, 0))}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="nota">
+        {cenario ? 'Chances do seu cenário. ' : ''}
+        Do 1º ao 6º entra direto nos playoffs; do 7º ao 10º vai para o play-in.
+      </p>
+    </section>
+  );
+}
+
+function SimChave() {
+  const forca = useMemo(() => Object.fromEntries(projecao.times.map((t) => [t.time, t.forca_playoff ?? t.forca_cheio])), []);
+  const vitorias = useMemo(() => Object.fromEntries(projecao.times.map((t) => [t.time, t.vitorias])), []);
+  const elo = projecao.estado.elo;
+  const deHoje = useMemo(() => Object.fromEntries(['Leste', 'Oeste'].map((c) => [c, projecao.classificacao[c].slice(0, 10).map((r) => r.time)])), []);
+  const provaveis = () => {
+    const out = {};
+    for (const c of ['Leste', 'Oeste']) {
+      const usados = new Set();
+      out[c] = [];
+      for (let i = 0; i < 10; i++) {
+        const t = projecao.times.filter((x) => x.conf === c && !usados.has(x.time)).sort((a, b) => b.seeds[i] - a.seeds[i])[0];
+        usados.add(t.time);
+        out[c].push(t.time);
+      }
+    }
+    return out;
+  };
+  const [seeds, setSeeds] = useState(deHoje);
+  const [escolhas, setEscolhas] = useState({});
+  const chances = useMemo(() => simularChave(elo, forca, seeds, { n: 5000, escolhas, vitorias }), [seeds, escolhas]);
+  const trocar = (c, i, t) => {
+    const novo = [...seeds[c]];
+    const j = novo.indexOf(t);
+    if (j >= 0) novo[j] = novo[i];
+    novo[i] = t;
+    setSeeds({ ...seeds, [c]: novo });
+    setEscolhas({});
+  };
+  const fixar = (chave, t) => setEscolhas((e) => {
+    const n = { ...e };
+    if (n[chave] === t) delete n[chave]; else n[chave] = t;
+    return n;
+  });
+
+  // Chave com o que já está decidido; o resto fica "a definir".
+  const Confronto = ({ chave, alto, baixo, serie }) => {
+    const p = serie ? probSerie(elo, forca, alto, baixo) : probJogo(elo, forca, alto, baixo);
+    return (
+      <div className="confronto">
+        <button className={`mini ${escolhas[chave] === alto ? 'fixo' : ''}`} onClick={() => fixar(chave, alto)}><Time id={alto} /> {pct(p)}</button>
+        <button className={`mini ${escolhas[chave] === baixo ? 'fixo' : ''}`} onClick={() => fixar(chave, baixo)}><Time id={baixo} /> {pct(1 - p)}</button>
+      </div>
+    );
+  };
+  const Fase = ({ titulo, itens }) => (
+    <div className="fase">
+      <h3>{titulo}</h3>
+      {itens.length ? itens.map((x) => <Confronto key={x.chave} {...x} />) : <p className="discreto">a definir</p>}
+    </div>
+  );
+  const S = (a, b) => ({ chave: idSerie(a, b), alto: a, baixo: b, serie: true });
+  const finalistas = {};
+  const blocos = ['Leste', 'Oeste'].map((c) => {
+    const s = seeds[c];
+    const pi = [{ chave: `PI78|${c}`, alto: s[6], baixo: s[7] }, { chave: `PI910|${c}`, alto: s[8], baixo: s[9] }];
+    const v78 = escolhas[`PI78|${c}`], v910 = escolhas[`PI910|${c}`];
+    if (v78 && v910) pi.push({ chave: `PI8|${c}`, alto: v78 === s[6] ? s[7] : s[6], baixo: v910 });
+    const oitavo = escolhas[`PI8|${c}`];
+    const fases = { r1: [], r2: [], cf: [] };
+    if (v78 && oitavo) {
+      const oito = [...s.slice(0, 6), v78, oitavo];
+      const sd = (t) => oito.indexOf(t);
+      const par = (a, b) => (sd(a) < sd(b) ? S(a, b) : S(b, a));
+      fases.r1 = [par(oito[0], oito[7]), par(oito[3], oito[4]), par(oito[2], oito[5]), par(oito[1], oito[6])];
+      const v1 = fases.r1.map((x) => escolhas[x.chave]);
+      if (v1.every(Boolean)) {
+        fases.r2 = [par(v1[0], v1[1]), par(v1[2], v1[3])];
+        const v2 = fases.r2.map((x) => escolhas[x.chave]);
+        if (v2.every(Boolean)) {
+          fases.cf = [par(v2[0], v2[1])];
+          finalistas[c] = escolhas[fases.cf[0].chave];
+        }
+      }
+    } else {
+      // primeira rodada sem o play-in decidido: mostra só os confrontos já definidos
+      fases.r1 = [S(s[3], s[4]), S(s[2], s[5])];
+    }
+    return { c, pi, fases };
+  });
+  let finais = [];
+  if (finalistas.Leste && finalistas.Oeste) {
+    const [a, b] = [finalistas.Leste, finalistas.Oeste];
+    const alto = (vitorias[a] ?? 0) >= (vitorias[b] ?? 0) ? a : b;
+    finais = [S(alto, alto === a ? b : a)];
+  }
+  const opcoes = (c) => projecao.times.filter((t) => t.conf === c).sort((a, b) => a.sigla.localeCompare(b.sigla));
+
+  return (
+    <section className="cartao">
+      <h2>Simulador da chave</h2>
+      <p className="sub">
+        Escolha o time de cada seed e clique num time para fixá-lo como vencedor do jogo ou da série. Chances de série em melhor de
+        sete (mando 2-2-1-1-1), com o Elo de hoje e a força de playoff de cada elenco (rotação mais curta, quem volta de lesão).
+      </p>
+      <div className="fichas">
+        <button onClick={() => { setSeeds(deHoje); setEscolhas({}); }}>Seeds de hoje</button>
+        <button onClick={() => { setSeeds(provaveis()); setEscolhas({}); }}>Seeds mais prováveis</button>
+        {Object.keys(escolhas).length > 0 && <button onClick={() => setEscolhas({})}>Desfazer vencedores</button>}
+      </div>
+      {blocos.map(({ c, pi, fases }) => (
+        <div key={c}>
+          <h2 style={{ marginTop: 16 }}>{c}</h2>
+          <div className="rolagem">
+            <table className="tabela">
+              <thead><tr><th>Seed</th><th className="fixa">Time</th><th className="num">Playoffs</th><th className="num">Semifinal</th><th className="num">Final conf.</th><th className="num">Finais</th><th className="num">Título</th></tr></thead>
+              <tbody>
+                {seeds[c].map((t, i) => (
+                  <tr key={i}>
+                    <td>{i + 1}</td>
+                    <td className="fixa">
+                      <Escudo src={logoNBA(siglaDe(t))} />
+                      <select value={t} onChange={(ev) => trocar(c, i, ev.target.value)}>
+                        {opcoes(c).map((x) => <option key={x.time} value={x.time}>{x.sigla}</option>)}
+                      </select>
+                    </td>
+                    <CelProb p={chances[t].playoffs} />
+                    <CelProb p={chances[t].semis} />
+                    <CelProb p={chances[t].final_conf} />
+                    <CelProb p={chances[t].final} />
+                    <CelProb p={chances[t].titulo} />
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="chave" style={{ marginTop: 10 }}>
+            <Fase titulo="Play-in" itens={pi} />
+            <Fase titulo="1ª rodada" itens={fases.r1} />
+            <Fase titulo="Semifinal" itens={fases.r2} />
+            <Fase titulo={`Final do ${c}`} itens={fases.cf} />
+          </div>
+        </div>
+      ))}
+      <h2 style={{ marginTop: 16 }}>Finais da NBA</h2>
+      <div className="chave"><Fase titulo="Melhor de sete" itens={finais} /></div>
+      <p className="nota">
+        Play-in: 7º x 8º (quem vence é o seed 7), 9º x 10º, e o perdedor do primeiro enfrenta o vencedor do segundo pelo seed 8.
+        Nas Finais, o mando é de quem tem mais vitórias projetadas. Nos playoffs as estrelas jogam mais: quem tem 28+ minutos ganha
+        de 1 a 3, e o banco perde de 3 a 4 (box scores de 2016 a 2026).
+      </p>
+    </section>
+  );
+}
+

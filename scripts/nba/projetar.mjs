@@ -110,7 +110,7 @@ export function projetar({ n = 10000, ate = null } = {}) {
   // Estado mínimo para o "e se" no navegador: Elo, notas e minutos dos jogadores dos times de agora.
   const notas = {};
   for (const t of ativos) for (const a of [...Object.keys(jog.minutos[t] ?? {}), ...Object.keys(voltam[t] ?? {})]) notas[a] = nota(jog, a);
-  const estadoJog = { coef: jog.coef, p: jog.p, temporada, notasFixas: notas, minutos: Object.fromEntries([...ativos].map((t) => [t, jog.minutos[t] ?? {}])), nomes: Object.fromEntries(Object.keys(notas).map((a) => [a, jog.nomes[a]])) };
+  const estadoJog = { coef: jog.coef, p: jog.p, temporada, notasFixas: notas, minutos: Object.fromEntries([...ativos].map((t) => [t, jog.minutos[t] ?? {}])), nomes: Object.fromEntries(Object.keys(notas).map((a) => [a, jog.nomes[a]])), pos: Object.fromEntries(Object.keys(notas).map((a) => [a, jog.pos?.[a] ?? ''])) };
 
   return {
     esporte: 'nba', temporada, atualizado, lesoes_em: lesoesEm, n: sim.n,

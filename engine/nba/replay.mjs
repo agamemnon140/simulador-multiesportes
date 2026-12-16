@@ -46,7 +46,8 @@ export function replay(jogos, linhasPorJogo, coef, { p = PADRAO, pj = PADRAO_JOG
     let forca = null;
     if (linhas?.length) {
       const so = (t) => new Set(linhas.filter((l) => l.time === t).map((l) => l.atleta));
-      forca = { casa: forcaTime(jog, j.casa, { so: so(j.casa) }), fora: forcaTime(jog, j.fora, { so: so(j.fora) }) };
+      const po = !!(p.minutosPlayoff && j.tipo === 'PO');
+      forca = { casa: forcaTime(jog, j.casa, { so: so(j.casa), playoff: po }), fora: forcaTime(jog, j.fora, { so: so(j.fora), playoff: po }) };
     }
     const dElo = diferenca(elo, j, null);
     const dJog = forca ? diferenca(elo, j, forca) : dElo;
