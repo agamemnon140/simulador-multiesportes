@@ -1,0 +1,141 @@
+// Projeção do xadrez: ajusta o modelo de empate de cada ritmo nas partidas de elite, simula os
+// torneios de elite em andamento e projeta o ranking mundial de clássico, rápido e blitz até a
+// lista do fim da temporada.
+import { readFileSync, existsSync } from 'node:fs';
+import { lerCsv } from '../../engine/csv.mjs';
+import { RITMOS, INICIAL, ajustar, probs } from '../../engine/xadrez/modelo.mjs';
+import { simularTorneio, completarTodos } from '../../engine/xadrez/torneio.mjs';
+import { simularRanking, calibrarSigma } from '../../engine/xadrez/ranking.mjs';
+
+const arq = (f) => new URL(`../../data/xadrez/${f}`, import.meta.url);
+const csv = (f) => (existsSync(arq(f)) ? lerCsv(readFileSync(arq(f), 'utf8')) : []);
+const json = (f, d) => (existsSync(arq(f)) ? JSON.parse(readFileSync(arq(f), 'utf8')) : d);
+
+export const MEDIA_ELITE = 2500;   // partidas do ajuste: média dos dois ratings a partir daqui
+export const MIN_AJUSTE = 1000;    // menos partidas que isso num ritmo: fica o ponto de partida
+export const TOPO_RANKING = 100;   // jogadores simulados por ritmo
+
+export function partidasElite(linhas) {
+  return linhas.map((p) => ({ data: p.data, ritmo: p.ritmo, rb: +p.elo_brancas, rp: +p.elo_pretas, res: +p.resultado }))
+    .filter((p) => (p.rb + p.rp) / 2 >= MEDIA_ELITE);
+}
+
+export function ajustarModelos(partidas) {
+  const modelos = {}, ajuste = {};
+  for (const r of RITMOS) {
+    const ps = partidas.filter((p) => p.ritmo === r);
+    const empates = ps.filter((p) => p.res === 0.5).length;
+    ajuste[r] = { partidas: ps.length, taxa_empate: ps.length ? empates / ps.length : null,
+      brancas: ps.length ? ps.filter((p) => p.res === 1).length / ps.length : null };
+    modelos[r] = ps.length >= MIN_AJUSTE ? ajustar(ps, INICIAL[r]) : { ...INICIAL[r] };
+    ajuste[r].ajustado = ps.length >= MIN_AJUSTE;
+  }
+  return { modelos, ajuste };
+}
+
+const mesMenos = (mes, n) => {
+  const [a, m] = mes.split('-').map(Number);
+  const t = a * 12 + (m - 1) - n;
+  return `${Math.floor(t / 12)}-${String((t % 12) + 1).padStart(2, '0')}`;
+};
+
+export function projetar({ n = 10000, nRanking = 3000 } = {}) {
+  const linhasPartidas = csv('partidas.csv');
+  const agenda = csv('agenda.csv').map((a) => ({ ...a, jogos: +a.jogos, elo: +a.elo }));
+  const jogadoresCsv = csv('jogadores.csv');
+  const torneiosBrutos = json('torneios.json', []);
+  const partidas = partidasElite(linhasPartidas);
+  const { modelos, ajuste } = ajustarModelos(partidas);
+
+  const datas = [
+    ...linhasPartidas.map((p) => p.data),
+    ...torneiosBrutos.map((t) => (t.ultima_rodada ? new Date(t.ultima_rodada).toISOString().slice(0, 10) : ''))
+  ].filter(Boolean).sort();
+  const atualizado = datas.at(-1) ?? null;
+  const hoje = atualizado ? new Date(`${atualizado}T12:00:00Z`) : new Date(Date.UTC(2026, 11, 16));
+  const temporada = new Date(hoje.getTime() + 30 * 864e5).getUTCFullYear();
+  const fracao = Math.max(0, (Date.UTC(temporada, 11, 31) - hoje.getTime()) / (365 * 864e5));
+
+  // ---- torneios ----
+  const torneios = torneiosBrutos.map((t) => {
+    const sim = simularTorneio(t, modelos, { n: t.formato === 'suico' ? Math.min(n, 2000) : n });
+    const porId = new Map(sim.jogadores.map((j) => [j.id, j]));
+    const pontos = new Map(t.jogadores.map((j) => [j.id, 0]));
+    const jogados = new Map(t.jogadores.map((j) => [j.id, 0]));
+    for (const g of t.jogos) {
+      if (g.res == null) continue;
+      pontos.set(g.b, pontos.get(g.b) + g.res); pontos.set(g.p, pontos.get(g.p) + 1 - g.res);
+      jogados.set(g.b, jogados.get(g.b) + 1); jogados.set(g.p, jogados.get(g.p) + 1);
+    }
+    const proxRodada = Math.min(...t.jogos.filter((g) => g.res == null && g.rodada != null).map((g) => g.rodada));
+    const jogadores = t.jogadores.map((j) => ({ ...j, pontos: pontos.get(j.id), jogos: jogados.get(j.id), ...porId.get(j.id) }))
+      .sort((a, b) => b.titulo - a.titulo || b.pontos_esp - a.pontos_esp);
+    const pr = new Map(sim.proximos.map((p) => [p.id, p]));
+    return {
+      ...t, n: sim.n, jogadores,
+      jogos: t.jogos.map((g) => ({ ...g, ...(pr.has(g.id) ? { v: pr.get(g.id).v, e: pr.get(g.id).e, d: pr.get(g.id).d } : {}) })),
+      faltam: (t.formato === 'suico' ? Math.max(0, t.rodadas - Math.max(0, ...t.jogos.filter((g) => g.res != null).map((g) => g.rodada ?? 0)))
+        : completarTodos(t).filter((g) => g.res == null).length),
+      proxima_rodada: Number.isFinite(proxRodada) ? proxRodada : null
+    };
+  });
+
+  // ---- ranking ----
+  const ultimoMes = agenda.map((a) => a.mes).sort().at(-1);
+  const rankings = {}, sigmas = {};
+  for (const r of RITMOS) {
+    if (!ultimoMes) { rankings[r] = []; continue; }
+    const inicio = mesMenos(ultimoMes, 11);
+    const doAno = agenda.filter((a) => a.ritmo === r && a.mes >= inicio);
+    const jogosAno = new Map();
+    for (const a of doAno) jogosAno.set(a.id, (jogosAno.get(a.id) ?? 0) + a.jogos);
+    // ativos: rating FIDE no ritmo e partida transmitida no último ano
+    const pool = jogadoresCsv.filter((j) => +j[r] && jogosAno.has(j.id))
+      .map((j) => ({ id: j.id, nome: j.nome, federacao: j.federacao, titulo: j.titulo, nascimento: +j.nascimento || null, rating: +j[r], jogosAno: jogosAno.get(j.id) }))
+      .sort((a, b) => b.rating - a.rating).slice(0, TOPO_RANKING);
+
+    // sigma: variação de 12 meses de quem estava no topo um ano antes
+    const ini = mesMenos(ultimoMes, 12);
+    const pares = [];
+    // elo no começo: último mês com jogo até `ini`; no fim: último mês com jogo até ultimoMes
+    const ultimoAte = (limite, desde) => {
+      const m = new Map();
+      for (const a of agenda) if (a.ritmo === r && a.mes <= limite && a.mes >= desde) m.set(a.id, a.elo);
+      return m;
+    };
+    const eIni = ultimoAte(ini, mesMenos(ini, 11)), eFim = ultimoAte(ultimoMes, mesMenos(ultimoMes, 2));
+    const topoIni = [...eIni.entries()].sort((a, b) => b[1] - a[1]).slice(0, TOPO_RANKING);
+    for (const [id, elo] of topoIni) {
+      if (!eFim.has(id)) continue;
+      const jogos = agenda.filter((a) => a.ritmo === r && a.id === id && a.mes > ini).reduce((s, a) => s + a.jogos, 0);
+      if (jogos >= 5) pares.push({ rating: elo, jogos, variacao: eFim.get(id) - elo });
+    }
+    const cal = calibrarSigma(pares, { modelo: modelos[r], ritmo: r });
+    sigmas[r] = cal ? { ...cal, sigma: Math.round(cal.sigma * 10) / 10 } : { sigma: 25, jogadores: pares.length, padrao: true };
+
+    const conhecidas = torneios.filter((t) => t.ritmo === r).flatMap((t) => {
+      const rt = new Map(t.jogadores.map((j) => [j.id, j.rating]));
+      return completarTodos(t).filter((g) => g.res == null).map((g) => ({ b: g.b, p: g.p, rb: rt.get(g.b), rp: rt.get(g.p), res: null }));
+    });
+    const sim = pool.length ? simularRanking(pool, { modelo: modelos[r], ritmo: r, sigma: sigmas[r].sigma, fracao, conhecidas, n: nRanking }) : [];
+    const porId = new Map(sim.map((x) => [x.id, x]));
+    rankings[r] = pool.map((j, i) => ({ ...j, posicao: i + 1, ...porId.get(j.id) }));
+  }
+
+  const previsoes = torneios.flatMap((t) => t.jogos.filter((g) => g.v != null && g.rodada === t.proxima_rodada)
+    .map((g) => ({ jogo: g.id, torneio: t.id, ritmo: t.ritmo, brancas: g.b, pretas: g.p, v: +g.v.toFixed(4), e: +g.e.toFixed(4), d: +g.d.toFixed(4) })));
+
+  const evolucao = {};
+  for (const r of RITMOS) for (const j of rankings[r].slice(0, 30)) evolucao[`${r}:${j.id}`] = { primeiro: +j.primeiro.toFixed(4), topo: +j.topo.toFixed(4) };
+  for (const t of torneios) for (const j of t.jogadores) evolucao[`${t.id}:${j.id}`] = { titulo: +j.titulo.toFixed(4) };
+
+  // exemplos da curva de empate para a tela: mesma força, em três níveis
+  const curva = Object.fromEntries(RITMOS.map((r) => [r, [2400, 2550, 2700, 2800].map((nivel) => ({ nivel, ...probs(modelos[r], nivel, nivel) }))]));
+
+  return {
+    esporte: 'xadrez', temporada, atualizado, n, n_ranking: nRanking, fracao: +fracao.toFixed(3),
+    sem_dados: !linhasPartidas.length && !torneiosBrutos.length,
+    modelos, ajuste, sigmas, curva, torneios, rankings, previsoes,
+    evolucao: Object.keys(evolucao).length ? evolucao : undefined
+  };
+}

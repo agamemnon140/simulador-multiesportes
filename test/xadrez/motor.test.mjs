@@ -1,0 +1,96 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { probs, probsElo, ajustar, perda, INICIAL } from '../../engine/xadrez/modelo.mjs';
+import { simularTorneio, completarTodos, emparelharSuico } from '../../engine/xadrez/torneio.mjs';
+import { simularRanking, esperadoFide } from '../../engine/xadrez/ranking.mjs';
+import { mulberry32 } from '../../engine/rng.mjs';
+
+const MODELOS = INICIAL;
+
+test('as três chances somam 1 e as brancas levam vantagem entre iguais', () => {
+  for (const ritmo of ['classico', 'rapido', 'blitz']) {
+    const p = probs(INICIAL[ritmo], 2750, 2750);
+    assert.ok(Math.abs(p.v + p.e + p.d - 1) < 1e-12);
+    assert.ok(p.v > p.d);
+  }
+});
+
+test('o clássico empata mais que o blitz, e a elite mais que o resto', () => {
+  assert.ok(probs(INICIAL.classico, 2750, 2750).e > probs(INICIAL.blitz, 2750, 2750).e);
+  assert.ok(probs(INICIAL.classico, 2780, 2780).e > probs(INICIAL.classico, 2500, 2500).e);
+});
+
+test('referência Elo nunca dá chance negativa', () => {
+  const p = probsElo(0.6, 2800, 2300);
+  assert.ok(p.d >= 0 && p.v <= 1);
+});
+
+test('o ajuste recupera os parâmetros de partidas sintéticas', () => {
+  const real = { a: 0.009, b: 30, c0: 1.0, c1: 0.2 };
+  const rnd = mulberry32(3);
+  const partidas = [];
+  for (let i = 0; i < 20000; i++) {
+    const rb = 2500 + rnd() * 300, rp = 2500 + rnd() * 300;
+    const p = probs(real, rb, rp), u = rnd();
+    partidas.push({ rb, rp, res: u < p.v ? 1 : u < p.v + p.e ? 0.5 : 0 });
+  }
+  const aj = ajustar(partidas, INICIAL.classico);
+  assert.ok(Math.abs(aj.b - real.b) < 8, `b ${aj.b}`);
+  assert.ok(Math.abs(aj.c0 - real.c0) < 0.1, `c0 ${aj.c0}`);
+  assert.ok(perda(partidas, (rb, rp) => probs(aj, rb, rp)) <= perda(partidas, (rb, rp) => probs(real, rb, rp)) + 1e-3);
+});
+
+const jogadores = (n) => Array.from({ length: n }, (_, i) => ({ id: `J${i}`, nome: `J${i}`, rating: 2800 - 20 * i }));
+
+test('todos contra todos: completa os confrontos que faltam', () => {
+  const t = { id: 't', ritmo: 'classico', formato: 'todos', rodadas: 14, jogadores: jogadores(8), jogos: [{ id: 'a', rodada: 1, b: 'J0', p: 'J1', res: 1 }] };
+  const todos = completarTodos(t);
+  assert.equal(todos.length, 56);
+  const par = todos.filter((j) => [j.b, j.p].sort().join() === 'J0,J1');
+  assert.deepEqual(par.map((j) => j.b).sort(), ['J0', 'J1']);
+});
+
+test('torneio: chances de título somam 1 e o favorito lidera', () => {
+  const t = { id: 't', ritmo: 'classico', formato: 'todos', rodadas: 14, playoff: true, jogadores: jogadores(8), jogos: [] };
+  const r = simularTorneio(t, MODELOS, { n: 2000 });
+  const soma = r.jogadores.reduce((s, j) => s + j.titulo, 0);
+  assert.ok(Math.abs(soma - 1) < 1e-9);
+  assert.ok(r.jogadores[0].titulo > r.jogadores[7].titulo);
+  const pontos = r.jogadores.reduce((s, j) => s + j.pontos_esp, 0);
+  assert.ok(Math.abs(pontos - 56) < 1e-6);
+});
+
+test('resultado fixado no "e se" muda as chances e é determinístico', () => {
+  const t = { id: 't', ritmo: 'classico', formato: 'match', rodadas: 14, playoff: true, jogadores: jogadores(2), jogos: [] };
+  const base = simularTorneio(t, MODELOS, { n: 2000 });
+  const de_novo = simularTorneio(t, MODELOS, { n: 2000 });
+  assert.deepEqual(base, de_novo);
+  const ids = completarTodos(t).slice(0, 3).map((j) => j.id);
+  const t2 = { ...t, jogos: completarTodos(t) };
+  const cen = simularTorneio(t2, MODELOS, { n: 2000, escolhas: Object.fromEntries(ids.map((id) => [id, 0])) });
+  const pretasDe = completarTodos(t).slice(0, 3).map((j) => j.p);
+  assert.ok(pretasDe.length === 3);
+  assert.notDeepEqual(cen.jogadores.map((j) => j.titulo), base.jogadores.map((j) => j.titulo));
+});
+
+test('suíço: emparelha todo mundo sem repetir confronto', () => {
+  const m = 20, pts = new Float64Array(m), rt = Array.from({ length: m }, (_, i) => 2700 - i * 10);
+  const feitos = [];
+  for (let r = 0; r < 7; r++) {
+    const pares = emparelharSuico(m, pts, rt, feitos);
+    assert.equal(pares.length, 10);
+    for (const [b, p] of pares) { assert.ok(!feitos.some(([x, y]) => (x === b && y === p) || (x === p && y === b))); const x = [1, 0.5, 0][(b * 7 + p * 3 + r) % 3]; pts[b] += x; pts[p] += 1 - x; feitos.push([b, p, x]); }
+  }
+  const t = { id: 's', ritmo: 'classico', formato: 'suico', rodadas: 11, jogadores: jogadores(20), jogos: [] };
+  const r = simularTorneio(t, MODELOS, { n: 300 });
+  assert.ok(Math.abs(r.jogadores.reduce((s, j) => s + j.pontos_esp, 0) - 110) < 1e-6);
+});
+
+test('ranking: rating médio projetado fica perto do atual e o primeiro é o favorito', () => {
+  assert.ok(Math.abs(esperadoFide(2800, 2000) - esperadoFide(2800, 2400)) < 1e-12);
+  const js = jogadores(10).map((j) => ({ ...j, jogosAno: 40 }));
+  const r = simularRanking(js, { modelo: INICIAL.classico, ritmo: 'classico', sigma: 15, fracao: 1, n: 500 });
+  assert.ok(Math.abs(r.reduce((s, x) => s + x.primeiro, 0) - 1) < 1e-9);
+  assert.ok(r[0].primeiro > r[9].primeiro);
+  for (const x of r) assert.ok(Math.abs(x.rating_esp - js.find((j) => j.id === x.id).rating) < 15);
+});
