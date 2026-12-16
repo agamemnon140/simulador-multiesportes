@@ -88,6 +88,13 @@ export function virarTemporadaJog(e, temporada) {
 export function nota(e, atleta) {
   // No navegador o estado vem com as notas já calculadas (projecao.json).
   if (e.notasFixas) return e.notasFixas[atleta] ?? e.p.reposicao;
+  // Com formações (rapm.mjs), a nota é a do RAPM, que já parte da nota do box score.
+  if (e.rapm && e.rapm[atleta] !== undefined) return e.rapm[atleta];
+  return notaDoBox(e, atleta);
+}
+
+// Nota só do box score (prior do RAPM).
+export function notaDoBox(e, atleta) {
   const s = e.somas[atleta];
   const prior = e.anterior[atleta]?.nota ?? e.p.reposicao;
   const box = notaBox(e.coef, s);
