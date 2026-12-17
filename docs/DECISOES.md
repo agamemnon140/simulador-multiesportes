@@ -251,8 +251,8 @@ Tiradas numa sessão de perguntas em 16/12/2026. Documento de trabalho com o mes
   último terço do ano (inclinação 0,90 corrigida pela confiabilidade, ≈ 0,75% da distância por
   GP; desvio do pelotão 0,89 → 0,84% da volta); de um ano para o outro a inclinação é 0,88 (0,92
   do 1º para o 2º ano de regra). Ligada no simulador (`convergencia` 0,0075) o backtest de
-  temporada empata (0,751 contra 0,756 no campeão de pilotos, RPS igual): pela regra do projeto
-  fica desligada (`convergencia` 0), pronta para ligar.
+  temporada empata (0,751 contra 0,756 no campeão de pilotos, RPS igual). O Henrique pediu para
+  ligar mesmo com o empate (17/12): `convergencia` 0,0075, por ser um efeito medido no dado.
 - Estudos: nota de chuva por piloto, dimensões de pista aprendidas, estratégia ótima por equipe.
 
 ## Copa do Mundo Feminina
