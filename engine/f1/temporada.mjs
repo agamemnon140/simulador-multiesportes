@@ -1,7 +1,7 @@
 // Monte Carlo da F1: cada GP (quali, sprint e corrida) e a temporada inteira, com o carro
 // evoluindo durante o ano. Roda no Node (projeção) e no navegador (worker do "e se").
 import { mulberry32, normal } from '../rng.mjs';
-import { prever, carroDe, pilotoDe, linhagem, chanceCaos } from './modelo.mjs';
+import { prever, carroDe, pilotoDe, linhagem, chanceCaos, ANOS_REGRA } from './modelo.mjs';
 import { simularCorridaVoltas } from './voltas.mjs';
 
 export const PONTOS_CORRIDA = [25, 18, 15, 12, 10, 8, 6, 4, 2, 1];
@@ -116,6 +116,21 @@ const RQ = Math.sqrt(0.75), RQ2 = Math.sqrt(0.25); // parte da volta de quali co
 
 const zeros = (n) => new Array(n).fill(0);
 
+// Evolução dos carros entre um GP e o seguinte: passo aleatório (desenvolvimento) e, com
+// `convergencia` > 0, cada carro devolve essa fração da distância para a média do pelotão
+// (quem está atrás alcança). `base` = ritmo de cada equipe pela nota, `desvio` = o sorteado.
+function evoluir(estado, equipes, base, desvio, rnd) {
+  const { sigmaDeriva, convergencia = 0 } = estado.p;
+  if (convergencia) {
+    const media = equipes.reduce((a, t) => a + base[t] + desvio[t], 0) / equipes.length;
+    for (const t of equipes) desvio[t] -= convergencia * (base[t] + desvio[t] - media);
+  }
+  for (const t of equipes) desvio[t] += sigmaDeriva * normal(rnd);
+}
+// incerteza do carro antes da temporada (maior no 1º ano de regulamento novo)
+const sigmaInicial = (estado) => (ANOS_REGRA.has(estado.temporada) ? estado.p.sigma0Regra ?? estado.p.sigma0 : estado.p.sigma0);
+const ritmoBase = (estado, equipes) => Object.fromEntries(equipes.map((t) => { const c = carroDe(estado, t); return [t, c.q + c.dc / 2]; }));
+
 // Temporada inteira. `eventos` = GPs da temporada (com ou sem resultado), `entrantes` = grid
 // para os GPs que faltam. `escolhas` = { idGP: [piloto1, piloto2, ...] }; `ajustes` =
 // { equipe: % } (negativo = carro mais rápido).
@@ -151,7 +166,7 @@ export function simularTemporada(estado, eventos, entrantes, { n = 10000, sement
     }
   }
   const futuros = eventos.filter((ev) => !ev.corrida);
-  const sigmaIni = estado.p.sigma0 / Math.sqrt(1 + feitos.length / 4);
+  const sigmaIni = sigmaInicial(estado) / Math.sqrt(1 + feitos.length / 4);
 
   const nG = futuros.length;
   const gp = futuros.map(() => ({ vit: zeros(nP), pod: zeros(nP), pts: zeros(nP), pole: zeros(nP), posMedia: zeros(nP), sc: 0, vermelha: 0, chuva: 0, ult: 0, aband: 0 }));
@@ -159,6 +174,7 @@ export function simularTemporada(estado, eventos, entrantes, { n = 10000, sement
   const posCampE = equipes.map(() => zeros(equipes.length));
   const somaPts = zeros(nP), somaVit = zeros(nP), somaPtsE = zeros(equipes.length);
   const titulo = zeros(nP), tituloE = zeros(equipes.length);
+  const base = ritmoBase(estado, equipes);
 
   for (let s = 0; s < n; s++) {
     const desvio = {};
@@ -166,7 +182,7 @@ export function simularTemporada(estado, eventos, entrantes, { n = 10000, sement
     const pts = ptsBase.slice(), vit = vitBase.slice(), ptsE = ptsEqBase.slice();
     for (let g = 0; g < nG; g++) {
       const ev = futuros[g];
-      for (const t of equipes) desvio[t] += estado.p.sigmaDeriva * normal(rnd);
+      evoluir(estado, equipes, base, desvio, rnd);
       const r = simularGP(estado, entrantes, ev.circuito, rnd, { desvio, fixo: escolhas[ev.id], sprint: ev.sprint });
       const G = gp[g];
       G.pole[r.pole]++;
@@ -244,11 +260,12 @@ export function sortearTemporada(estado, eventos, entrantes, { semente = 1, esco
   }
   const feitos = eventos.filter((x) => x.corrida).length;
   const desvio = {};
-  const sigmaIni = estado.p.sigma0 / Math.sqrt(1 + feitos / 4);
+  const sigmaIni = sigmaInicial(estado) / Math.sqrt(1 + feitos / 4);
   for (const t of equipes) desvio[t] = (ajustes[t] ?? 0) + sigmaIni * normal(rnd);
   const gps = [];
+  const base = ritmoBase(estado, equipes);
   for (const ev of eventos.filter((x) => !x.corrida)) {
-    for (const t of equipes) desvio[t] += estado.p.sigmaDeriva * normal(rnd);
+    evoluir(estado, equipes, base, desvio, rnd);
     const r = simularGP(estado, entrantes, ev.circuito, rnd, { desvio, fixo: escolhas[ev.id], sprint: ev.sprint });
     const ordem = r.corrida.ordem.map((i) => entrantes[i].piloto);
     r.corrida.ordem.forEach((i, pos) => {

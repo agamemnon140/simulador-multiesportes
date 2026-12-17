@@ -35,6 +35,8 @@ jobs:
         run: node eval/f1_backtest.mjs --porteira
       - name: Porteira da F1 volta a volta
         run: node eval/f1_voltas_backtest.mjs --n=300 --porteira
+      - name: Porteira da F1 na temporada (incerteza dos carros)
+        run: node eval/f1_temporada_backtest.mjs --n=300 --porteira --variantes='[{"sigma0":0,"sigma0Regra":0,"sigmaDeriva":0},{}]'
       - name: Porteira de calibração da F2
         run: node eval/f2_backtest.mjs --porteira
       - name: Porteira de calibração do xadrez

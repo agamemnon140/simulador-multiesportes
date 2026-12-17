@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-16T23:20:09Z",
+ "atualizado": "2026-12-17T00:05:34Z",
  "lesoes": [
   {
    "time": "1",
@@ -45,6 +45,15 @@
    "data": "2026-09-21",
    "nota": "Veesaar was diagnosed with a torn right ACL and is expected to miss the 2026-27 season, the Hawks announced Monday.",
    "volta": "2027-07-01"
+  },
+  {
+   "time": "2",
+   "atleta": "4251",
+   "nome": "Paul George",
+   "status": "Out",
+   "data": "2026-12-16",
+   "nota": "George (knee) has been ruled out for Wednesday's game against the Wizards, Bobby Manning of CLNS Media Network reports.",
+   "volta": "2026-12-18"
   },
   {
    "time": "2",
@@ -210,21 +219,21 @@
   },
   {
    "time": "9",
+   "atleta": "4066436",
+   "nome": "De'Anthony Melton",
+   "status": "Out",
+   "data": "2026-12-16",
+   "nota": "Melton (knee) has been ruled out for Wednesday's game at Indiana.",
+   "volta": "2026-12-18"
+  },
+  {
+   "time": "9",
    "atleta": "3975",
    "nome": "Stephen Curry",
    "status": "Out",
    "data": "2026-12-16",
    "nota": "Curry (elbow) won't play in Wednesday's game against the Pacers, Brett Siegel of ClutchPoints.com reports.",
    "volta": "2026-12-18"
-  },
-  {
-   "time": "9",
-   "atleta": "6589",
-   "nome": "Draymond Green",
-   "status": "Day-To-Day",
-   "data": "2026-12-15",
-   "nota": "Green (shoulder) is listed as questionable for Wednesday's game against the Pacers.",
-   "volta": "2026-12-16"
   },
   {
    "time": "9",
@@ -260,15 +269,6 @@
    "status": "Day-To-Day",
    "data": "2026-12-15",
    "nota": "Sengun (illness) is questionable to play in Wednesday's game against the Bucks.",
-   "volta": "2026-12-16"
-  },
-  {
-   "time": "11",
-   "atleta": "4396993",
-   "nome": "Tyrese Haliburton",
-   "status": "Day-To-Day",
-   "data": "2026-12-16",
-   "nota": "Head coach Rick Carlisle said he expects Haliburton (calf) to play in Wednesday's game against the Warriors, Tony East of Forbes.com reports.",
    "volta": "2026-12-16"
   },
   {
@@ -350,7 +350,7 @@
    "status": "Day-To-Day",
    "data": "2026-12-16",
    "nota": "Post (left ankle sprain) is questionable for Wednesday's game against the Heat.",
-   "volta": "2026-12-16"
+   "volta": "2026-12-18"
   },
   {
    "time": "29",
@@ -534,21 +534,21 @@
   },
   {
    "time": "18",
+   "atleta": "2528426",
+   "nome": "Jordan Clarkson",
+   "status": "Out",
+   "data": "2026-12-16",
+   "nota": "Clarkson (foot) will be re-evaluated in one week, Stefan Bondy of The New York Post reports.",
+   "volta": "2026-12-23"
+  },
+  {
+   "time": "18",
    "atleta": "5289900",
    "nome": "Mohamed Diawara",
    "status": "Out",
    "data": "2026-12-15",
    "nota": "Diawara (calf) has been ruled out for Wednesday's game against the Pelicans.",
    "volta": "2026-12-18"
-  },
-  {
-   "time": "18",
-   "atleta": "2528426",
-   "nome": "Jordan Clarkson",
-   "status": "Out",
-   "data": "2026-12-15",
-   "nota": "Clarkson (right plantar fasciitis) is out for Wednesday's game against the Pelicans.",
-   "volta": "2026-12-21"
   },
   {
    "time": "18",
@@ -690,7 +690,7 @@
    "atleta": "3913174",
    "nome": "Luke Kennard",
    "status": "Out",
-   "data": "2026-12-16",
+   "data": "2026-12-17",
    "nota": "Kennard (back) has been ruled out for Wednesday's game against the Pistons, Duane Rankin of The Arizona Republic reports.",
    "volta": "2026-12-18"
   },
@@ -795,24 +795,6 @@
   },
   {
    "time": "24",
-   "atleta": "5037871",
-   "nome": "Dylan Harper",
-   "status": "Day-To-Day",
-   "data": "2026-12-16",
-   "nota": "Harper (right ankle sprain) is questionable for Wednesday's game against Toronto, per Jared Weiss of The Athletic.",
-   "volta": "2026-12-16"
-  },
-  {
-   "time": "24",
-   "atleta": "5104157",
-   "nome": "Victor Wembanyama",
-   "status": "Day-To-Day",
-   "data": "2026-12-16",
-   "nota": "Wembanyama (right glute contusion) is questionable for Wednesday's game in Toronto, per Jared Weiss of The Athletic.",
-   "volta": "2026-12-16"
-  },
-  {
-   "time": "24",
    "atleta": "5101845",
    "nome": "Jayden Quaintance",
    "status": "Out",
@@ -840,20 +822,20 @@
   },
   {
    "time": "28",
+   "atleta": "4431893",
+   "nome": "Jamison Battle",
+   "status": "Out",
+   "data": "2026-12-16",
+   "nota": "Battle (back) has been ruled out for Wednesday's game against the Spurs, Zulfi Sheikh reports.",
+   "volta": "2026-12-18"
+  },
+  {
+   "time": "28",
    "atleta": "5093267",
    "nome": "Collin Murray-Boyles",
    "status": "Out",
    "data": "2026-12-16",
    "nota": "Murray-Boyles (leg) won't play Wednesday versus the Spurs, Blake Murphy of Sportsnet.ca reports.",
-   "volta": "2026-12-18"
-  },
-  {
-   "time": "28",
-   "atleta": "4431893",
-   "nome": "Jamison Battle",
-   "status": "Day-To-Day",
-   "data": "2026-12-16",
-   "nota": "Battle (back) is questionable for Wednesday's game against the Spurs due to lower back tightness, Josh Lewenberg of TSN reports.",
    "volta": "2026-12-18"
   },
   {
