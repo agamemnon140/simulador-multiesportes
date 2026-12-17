@@ -38,7 +38,8 @@ export const PADRAO = {
   sigmaQ: 0.42, sigmaC: 0.5, rho: 0.25, // ruído de fim de semana (ajustado no backtest)
   sigma0: 0.2,          // incerteza da nota do carro antes da temporada
   sigmaDeriva: 0.035,  // passeio aleatório do carro por GP (desenvolvimento)
-  convergencia: 0,     // fração da distância para a média do pelotão que cada carro tira por GP
+  convergencia: 0.0075, // fração da distância para a média do pelotão que cada carro tira por GP
+                       // (medida na quali 2014–2026; ligada a pedido do Henrique, backtest empata)
   sigma0Regra: 0.2,    // incerteza antes da temporada no 1º ano de um regulamento novo
   caosRuido: 1,         // corrida caótica sorteada: ruído de corrida ×caosRuido
   caosAbandono: 1,      // e chance de abandono ×caosAbandono (1 = sem efeito)
