@@ -1,7 +1,8 @@
 name: Publicar
 
 # Ingestão de resultados, projeção e publicação no GitHub Pages, num fluxo só (um push feito
-# pela própria Action não dispara outra). Roda a cada push em main, a cada 3 horas e à mão.
+# pela própria Action não dispara outra). Roda a cada push em main, a cada hora e à mão (o
+# GitHub pula parte das rodadas agendadas quando está carregado; de hora em hora sobra margem).
 # A ingestão de cada esporte é um passo próprio que pode falhar sem derrubar os outros: a
 # projeção daquele esporte fica com os dados da véspera.
 
@@ -9,13 +10,14 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '17 */3 * * *'
+    - cron: '17 * * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
   pages: write
   id-token: write
+  issues: write
 
 concurrency:
   group: publicar
@@ -33,45 +35,56 @@ jobs:
       - run: npm ci
 
       - name: Ingestão NFL (nflverse)
+        id: coleta_nfl
         continue-on-error: true
         run: node scripts/nfl/ingerir.mjs
 
       - name: Ingestão NBA (ESPN)
+        id: coleta_nba
         continue-on-error: true
         run: node scripts/nba/ingerir.mjs
 
       - name: Ingestão Copa Feminina (base de jogos de seleções femininas)
+        id: coleta_copa-feminina
         continue-on-error: true
         run: node scripts/copa-feminina/ingerir.mjs
       - name: Ingestão ATP (TennisMyLife e ESPN)
+        id: coleta_atp
         continue-on-error: true
         run: node scripts/atp/ingerir.mjs
 
       - name: Ingestão futebol europeu (ESPN, football-data.co.uk, UEFA)
+        id: coleta_futebol
         continue-on-error: true
         run: node scripts/futebol/ingerir.mjs
 
       - name: Ingestão F1 (Jolpica)
+        id: coleta_f1
         continue-on-error: true
         run: node scripts/f1/ingerir.mjs
 
       - name: Ingestão F1 (OpenF1, safety car, chuva e pneus)
+        id: coleta_f1_openf1
         continue-on-error: true
         run: node scripts/f1/ingerir_openf1.mjs && node scripts/f1/ingerir_pneus.mjs
 
       - name: Ingestão F1 (Jolpica, voltas e pit stops) e parâmetros das pistas
+        id: coleta_f1_voltas
         continue-on-error: true
         run: node scripts/f1/ingerir_voltas.mjs --minutos 15 && node scripts/f1/pistas_voltas.mjs
 
       - name: Ingestão F2 e F3 (Open Sports Data)
+        id: coleta_f2
         continue-on-error: true
         run: node scripts/f2/ingerir.mjs
 
       - name: Ingestão xadrez (Lichess)
+        id: coleta_xadrez
         continue-on-error: true
         run: node scripts/xadrez/ingerir.mjs
 
       - name: Ingestão AoE2 (ladder do aoe2companion)
+        id: coleta_aoe2
         continue-on-error: true
         run: node scripts/aoe2/ladder.mjs --perfis 80
 
@@ -88,6 +101,26 @@ jobs:
             git commit -m "Dados e projeções de $(TZ=America/Sao_Paulo date '+%d/%m/%Y %H:%M')"
             git pull --rebase --autostash origin main
             git push
+          fi
+
+      - name: Frescor dos dados (carimbo das abas e alerta de esporte parado)
+        env:
+          PASSOS: ${{ toJSON(steps) }}
+        run: node scripts/frescor.mjs alerta.md
+
+      - name: Abrir, atualizar ou fechar a issue de dados parados
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          titulo="Dados parados"
+          aberta=$(gh issue list --state open --search "in:title \"$titulo\"" --json number --jq '.[0].number // empty')
+          if [ -f alerta.md ]; then
+            if [ -n "$aberta" ]; then gh issue edit "$aberta" --body-file alerta.md
+            else gh issue create --title "$titulo" --body-file alerta.md
+            fi
+          elif [ -n "$aberta" ]; then
+            gh issue close "$aberta" --comment "Os dados voltaram a andar."
           fi
 
       - run: npm run build
