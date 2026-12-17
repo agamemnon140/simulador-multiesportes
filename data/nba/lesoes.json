@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-17T01:19:20Z",
+ "atualizado": "2026-12-17T05:51:00Z",
  "lesoes": [
   {
    "time": "1",
@@ -273,6 +273,15 @@
   },
   {
    "time": "11",
+   "atleta": "4396993",
+   "nome": "Tyrese Haliburton",
+   "status": "Day-To-Day",
+   "data": "2026-12-17",
+   "nota": "Haliburton headed straight back to Indiana's locker room due to a leg injury, Scott Agness of FieldhouseFiles.com reports.",
+   "volta": "2026-12-17"
+  },
+  {
+   "time": "11",
    "atleta": "5157066",
    "nome": "Johnny Furphy",
    "status": "Out",
@@ -453,21 +462,21 @@
   },
   {
    "time": "16",
+   "atleta": "4592492",
+   "nome": "Bones Hyland",
+   "status": "Out",
+   "data": "2026-12-17",
+   "nota": "Hyland (shin) has been ruled out for Wednesday's game against the Lakers, Dane Moore of 'The Dane Moore NBA Podcast' reports.",
+   "volta": "2026-12-18"
+  },
+  {
+   "time": "16",
    "atleta": "4432847",
    "nome": "Terrence Shannon Jr.",
    "status": "Out",
    "data": "2026-12-16",
    "nota": "Shannon (wrist) has been ruled out for Wednesday's game against the Lakers.",
    "volta": "2026-12-18"
-  },
-  {
-   "time": "16",
-   "atleta": "4592492",
-   "nome": "Bones Hyland",
-   "status": "Day-To-Day",
-   "data": "2026-12-16",
-   "nota": "Hyland (shin) is listed as questionable for Wednesday's game against the Lakers.",
-   "volta": "2026-12-16"
   },
   {
    "time": "16",
@@ -552,6 +561,15 @@
   },
   {
    "time": "25",
+   "atleta": "2991350",
+   "nome": "Alex Caruso",
+   "status": "Day-To-Day",
+   "data": "2026-12-17",
+   "nota": "Caruso did not return to Wednesday's 113-102 win over the Kings after exiting in the third quarter due to a sprained left ankle, Justin Martinez of The Oklahoman reports.",
+   "volta": "2026-12-16"
+  },
+  {
+   "time": "25",
    "atleta": "4222252",
    "nome": "Isaiah Hartenstein",
    "status": "Out",
@@ -594,15 +612,6 @@
    "data": "2026-10-31",
    "nota": "Holmgren underwent a biological treatment Friday to address a small patellar tendon tear and will miss at least 8-10 weeks, Nick Crain of Slam reports.",
    "volta": "2027-01-02"
-  },
-  {
-   "time": "19",
-   "atleta": "4277847",
-   "nome": "Wendell Carter Jr.",
-   "status": "Day-To-Day",
-   "data": "2026-12-17",
-   "nota": "Carter supplied six points (2-4 FG, 0-1 3Pt, 2-3 FT), 10 rebounds, one assist and one block across 31 minutes during Saturday's 118-100 win over the 76ers.",
-   "volta": "2026-12-16"
   },
   {
    "time": "19",
