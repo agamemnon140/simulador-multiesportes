@@ -255,6 +255,25 @@ Tiradas numa sessão de perguntas em 16/12/2026. Documento de trabalho com o mes
   ligar mesmo com o empate (17/12): `convergencia` 0,0075, por ser um efeito medido no dado.
 - Estudos: nota de chuva por piloto, dimensões de pista aprendidas, estratégia ótima por equipe.
 
+## F2
+
+Pedido do Henrique (16/12/2026): separar o bloco de F1 em F1 e F2 e simular também a F2.
+
+- Fonte: [Open Sports Data](https://github.com/open-sports-data/formula2) (CC0, compilado da Wikipédia), com
+  classificação, sprint e corrida longa de 2017 a 2026, tempos inclusive, e o calendário de 2027. Jolpica e
+  OpenF1 só têm F1. A F3 do mesmo projeto dá a nota de quem estreia. Rodada sem tempos (Abu Dhabi 2026) usa a
+  diferença mediana de cada posição; corrida cancelada (Melbourne 2025) só conta os pontos.
+- Motor próprio em `engine/f2/`, com o desenho da F1 (equipe + piloto, em tempo, volta única e corrida) e sem
+  importar `engine/f1/`, para as duas abas evoluírem sem conflito. Sem pistas em dimensões: com carro único, o
+  efeito de pista por equipe seria ruído.
+- Sprint com os 10 primeiros da classificação invertidos: a posição de largada entra na conta do ritmo e na
+  chegada simulada. Pontos de 2027: longa 25–1, sprint 10–1 (8 primeiros), pole 2, volta mais rápida 1.
+- Entre temporadas: equipe volta 30% para a média, piloto 40%. Estreante herda 75% da nota da F3.
+- Título antes da temporada: com as notas sozinhas o modelo dava 96% a Dürksen em 2026 e quase zero a campeões
+  como Drugovich e Schumacher. A forma de cada piloto passeia ao longo do ano (0,16% por rodada), calibrada na
+  chance que o modelo deu ao campeão de 2019 a 2026 (perda 3,02, contra 3,09 de sortear).
+- Grid 2027 em `data/f2/grid_2027.csv`, à mão; a segunda vaga da LN4 Fusion entra como "A definir".
+
 ## Copa do Mundo Feminina
 
 - Só o torneio de 2027, a partir do sorteio, com o motor do futebol e força por seleção

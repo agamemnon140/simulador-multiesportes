@@ -1,0 +1,55 @@
+/* Estilos só da aba da F2 (os comuns ficam em app/estilo.css). */
+.f2-piloto { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.f2-cor { width: 4px; height: 22px; border-radius: 2px; flex: none; }
+.f2-piloto .discreto { font-size: 12px; }
+.f2-curto { display: none; }
+.f2-selo { border: 1px solid var(--acento); color: var(--texto, inherit); border-radius: 6px; padding: 0 5px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .3px; }
+.f2-rodadas { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 10px; scrollbar-width: none; }
+.f2-rodadas::-webkit-scrollbar { display: none; }
+.f2-rodadas button {
+  flex: none; border: 1px solid var(--linha); background: var(--cartao); border-radius: 10px; padding: 6px 9px;
+  font-size: 12px; line-height: 1.25; text-align: left; min-width: 64px; color: inherit;
+}
+.f2-rodadas button strong { display: block; font-size: 13px; }
+.f2-rodadas button.ativo { border-color: var(--acento); background: color-mix(in srgb, var(--acento) 10%, transparent); }
+.f2-rodadas button.fixado { box-shadow: inset 0 -3px 0 var(--acento); }
+.f2-topo { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.f2-topo h2 { margin: 0; }
+.f2-barras { display: grid; gap: 6px; margin: 8px 0; }
+.f2-barra { display: grid; grid-template-columns: 112px 1fr 64px; align-items: center; gap: 8px; font-size: 13px; }
+.f2-barra .val { text-align: right; font-variant-numeric: tabular-nums; }
+.f2-barra .trilho { position: relative; height: 12px; }
+.f2-barra .trilho span { position: absolute; top: 0; height: 100%; border-radius: 4px; }
+.f2-barra .trilho .meio { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--discreto); opacity: .5; }
+.f2-fixos { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+.f2-fixos span { background: color-mix(in srgb, var(--acento) 12%, transparent); border: 1px solid var(--acento); border-radius: 999px; padding: 3px 9px; font-size: 13px; }
+.f2-ajuste { display: grid; grid-template-columns: 1fr 34px 110px 34px 70px; gap: 6px; align-items: center; font-size: 13px; padding: 4px 0; border-bottom: 1px solid var(--linha); }
+.f2-ajuste button { border: 1px solid var(--linha); background: var(--cartao); color: inherit; border-radius: 8px; height: 30px; font-weight: 700; }
+.f2-ajuste .val { text-align: right; font-variant-numeric: tabular-nums; }
+.f2-ajuste > .discreto { text-align: center; font-variant-numeric: tabular-nums; }
+.f2-tabela-rodada td.clicavel { cursor: pointer; }
+.f2-tabela-rodada tr.fixo td { background: color-mix(in srgb, var(--acento) 8%, transparent); }
+.f2-pos { display: inline-block; min-width: 26px; text-align: center; border-radius: 6px; background: var(--acento); color: var(--sobre-acento); font-size: 11px; font-weight: 700; padding: 1px 4px; }
+.f2-destaques { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 2px; }
+.f2-destaque { border: 1px solid var(--linha); border-radius: 12px; padding: 10px; }
+.f2-destaque .r { font-size: 11px; color: var(--discreto); text-transform: uppercase; letter-spacing: .4px; }
+.f2-destaque .v { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.f2-destaque .n { font-size: 13px; }
+.f2-botao { background: var(--acento); color: var(--sobre-acento); border: 0; border-radius: 12px; padding: 12px 18px; font-weight: 700; font-size: 15px; width: 100%; margin: 4px 0 8px; }
+.f2-botao:disabled { opacity: .6; }
+.f2-fds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.f2-fds h3 { margin: 6px 0; font-size: 14px; }
+.f2-fds ol { margin: 0; padding-left: 22px; font-size: 13px; }
+.f2-fds li { padding: 2px 0; }
+.f2-fds li .f2-piloto { display: inline-flex; }
+.f2-fora { opacity: .55; }
+@media (max-width: 640px) {
+  .f2-longo { display: none; }
+  .f2-curto { display: inline; }
+  .f2-barra { grid-template-columns: 92px 1fr 56px; }
+  .f2-ajuste { grid-template-columns: 1fr 30px 96px 30px 58px; }
+  .f2-destaques { gap: 6px; }
+  .f2-destaque { padding: 8px; }
+  .f2-destaque .v { font-size: 17px; }
+  .f2-fds { grid-template-columns: 1fr; }
+}

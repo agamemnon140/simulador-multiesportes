@@ -11,6 +11,7 @@ export const ESPORTES = {
   futebol: () => import('./futebol/projetar.mjs'),
   atp: () => import('./atp/projetar.mjs'),
   f1: () => import('./f1/projetar.mjs'),
+  f2: () => import('./f2/projetar.mjs'),
   xadrez: () => import('./xadrez/projetar.mjs'),
   aoe2: () => import('./aoe2/projetar.mjs')
 };
