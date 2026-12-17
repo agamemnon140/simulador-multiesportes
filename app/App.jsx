@@ -1,6 +1,7 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { ABAS } from './esportes.js';
 import EmBreve from './comum/EmBreve.jsx';
+import Frescor from './comum/Frescor.jsx';
 import { useAjustes, abasVisiveis, ICONES, CURTOS } from './ajustes/ajustes.js';
 import { fixarColunas } from './comum/fixarColunas.js';
 import { ordenarTabelas } from './comum/ordenarTabelas.js';
@@ -48,6 +49,7 @@ export default function App() {
         </nav>
       </header>
       <main className="conteudo" ref={conteudo}>
+        {atual?.pronto && aba !== 'ajustes' && <Frescor aba={aba} />}
         <Suspense fallback={<p className="carregando">Carregando…</p>}>
           {aba === 'ajustes' ? <Ajustes /> : atual.pronto ? <atual.Componente /> : <EmBreve aba={atual} />}
         </Suspense>

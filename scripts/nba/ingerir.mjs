@@ -47,6 +47,9 @@ async function emLotes(itens, f) {
   return saida;
 }
 
+// Data do jogo no horário de Nova York (a da tabela da liga), tirada do horário de início. A
+// consulta por dia da ESPN devolve também jogos que começam depois da meia-noite UTC.
+const diaLocal = (iso) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date(iso));
 const ymd = (d) => d.toISOString().slice(0, 10).replace(/-/g, '');
 function datas(de, ate) {
   const out = [];
@@ -72,7 +75,7 @@ async function placaresDoDia(dia) {
     const fim = ev.status?.type?.completed;
     return [{
       id: ev.id, temporada: ev.season.year, tipo: tipoDe(ev.season.type),
-      data: `${dia.slice(0, 4)}-${dia.slice(4, 6)}-${dia.slice(6)}`,
+      data: ev.date ? diaLocal(ev.date) : `${dia.slice(0, 4)}-${dia.slice(4, 6)}-${dia.slice(6)}`,
       casa: casa.team.id, fora: fora.team.id,
       placar_casa: fim ? casa.score : '', placar_fora: fim ? fora.score : '',
       neutro: c.neutralSite ? 1 : 0, nota: (c.notes?.[0]?.headline ?? '').slice(0, 80)

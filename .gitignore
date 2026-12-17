@@ -3,3 +3,4 @@ dist/
 *.log
 .DS_Store
 data/atp/cache/
+app/public/frescor.json

@@ -8,7 +8,9 @@ import { novoEstadoElo, virarTemporadaElo, diferenca, probElo, atualizarElo, atu
 import { novoEstadoJog, virarTemporadaJog, registrarLinha, registrarAusencias, forcaTime, notaDoBox, PADRAO_JOG } from './jogadores.mjs';
 import { ajustarRapm } from './rapm.mjs';
 
-export const ehFinalDaCopa = (j) => /cup/i.test(j.nota ?? '') && /(championship|final)/i.test(j.nota ?? '');
+// Só a final da Copa da NBA fica fora da classificação; quartas e semifinais contam como jogos
+// normais da temporada regular. "\bfinal" não pega "Quarterfinals" nem "Semifinals".
+export const ehFinalDaCopa = (j) => /cup/i.test(j.nota ?? '') && /(championship|\bfinals?\b)/i.test(j.nota ?? '');
 
 // rapm (opcional): { trechos: { temporada: [trecho com jogo] }, lambda, pesoAnterior, dias }.
 // A cada `dias` dias as notas viram o RAPM dos trechos já disputados da temporada e da anterior
