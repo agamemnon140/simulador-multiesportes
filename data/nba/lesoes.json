@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-17T17:54:48Z",
+ "atualizado": "2026-12-17T22:01:58Z",
  "lesoes": [
   {
    "time": "1",
@@ -78,8 +78,8 @@
    "atleta": "3150844",
    "nome": "Moritz Wagner",
    "status": "Out",
-   "data": "2026-12-16",
-   "nota": "Wagner (knee) took contact in Wednesday's practice, Erik Slater of ClutchPoints.com reports.",
+   "data": "2026-12-17",
+   "nota": "Wagner (left knee injury management) is probable for Friday's game against the Magic.",
    "volta": "2026-12-18"
   },
   {
@@ -106,7 +106,7 @@
    "nome": "Noa Essengue",
    "status": "Day-To-Day",
    "data": "2026-12-17",
-   "nota": "Essengue did not return to Wednesday's 131-96 win over Utah due to lower-back pain, K.C. Johnson of Chicago Sports Network reports. He finished with three points (1-3 FG, 0-1 3Pt, 1-3 FT) and one rebound in eight minutes.",
+   "nota": "Essengue (neck) is probable to play Friday against the Spurs.",
    "volta": "2026-12-18"
   },
   {
@@ -129,11 +129,11 @@
   },
   {
    "time": "6",
-   "atleta": "5105806",
-   "nome": "Jett Howard",
-   "status": "Day-To-Day",
+   "atleta": "5279129",
+   "nome": "Sergio de Larrea",
+   "status": "Out",
    "data": "2026-12-17",
-   "nota": "Howard (calf) is available for Saturday's game against the Spurs.",
+   "nota": "De Larrea (knee) is doubtful for Thursday's game against the 76ers.",
    "volta": "2026-12-17"
   },
   {
@@ -142,17 +142,26 @@
    "nome": "Tobi Lawal",
    "status": "Day-To-Day",
    "data": "2026-12-17",
-   "nota": "Lawal (ankle) has been ruled out for Wednesday's game against the Nets.",
+   "nota": "Lawal (left ankle sprain) is listed as questionable for Thursday's game against the 76ers, per Kyle Neubeck of AllPHLY.com.",
    "volta": "2026-12-17"
+  },
+  {
+   "time": "6",
+   "atleta": "5105806",
+   "nome": "Jett Howard",
+   "status": "Out",
+   "data": "2026-12-17",
+   "nota": "Howard (right knee sprain) is out for Thursday's game against the 76ers, per Kyle Neubeck of AllPHLY.com.",
+   "volta": "2026-12-19"
   },
   {
    "time": "6",
    "atleta": "6442",
    "nome": "Kyrie Irving",
-   "status": "Day-To-Day",
+   "status": "Out",
    "data": "2026-12-17",
-   "nota": "Irving accumulated five points (2-9 FG, 1-6 3Pt), two rebounds and four assists across 20 minutes during Wednesday's 124-118 win over the Nets, although he exited the game with left knee soreness and didn't return.",
-   "volta": "2026-12-17"
+   "nota": "Irving (knee) has been ruled out for Thursday's game against Philadelphia due to left knee injury management.",
+   "volta": "2026-12-19"
   },
   {
    "time": "6",
@@ -162,15 +171,6 @@
    "data": "2026-12-16",
    "nota": "Washington (finger) will miss at least one week, Mike Curtis of The Dallas Morning News reports.",
    "volta": "2026-12-26"
-  },
-  {
-   "time": "6",
-   "atleta": "5279129",
-   "nome": "Sergio de Larrea",
-   "status": "Out",
-   "data": "2026-12-16",
-   "nota": "De Larrea (knee) has been ruled out for Wednesday's game against the Nets.",
-   "volta": "2026-12-17"
   },
   {
    "time": "6",
@@ -194,28 +194,28 @@
    "time": "7",
    "atleta": "4066648",
    "nome": "Rui Hachimura",
-   "status": "Day-To-Day",
+   "status": "Out",
    "data": "2026-12-17",
-   "nota": "The Clippers are trading Hachimura to the Nuggets for Aaron Gordon, Zeke Nnaji, a 2031 first-round pick and one second-round pick, Shams Charania of ESPN reports.",
-   "volta": "2026-12-17"
+   "nota": "Hachimura (trade pending) won't play Thursday against the Hawks, per Bennett Durando of The Denver Post.",
+   "volta": "2026-12-19"
   },
   {
    "time": "7",
    "atleta": "3936099",
    "nome": "Derrick Jones Jr.",
-   "status": "Day-To-Day",
+   "status": "Out",
    "data": "2026-12-17",
-   "nota": "Jones was traded to the Nuggets on Wednesday as part of a multi-player deal, Shams Charania of ESPN reports.",
-   "volta": "2026-12-17"
+   "nota": "Jones (trade pending) won't play Thursday against the Hawks, per Bennett Durando of The Denver Post.",
+   "volta": "2026-12-19"
   },
   {
    "time": "7",
    "atleta": "2991139",
    "nome": "Kris Dunn",
-   "status": "Day-To-Day",
+   "status": "Out",
    "data": "2026-12-17",
-   "nota": "Dunn was traded to the Nuggets on Wednesday in a multi-player swap, Shams Charania of ESPN reports.",
-   "volta": "2026-12-17"
+   "nota": "Dunn (trade pending) won't play Thursday against the Hawks, per Bennett Durando of The Denver Post.",
+   "volta": "2026-12-19"
   },
   {
    "time": "7",
@@ -242,7 +242,7 @@
    "status": "Out",
    "data": "2026-12-15",
    "nota": "Reed (ankle) won't play in Wednesday's game against the Suns.",
-   "volta": "2026-12-18"
+   "volta": "2026-12-20"
   },
   {
    "time": "8",
@@ -273,11 +273,11 @@
   },
   {
    "time": "9",
-   "atleta": "4066436",
-   "nome": "De'Anthony Melton",
+   "atleta": "6589",
+   "nome": "Draymond Green",
    "status": "Day-To-Day",
    "data": "2026-12-17",
-   "nota": "Melton (knee) has been ruled out for Wednesday's game at Indiana.",
+   "nota": "Green (shoulder) is available for Wednesday's game in Indiana.",
    "volta": "2026-12-18"
   },
   {
@@ -286,7 +286,16 @@
    "nome": "Stephen Curry",
    "status": "Day-To-Day",
    "data": "2026-12-17",
-   "nota": "Curry (elbow) won't play in Wednesday's game against the Pacers, Brett Siegel of ClutchPoints.com reports.",
+   "nota": "Curry (right elbow soreness) is questionable for Friday's game against the Raptors.",
+   "volta": "2026-12-18"
+  },
+  {
+   "time": "9",
+   "atleta": "4066436",
+   "nome": "De'Anthony Melton",
+   "status": "Day-To-Day",
+   "data": "2026-12-17",
+   "nota": "Melton (knee) has been ruled out for Wednesday's game at Indiana.",
    "volta": "2026-12-18"
   },
   {
@@ -327,20 +336,29 @@
   },
   {
    "time": "11",
-   "atleta": "4396993",
-   "nome": "Tyrese Haliburton",
-   "status": "Day-To-Day",
-   "data": "2026-12-17",
-   "nota": "Haliburton headed straight back to Indiana's locker room due to a leg injury, Scott Agness of FieldhouseFiles.com reports.",
-   "volta": "2026-12-17"
-  },
-  {
-   "time": "11",
    "atleta": "5157066",
    "nome": "Johnny Furphy",
    "status": "Out",
-   "data": "2026-12-16",
-   "nota": "Indiana recalled Furphy (knee) from the G League's Noblesville Boom on Wednesday.",
+   "data": "2026-12-17",
+   "nota": "Furphy (reconditioning) has been ruled out for Thursday's game against Portland.",
+   "volta": "2026-12-20"
+  },
+  {
+   "time": "11",
+   "atleta": "4396993",
+   "nome": "Tyrese Haliburton",
+   "status": "Out",
+   "data": "2026-12-17",
+   "nota": "Haliburton (left leg soreness) has been ruled out for Thursday's game against Portland, per Dustin Dopirak of The Indianapolis Star.",
+   "volta": "2026-12-20"
+  },
+  {
+   "time": "11",
+   "atleta": "2530530",
+   "nome": "T.J. McConnell",
+   "status": "Day-To-Day",
+   "data": "2026-12-17",
+   "nota": "McConnell (left hamstring injury management) is questionable for Thursday's game against the Trail Blazers.",
    "volta": "2026-12-17"
   },
   {
@@ -570,30 +588,39 @@
   },
   {
    "time": "3",
-   "atleta": "5170947",
-   "nome": "AJ Johnson",
-   "status": "Day-To-Day",
-   "data": "2026-12-16",
-   "nota": "New Orleans recalled Johnson from the G League's Laketown Squadron on Wednesday.",
-   "volta": "2026-12-27"
+   "atleta": "4683634",
+   "nome": "Bennedict Mathurin",
+   "status": "Out",
+   "data": "2026-12-17",
+   "nota": "Mathurin (foot) has been ruled out for Friday's game against the Kings.",
+   "volta": "2026-12-26"
   },
   {
    "time": "3",
    "atleta": "4997538",
    "nome": "Karlo Matkovic",
    "status": "Out",
-   "data": "2026-12-15",
-   "nota": "Matkovic (Achilles) won't play in Wednesday's game against the Knicks.",
+   "data": "2026-12-17",
+   "nota": "Matkovic (Achilles) has been ruled out for Friday's game against the Kings.",
+   "volta": "2026-12-26"
+  },
+  {
+   "time": "3",
+   "atleta": "4576086",
+   "nome": "Bryce McGowens",
+   "status": "Day-To-Day",
+   "data": "2026-12-17",
+   "nota": "McGowens (illness) is questionable for Friday's game against the Kings.",
    "volta": "2026-12-18"
   },
   {
    "time": "3",
-   "atleta": "4683634",
-   "nome": "Bennedict Mathurin",
-   "status": "Out",
-   "data": "2026-12-15",
-   "nota": "Mathurin (foot) has been ruled out for Wednesday's game against the Knicks.",
-   "volta": "2026-12-18"
+   "atleta": "5170947",
+   "nome": "AJ Johnson",
+   "status": "Day-To-Day",
+   "data": "2026-12-16",
+   "nota": "New Orleans recalled Johnson from the G League's Laketown Squadron on Wednesday.",
+   "volta": "2026-12-27"
   },
   {
    "time": "18",
@@ -723,20 +750,29 @@
   },
   {
    "time": "20",
+   "atleta": "4873090",
+   "nome": "Labaron Philon Jr.",
+   "status": "Day-To-Day",
+   "data": "2026-12-17",
+   "nota": "Philon (illness) has been upgraded to probable for Thursday's game against the Mavericks.",
+   "volta": "2026-12-17"
+  },
+  {
+   "time": "20",
+   "atleta": "4432446",
+   "nome": "Jabari Walker",
+   "status": "Day-To-Day",
+   "data": "2026-12-17",
+   "nota": "Walker (illness) has been downgraded to questionable for Thursday's game against Dallas.",
+   "volta": "2026-12-17"
+  },
+  {
+   "time": "20",
    "atleta": "3917376",
    "nome": "Jaylen Brown",
    "status": "Out",
    "data": "2026-12-16",
    "nota": "Brown (hamstring) is listed as questionable for Thursday's game against the Mavericks, Adam Aaronson of PhillyVoice.com reports.",
-   "volta": "2026-12-17"
-  },
-  {
-   "time": "20",
-   "atleta": "4873090",
-   "nome": "Labaron Philon Jr.",
-   "status": "Day-To-Day",
-   "data": "2026-12-16",
-   "nota": "Philon (illness) is questionable for Thursday's game against the Mavericks, Adam Aaronson of PhillyVoice.com reports.",
    "volta": "2026-12-17"
   },
   {
@@ -894,12 +930,12 @@
   },
   {
    "time": "28",
-   "atleta": "4411057",
-   "nome": "Kevin McCullar Jr.",
-   "status": "Day-To-Day",
+   "atleta": "5093267",
+   "nome": "Collin Murray-Boyles",
+   "status": "Out",
    "data": "2026-12-17",
-   "nota": "McCullar (illness) has been transferred from the G League's Raptors 905 to Toronto and is listed as available for Wednesday's game against the Wizards.",
-   "volta": "2026-12-20"
+   "nota": "Murray-Boyles (shin) is questionable for Friday's game against the Warriors.",
+   "volta": "2026-12-18"
   },
   {
    "time": "28",
@@ -907,35 +943,35 @@
    "nome": "Jamison Battle",
    "status": "Day-To-Day",
    "data": "2026-12-17",
-   "nota": "Battle (back) has been ruled out for Wednesday's game against the Spurs, Zulfi Sheikh reports.",
+   "nota": "Battle (back) is questionable for Friday's game against the Warriors.",
    "volta": "2026-12-18"
   },
   {
    "time": "28",
    "atleta": "4433134",
    "nome": "Scottie Barnes",
-   "status": "Day-To-Day",
-   "data": "2026-12-17",
-   "nota": "Barnes (knee) was cleared to return but did not re-enter Wednesday's 106-93 loss to San Antonio after suffering a right knee contusion.",
-   "volta": "2026-12-18"
-  },
-  {
-   "time": "28",
-   "atleta": "5093267",
-   "nome": "Collin Murray-Boyles",
    "status": "Out",
-   "data": "2026-12-16",
-   "nota": "Murray-Boyles (leg) won't play Wednesday versus the Spurs, Blake Murphy of Sportsnet.ca reports.",
-   "volta": "2026-12-18"
+   "data": "2026-12-17",
+   "nota": "Barnes (knee) is out for Friday's game against the Warriors.",
+   "volta": "2026-12-20"
   },
   {
    "time": "28",
    "atleta": "6450",
    "nome": "Kawhi Leonard",
    "status": "Out",
-   "data": "2026-12-15",
-   "nota": "Leonard (knee) was recalled from the G League's Raptors 905 on Monday.",
-   "volta": "2026-12-22"
+   "data": "2026-12-17",
+   "nota": "Leonard (knee) will be sidelined until at least the All-Star break after undergoing arthroscopic surgery to address swelling, NBA reporter Marc Stein reports.",
+   "volta": "2027-02-26"
+  },
+  {
+   "time": "28",
+   "atleta": "4411057",
+   "nome": "Kevin McCullar Jr.",
+   "status": "Day-To-Day",
+   "data": "2026-12-17",
+   "nota": "McCullar (illness) has been transferred from the G League's Raptors 905 to Toronto and is listed as available for Wednesday's game against the Wizards.",
+   "volta": "2026-12-20"
   },
   {
    "time": "28",

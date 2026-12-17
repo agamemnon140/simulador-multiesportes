@@ -172,7 +172,7 @@
   "conference": {
    "slug": "uefa.europa.conf",
    "eventos": 108,
-   "encerrados": 90,
+   "encerrados": 108,
    "sem_placar": [],
    "travado": false,
    "erro": null
@@ -212,7 +212,7 @@
   "copa-liga-ing": {
    "slug": "eng.league_cup",
    "eventos": 88,
-   "encerrados": 87,
+   "encerrados": 88,
    "sem_placar": [],
    "travado": false,
    "erro": null
@@ -220,7 +220,7 @@
   "copa-do-rei": {
    "slug": "esp.copa_del_rey",
    "eventos": 120,
-   "encerrados": 116,
+   "encerrados": 120,
    "sem_placar": [],
    "travado": false,
    "erro": null
@@ -252,7 +252,7 @@
   "taca-portugal": {
    "slug": "por.taca.portugal",
    "eventos": 138,
-   "encerrados": 133,
+   "encerrados": 134,
    "sem_placar": [],
    "travado": false,
    "erro": null
@@ -260,7 +260,7 @@
   "copa-holanda": {
    "slug": "ned.cup",
    "eventos": 94,
-   "encerrados": 93,
+   "encerrados": 94,
    "sem_placar": [],
    "travado": false,
    "erro": null
