@@ -1,6 +1,15 @@
 {
- "atualizado": "2026-12-18T01:29:04Z",
+ "atualizado": "2026-12-18T08:11:29Z",
  "lesoes": [
+  {
+   "time": "1",
+   "atleta": "4397183",
+   "nome": "Aaron Wiggins",
+   "status": "Day-To-Day",
+   "data": "2026-12-18",
+   "nota": "Wiggins (Achilles) won't return to Thursday's game against Denver. He finished with two points (0-3 FG, 0-1 3Pt, 2-2 FT), one assist and one steal over 11 minutes.",
+   "volta": "2026-12-19"
+  },
   {
    "time": "1",
    "atleta": "4712863",
@@ -89,7 +98,7 @@
    "status": "Out",
    "data": "2026-12-17",
    "nota": "White (left calf) is out for Friday's game against the Thunder.",
-   "volta": "2026-12-18"
+   "volta": "2026-12-19"
   },
   {
    "time": "30",
@@ -131,9 +140,27 @@
    "time": "6",
    "atleta": "5106040",
    "nome": "Tobi Lawal",
-   "status": "Out",
-   "data": "2026-12-17",
+   "status": "Day-To-Day",
+   "data": "2026-12-18",
    "nota": "Lawal (ankle) has been ruled out for Thursday's game against the 76ers.",
+   "volta": "2026-12-19"
+  },
+  {
+   "time": "6",
+   "atleta": "5105806",
+   "nome": "Jett Howard",
+   "status": "Day-To-Day",
+   "data": "2026-12-18",
+   "nota": "Howard (right knee sprain) is out for Thursday's game against the 76ers, per Kyle Neubeck of AllPHLY.com.",
+   "volta": "2026-12-19"
+  },
+  {
+   "time": "6",
+   "atleta": "6442",
+   "nome": "Kyrie Irving",
+   "status": "Day-To-Day",
+   "data": "2026-12-18",
+   "nota": "Irving (knee) has been ruled out for Thursday's game against Philadelphia due to left knee injury management.",
    "volta": "2026-12-19"
   },
   {
@@ -143,24 +170,6 @@
    "status": "Out",
    "data": "2026-12-17",
    "nota": "De Larrea (knee) has been ruled out for Thursday's game against the 76ers.",
-   "volta": "2026-12-19"
-  },
-  {
-   "time": "6",
-   "atleta": "5105806",
-   "nome": "Jett Howard",
-   "status": "Out",
-   "data": "2026-12-17",
-   "nota": "Howard (right knee sprain) is out for Thursday's game against the 76ers, per Kyle Neubeck of AllPHLY.com.",
-   "volta": "2026-12-19"
-  },
-  {
-   "time": "6",
-   "atleta": "6442",
-   "nome": "Kyrie Irving",
-   "status": "Out",
-   "data": "2026-12-17",
-   "nota": "Irving (knee) has been ruled out for Thursday's game against Philadelphia due to left knee injury management.",
    "volta": "2026-12-19"
   },
   {
@@ -192,28 +201,28 @@
   },
   {
    "time": "7",
-   "atleta": "4066648",
-   "nome": "Rui Hachimura",
-   "status": "Out",
-   "data": "2026-12-17",
-   "nota": "Hachimura (trade pending) won't play Thursday against the Hawks, per Bennett Durando of The Denver Post.",
+   "atleta": "3936099",
+   "nome": "Derrick Jones Jr.",
+   "status": "Day-To-Day",
+   "data": "2026-12-18",
+   "nota": "Jones (trade pending) won't play Thursday against the Hawks, per Bennett Durando of The Denver Post.",
    "volta": "2026-12-19"
   },
   {
    "time": "7",
-   "atleta": "3936099",
-   "nome": "Derrick Jones Jr.",
-   "status": "Out",
-   "data": "2026-12-17",
-   "nota": "Jones (trade pending) won't play Thursday against the Hawks, per Bennett Durando of The Denver Post.",
+   "atleta": "4066648",
+   "nome": "Rui Hachimura",
+   "status": "Day-To-Day",
+   "data": "2026-12-18",
+   "nota": "Hachimura (trade pending) won't play Thursday against the Hawks, per Bennett Durando of The Denver Post.",
    "volta": "2026-12-19"
   },
   {
    "time": "7",
    "atleta": "2991139",
    "nome": "Kris Dunn",
-   "status": "Out",
-   "data": "2026-12-17",
+   "status": "Day-To-Day",
+   "data": "2026-12-18",
    "nota": "Dunn (trade pending) won't play Thursday against the Hawks, per Bennett Durando of The Denver Post.",
    "volta": "2026-12-19"
   },
@@ -336,20 +345,20 @@
   },
   {
    "time": "11",
+   "atleta": "4396993",
+   "nome": "Tyrese Haliburton",
+   "status": "Day-To-Day",
+   "data": "2026-12-18",
+   "nota": "Haliburton (left leg soreness) has been ruled out for Thursday's game against Portland, per Dustin Dopirak of The Indianapolis Star.",
+   "volta": "2026-12-20"
+  },
+  {
+   "time": "11",
    "atleta": "5157066",
    "nome": "Johnny Furphy",
    "status": "Out",
    "data": "2026-12-17",
    "nota": "Furphy (reconditioning) has been ruled out for Thursday's game against Portland.",
-   "volta": "2026-12-20"
-  },
-  {
-   "time": "11",
-   "atleta": "4396993",
-   "nome": "Tyrese Haliburton",
-   "status": "Out",
-   "data": "2026-12-17",
-   "nota": "Haliburton (left leg soreness) has been ruled out for Thursday's game against Portland, per Dustin Dopirak of The Indianapolis Star.",
    "volta": "2026-12-20"
   },
   {
@@ -449,7 +458,7 @@
    "status": "Day-To-Day",
    "data": "2026-12-15",
    "nota": "Lovering will come off the bench in Tuesday's tilt with the 76ers.",
-   "volta": "2026-12-27"
+   "volta": "2026-12-19"
   },
   {
    "time": "29",
@@ -620,7 +629,7 @@
    "status": "Day-To-Day",
    "data": "2026-12-16",
    "nota": "New Orleans recalled Johnson from the G League's Laketown Squadron on Wednesday.",
-   "volta": "2026-12-27"
+   "volta": "2026-12-20"
   },
   {
    "time": "18",
@@ -743,8 +752,8 @@
    "time": "20",
    "atleta": "4432446",
    "nome": "Jabari Walker",
-   "status": "Out",
-   "data": "2026-12-17",
+   "status": "Day-To-Day",
+   "data": "2026-12-18",
    "nota": "Walker (illness) is out Thursday against Dallas.",
    "volta": "2026-12-21"
   },
