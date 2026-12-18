@@ -26,7 +26,7 @@
   "serie-a": {
    "slug": "ita.1",
    "eventos": 380,
-   "encerrados": 150,
+   "encerrados": 151,
    "sem_placar": [],
    "travado": false,
    "erro": null,
@@ -86,7 +86,7 @@
   "turquia": {
    "slug": "tur.1",
    "eventos": 306,
-   "encerrados": 135,
+   "encerrados": 137,
    "sem_placar": [],
    "travado": false,
    "erro": null,
@@ -140,7 +140,7 @@
   "ger2": {
    "slug": "ger.2",
    "eventos": 306,
-   "encerrados": 135,
+   "encerrados": 137,
    "sem_placar": [],
    "travado": false,
    "erro": null
@@ -244,7 +244,7 @@
   "copa-franca": {
    "slug": "fra.coupe_de_france",
    "eventos": 132,
-   "encerrados": 100,
+   "encerrados": 103,
    "sem_placar": [],
    "travado": false,
    "erro": null
