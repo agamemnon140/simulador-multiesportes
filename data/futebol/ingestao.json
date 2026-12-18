@@ -211,7 +211,7 @@
   },
   "copa-liga-ing": {
    "slug": "eng.league_cup",
-   "eventos": 88,
+   "eventos": 92,
    "encerrados": 88,
    "sem_placar": [],
    "travado": false,
@@ -252,7 +252,7 @@
   "taca-portugal": {
    "slug": "por.taca.portugal",
    "eventos": 138,
-   "encerrados": 134,
+   "encerrados": 135,
    "sem_placar": [],
    "travado": false,
    "erro": null

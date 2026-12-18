@@ -14,16 +14,16 @@ Aston Villa,Aston Villa,ENG,96
 Roma,AS Roma,ITA,85.75
 Porto,FC Porto,POR,82.75
 Sporting CP,Sporting Clube de Portugal,POR,82
+Atalanta,Atalanta BC,ITA,81
 Club Brugge,Club Brugge KV,BEL,80.25
 Benfica,SL Benfica,POR,80
 Real Betis,Real Betis Balompié,ESP,78.5
-Atalanta,Atalanta BC,ITA,77
 Tottenham,Tottenham Hotspur,ENG,77
 Fiorentina,ACF Fiorentina,ITA,76.25
 Chelsea,Chelsea FC,ENG,74.25
 PSV,PSV Eindhoven,NED,71.25
+Freiburg,SC Freiburg,GER,70.75
 Man Utd,Manchester United,ENG,70.5
-Freiburg,SC Freiburg,GER,66.5
 Fenerbahçe,Fenerbahçe SK,TUR,65.75
 Napoli,SSC Napoli,ITA,65
 Milan,AC Milan,ITA,65
@@ -35,45 +35,46 @@ Bodø/Glimt,FK Bodø/Glimt,NOR,60
 AZ Alkmaar,AZ Alkmaar,NED,57.875
 Ferencváros,Ferencvárosi TC,HUN,57.25
 Union SG,R. Union Saint-Gilloise,BEL,57
+Monaco,AS Monaco,FRA,56.5
+Braga,SC Braga,POR,56.125
 Leipzig,RB Leipzig,GER,55
 Feyenoord,Feyenoord,NED,55
 Frankfurt,Eintracht Frankfurt,GER,55
-Braga,SC Braga,POR,54.75
 Viktoria Plzeň,FC Viktoria Plzeň,CZE,54
 Real Sociedad,Real Sociedad de Fútbol,ESP,54
-Monaco,AS Monaco,FRA,52
 Lyon,Olympique Lyonnais,FRA,51.75
 Galatasaray,Galatasaray A.Ş.,TUR,51.5
+Copenhagen,F.C. Copenhagen,DEN,51.25
 Lazio,S.S. Lazio,ITA,50
-Copenhagen,F.C. Copenhagen,DEN,49.375
+Midtjylland,FC Midtjylland,DEN,48
 West Ham,West Ham United FC,ENG,48
-Midtjylland,FC Midtjylland,DEN,47.25
 Villarreal,Villarreal CF,ESP,47
 Celtic,Celtic FC,SCO,44
+Ajax,AFC Ajax,NED,43.25
 Slavia Praha,SK Slavia Praha,CZE,43
 Marseille,Olympique de Marseille,FRA,43
 Rangers,Rangers FC,SCO,42.75
 GNK Dinamo,GNK Dinamo,CRO,42.5
-Ajax,AFC Ajax,NED,42.25
-Crvena Zvezda,FK Crvena Zvezda,SRB,39.5
+Crvena Zvezda,FK Crvena Zvezda,SRB,41.25
 Athletic Club,Athletic Club,ESP,38.75
 Stuttgart,VfB Stuttgart,GER,38.5
+Panathinaikos,Panathinaikos FC,GRE,37.75
 PAOK,PAOK FC,GRE,37.75
-Panathinaikos,Panathinaikos FC,GRE,36.25
+Gent,KAA Gent,BEL,37.625
 Sparta Praha,AC Sparta Praha,CZE,36.25
 Qarabağ,Qarabağ FK,AZE,36.25
-Gent,KAA Gent,BEL,36
 S. Bratislava,ŠK Slovan Bratislava,SVK,36
 Salzburg,FC Salzburg,AUT,35
 Anderlecht,RSC Anderlecht,BEL,34.25
+Lugano,FC Lugano,SUI,34
 Djurgården,Djurgården,SWE,32
 AEK Athens,AEK Athens FC,GRE,31.5
 Lech Poznań,KKS Lech Poznań,POL,31.25
 Bologna,Bologna FC 1909,ITA,30.75
-Lugano,FC Lugano,SUI,30.25
 Newcastle,Newcastle United FC,ENG,29.75
 Crystal Palace,Crystal Palace F.C.,ENG,28.875
 Legia Warszawa,Legia Warszawa,POL,28.5
+Brighton,Brighton & Hove Albion,ENG,28.25
 SK Rapid,SK Rapid,AUT,28.25
 Rennes,Stade Rennais FC,FRA,28
 Celje,NK Celje,SVN,28
@@ -84,70 +85,69 @@ Sevilla,Sevilla FC,ESP,27
 Jagiellonia,Jagiellonia Białystok,POL,26
 M. Tel-Aviv,Maccabi Tel-Aviv FC,ISR,26
 FCSB,Fotbal Club FCSB,ROU,25.5
-Brighton,Brighton & Hove Albion,ENG,25
 Genk,KRC Genk,BEL,25
+Twente,FC Twente,NED,24.25
 Nott'm Forest,Nottingham Forest FC,ENG,23
 Lens,RC Lens,FRA,22.5
 Basel,FC Basel 1893,SUI,22.5
 Raków,Raków Częstochowa,POL,22.25
 Rayo Vallecano,Rayo Vallecano de Madrid,ESP,22
-Bournemouth,AFC Bournemouth,ENG,21.914
-Sunderland,Sunderland AFC,ENG,21.914
+Bournemouth,AFC Bournemouth,ENG,21.987
+Sunderland,Sunderland AFC,ENG,21.987
 AEK Larnaca,AEK Larnaca FC,CYP,21.75
-Twente,FC Twente,NED,21.5
 Strasbourg,Racing Club de Strasbourg Alsace,FRA,21.5
 Young Boys,BSC Young Boys,SUI,21.5
 Omonia,Omonia FC,CYP,21.25
 Başakşehir,İstanbul Başakşehir FK,TUR,21
+Brann,SK Brann,NOR,20.375
 Nice,OGC Nice,FRA,20
 Molde,Molde FK,NOR,19.75
+Trabzonspor,Trabzonspor A.Ş.,TUR,19.5
 Shamrock Rovers,Shamrock Rovers FC,IRL,19.375
-Brann,SK Brann,NOR,19.25
 Celta,Real Club Celta,ESP,19.25
-Como,Como 1907,ITA,19.032
+Como,Como 1907,ITA,19.146
 Vitória SC,Vitória SC,POR,18.75
 Rijeka,HNK Rijeka,CRO,18.625
 Beşiktaş,Beşiktaş JK,TUR,18.5
 Union Berlin,1. FC Union Berlin,GER,18
-Getafe,Getafe CF,ESP,17.923
-Girona,Girona FC,ESP,17.923
-Osasuna,CA Osasuna,ESP,17.923
-Hoffenheim,TSG 1899 Hoffenheim,GER,17.566
-Mainz,1. FSV Mainz 05,GER,17.566
-Mönchengladbach,Borussia Mönchengladbach,GER,17.566
-Heidenheim,1. FC Heidenheim 1846,GER,17.566
-Köln,1. FC Köln,GER,17.566
+Getafe,Getafe CF,ESP,17.929
+Girona,Girona FC,ESP,17.929
+Osasuna,CA Osasuna,ESP,17.929
+Hoffenheim,TSG 1899 Hoffenheim,GER,17.687
+Mainz,1. FSV Mainz 05,GER,17.687
+Mönchengladbach,Borussia Mönchengladbach,GER,17.687
+Heidenheim,1. FC Heidenheim 1846,GER,17.687
+Köln,1. FC Köln,GER,17.687
 Partizan,FK Partizan Beograd,SRB,17.5
+Univ. Craiova,Universitatea Craiova,ROU,17.25
 LASK,LASK,AUT,17
+Nordsjælland,FC Nordsjælland,DEN,17
 Brest,Stade Brestois 29,FRA,16.75
-Trabzonspor,Trabzonspor A.Ş.,TUR,16.5
-Hearts,Heart of Midlothian FC,SCO,16.5
+Hearts,Heart of Midlothian FC,SCO,16.625
 CFR Cluj,CFR 1907 Cluj,ROU,16.5
 Olimpija,NK Olimpija Ljubljana,SVN,16.375
-Univ. Craiova,Universitatea Craiova,ROU,16
 Viking,Viking FK,NOR,15.5
-Toulouse,Toulouse FC,FRA,15.03
-Nantes,FC Nantes,FRA,15.03
-Nordsjælland,FC Nordsjælland,DEN,15
+Toulouse,Toulouse FC,FRA,15.159
+Nantes,FC Nantes,FRA,15.159
 Zrinjski,HŠK Zrinjski Mostar,BIH,14.75
 APOEL,APOEL FC,CYP,14.75
 Drita,FC Drita,KOS,14.625
 Dynamo Kyiv,FC Dynamo Kyiv,UKR,14.5
 Maccabi Haifa,Maccabi Haifa FC,ISR,14.5
-Torreense,SCU Torreense,POR,14.31
-Santa Clara,CD Santa Clara,POR,14.31
-Arouca,FC Arouca,POR,14.31
-Gil Vicente,Gil Vicente FC,POR,14.31
+Torreense,SCU Torreense,POR,14.365
+Santa Clara,CD Santa Clara,POR,14.365
+Arouca,FC Arouca,POR,14.365
+Gil Vicente,Gil Vicente FC,POR,14.365
 Víkingur R.,Víkingur Reykjavík,ISL,14.25
 Borac,FK Borac,BIH,14.125
 Sabah,Sabah FC,AZE,14
 KuPS Kuopio,KuPS Kuopio,FIN,14
+Sint-Truidense,K. Sint-Truidense VV,BEL,13.535
+Charleroi,R. Charleroi SC,BEL,13.535
+Cercle Brugge,Cercle Brugge KSV,BEL,13.535
+Antwerp,Royal Antwerp FC,BEL,13.535
 Hajduk Split,HNK Hajduk Split,CRO,13.5
 L. Red Imps,Lincoln Red Imps FC,GIB,13.5
-Sint-Truidense,K. Sint-Truidense VV,BEL,13.33
-Charleroi,R. Charleroi SC,BEL,13.33
-Cercle Brugge,Cercle Brugge KSV,BEL,13.33
-Antwerp,Royal Antwerp FC,BEL,13.33
 Levski Sofia,PFC Levski Sofia,BUL,13
 Riga,Riga FC,LVA,13
 Sheriff,FC Sheriff Tiraspol,MDA,13
@@ -156,56 +156,56 @@ RFS,FC RFS,LVA,12.5
 H. Beer-Sheva,Hapoel Beer-Sheva FC,ISR,12.5
 Klaksvík,KÍ Klaksvík,FRO,12
 HJK,HJK Helsinki,FIN,12
+N.E.C.,N.E.C. Nijmegen,NED,11.837
+Go Ahead Eagles,Go Ahead Eagles,NED,11.837
+Utrecht,FC Utrecht,NED,11.837
 Noah,FC Noah,ARM,11.75
-N.E.C.,N.E.C. Nijmegen,NED,11.712
-Go Ahead Eagles,Go Ahead Eagles,NED,11.712
-Utrecht,FC Utrecht,NED,11.712
 Žalgiris,FK Žalgiris,LTU,11.5
 Ballkani,FC Ballkani,KOS,11.5
 Pyunik,FC Pyunik,ARM,11.5
 Astana,FC Astana,KAZ,11.5
 Shkëndija,KF Shkëndija,MKD,11.375
-Samsunspor,Samsunspor FC,TUR,11.125
-Adana Demirspor,Adana Demirspor,TUR,11.095
-Sivasspor,Sivasspor,TUR,11.095
-Konyaspor,Konyaspor,TUR,11.095
+Samsunspor,Samsunspor FC,TUR,11.215
+Adana Demirspor,Adana Demirspor,TUR,11.215
+Sivasspor,Sivasspor,TUR,11.215
+Konyaspor,Konyaspor,TUR,11.215
+Egnatia,KF Egnatia,ALB,11
 Servette,Servette FC,SUI,11
-Egnatia,KF Egnatia,ALB,10.5
 Austria Wien,FK Austria Wien,AUT,10.5
 Dnipro-1,SC Dnipro-1,UKR,10.5
 Spartak Trnava,FC Spartak Trnava,SVK,10
 Lausanne-Sport,FC Lausanne-Sport,SUI,10
 Breiðablik,Breiðablik,ISL,10
 Malmö,Malmö FF,SWE,10
-Jablonec,FK Jablonec,CZE,9.665
-Hradec Králové,FC Hradec Králové,CZE,9.665
-Sigma Olomouc,SK Sigma Olomouc,CZE,9.665
-Baník Ostrava,FC Baník Ostrava,CZE,9.665
-Mladá Boleslav,FK Mladá Boleslav,CZE,9.665
-Bohemians Praha,Bohemians Praha,CZE,9.665
-Slovácko,1. FC Slovácko,CZE,9.665
-OFI Crete,OFI Crete FC,GRE,9.642
-Aris T.,Aris Thessaloniki FC,GRE,9.642
+OFI Crete,OFI Crete FC,GRE,9.702
+Aris T.,Aris Thessaloniki FC,GRE,9.702
+Jablonec,FK Jablonec,CZE,9.69
+Hradec Králové,FC Hradec Králové,CZE,9.69
+Sigma Olomouc,SK Sigma Olomouc,CZE,9.69
+Baník Ostrava,FC Baník Ostrava,CZE,9.69
+Mladá Boleslav,FK Mladá Boleslav,CZE,9.69
+Bohemians Praha,Bohemians Praha,CZE,9.69
+Slovácko,1. FC Slovácko,CZE,9.69
 Larne,Larne FC,NIR,9.5
 Hamrun Spartans ,Hamrun Spartans F.C.,MLT,9.5
+Aarhus,AGF Aarhus,DEN,9.386
+Brøndby,Brøndby IF,DEN,9.386
+Silkeborg,Silkeborg IF,DEN,9.386
+Viborg,Viborg FF,DEN,9.386
+CSKA Sofia,PFC CSKA Sofia,BUL,9.375
 Górnik Zabrze,Górnik Zabrze,POL,9.345
 Katowice,GKS Katowice,POL,9.345
 Wisła Kraków,Wisła Kraków,POL,9.345
 Śląsk,Śląsk Wrocław,POL,9.345
 Pogoń,MKS Pogoń Szczecin,POL,9.345
 Lechia,KS Lechia Gdańsk,POL,9.345
-Aarhus,AGF Aarhus,DEN,9.111
-Brøndby,Brøndby IF,DEN,9.111
-Silkeborg,Silkeborg IF,DEN,9.111
-Viborg,Viborg FF,DEN,9.111
-CSKA Sofia,PFC CSKA Sofia,BUL,9
+Inter Escaldes,Inter Club d'Escaldes,AND,9
 Vaduz,FC Vaduz,LIE,9
 Petrocub,FC Petrocub,MDA,9
-Lillestrøm,Lillestrøm SK,NOR,8.522
-Tromsø,Tromsø IL,NOR,8.522
-Rosenborg,Rosenborg BK,NOR,8.522
-Fredrikstad,Fredrikstad FK,NOR,8.522
-Inter Escaldes,Inter Club d'Escaldes,AND,8.5
+Lillestrøm,Lillestrøm SK,NOR,8.567
+Tromsø,Tromsø IL,NOR,8.567
+Rosenborg,Rosenborg BK,NOR,8.567
+Fredrikstad,Fredrikstad FK,NOR,8.567
 Dinamo-Minsk,FC Dinamo-Minsk,BLR,8.5
 Paide,Paide Linnameeskond,EST,8.5
 The New Saints,The New Saints FC,WAL,8.5
@@ -230,11 +230,11 @@ Milsami,FC Milsami Orhei,MDA,7
 Víkingur,Víkingur,FRO,7
 Ararat-Armenia,FC Ararat-Armenia,ARM,7
 Zorya Luhansk,FC Zorya Luhansk,UKR,7
-St. Gallen,FC St. Gallen 1879,SUI,6.59
-Sion,FC Sion,SUI,6.59
-Thun,FC Thun,SUI,6.59
-Zürich,FC Zürich,SUI,6.59
-Luzern,FC Luzern,SUI,6.59
+St. Gallen,FC St. Gallen 1879,SUI,6.777
+Sion,FC Sion,SUI,6.777
+Thun,FC Thun,SUI,6.777
+Zürich,FC Zürich,SUI,6.777
+Luzern,FC Luzern,SUI,6.777
 Auda,FK Auda,LVA,6.5
 DAC 1904,FC DAC 1904,SVK,6.5
 H. Bóltfelag,Havnar Bóltfelag,FRO,6.5
@@ -259,10 +259,10 @@ Fehérvár,Fehérvár FC,HUN,5.912
 ZTE,ZTE FC,HUN,5.912
 Kecskemét,Kecskeméti TE,HUN,5.912
 Kisvárda,Kisvárda FC,HUN,5.912
-Motherwell,Motherwell FC,SCO,5.69
-Dundee United,Dundee United FC,SCO,5.69
-Kilmarnock,Kilmarnock FC,SCO,5.69
-St. Mirren,Saint Mirren FC,SCO,5.69
+Motherwell,Motherwell FC,SCO,5.695
+Dundee United,Dundee United FC,SCO,5.695
+Kilmarnock,Kilmarnock FC,SCO,5.695
+St. Mirren,Saint Mirren FC,SCO,5.695
 Varaždin,NK Varaždin,CRO,5.631
 Osijek,NK Osijek,CRO,5.631
 Hammarby,Hammarby IF,SWE,5.5
@@ -281,10 +281,10 @@ IFK Göteborg,IFK Göteborg,SWE,5.4
 GAIS,GAIS,SWE,5.4
 AIK,AIK Stockholm,SWE,5.4
 Kalmar,Kalmar FF,SWE,5.4
-U. Cluj,FC Universitatea Cluj,ROU,5.325
-Corvinul,FC Corvinul Hunedoara,ROU,5.325
-Sepsi,Sepsi OSK,ROU,5.325
-Farul Constanța,FCV Farul Constanța,ROU,5.325
+U. Cluj,FC Universitatea Cluj,ROU,5.387
+Corvinul,FC Corvinul Hunedoara,ROU,5.387
+Sepsi,Sepsi OSK,ROU,5.387
+Farul Constanța,FCV Farul Constanța,ROU,5.387
 LNZ Cherkasy,LNZ Cherkasy,UKR,5.067
 Olexandriya,FC Olexandriya,UKR,5.067
 Kryvbas,FC Kryvbas Kryvyi Rih,UKR,5.067
@@ -309,9 +309,9 @@ Bravo,NK Bravo,SVN,4.818
 Aluminij,NK Aluminij,SVN,4.818
 Domžale,NK Domžale,SVN,4.818
 Mura,NŠ Mura,SVN,4.818
-Arda,PFC Arda Kardzhali 1924,BUL,4.662
-Cherno More,PFC Cherno More,BUL,4.662
-Botev Plovdiv,PFC Botev Plovdiv,BUL,4.662
+Arda,PFC Arda Kardzhali 1924,BUL,4.681
+Cherno More,PFC Cherno More,BUL,4.681
+Botev Plovdiv,PFC Botev Plovdiv,BUL,4.681
 Tre Fiori,S.S. Tre Fiori F.C.,SMR,4.5
 Žilina,MŠK Žilina,SVK,4.5
 Aktobe,FC Aktobe,KAZ,4.5
@@ -320,10 +320,10 @@ Magpies,FCB Magpies,GIB,4.5
 Čukarički,FK Čukarički,SRB,4.5
 Košice,FC Košice,SVK,4.475
 Ružomberok,MFK Ružomberok,SVK,4.475
-Ž. Pančevo,FK Železničar Pančevo,SRB,4.05
-Radnički 1923,FK Radnički 1923,SRB,4.05
-Novi Pazar,FK Novi Pazar,SRB,4.05
-Radnicki Niš,FK Radnicki Niš,SRB,4.05
+Ž. Pančevo,FK Železničar Pančevo,SRB,4.137
+Radnički 1923,FK Radnički 1923,SRB,4.137
+Novi Pazar,FK Novi Pazar,SRB,4.137
+Radnicki Niš,FK Radnicki Niš,SRB,4.137
 UNA Strassen,FC UNA Strassen,LUX,4
 Liepāja,FK Liepāja,LVA,4
 Velež,FK Velež Mostar,BIH,4
@@ -377,8 +377,8 @@ Caernarfon,Caernarfon Town FC,WAL,2.5
 Haverfordwest,Haverfordwest County AFC,WAL,2.5
 Racing Union,Racing FC Union Luxembourg,LUX,2.5
 Makedonija,FK Makedonija GP Skopje,MKD,2.5
-ElbasanI,AF Elbasani,ALB,2.1
-Laç,KF Laçi,ALB,2.1
+ElbasanI,AF Elbasani,ALB,2.125
+Laç,KF Laçi,ALB,2.125
 FCSG,FC Sfintul Gheorghe,MDA,2.05
 ML Vitebsk,ML Vitebsk,BLR,2
 Sileks,FC Sileks,MKD,2
