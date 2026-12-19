@@ -6,10 +6,12 @@ import { readFileSync, existsSync } from 'node:fs';
 import { lerCsv } from '../../engine/csv.mjs';
 import { prepararJogos, rodar, PADRAO } from '../../engine/futebol/modelo.mjs';
 import { previsao } from '../../engine/futebol/forca.mjs';
-import { simularLiga, simularUefa } from '../../engine/futebol/temporada.mjs';
+import { simularLiga, simularUefa, classificadosChampions, potesDaChampions, championsSorteada } from '../../engine/futebol/temporada.mjs';
 import { LIGAS, COMPETICOES, porId, temporadaDe, vagasDaLiga, vagasPorRanking } from '../../engine/futebol/competicoes.mjs';
 import { coeficienteDe } from '../../engine/futebol/coeficiente.mjs';
-import { novaLinha, somar, ordenar } from '../../engine/futebol/torneio.mjs';
+import { novaLinha, somar, ordenar, copiar } from '../../engine/futebol/torneio.mjs';
+import { contextoDe } from '../../engine/futebol/modelo.mjs';
+import { mulberry32 } from '../../engine/rng.mjs';
 import { pontosReais, clubesPorPais, pontosFifaReais } from '../../engine/futebol/pontuacao.mjs';
 
 const arq = (f) => new URL(`../../data/futebol/${f}`, import.meta.url);
@@ -95,13 +97,18 @@ export function projetar({ n = 10000, ate = null } = {}) {
   // o ranking da FIFA para o Mundial de Clubes de 2029.
   const paisLiga = new Map();
   for (const j of jogos) { const c = porId[j.comp]; if (c?.pais && c.tipo !== 'uefa') for (const x of [j.casa, j.fora]) paisLiga.set(`${j.temporada}|${x}`, c.pais); }
-  const paisDe = (c) => paisLiga.get(`${temporada}|${c}`) ?? paisLiga.get(`${temporada - 1}|${c}`) ?? coeficiente.pais(c);
+  const paisMemo = new Map();
+  const paisDe = (c) => {
+    if (!paisMemo.has(c)) paisMemo.set(c, paisLiga.get(`${temporada}|${c}`) ?? paisLiga.get(`${temporada - 1}|${c}`) ?? coeficiente.pais(c));
+    return paisMemo.get(c);
+  };
   const somaPais = {}; // país -> Float64Array(n) de pontos
-  const mundial = { vagas: {}, pontos: {}, campeao: new Array(n) };
+  const mundial = { vagas: {}, pontos: {}, campeao: new Array(n), europa: new Array(n) };
   const fifaSim = new Array(n);
   const coletar = (id) => (s, pts, campeao, fifa) => {
     for (const [c, v] of Object.entries(pts)) { const pa = paisDe(c); if (pa) (somaPais[pa] ??= new Float64Array(n))[s] += v; }
     if (id === 'champions') { mundial.campeao[s] = campeao; fifaSim[s] = fifa; }
+    if (id === 'europa') mundial.europa[s] = campeao;
   };
 
   const uefa = [];
@@ -200,10 +207,48 @@ export function projetar({ n = 10000, ate = null } = {}) {
     for (const t of l.times) { const x = cont[t.clube] ?? [0, 0, 0]; t.champions = r3(x[0] / n); t.europa = r3(x[1] / n); t.conference = r3(x[2] / n); }
   }
 
-  // Mundial de Clubes de 2029: 12 vagas da UEFA. Os campeões da Champions de 2024-25 a 2027-28
-  // entram direto; o resto sai do ranking da FIFA (só Champions, as quatro temporadas), com no
-  // máximo dois clubes por país, campeões incluídos. Aqui: o ranking como ficaria se fechasse no
-  // fim de 2026-27 (2027-28 ainda nem tem sorteio), guardando uma vaga para o campeão de 2027-28.
+  // Champions de 2027-28, simulação a simulação: os 36 pela lista de acesso, a partir da ordem
+  // final de cada liga e dos campeões europeus desta temporada (engine/futebol/temporada.mjs,
+  // classificadosChampions), potes pelo coeficiente de clubes da UEFA, sorteio, fase de liga e
+  // mata-mata, com a força de hoje (sem regressão para a temporada seguinte).
+  const seguinte = { fifa: new Array(n), campeao: new Array(n), joga: {} };
+  const ligasSim = LIGAS.filter((L) => ordens[L.id]?.[0]);
+  if (fifaSim[0] && ligasSim.length === LIGAS.length) {
+    const onze = new Set(LIGAS.map((L) => L.pais));
+    const melhor = {};
+    for (const j of daTemp) {
+      if (porId[j.comp]?.tipo !== 'uefa') continue;
+      for (const c of [j.casa, j.fora]) {
+        const pa = paisDe(c), v = nota(c)?.forca;
+        if (!pa || onze.has(pa) || v === undefined) continue;
+        if (!melhor[pa] || v > melhor[pa][1]) melhor[pa] = [c, v];
+      }
+    }
+    const estrangeiros = Object.values(melhor).sort((a, b) => b[1] - a[1]).map(([c]) => c);
+    const candidatos = [...new Set([...LIGAS.flatMap((L) => ordens[L.id][0]), ...estrangeiros, ...mundial.campeao, ...mundial.europa])].filter((c) => forca.atk[c] !== undefined);
+    const base = { atk: Object.fromEntries(candidatos.map((c) => [c, forca.atk[c]])), def: Object.fromEntries(candidatos.map((c) => [c, forca.def[c]])) };
+    const coefC = new Map(candidatos.map((c) => [c, coeficiente(c)]));
+    const rnd = mulberry32(2028), ctxDe = contextoDe(p, gols);
+    for (let s = 0; s < n; s++) {
+      const f = copiar(base);
+      const ordensS = Object.fromEntries(LIGAS.map((L) => [L.id, ordens[L.id][s]]));
+      const cl = classificadosChampions({ ligas: LIGAS, ordens: ordensS, extra: epsSim[s] ?? [], titulares: [mundial.campeao[s], mundial.europa[s]], estrangeiros, f, rnd, alfa: p.alfa, ctxDe });
+      if (!cl) { seguinte.fifa = null; break; }
+      for (const c of cl) seguinte.joga[c] = (seguinte.joga[c] ?? 0) + 1;
+      const r = championsSorteada(f, potesDaChampions(cl, mundial.campeao[s], (c) => coefC.get(c) ?? null), { rnd, alfa: p.alfa, ctxDe, paisDe });
+      seguinte.fifa[s] = r.fifa; seguinte.campeao[s] = r.campeao;
+    }
+  }
+  const com2728 = !!seguinte.fifa?.[n - 1];
+
+  // Mundial de Clubes de 2029: 12 vagas da UEFA (a regra publicada para 32 clubes; os 48 clubes
+  // ainda não têm lista de vagas). Os campeões da Champions de 2024-25 a 2027-28 entram direto;
+  // o resto sai do ranking da FIFA (só Champions, as quatro temporadas), com no máximo dois
+  // clubes por país, campeões incluídos (passam do limite só se forem mais de dois campeões).
+  // 2026-27 e 2027-28 são simuladas; sem a de 2027-28 (alguma liga travada), o ranking fecha no
+  // fim de 2026-27 guardando uma vaga para o campeão de 2027-28.
+  // CENARIOS: um Mundial de 48 clubes com a mesma fatia da UEFA (12 de 32 → 18 de 48), mesmas regras.
+  const VAGAS = 12, CENARIOS = [18];
   let mundial_clubes = null;
   if (fifaSim[0]) {
     const campeoes = [];
@@ -217,28 +262,36 @@ export function projetar({ n = 10000, ate = null } = {}) {
     for (let s = 0; s < n; s++) {
       const tot = { ...fifaReal };
       for (const [c, v] of Object.entries(fifaSim[s])) tot[c] = (tot[c] ?? 0) + v;
+      if (com2728) for (const [c, v] of Object.entries(seguinte.fifa[s])) tot[c] = (tot[c] ?? 0) + v;
       for (const [c, v] of Object.entries(tot)) soma[c] = (soma[c] ?? 0) + v;
-      const diretos = [...new Set([...campeoes, mundial.campeao[s]])];
-      const porPais = {};
-      const dentro = new Set(diretos);
-      for (const c of diretos) porPais[paisDe(c)] = (porPais[paisDe(c)] ?? 0) + 1;
-      const livres = 12 - 1 - diretos.length;
-      let k = 0;
-      for (const [c] of Object.entries(tot).sort((a, b) => b[1] - a[1])) {
-        if (k >= livres) break;
-        if (dentro.has(c)) continue;
-        const pa = paisDe(c);
-        if ((porPais[pa] ?? 0) >= 2) continue;
-        porPais[pa] = (porPais[pa] ?? 0) + 1; dentro.add(c); k++;
+      const diretos = [...new Set([...campeoes, mundial.campeao[s], ...(com2728 ? [seguinte.campeao[s]] : [])])];
+      const ordem = Object.entries(tot).sort((a, b) => b[1] - a[1]).map(([c]) => c);
+      for (const V of [VAGAS, ...CENARIOS]) {
+        const porPais = {};
+        const dentro = new Set(diretos);
+        for (const c of diretos) porPais[paisDe(c)] = (porPais[paisDe(c)] ?? 0) + 1;
+        const livres = V - (com2728 ? 0 : 1) - diretos.length;
+        let k = 0;
+        for (const c of ordem) {
+          if (k >= livres) break;
+          if (dentro.has(c)) continue;
+          const pa = paisDe(c);
+          if ((porPais[pa] ?? 0) >= 2) continue;
+          porPais[pa] = (porPais[pa] ?? 0) + 1; dentro.add(c); k++;
+        }
+        const cont = (conta[V] ??= {});
+        for (const c of dentro) cont[c] = (cont[c] ?? 0) + 1;
       }
-      for (const c of dentro) conta[c] = (conta[c] ?? 0) + 1;
     }
     const nCamp = {}; for (const c of mundial.campeao) nCamp[c] = (nCamp[c] ?? 0) + 1;
+    const nCamp2 = {}; if (com2728) for (const c of seguinte.campeao) nCamp2[c] = (nCamp2[c] ?? 0) + 1;
     mundial_clubes = {
+      vagas: VAGAS, cenarios: CENARIOS, com_2027_28: com2728,
       campeoes: [...new Set(campeoes)],
       clubes: Object.keys(soma).map((c) => ({
         clube: c, pais: paisDe(c), real: fifaReal[c] ?? 0, pontos: +(soma[c] / n).toFixed(1),
-        vaga: r3((conta[c] ?? 0) / n), campeao: r3((nCamp[c] ?? 0) / n), ja: campeoes.includes(c)
+        vaga: r3((conta[VAGAS][c] ?? 0) / n), ...Object.fromEntries(CENARIOS.map((V) => [`vaga_${V}`, r3((conta[V][c] ?? 0) / n)])), campeao: r3((nCamp[c] ?? 0) / n), ja: campeoes.includes(c),
+        ...(com2728 ? { joga_2027_28: r3((seguinte.joga[c] ?? 0) / n), campeao_2027_28: r3((nCamp2[c] ?? 0) / n) } : {})
       })).sort((a, b) => b.pontos - a.pontos).slice(0, 30)
     };
   }

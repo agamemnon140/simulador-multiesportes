@@ -8,21 +8,22 @@
 // lista de acesso de 2027-28 (ranking de países de 2021-22 a 2025-26: Inglaterra, Itália, Espanha,
 // Alemanha e França 1º a 5º; Portugal 6º; Holanda 7º; Bélgica 8º; Turquia 9º; Grécia 11º; Escócia
 // fora dos 15; ver vagasPorRanking), com a vaga do campeão da copa nacional contada como a próxima posição
-// da liga (a cascata das copas ainda não é simulada); inclui fases prévias. rebaixa = rebaixados
+// da liga (a cascata das copas ainda não é simulada); inclui fases prévias. diretas: dessas vagas
+// da Champions, quantas vão direto à fase de liga (1º a 4º do ranking, 4; 5º, 3; 6º, 2; 7º a 10º, 1). rebaixa = rebaixados
 // diretos (null onde o regulamento tem playoffs que o modelo ainda não simula). split: a divisão da Escócia.
 // playoffs: liga com fase final que o modelo ainda não simula (só a fase regular).
 export const LIGAS = [
-  { id: 'premier', slug: 'eng.1', fd: 'E0', pais: 'ENG', nome: 'Premier League', tipo: 'liga', clubes: 20, desempate: 'saldo', zonas: { champions: 4, europa: 2, conference: 1, rebaixa: 3 } },
-  { id: 'laliga', slug: 'esp.1', fd: 'SP1', pais: 'ESP', nome: 'LaLiga', tipo: 'liga', clubes: 20, desempate: 'direto', zonas: { champions: 4, europa: 2, conference: 1, rebaixa: 3 } },
-  { id: 'serie-a', slug: 'ita.1', fd: 'I1', pais: 'ITA', nome: 'Serie A', tipo: 'liga', clubes: 20, desempate: 'direto', zonas: { champions: 4, europa: 2, conference: 1, rebaixa: 3 } },
-  { id: 'bundesliga', slug: 'ger.1', fd: 'D1', pais: 'GER', nome: 'Bundesliga', tipo: 'liga', clubes: 18, desempate: 'saldo', zonas: { champions: 4, europa: 2, conference: 1, rebaixa: 2 } },
-  { id: 'ligue-1', slug: 'fra.1', fd: 'F1', pais: 'FRA', nome: 'Ligue 1', tipo: 'liga', clubes: 18, desempate: 'saldo', zonas: { champions: 4, europa: 2, conference: 1, rebaixa: 2 } },
-  { id: 'portugal', slug: 'por.1', fd: 'P1', pais: 'POR', nome: 'Liga Portugal', tipo: 'liga', clubes: 18, desempate: 'direto', zonas: { champions: 3, europa: 2, conference: 1, rebaixa: 2 } },
-  { id: 'holanda', slug: 'ned.1', fd: 'N1', pais: 'NED', nome: 'Eredivisie', tipo: 'liga', clubes: 18, desempate: 'saldo', zonas: { champions: 2, europa: 2, conference: 1, rebaixa: 2 } },
-  { id: 'belgica', slug: 'bel.1', fd: 'B1', pais: 'BEL', nome: 'Pro League (Bélgica)', tipo: 'liga', clubes: 16, desempate: 'saldo', zonas: { champions: 2, europa: 2, conference: 1, rebaixa: null }, playoffs: true },
-  { id: 'turquia', slug: 'tur.1', fd: 'T1', pais: 'TUR', nome: 'Süper Lig', tipo: 'liga', clubes: 18, desempate: 'direto', zonas: { champions: 2, europa: 2, conference: 1, rebaixa: null } },
-  { id: 'escocia', slug: 'sco.1', fd: 'SC0', pais: 'SCO', nome: 'Premiership (Escócia)', tipo: 'liga', clubes: 12, desempate: 'saldo', zonas: { champions: 2, europa: 1, conference: 2, rebaixa: 1 }, split: { total: 38, grupo: 6 } },
-  { id: 'grecia', slug: 'gre.1', fd: 'G1', pais: 'GRE', nome: 'Super League (Grécia)', tipo: 'liga', clubes: 14, desempate: 'direto', zonas: { champions: 2, europa: 1, conference: 2, rebaixa: null }, playoffs: true }
+  { id: 'premier', slug: 'eng.1', fd: 'E0', pais: 'ENG', nome: 'Premier League', tipo: 'liga', clubes: 20, desempate: 'saldo', zonas: { champions: 4, diretas: 4, europa: 2, conference: 1, rebaixa: 3 } },
+  { id: 'laliga', slug: 'esp.1', fd: 'SP1', pais: 'ESP', nome: 'LaLiga', tipo: 'liga', clubes: 20, desempate: 'direto', zonas: { champions: 4, diretas: 4, europa: 2, conference: 1, rebaixa: 3 } },
+  { id: 'serie-a', slug: 'ita.1', fd: 'I1', pais: 'ITA', nome: 'Serie A', tipo: 'liga', clubes: 20, desempate: 'direto', zonas: { champions: 4, diretas: 4, europa: 2, conference: 1, rebaixa: 3 } },
+  { id: 'bundesliga', slug: 'ger.1', fd: 'D1', pais: 'GER', nome: 'Bundesliga', tipo: 'liga', clubes: 18, desempate: 'saldo', zonas: { champions: 4, diretas: 4, europa: 2, conference: 1, rebaixa: 2 } },
+  { id: 'ligue-1', slug: 'fra.1', fd: 'F1', pais: 'FRA', nome: 'Ligue 1', tipo: 'liga', clubes: 18, desempate: 'saldo', zonas: { champions: 4, diretas: 3, europa: 2, conference: 1, rebaixa: 2 } },
+  { id: 'portugal', slug: 'por.1', fd: 'P1', pais: 'POR', nome: 'Liga Portugal', tipo: 'liga', clubes: 18, desempate: 'direto', zonas: { champions: 3, diretas: 2, europa: 2, conference: 1, rebaixa: 2 } },
+  { id: 'holanda', slug: 'ned.1', fd: 'N1', pais: 'NED', nome: 'Eredivisie', tipo: 'liga', clubes: 18, desempate: 'saldo', zonas: { champions: 2, diretas: 1, europa: 2, conference: 1, rebaixa: 2 } },
+  { id: 'belgica', slug: 'bel.1', fd: 'B1', pais: 'BEL', nome: 'Pro League (Bélgica)', tipo: 'liga', clubes: 16, desempate: 'saldo', zonas: { champions: 2, diretas: 1, europa: 2, conference: 1, rebaixa: null }, playoffs: true },
+  { id: 'turquia', slug: 'tur.1', fd: 'T1', pais: 'TUR', nome: 'Süper Lig', tipo: 'liga', clubes: 18, desempate: 'direto', zonas: { champions: 2, diretas: 1, europa: 2, conference: 1, rebaixa: null } },
+  { id: 'escocia', slug: 'sco.1', fd: 'SC0', pais: 'SCO', nome: 'Premiership (Escócia)', tipo: 'liga', clubes: 12, desempate: 'saldo', zonas: { champions: 2, diretas: 0, europa: 1, conference: 2, rebaixa: 1 }, split: { total: 38, grupo: 6 } },
+  { id: 'grecia', slug: 'gre.1', fd: 'G1', pais: 'GRE', nome: 'Super League (Grécia)', tipo: 'liga', clubes: 14, desempate: 'direto', zonas: { champions: 2, diretas: 0, europa: 1, conference: 2, rebaixa: null }, playoffs: true }
 ];
 
 export const COMPETICOES = [

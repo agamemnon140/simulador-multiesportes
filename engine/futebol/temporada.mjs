@@ -93,6 +93,52 @@ export function simularLiga(forca, liga, jogos, p, gols, { n = 10000, semente = 
 // 11/12 × 21/22, 7/8 contra 9/10 × 23/24. A chave depois segue a árvore: quem é 1º ou 2º só
 // encontra o outro na final. Ida e volta com o mais bem classificado decidindo em casa; final
 // em campo neutro.
+// Mata-mata de uma copa da UEFA a partir da ordem final da fase de liga (ord, 36 clubes), numa
+// simulação. real(a, b): o jogo já disputado com a em casa, se houver. Avisa quem a chamou por
+// placar(a, b, ga, gb) a cada jogo, entra(clube, fase) a cada fase alcançada e direto(clube) para
+// os oito que vão direto às oitavas. fases: lista para o rastro, ou null. Devolve a final.
+export function mataMata(f, ord, { rnd, alfa, ctxDe, comp, real = () => null, placar, entra, direto = () => {}, fases = null }) {
+  const mando = (c) => ({ comp, neutro: false, casa: c });
+  // Playoff: os pares de posições se enfrentam; dentro de cada par, o lado é sorteado.
+  const par = (i) => (rnd() < 0.5 ? [ord[i], ord[i + 1]] : [ord[i + 1], ord[i]]);
+  const confronto = (melhor, pior, nomeFase) => {
+    const r = real(pior, melhor), v = real(melhor, pior);
+    const x = idaEVolta(f, pior, melhor, mando(pior), rnd, alfa, {
+      ida: r ? [r.gc, r.gf] : null, volta: v ? [v.gc, v.gf] : null,
+      penaltis: v && v.pen_casa !== null ? (v.pen_casa > v.pen_fora ? melhor : pior) : null
+    });
+    for (const [gp, gm] of x.placares) placar(pior, melhor, gp, gm);
+    if (fases) fases.push({ fase: nomeFase, a: melhor, b: pior, placares: x.placares, vencedor: x.vencedor });
+    return x.vencedor;
+  };
+  const fase = (lista, nome) => { for (const [a, b] of lista) { entra(a, nome); entra(b, nome); } };
+  const po = [];
+  for (const [a, b] of [[8, 22], [10, 20], [12, 18], [14, 16]]) {
+    const A = par(a), B = par(b);
+    po.push([confronto(A[0], B[0], 'playoff'), confronto(A[1], B[1], 'playoff')]);
+  }
+  const oit = [];
+  for (const [k, pk] of [[0, 3], [2, 2], [4, 1], [6, 0]]) {
+    const S = par(k), W = po[pk];
+    oit.push([S[0], W[0]], [S[1], W[1]]);
+  }
+  fase(oit, 'oitavas');
+  for (const [a] of oit) direto(a);
+  // Árvore: oit[0] (1/2) com oit[6] (7/8), oit[2] (3/4) com oit[4] (5/6), e o mesmo do outro lado.
+  const v = oit.map(([a, b]) => confronto(a, b, 'oitavas'));
+  const qf = [[v[0], v[6]], [v[2], v[4]], [v[1], v[7]], [v[3], v[5]]];
+  fase(qf, 'quartas');
+  const vq = qf.map(([a, b]) => confronto(a, b, 'quartas'));
+  const sf = [[vq[0], vq[1]], [vq[2], vq[3]]];
+  fase(sf, 'semis');
+  const vs = sf.map(([a, b]) => confronto(a, b, 'semis'));
+  fase([vs], 'final');
+  const fin = jogoUnico(f, vs[0], vs[1], ctxDe({ comp, neutro: true }), rnd, alfa);
+  placar(vs[0], vs[1], fin.gc, fin.gf);
+  if (fases) fases.push({ fase: 'final', a: vs[0], b: vs[1], placares: [[fin.gc, fin.gf]], penaltis: fin.penaltis, vencedor: fin.vencedor });
+  return fin;
+}
+
 export function simularUefa(forca, comp, jogos, p, gols, { n = 10000, semente = 2027, rastro = false, coletar = null } = {}) {
   const rnd = mulberry32(semente);
   const ctxDe = contextoDe(p, gols);
@@ -113,7 +159,6 @@ export function simularUefa(forca, comp, jogos, p, gols, { n = 10000, semente = 
   const z = () => ({ pos: 0, top8: 0, playoff: 0, oitavas: 0, quartas: 0, semis: 0, final: 0, titulo: 0, pontos_uefa: 0 });
   const res = Object.fromEntries(clubes.map((c) => [c, z()]));
   const probJogo = Object.fromEntries(faltam.map((j) => [j.id, [0, 0, 0]]));
-  const neutro = { comp: comp.id, neutro: true }, mando = (c) => ({ comp: comp.id, neutro: false, casa: c });
   const bonusRodada = BONUS_RODADA[comp.id];
   let r1 = null;
 
@@ -133,50 +178,16 @@ export function simularUefa(forca, comp, jogos, p, gols, { n = 10000, semente = 
     const chave = Object.fromEntries(clubes.map((c) => [c, rnd()]));
     const ord = ordenar(clubes, tab, 'saldo', [], chave);
     ord.forEach((c, i) => { res[c].pos += i + 1; if (i < 8) res[c].top8++; else if (i < 24) res[c].playoff++; pts[c] += bonusDaFase(comp.id, i + 1); fifa[c] += i < 8 ? FIFA.direto : i < 24 ? FIFA.fase : 0; });
-    const fases = [];
-    // Playoff: os pares de posições se enfrentam; dentro de cada par, o lado é sorteado.
-    const par = (i) => (rnd() < 0.5 ? [ord[i], ord[i + 1]] : [ord[i + 1], ord[i]]);
-    const confronto = (melhor, pior, nomeFase) => {
-      const r = real(pior, melhor), v = real(melhor, pior);
-      const x = idaEVolta(f, pior, melhor, mando(pior), rnd, p.alfa, {
-        ida: r ? [r.gc, r.gf] : null, volta: v ? [v.gc, v.gf] : null,
-        penaltis: v && v.pen_casa !== null ? (v.pen_casa > v.pen_fora ? melhor : pior) : null
-      });
-      for (const [gp, gm] of x.placares) {
-        const [a, b] = pontosDoJogo(gp, gm); pts[pior] += a; pts[melhor] += b;
-        const [u, w] = pontosFifa(gp, gm); fifa[pior] += u; fifa[melhor] += w;
-      }
-      if (rastro) fases.push({ fase: nomeFase, a: melhor, b: pior, placares: x.placares, vencedor: x.vencedor });
-      return x.vencedor;
+    const fases = rastro ? [] : null;
+    const placar = (a, b, ga, gb) => {
+      const [x, y] = pontosDoJogo(ga, gb); pts[a] += x; pts[b] += y;
+      const [u, w] = pontosFifa(ga, gb); fifa[a] += u; fifa[b] += w;
     };
-    const po = [];
-    for (const [a, b] of [[8, 22], [10, 20], [12, 18], [14, 16]]) {
-      const A = par(a), B = par(b);
-      po.push([confronto(A[0], B[0], 'playoff'), confronto(A[1], B[1], 'playoff')]);
-    }
-    const oit = [];
-    for (const [k, pk] of [[0, 3], [2, 2], [4, 1], [6, 0]]) {
-      const S = par(k), W = po[pk];
-      oit.push([S[0], W[0]], [S[1], W[1]]);
-    }
-    const entra = (lista, campo) => { for (const [a, b] of lista) { res[a][campo]++; res[b][campo]++; pts[a] += bonusRodada; pts[b] += bonusRodada; fifa[a] += FIFA.fase; fifa[b] += FIFA.fase; } };
-    entra(oit, 'oitavas');
+    const entra = (c, campo) => { res[c][campo]++; pts[c] += bonusRodada; fifa[c] += FIFA.fase; };
     // No ranking da FIFA os 8 diretos já levaram os 12 da fase de liga; os 3 de chegar às oitavas
     // são só de quem veio do playoff.
-    for (const [a] of oit) fifa[a] -= FIFA.fase;
-    // Árvore: oit[0] (1/2) com oit[6] (7/8), oit[2] (3/4) com oit[4] (5/6), e o mesmo do outro lado.
-    const v = oit.map(([a, b]) => confronto(a, b, 'oitavas'));
-    const qf = [[v[0], v[6]], [v[2], v[4]], [v[1], v[7]], [v[3], v[5]]];
-    entra(qf, 'quartas');
-    const vq = qf.map(([a, b]) => confronto(a, b, 'quartas'));
-    const sf = [[vq[0], vq[1]], [vq[2], vq[3]]];
-    entra(sf, 'semis');
-    const vs = sf.map(([a, b]) => confronto(a, b, 'semis'));
-    entra([vs], 'final');
-    const fin = jogoUnico(f, vs[0], vs[1], ctxDe(neutro), rnd, p.alfa);
-    { const [a, b] = pontosDoJogo(fin.gc, fin.gf); pts[vs[0]] += a; pts[vs[1]] += b; }
-    { const [a, b] = pontosFifa(fin.gc, fin.gf); fifa[vs[0]] += a; fifa[vs[1]] += b; }
-    if (rastro) fases.push({ fase: 'final', a: vs[0], b: vs[1], placares: [[fin.gc, fin.gf]], penaltis: fin.penaltis, vencedor: fin.vencedor });
+    const direto = (c) => { fifa[c] -= FIFA.fase; };
+    const fin = mataMata(f, ord, { rnd, alfa: p.alfa, ctxDe, comp: comp.id, real, placar, entra, direto, fases });
     res[fin.vencedor].titulo++;
     for (const c of clubes) res[c].pontos_uefa += pts[c];
     if (coletar) coletar(s, pts, fin.vencedor, fifa);
@@ -188,4 +199,103 @@ export function simularUefa(forca, comp, jogos, p, gols, { n = 10000, semente = 
       oitavas: r.oitavas / n, quartas: r.quartas / n, semis: r.semis / n, final: r.final / n, titulo: r.titulo / n, pontos_uefa: r.pontos_uefa / n };
   });
   return { n, times, jogos: Object.fromEntries(Object.entries(probJogo).map(([id, v]) => [id, v.map((x) => x / n)])), ...(rastro ? { rastro: r1 } : {}) };
+}
+
+// Sorteio da fase de liga de 36 (desde 2024-25): quatro potes de 9, oito jogos por clube, dois
+// contra cada pote (um em casa, um fora), sem clubes do mesmo país. potes: 4 listas de 9.
+// Entre dois potes, A[k] recebe B[σ(k)] e visita B[σ(k+1)]; dentro do pote, um ciclo sorteado.
+// Assim cada clube tem um mando e uma visita contra cada pote. Refaz a permutação até 50 vezes
+// para evitar o mesmo país; depois aceita (o limite de dois rivais por país não é simulado).
+export function sortearFaseDeLiga(potes, rnd, paisDe = () => null) {
+  const embaralhar = (a) => { const x = [...a]; for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; };
+  const mesmo = (a, b) => { const p = paisDe(a); return p !== null && p !== undefined && p === paisDe(b); };
+  const jogos = [];
+  for (let i = 0; i < 4; i++) for (let j = i; j < 4; j++) {
+    let par = null;
+    for (let t = 0; t < 50 && !par; t++) {
+      const A = potes[i], B = embaralhar(potes[j]), m = A.length, lista = [];
+      if (i === j) for (let k = 0; k < m; k++) lista.push([B[k], B[(k + 1) % m]]);
+      else for (let k = 0; k < m; k++) lista.push([A[k], B[k]], [B[(k + 1) % m], A[k]]);
+      if (t === 49 || !lista.some(([a, b]) => mesmo(a, b))) par = lista;
+    }
+    for (const [casa, fora] of par) jogos.push({ casa, fora });
+  }
+  return jogos;
+}
+
+// Uma Champions inteira ainda sem sorteio (a da temporada seguinte), numa simulação: sorteio,
+// fase de liga e mata-mata. potes: 4 listas de 9 clubes. f: força mutável desta simulação.
+// Devolve os pontos do ranking da FIFA de cada clube e o campeão.
+export function championsSorteada(f, potes, { rnd, alfa, ctxDe, paisDe }) {
+  const comp = 'champions';
+  const clubes = potes.flat();
+  const tab = Object.fromEntries(clubes.map((c) => [c, novaLinha()]));
+  const fifa = Object.fromEntries(clubes.map((c) => [c, 0]));
+  const placar = (a, b, ga, gb) => { const [x, y] = pontosFifa(ga, gb); fifa[a] += x; fifa[b] += y; };
+  for (const j of sortearFaseDeLiga(potes, rnd, paisDe)) {
+    const [gc, gf] = jogar(f, j.casa, j.fora, ctxDe({ comp, neutro: false }), rnd, alfa);
+    somar(tab, j.casa, j.fora, gc, gf);
+    placar(j.casa, j.fora, gc, gf);
+  }
+  const chave = Object.fromEntries(clubes.map((c) => [c, rnd()]));
+  const ord = ordenar(clubes, tab, 'saldo', [], chave);
+  ord.forEach((c, i) => { fifa[c] += i < 8 ? FIFA.direto : i < 24 ? FIFA.fase : 0; });
+  const fin = mataMata(f, ord, { rnd, alfa, ctxDe, comp, placar, entra: (c) => { fifa[c] += FIFA.fase; }, direto: (c) => { fifa[c] -= FIFA.fase; } });
+  return { fifa, campeao: fin.vencedor };
+}
+
+// Os 36 da fase de liga da Champions seguinte numa simulação, pela lista de acesso da UEFA,
+// simplificada:
+//   - direto: os dois campeões da temporada (Champions e Europa League), as `diretas` de cada
+//     liga e, nos dois países da vaga extra, o primeiro clube fora da zona da Champions;
+//   - a vaga do campeão da Champions que já entrou pela liga passa ao campeão da Grécia (11º do
+//     ranking), como no regulamento;
+//   - o resto sai de eliminatórias de ida e volta, com pares sorteados, entre os clubes das 11
+//     ligas que iriam às fases prévias (caminho da liga e dos campeões) e os de fora delas
+//     (`estrangeiros`, o mais forte de cada país, do mais forte ao mais fraco), até sobrarem as
+//     vagas que faltam.
+// ordens: liga -> ordem final da liga nesta simulação. Devolve null se faltar alguma liga.
+export function classificadosChampions({ ligas, ordens, extra = [], titulares = [], estrangeiros = [], f, rnd, alfa, ctxDe }) {
+  if (ligas.some((L) => !ordens[L.id])) return null;
+  const dentro = new Set(titulares.filter(Boolean));
+  const [campeaoCL] = titulares;
+  let pelaLiga = false;
+  for (const L of ligas) {
+    const ord = ordens[L.id];
+    for (let i = 0; i < L.zonas.diretas; i++) { if (ord[i] === campeaoCL) pelaLiga = true; dentro.add(ord[i]); }
+  }
+  const grecia = ligas.find((L) => L.pais === 'GRE');
+  if (pelaLiga && grecia) dentro.add(ordens[grecia.id][0]);
+  for (const pa of extra) {
+    const L = ligas.find((x) => x.pais === pa);
+    if (!L) continue;
+    const c = ordens[L.id].slice(L.zonas.champions).find((x) => !dentro.has(x));
+    if (c) dentro.add(c);
+  }
+  const pool = [];
+  for (const L of ligas) for (const c of ordens[L.id].slice(0, L.zonas.champions)) if (!dentro.has(c) && !pool.includes(c)) pool.push(c);
+  const fora = estrangeiros.filter((c) => !dentro.has(c) && !pool.includes(c));
+  const vagas = 36 - dentro.size;
+  pool.push(...fora.splice(0, Math.max(8, vagas - pool.length)));
+  // Eliminatórias: a cada rodada, quantos confrontos forem precisos (no máximo metade do grupo).
+  const ctx = ctxDe({ comp: 'champions', neutro: false });
+  let vivos = pool;
+  while (vivos.length > vagas) {
+    const x = [...vivos];
+    for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; }
+    const k = Math.min(x.length - vagas, Math.floor(x.length / 2)), perdem = new Set();
+    for (let i = 0; i < k; i++) perdem.add(idaEVolta(f, x[2 * i], x[2 * i + 1], ctx, rnd, alfa).perdedor);
+    vivos = vivos.filter((c) => !perdem.has(c));
+  }
+  const out = [...dentro, ...vivos, ...fora].slice(0, 36);
+  return out.length === 36 ? out : null;
+}
+
+// Potes da fase de liga: o campeão da Champions no pote 1 e os outros pelo coeficiente de
+// clubes da UEFA (coef(c): maior é melhor; sem coeficiente, no fim).
+export function potesDaChampions(clubes, campeao, coef) {
+  const v = (c) => coef(c) ?? -Infinity;
+  const resto = clubes.filter((c) => c !== campeao).sort((a, b) => v(b) - v(a));
+  const ord = clubes.includes(campeao) ? [campeao, ...resto] : resto;
+  return [0, 1, 2, 3].map((i) => ord.slice(9 * i, 9 * i + 9));
 }

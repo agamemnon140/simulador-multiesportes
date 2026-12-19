@@ -101,3 +101,41 @@ test('vagas pela posição do país no ranking (lista de acesso padrão)', async
   assert.equal(porId.portugal.zonas.champions, 3); // 6º no ranking de 2021-22 a 2025-26
   assert.equal(porId.holanda.zonas.champions, 2); // 7º
 });
+
+test('sorteio da fase de liga: 8 jogos por clube, 4 em casa, dois contra cada pote, sem jogo repetido', async () => {
+  const { sortearFaseDeLiga } = await import('../../engine/futebol/temporada.mjs');
+  const { mulberry32 } = await import('../../engine/rng.mjs');
+  const potes = [0, 1, 2, 3].map((p) => Array.from({ length: 9 }, (_, i) => `p${p}c${i}`));
+  const pais = (c) => ['ENG', 'ESP', 'ITA'][+c.at(-1) % 3];
+  const js = sortearFaseDeLiga(potes, mulberry32(7), pais);
+  assert.equal(js.length, 144);
+  const pares = new Set(js.map((j) => [j.casa, j.fora].sort().join('-')));
+  assert.equal(pares.size, 144);
+  for (const c of potes.flat()) {
+    const meus = js.filter((j) => j.casa === c || j.fora === c);
+    assert.equal(meus.length, 8);
+    assert.equal(meus.filter((j) => j.casa === c).length, 4);
+    for (const p of [0, 1, 2, 3]) assert.equal(meus.filter((j) => (j.casa === c ? j.fora : j.casa).startsWith(`p${p}`)).length, 2);
+  }
+});
+
+test('classificados da Champions seguinte: 36 sem repetir, campeões e diretas das ligas dentro', async () => {
+  const { classificadosChampions, potesDaChampions, championsSorteada } = await import('../../engine/futebol/temporada.mjs');
+  const { mulberry32 } = await import('../../engine/rng.mjs');
+  const { contextoDe } = await import('../../engine/futebol/modelo.mjs');
+  const ordens = Object.fromEntries(LIGAS.map((L) => [L.id, Array.from({ length: L.clubes }, (_, i) => `${L.id}-${i + 1}`)]));
+  const estrangeiros = Array.from({ length: 30 }, (_, i) => `fora-${i}`);
+  const todos = [...Object.values(ordens).flat(), ...estrangeiros];
+  const f = forcaDe(todos), rnd = mulberry32(3), ctxDe = contextoDe(PADRAO, gols);
+  // campeão da Champions já classificado pela liga: a vaga passa ao campeão da Grécia
+  const cl = classificadosChampions({ ligas: LIGAS, ordens, extra: ['ENG', 'ITA'], titulares: ['premier-2', 'fora-29'], estrangeiros, f, rnd, alfa: PADRAO.alfa, ctxDe });
+  assert.equal(cl.length, 36);
+  assert.equal(new Set(cl).size, 36);
+  for (const c of ['premier-1', 'premier-4', 'premier-5', 'serie-a-5', 'ligue-1-3', 'portugal-2', 'holanda-1', 'grecia-1', 'fora-29']) assert.ok(cl.includes(c), c);
+  assert.ok(!cl.includes('premier-6') && !cl.includes('laliga-5'));
+  const potes = potesDaChampions(cl, 'premier-2', () => null);
+  assert.equal(potes[0][0], 'premier-2');
+  const r = championsSorteada(f, potes, { rnd, alfa: PADRAO.alfa, ctxDe, paisDe: () => null });
+  assert.ok(cl.includes(r.campeao));
+  assert.ok(Object.values(r.fifa).every((v) => v >= 0));
+});
