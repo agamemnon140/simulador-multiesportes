@@ -539,12 +539,14 @@ function Vagas() {
             ({m.campeoes.map(nome).join(' e ')} já garantido); as outras saem do ranking da FIFA, só com a Champions dessas quatro
             temporadas: vitória 3, empate 1 e 3 por fase alcançada (12 para quem vai direto às oitavas), no máximo dois clubes por país.
             Ordem pelos pontos projetados; "Vaga" já conta o limite por país e a chance de o clube ganhar a Champions.
-            Aqui, o ranking como ficaria se fechasse no fim de 2026-27, guardando uma vaga para o campeão de 2027-28, que ainda vai
-            pesar. "Real" soma 2024-25 e 2025-26, já disputadas.
+            {m.com_2027_28
+              ? ' As temporadas que faltam, 2026-27 e 2027-28, são simuladas. Para 2027-28, os 36 da fase de liga saem da lista de acesso da UEFA a partir da tabela final simulada de cada liga, dos campeões europeus desta temporada e da vaga extra; depois vêm o sorteio, a fase de liga e o mata-mata, com a força de hoje. A Champions de 2028-29 termina perto do Mundial e não conta.'
+              : ' Aqui, o ranking como ficaria se fechasse no fim de 2026-27, guardando uma vaga para o campeão de 2027-28, que ainda vai pesar.'}
+            {' '}"Real" soma 2024-25 e 2025-26, já disputadas. A FIFA deve levar o Mundial a 48 clubes, mas ainda não publicou as vagas; até lá vale a regra de 12.{(m.cenarios ?? []).map((V) => ` "Com ${V}" é um cenário: a chance se a UEFA tiver ${V} vagas (a mesma fatia de 12 em 32), com as mesmas regras, inclusive o limite de dois por país.`)}
           </p>
           <div className="rolagem">
             <table className="tabela">
-              <thead><tr><th className="num">#</th><th className="fixa">Clube</th><th className="num">Real</th><th className="num">Projetado</th><th className="num">Vaga</th><th className="num" title="Chance de ganhar a Champions 2026-27">Título</th></tr></thead>
+              <thead><tr><th className="num">#</th><th className="fixa">Clube</th><th className="num">Real</th><th className="num">Projetado</th><th className="num">Vaga</th>{(m.cenarios ?? []).map((V) => <th key={V} className="num" title={`Chance se a UEFA tiver ${V} vagas`}>Com {V}</th>)}<th className="num" title="Chance de ganhar a Champions 2026-27">Título 26-27</th>{m.com_2027_28 && <><th className="num" title="Chance de jogar a fase de liga da Champions 2027-28">Joga 27-28</th><th className="num" title="Chance de ganhar a Champions 2027-28">Título 27-28</th></>}</tr></thead>
               <tbody>
                 {m.clubes.map((c, i) => (
                   <tr key={c.clube}>
@@ -553,7 +555,9 @@ function Vagas() {
                     <td className="num">{c.real}</td>
                     <td className="num"><strong>{decimal(c.pontos, 1)}</strong></td>
                     <CelProb p={c.ja ? 1 : c.vaga} />
+                    {(m.cenarios ?? []).map((V) => <CelProb key={V} p={c.ja ? 1 : c[`vaga_${V}`]} />)}
                     <CelProb p={c.campeao} />
+                    {m.com_2027_28 && <><CelProb p={c.joga_2027_28} /><CelProb p={c.campeao_2027_28} /></>}
                   </tr>
                 ))}
               </tbody>
