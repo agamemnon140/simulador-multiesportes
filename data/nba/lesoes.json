@@ -1,14 +1,14 @@
 {
- "atualizado": "2026-12-19T19:49:17Z",
+ "atualizado": "2026-12-19T22:27:23Z",
  "lesoes": [
   {
    "time": "1",
    "atleta": "4397183",
    "nome": "Aaron Wiggins",
    "status": "Out",
-   "data": "2026-12-18",
-   "nota": "Wiggins (Achilles) won't play in Saturday's game against the Magic, Brad Rowland of the Locked On Podcast Network reports.",
-   "volta": "2026-12-20"
+   "data": "2026-12-19",
+   "nota": "Wiggins has been diagnosed with left Achilles tendinitis and will be re-evaluated in 10-14 days, Brad Rowland of the Locked On Podcast Network reports.",
+   "volta": "2027-01-10"
   },
   {
    "time": "1",
@@ -57,29 +57,11 @@
   },
   {
    "time": "2",
-   "atleta": "4593841",
-   "nome": "Baylor Scheierman",
-   "status": "Day-To-Day",
-   "data": "2026-12-19",
-   "nota": "Scheierman (rest) won't play in Friday's game against the Jazz, Zack Cox of the Boston Herald reports.",
-   "volta": "2026-12-20"
-  },
-  {
-   "time": "2",
    "atleta": "4397424",
    "nome": "Neemias Queta",
    "status": "Day-To-Day",
    "data": "2026-12-19",
-   "nota": "Queta (knee) won't return to Friday's game against the Jazz, Bobby Manning of CLNS Media Network reports.",
-   "volta": "2026-12-20"
-  },
-  {
-   "time": "17",
-   "atleta": "5175643",
-   "nome": "Egor Demin",
-   "status": "Day-To-Day",
-   "data": "2026-12-19",
-   "nota": "Demin won't play in Friday's game against the Magic due to an illness, Erik Slater of ClutchPoints.com reports.",
+   "nota": "Queta (knee) is questionable for Sunday's game against the Pistons.",
    "volta": "2026-12-20"
   },
   {
@@ -93,15 +75,6 @@
   },
   {
    "time": "30",
-   "atleta": "4433287",
-   "nome": "Brandon Miller",
-   "status": "Day-To-Day",
-   "data": "2026-12-19",
-   "nota": "Miller (concussion-like symptoms) is listed as probable for Saturday's game against the Trail Blazers.",
-   "volta": "2026-12-19"
-  },
-  {
-   "time": "30",
    "atleta": "5061575",
    "nome": "Kon Knueppel",
    "status": "Out",
@@ -111,11 +84,38 @@
   },
   {
    "time": "4",
-   "atleta": "4871145",
-   "nome": "Josh Giddey",
+   "atleta": "2595516",
+   "nome": "Norman Powell",
    "status": "Day-To-Day",
    "data": "2026-12-19",
-   "nota": "Giddey accounted for 13 points (6-11 FG, 1-2 3Pt, 0-1 FT), 10 rebounds, 10 assists and two steals across 33 minutes in Friday's 111-107 win over the Spurs.",
+   "nota": "Powell (illness) is listed as questionable ahead of Saturday's game against the Mavericks.",
+   "volta": "2026-12-19"
+  },
+  {
+   "time": "4",
+   "atleta": "4431687",
+   "nome": "Patrick Williams",
+   "status": "Day-To-Day",
+   "data": "2026-12-19",
+   "nota": "Williams (hamstring) is listed as probable for Saturday's game against the Mavericks.",
+   "volta": "2026-12-19"
+  },
+  {
+   "time": "4",
+   "atleta": "4397189",
+   "nome": "Jalen Smith",
+   "status": "Day-To-Day",
+   "data": "2026-12-19",
+   "nota": "Smith (calf) is listed as doubtful for Saturday's game versus Dallas.",
+   "volta": "2026-12-19"
+  },
+  {
+   "time": "4",
+   "atleta": "4395626",
+   "nome": "Tre Jones",
+   "status": "Day-To-Day",
+   "data": "2026-12-19",
+   "nota": "Jones is questionable for Saturday's game against Dallas due to an illness.",
    "volta": "2026-12-19"
   },
   {
@@ -124,7 +124,16 @@
    "nome": "Noa Essengue",
    "status": "Day-To-Day",
    "data": "2026-12-19",
-   "nota": "Essengue (neck) is out for Friday's game against the Spurs.",
+   "nota": "Essengue is listed as questionable for Saturday's game against the Mavericks due to a left pelvic contusion.",
+   "volta": "2026-12-19"
+  },
+  {
+   "time": "4",
+   "atleta": "4871145",
+   "nome": "Josh Giddey",
+   "status": "Day-To-Day",
+   "data": "2026-12-19",
+   "nota": "Giddey (shoulder) is listed as probable for Saturday's game in Dallas.",
    "volta": "2026-12-19"
   },
   {
@@ -399,11 +408,20 @@
   },
   {
    "time": "13",
+   "atleta": "5060631",
+   "nome": "Adou Thiero",
+   "status": "Day-To-Day",
+   "data": "2026-12-19",
+   "nota": "Thiero is questionable to play Saturday in Denver due to a left orbital contusion, Dave McMenamin of ESPN.com reports.",
+   "volta": "2026-12-19"
+  },
+  {
+   "time": "13",
    "atleta": "3907498",
    "nome": "Matisse Thybulle",
    "status": "Day-To-Day",
    "data": "2026-12-19",
-   "nota": "Thybulle (knee) will not return to Friday's game at Minnesota, Thuc Nhi Nguyen of the Los Angeles Times reports. He'll finish with two steals in six minutes.",
+   "nota": "Thybulle (knee) is questionable for Saturday's game against Denver, Dave McMenamin of ESPN.com reports.",
    "volta": "2026-12-19"
   },
   {
@@ -411,9 +429,18 @@
    "atleta": "4683774",
    "nome": "Bronny James",
    "status": "Out",
-   "data": "2026-12-17",
-   "nota": "James (illness) is listed as out for Friday's game in Minnesota.",
-   "volta": "2026-12-19"
+   "data": "2026-12-19",
+   "nota": "James (illness) is out for Saturday's game in Denver, Dave McMenamin of ESPN.com reports.",
+   "volta": "2026-12-21"
+  },
+  {
+   "time": "13",
+   "atleta": "3945274",
+   "nome": "Luka Doncic",
+   "status": "Out",
+   "data": "2026-12-19",
+   "nota": "Doncic has been ruled out for Saturday's game against the Nuggets due to a right calf contusion, Dave McMenamin of ESPN.com reports.",
+   "volta": "2026-12-21"
   },
   {
    "time": "29",
@@ -484,7 +511,7 @@
    "nome": "Andrew Wiggins",
    "status": "Day-To-Day",
    "data": "2026-12-19",
-   "nota": "Wiggins (personal) is out for Friday's game against the Clippers.",
+   "nota": "Wiggins (personal) is listed as questionable for Sunday's game versus Sacramento.",
    "volta": "2026-12-20"
   },
   {
@@ -493,7 +520,7 @@
    "nome": "Davion Mitchell",
    "status": "Day-To-Day",
    "data": "2026-12-19",
-   "nota": "Mitchell (hamstring) won't play in Friday's game against the Clippers, Eric Nehm of The Athletic reports.",
+   "nota": "Mitchell (hamstring) is probable for Sunday's game against the Kings.",
    "volta": "2026-12-20"
   },
   {
@@ -831,24 +858,6 @@
   },
   {
    "time": "22",
-   "atleta": "5217746",
-   "nome": "Yang Hansen",
-   "status": "Out",
-   "data": "2026-12-18",
-   "nota": "Hansen (ankle) is questionable for Saturday's game against Charlotte.",
-   "volta": "2026-12-19"
-  },
-  {
-   "time": "22",
-   "atleta": "3995",
-   "nome": "Jrue Holiday",
-   "status": "Out",
-   "data": "2026-12-18",
-   "nota": "Holiday (shoulder) is questionable for Saturday's game in Charlotte.",
-   "volta": "2026-12-19"
-  },
-  {
-   "time": "22",
    "atleta": "6606",
    "nome": "Damian Lillard",
    "status": "Out",
@@ -881,7 +890,7 @@
    "status": "Day-To-Day",
    "data": "2026-12-19",
    "nota": "Murray (ankle) is listed as out for Friday's game against New Orleans.",
-   "volta": "2026-12-20"
+   "volta": "2026-12-21"
   },
   {
    "time": "23",
@@ -925,16 +934,7 @@
    "nome": "Jamison Battle",
    "status": "Day-To-Day",
    "data": "2026-12-19",
-   "nota": "Battle (back) won't play in Friday's game against the Warriors, Blake Murphy of Sportsnet.ca reports.",
-   "volta": "2026-12-20"
-  },
-  {
-   "time": "28",
-   "atleta": "4433134",
-   "nome": "Scottie Barnes",
-   "status": "Day-To-Day",
-   "data": "2026-12-19",
-   "nota": "Barnes (knee) is out for Friday's game against the Warriors.",
+   "nota": "Battle (back) is questionable for Sunday's game versus the Rockets.",
    "volta": "2026-12-20"
   },
   {
@@ -943,8 +943,26 @@
    "nome": "Jakob Poeltl",
    "status": "Day-To-Day",
    "data": "2026-12-19",
-   "nota": "Poeltl won't return to Friday's game against the Warriors due to an oblique injury, Eric Smith of Sportsnet 590 The Fan reports.",
+   "nota": "Poeltl (oblique) is listed as questionable for Sunday's game against the Rockets.",
    "volta": "2026-12-20"
+  },
+  {
+   "time": "28",
+   "atleta": "4432241",
+   "nome": "Jamal Shead",
+   "status": "Day-To-Day",
+   "data": "2026-12-19",
+   "nota": "Shead is questionable to play Saturday against the Rockets due to an illness.",
+   "volta": "2026-12-20"
+  },
+  {
+   "time": "28",
+   "atleta": "4433134",
+   "nome": "Scottie Barnes",
+   "status": "Out",
+   "data": "2026-12-19",
+   "nota": "Barnes (knee) is out for Sunday's tilt with the Rockets.",
+   "volta": "2026-12-22"
   },
   {
    "time": "28",
@@ -993,11 +1011,20 @@
   },
   {
    "time": "27",
+   "atleta": "5238230",
+   "nome": "Tre Johnson",
+   "status": "Day-To-Day",
+   "data": "2026-12-19",
+   "nota": "Johnson is questionable for Sunday's game against the Nets with a right knee contusion.",
+   "volta": "2026-12-20"
+  },
+  {
+   "time": "27",
    "atleta": "6583",
    "nome": "Anthony Davis",
    "status": "Day-To-Day",
    "data": "2026-12-19",
-   "nota": "Davis (back) has been ruled out for Friday's game against the Knicks.",
+   "nota": "Davis (back) is questionable for Sunday's game in Brooklyn.",
    "volta": "2026-12-20"
   },
   {
