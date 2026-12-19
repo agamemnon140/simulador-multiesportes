@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-19T05:06:05Z",
+ "atualizado": "2026-12-19T10:44:44Z",
  "lesoes": [
   {
    "time": "1",
@@ -113,8 +113,8 @@
    "time": "4",
    "atleta": "5242496",
    "nome": "Noa Essengue",
-   "status": "Out",
-   "data": "2026-12-18",
+   "status": "Day-To-Day",
+   "data": "2026-12-19",
    "nota": "Essengue (neck) is out for Friday's game against the Spurs.",
    "volta": "2026-12-19"
   },
@@ -227,15 +227,6 @@
    "volta": "2026-12-19"
   },
   {
-   "time": "7",
-   "atleta": "4592427",
-   "nome": "Spencer Jones",
-   "status": "Out",
-   "data": "2026-12-17",
-   "nota": "Jones (thumb) has been ruled out for Thursday's game against the Hawks.",
-   "volta": "2026-12-23"
-  },
-  {
    "time": "8",
    "atleta": "4433621",
    "nome": "Jalen Duren",
@@ -329,8 +320,8 @@
    "time": "10",
    "atleta": "2991235",
    "nome": "Steven Adams",
-   "status": "Out",
-   "data": "2026-12-18",
+   "status": "Day-To-Day",
+   "data": "2026-12-19",
    "nota": "Adams (back) has been ruled out for Friday's game at Memphis.",
    "volta": "2026-12-20"
   },
@@ -372,6 +363,24 @@
   },
   {
    "time": "12",
+   "atleta": "4431690",
+   "nome": "Zeke Nnaji",
+   "status": "Day-To-Day",
+   "data": "2026-12-19",
+   "nota": "Nnaji is out for Friday's game against the Heat, per Tomer Azarly of ClutchPoints.com.",
+   "volta": "2026-12-20"
+  },
+  {
+   "time": "12",
+   "atleta": "3064290",
+   "nome": "Aaron Gordon",
+   "status": "Day-To-Day",
+   "data": "2026-12-19",
+   "nota": "Gordon, who will not suit up for Friday's game in Miami, is planning to make his Los Angeles debut Sunday against the Pacers, Tomer Azarly of ClutchPoints.com reports.",
+   "volta": "2026-12-20"
+  },
+  {
+   "time": "12",
    "atleta": "3913176",
    "nome": "Brandon Ingram",
    "status": "Day-To-Day",
@@ -386,24 +395,6 @@
    "status": "Day-To-Day",
    "data": "2026-12-19",
    "nota": "Jackson won't return to Friday's game against the Heat due to a head contusion, Tomer Azarly of ClutchPoints.com reports.",
-   "volta": "2026-12-20"
-  },
-  {
-   "time": "12",
-   "atleta": "3064290",
-   "nome": "Aaron Gordon",
-   "status": "Out",
-   "data": "2026-12-18",
-   "nota": "Gordon, who will not suit up for Friday's game in Miami, is planning to make his Los Angeles debut Sunday against the Pacers, Tomer Azarly of ClutchPoints.com reports.",
-   "volta": "2026-12-20"
-  },
-  {
-   "time": "12",
-   "atleta": "4431690",
-   "nome": "Zeke Nnaji",
-   "status": "Out",
-   "data": "2026-12-17",
-   "nota": "Nnaji is out for Friday's game against the Heat, per Tomer Azarly of ClutchPoints.com.",
    "volta": "2026-12-20"
   },
   {
@@ -446,7 +437,7 @@
    "time": "29",
    "atleta": "4593016",
    "nome": "Quinten Post",
-   "status": "Out",
+   "status": "Day-To-Day",
    "data": "2026-12-19",
    "nota": "Post (ankle) has been ruled out for Friday's game against Houston.",
    "volta": "2026-12-20"
@@ -507,20 +498,20 @@
   },
   {
    "time": "14",
-   "atleta": "4278053",
-   "nome": "Davion Mitchell",
-   "status": "Out",
-   "data": "2026-12-18",
-   "nota": "Mitchell (hamstring) won't play in Friday's game against the Clippers, Eric Nehm of The Athletic reports.",
+   "atleta": "3059319",
+   "nome": "Andrew Wiggins",
+   "status": "Day-To-Day",
+   "data": "2026-12-19",
+   "nota": "Wiggins (personal) is out for Friday's game against the Clippers.",
    "volta": "2026-12-20"
   },
   {
    "time": "14",
-   "atleta": "3059319",
-   "nome": "Andrew Wiggins",
-   "status": "Out",
-   "data": "2026-12-18",
-   "nota": "Wiggins (personal) is out for Friday's game against the Clippers.",
+   "atleta": "4278053",
+   "nome": "Davion Mitchell",
+   "status": "Day-To-Day",
+   "data": "2026-12-19",
+   "nota": "Mitchell (hamstring) won't play in Friday's game against the Clippers, Eric Nehm of The Athletic reports.",
    "volta": "2026-12-20"
   },
   {
@@ -608,8 +599,8 @@
    "time": "3",
    "atleta": "4576086",
    "nome": "Bryce McGowens",
-   "status": "Out",
-   "data": "2026-12-18",
+   "status": "Day-To-Day",
+   "data": "2026-12-19",
    "nota": "McGowens (illness) is out for Friday's game against the Kings.",
    "volta": "2026-12-20"
   },
@@ -905,8 +896,8 @@
    "time": "23",
    "atleta": "4594327",
    "nome": "Keegan Murray",
-   "status": "Out",
-   "data": "2026-12-17",
+   "status": "Day-To-Day",
+   "data": "2026-12-19",
    "nota": "Murray (ankle) is listed as out for Friday's game against New Orleans.",
    "volta": "2026-12-20"
   },
