@@ -82,14 +82,27 @@ export default function NBA() {
   );
 }
 
+// Filtro de conferência das tabelas; 'Todos' mostra a liga inteira.
+const CONFS = [['Leste', 'Leste'], ['Oeste', 'Oeste'], ['Todos', 'Todos']];
+const daConf = (conf, c) => conf === 'Todos' || c === conf;
+
+// Liga inteira por aproveitamento; a faixa (playoffs/play-in) segue a posição na própria conferência
+// e JA passa a contar a partir do melhor time da liga.
+function linhasDaLiga() {
+  const todas = ['Leste', 'Oeste'].flatMap((c) => projecao.classificacao[c].map((r, i) => ({ ...r, posConf: i })));
+  todas.sort((a, b) => b.pct - a.pct || (b.pp - b.pc) - (a.pp - a.pc));
+  const l = todas[0];
+  return todas.map((r) => ({ ...r, atras: (l.v - r.v + r.d - l.d) / 2 }));
+}
+
 const vd = (a) => `${a[0]}-${a[1]}`;
 
 function Classificacao() {
   const [conf, setConf] = useState('Leste');
-  const linhas = projecao.classificacao[conf];
+  const linhas = conf === 'Todos' ? linhasDaLiga() : projecao.classificacao[conf].map((r, i) => ({ ...r, posConf: i }));
   return (
     <section className="cartao">
-      <Segmentado opcoes={[['Leste', 'Leste'], ['Oeste', 'Oeste']]} valor={conf} mudar={setConf} />
+      <Segmentado opcoes={CONFS} valor={conf} mudar={setConf} />
       <div className="rolagem">
         <table className="tabela">
           <thead>
@@ -98,7 +111,7 @@ function Classificacao() {
           </thead>
           <tbody>
             {linhas.map((r, i) => (
-              <tr key={r.time} className={i < 6 ? 'zona-boa' : i < 10 ? 'zona-media' : ''}>
+              <tr key={r.time} className={r.posConf < 6 ? 'zona-boa' : r.posConf < 10 ? 'zona-media' : ''}>
                 <td className="num">{i + 1}</td>
                 <td className="fixa"><Escudo src={logoNBA(r.sigla)} /><strong>{r.sigla}</strong> <span className="discreto">{r.nome}</span></td>
                 <td className="num">{r.v}</td><td className="num">{r.d}</td>
@@ -111,7 +124,7 @@ function Classificacao() {
           </tbody>
         </table>
       </div>
-      <p className="nota">Só jogos disputados. JA: jogos atrás do líder. Saldo por jogo. Faixa laranja: 1º a 6º (playoffs direto); cinza: 7º a 10º (play-in). A final da Copa da NBA não conta.</p>
+      <p className="nota">Só jogos disputados. JA: jogos atrás do líder. Saldo por jogo. Faixa laranja: 1º a 6º da conferência (playoffs direto); cinza: 7º a 10º (play-in).{conf === 'Todos' ? ' Em Todos, JA conta do melhor time da liga.' : ''} A final da Copa da NBA não conta.</p>
     </section>
   );
 }
@@ -164,7 +177,7 @@ function UmaTemporada({ escolhas, tirados }) {
                 <thead><tr><th className="num">#</th><th>{c}</th><th className="num">V-D</th></tr></thead>
                 <tbody>
                   {r.ordens[c].map((t, i) => (
-                    <tr key={t} className={i < 6 ? 'zona-boa' : i < 10 ? 'zona-media' : ''}>
+                    <tr key={t} className={r.posConf < 6 ? 'zona-boa' : r.posConf < 10 ? 'zona-media' : ''}>
                       <td className="num">{i + 1}</td><td><Escudo src={logoNBA(sigla[t])} tam={16} /><strong>{sigla[t]}</strong></td>
                       <td className="num">{r.tabela[t].v}-{82 - r.tabela[t].v}</td>
                     </tr>
@@ -184,10 +197,10 @@ const COLUNAS = [['vitorias', 'Vitórias'], ['top6', 'Top 6'], ['playoffs', 'Pla
 function Chances({ times, cenario }) {
   const [conf, setConf] = useState('Leste');
   const [ordem, setOrdem] = useState('titulo');
-  const lista = times.filter((t) => t.conf === conf).sort((a, b) => b[ordem] - a[ordem] || b.vitorias - a.vitorias);
+  const lista = times.filter((t) => daConf(conf, t.conf)).sort((a, b) => b[ordem] - a[ordem] || b.vitorias - a.vitorias);
   return (
     <section className="cartao">
-      <Segmentado opcoes={[['Leste', 'Leste'], ['Oeste', 'Oeste']]} valor={conf} mudar={setConf} />
+      <Segmentado opcoes={CONFS} valor={conf} mudar={setConf} />
       <div className="rolagem">
         <table className="tabela">
           <thead>
@@ -199,7 +212,7 @@ function Chances({ times, cenario }) {
           <tbody>
             {lista.map((t) => (
               <tr key={t.time}>
-                <td className="fixa"><Escudo src={logoNBA(t.sigla)} /><strong>{t.sigla}</strong></td>
+                <td className="fixa"><Escudo src={logoNBA(t.sigla)} /><strong>{t.sigla}</strong>{conf === 'Todos' && <span className="discreto"> {t.conf}</span>}</td>
                 <td>{t.recorde.v}-{t.recorde.d}</td>
                 <td className="num">{Math.round(t.elo)}</td>
                 <td className={`num ${t.forca >= 0 ? 'pos' : 'neg'}`}>{sinal(t.forca)}</td>
@@ -381,11 +394,11 @@ const Time = ({ id, tam = 16 }) => <><Escudo src={logoNBA(siglaDe(id))} tam={tam
 function ChanceSeeds({ times, cenario }) {
   const [conf, setConf] = useState('Leste');
   const peso = (t) => t.seeds.slice(0, 10).reduce((s, p, i) => s + p * (10 - i), 0);
-  const lista = times.filter((t) => t.conf === conf).sort((a, b) => peso(b) - peso(a));
+  const lista = times.filter((t) => daConf(conf, t.conf)).sort((a, b) => peso(b) - peso(a));
   return (
     <section className="cartao">
       <h2>Chance de cada seed</h2>
-      <Segmentado opcoes={[['Leste', 'Leste'], ['Oeste', 'Oeste']]} valor={conf} mudar={setConf} />
+      <Segmentado opcoes={CONFS} valor={conf} mudar={setConf} />
       <div className="rolagem">
         <table className="tabela">
           <thead>

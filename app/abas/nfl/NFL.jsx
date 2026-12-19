@@ -84,6 +84,10 @@ export default function NFL() {
   );
 }
 
+// Filtro de conferência das tabelas; 'Todos' mostra a liga inteira.
+const CONFS = [['AFC', 'AFC'], ['NFC', 'NFC'], ['Todos', 'Todos']];
+const daConf = (conf, c) => conf === 'Todos' || c === conf;
+
 const reg = (a) => `${a[0]}-${a[1]}${a[2] ? `-${a[2]}` : ''}`;
 
 function Classificacao() {
@@ -91,9 +95,9 @@ function Classificacao() {
   const c = projecao.classificacao;
   return (
     <section className="cartao">
-      <Segmentado opcoes={[['AFC', 'AFC'], ['NFC', 'NFC']]} valor={conf} mudar={setConf} />
+      <Segmentado opcoes={CONFS} valor={conf} mudar={setConf} />
       <p className="nota">Só jogos disputados. O número à esquerda é o seed se a temporada acabasse hoje (1 a 4: líderes de divisão; 5 a 7: wild cards).</p>
-      {Object.entries(c.divisoes).filter(([d]) => d.startsWith(conf)).map(([d, linhas]) => (
+      {Object.entries(c.divisoes).filter(([d]) => daConf(conf, d.split(' ')[0])).map(([d, linhas]) => (
         <div key={d} className="rolagem">
           <h2 style={{ marginTop: 14 }}>{d}</h2>
           <table className="tabela">
@@ -160,17 +164,17 @@ function UmaTemporada({ escolhas, qbs }) {
             ))}
           </div>
           <h2>Classificação final</h2>
-          <Segmentado opcoes={[['AFC', 'AFC'], ['NFC', 'NFC']]} valor={conf} mudar={setConf} />
+          <Segmentado opcoes={CONFS} valor={conf} mudar={setConf} />
           <div className="grade-divisoes">
-            {Object.entries(r.divisoes).filter(([d]) => d.startsWith(conf)).map(([d, l]) => (
+            {Object.entries(r.divisoes).filter(([d]) => daConf(conf, d.split(' ')[0])).map(([d, l]) => (
               <table key={d} className="tabela">
-                <thead><tr><th>{d.split(' ')[1]}</th><th className="num">V-D</th><th className="num">Seed</th></tr></thead>
+                <thead><tr><th>{conf === 'Todos' ? d : d.split(' ')[1]}</th><th className="num">V-D</th><th className="num">Seed</th></tr></thead>
                 <tbody>
                   {l.map((t) => (
                     <tr key={t}>
                       <td><Escudo src={logoNFL(t)} tam={16} /><strong>{t}</strong></td>
                       <td className="num">{r.tabela[t].v}-{r.tabela[t].d}{r.tabela[t].e ? `-${r.tabela[t].e}` : ''}</td>
-                      <td className="num">{(r.seeds[conf].indexOf(t) + 1 || 99) <= 7 ? r.seeds[conf].indexOf(t) + 1 : ''}</td>
+                      <td className="num">{(r.seeds[d.split(' ')[0]].indexOf(t) + 1 || 99) <= 7 ? r.seeds[d.split(' ')[0]].indexOf(t) + 1 : ''}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -191,10 +195,10 @@ const COLUNAS = [
 function Chances({ times, cenario }) {
   const [conf, setConf] = useState('AFC');
   const [ordem, setOrdem] = useState('titulo');
-  const lista = times.filter((t) => t.conf === conf).sort((a, b) => b[ordem] - a[ordem] || b.elo - a.elo);
+  const lista = times.filter((t) => daConf(conf, t.conf)).sort((a, b) => b[ordem] - a[ordem] || b.elo - a.elo);
   return (
     <section className="cartao">
-      <Segmentado opcoes={[['AFC', 'AFC'], ['NFC', 'NFC']]} valor={conf} mudar={setConf} />
+      <Segmentado opcoes={CONFS} valor={conf} mudar={setConf} />
       <div className="rolagem">
         <table className="tabela">
           <thead>
@@ -211,7 +215,7 @@ function Chances({ times, cenario }) {
             {lista.map((t) => (
               <tr key={t.time}>
                 <td className="fixa">
-                  <strong>{t.time}</strong> <span className="discreto">{t.divisao.split(' ')[1]}</span>
+                  <strong>{t.time}</strong> <span className="discreto">{conf === 'Todos' ? t.divisao : t.divisao.split(' ')[1]}</span>
                 </td>
                 <td>{t.recorde.v}-{t.recorde.d}{t.recorde.e ? `-${t.recorde.e}` : ''}</td>
                 <td className="num">{Math.round(t.elo)}</td>
@@ -253,12 +257,12 @@ function seedsMaisProvaveis() {
 // Chance de cada time terminar em cada seed (simulação da temporada inteira).
 function ChanceSeeds({ times, cenario }) {
   const [conf, setConf] = useState('AFC');
-  const lista = times.filter((t) => t.conf === conf && t.playoffs > 0.0005)
+  const lista = times.filter((t) => daConf(conf, t.conf) && t.playoffs > 0.0005)
     .sort((a, b) => b.seeds.reduce((s, p, i) => s + p * (7 - i), 0) - a.seeds.reduce((s, p, i) => s + p * (7 - i), 0));
   return (
     <section className="cartao">
       <h2>Chance de cada seed</h2>
-      <Segmentado opcoes={[['AFC', 'AFC'], ['NFC', 'NFC']]} valor={conf} mudar={setConf} />
+      <Segmentado opcoes={CONFS} valor={conf} mudar={setConf} />
       <div className="rolagem">
         <table className="tabela">
           <thead>
