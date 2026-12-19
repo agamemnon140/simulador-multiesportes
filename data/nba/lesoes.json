@@ -1,14 +1,14 @@
 {
- "atualizado": "2026-12-18T19:45:10Z",
+ "atualizado": "2026-12-18T23:41:23Z",
  "lesoes": [
   {
    "time": "1",
    "atleta": "4397183",
    "nome": "Aaron Wiggins",
-   "status": "Day-To-Day",
+   "status": "Out",
    "data": "2026-12-18",
-   "nota": "Wiggins (Achilles) won't return to Thursday's game against Denver. He finished with two points (0-3 FG, 0-1 3Pt, 2-2 FT), one assist and one steal over 11 minutes.",
-   "volta": "2026-12-19"
+   "nota": "Wiggins (Achilles) won't play in Saturday's game against the Magic, Brad Rowland of the Locked On Podcast Network reports.",
+   "volta": "2026-12-20"
   },
   {
    "time": "1",
@@ -59,28 +59,19 @@
    "time": "2",
    "atleta": "4593841",
    "nome": "Baylor Scheierman",
-   "status": "Day-To-Day",
-   "data": "2026-12-17",
-   "nota": "Scheierman (rest) is listed as questionable for Friday's game against the Jazz.",
-   "volta": "2026-12-18"
-  },
-  {
-   "time": "2",
-   "atleta": "4066354",
-   "nome": "Payton Pritchard",
    "status": "Out",
-   "data": "2026-12-17",
-   "nota": "Pritchard (personal) is listed as questionable ahead of Friday's game against Utah.",
-   "volta": "2026-12-18"
+   "data": "2026-12-18",
+   "nota": "Scheierman (rest) won't play in Friday's game against the Jazz, Zack Cox of the Boston Herald reports.",
+   "volta": "2026-12-20"
   },
   {
    "time": "17",
    "atleta": "5175643",
    "nome": "Egor Demin",
-   "status": "Day-To-Day",
+   "status": "Out",
    "data": "2026-12-18",
-   "nota": "Demin (illness) has been downgraded to questionable for Friday's game against the Magic, Sharif Phillips-Keaton of USA Today reports.",
-   "volta": "2026-12-18"
+   "nota": "Demin won't play in Friday's game against the Magic due to an illness, Erik Slater of ClutchPoints.com reports.",
+   "volta": "2026-12-20"
   },
   {
    "time": "17",
@@ -96,8 +87,8 @@
    "atleta": "4395651",
    "nome": "Coby White",
    "status": "Out",
-   "data": "2026-12-17",
-   "nota": "White (left calf) is out for Friday's game against the Thunder.",
+   "data": "2026-12-18",
+   "nota": "Head coach Charles Lee said that White (calf injury management), who has been ruled out for Friday's game against the Thunder, will play Saturday against Portland, Will Palaszczuk of Sports Radio WFNZ reports.",
    "volta": "2026-12-19"
   },
   {
@@ -114,8 +105,8 @@
    "atleta": "5242496",
    "nome": "Noa Essengue",
    "status": "Day-To-Day",
-   "data": "2026-12-17",
-   "nota": "Essengue (neck) is probable to play Friday against the Spurs.",
+   "data": "2026-12-18",
+   "nota": "Essengue (neck) is questionable to play Friday against the Spurs.",
    "volta": "2026-12-18"
   },
   {
@@ -138,39 +129,39 @@
   },
   {
    "time": "6",
-   "atleta": "5106040",
-   "nome": "Tobi Lawal",
-   "status": "Day-To-Day",
-   "data": "2026-12-18",
-   "nota": "Lawal (ankle) has been ruled out for Thursday's game against the 76ers.",
-   "volta": "2026-12-19"
-  },
-  {
-   "time": "6",
    "atleta": "5105806",
    "nome": "Jett Howard",
-   "status": "Day-To-Day",
+   "status": "Out",
    "data": "2026-12-18",
-   "nota": "Howard (right knee sprain) is out for Thursday's game against the 76ers, per Kyle Neubeck of AllPHLY.com.",
-   "volta": "2026-12-19"
-  },
-  {
-   "time": "6",
-   "atleta": "6442",
-   "nome": "Kyrie Irving",
-   "status": "Day-To-Day",
-   "data": "2026-12-18",
-   "nota": "Irving (knee) has been ruled out for Thursday's game against Philadelphia due to left knee injury management.",
-   "volta": "2026-12-19"
+   "nota": "Howard (knee) has been ruled out for Saturday's game against the Bulls.",
+   "volta": "2026-12-22"
   },
   {
    "time": "6",
    "atleta": "5279129",
    "nome": "Sergio de Larrea",
    "status": "Out",
-   "data": "2026-12-17",
-   "nota": "De Larrea (knee) has been ruled out for Thursday's game against the 76ers.",
+   "data": "2026-12-18",
+   "nota": "De Larrea (knee) is listed as questionable for Saturday's game against the Bulls.",
    "volta": "2026-12-19"
+  },
+  {
+   "time": "6",
+   "atleta": "5148538",
+   "nome": "Tarik Biberovic",
+   "status": "Out",
+   "data": "2026-12-18",
+   "nota": "Biberovic (heel) is doubtful to play Saturday against the Bulls.",
+   "volta": "2026-12-19"
+  },
+  {
+   "time": "6",
+   "atleta": "6442",
+   "nome": "Kyrie Irving",
+   "status": "Out",
+   "data": "2026-12-18",
+   "nota": "Irving (knee) has been ruled out for Saturday's game against the Bulls.",
+   "volta": "2026-12-22"
   },
   {
    "time": "6",
@@ -188,15 +179,6 @@
    "status": "Out",
    "data": "2026-12-07",
    "nota": "Lively (foot) has progressed to non-contact work in team practices and will be re-evaluated in approximately two weeks.",
-   "volta": "2026-12-22"
-  },
-  {
-   "time": "6",
-   "atleta": "5148538",
-   "nome": "Tarik Biberovic",
-   "status": "Out",
-   "data": "2026-12-01",
-   "nota": "Biberovic (heel) will remain on the inactive list for Wednesday's game against the Magic.",
    "volta": "2026-12-22"
   },
   {
@@ -282,30 +264,21 @@
   },
   {
    "time": "9",
+   "atleta": "4066436",
+   "nome": "De'Anthony Melton",
+   "status": "Out",
+   "data": "2026-12-18",
+   "nota": "Melton (knee) has been ruled out for Friday's game at Toronto.",
+   "volta": "2026-12-20"
+  },
+  {
+   "time": "9",
    "atleta": "6589",
    "nome": "Draymond Green",
    "status": "Out",
    "data": "2026-12-18",
    "nota": "Green (abdomen) has been ruled out for Friday's game against the Raptors.",
    "volta": "2026-12-20"
-  },
-  {
-   "time": "9",
-   "atleta": "4066436",
-   "nome": "De'Anthony Melton",
-   "status": "Day-To-Day",
-   "data": "2026-12-17",
-   "nota": "Melton (left knee soreness) is questionable for Friday's game against Toronto, Luca Evans of the San Francisco Chronicle reports.",
-   "volta": "2026-12-18"
-  },
-  {
-   "time": "9",
-   "atleta": "3975",
-   "nome": "Stephen Curry",
-   "status": "Day-To-Day",
-   "data": "2026-12-17",
-   "nota": "Curry (right elbow soreness) is questionable for Friday's game against the Raptors.",
-   "volta": "2026-12-18"
   },
   {
    "time": "9",
@@ -347,10 +320,10 @@
    "time": "11",
    "atleta": "4396993",
    "nome": "Tyrese Haliburton",
-   "status": "Day-To-Day",
+   "status": "Out",
    "data": "2026-12-18",
-   "nota": "Haliburton (left leg soreness) has been ruled out for Thursday's game against Portland, per Dustin Dopirak of The Indianapolis Star.",
-   "volta": "2026-12-20"
+   "nota": "Haliburton will miss extended time after re-aggravating his left hamstring strain, per Shams Charania of ESPN.",
+   "volta": "2027-01-02"
   },
   {
    "time": "11",
@@ -381,20 +354,20 @@
   },
   {
    "time": "12",
+   "atleta": "3064290",
+   "nome": "Aaron Gordon",
+   "status": "Out",
+   "data": "2026-12-18",
+   "nota": "Gordon, who will not suit up for Friday's game in Miami, is planning to make his Los Angeles debut Sunday against the Pacers, Tomer Azarly of ClutchPoints.com reports.",
+   "volta": "2026-12-20"
+  },
+  {
+   "time": "12",
    "atleta": "4431690",
    "nome": "Zeke Nnaji",
    "status": "Out",
    "data": "2026-12-17",
    "nota": "Nnaji is out for Friday's game against the Heat, per Tomer Azarly of ClutchPoints.com.",
-   "volta": "2026-12-20"
-  },
-  {
-   "time": "12",
-   "atleta": "3064290",
-   "nome": "Aaron Gordon",
-   "status": "Out",
-   "data": "2026-12-17",
-   "nota": "Gordon is out for Friday's game against Miami, per Tomer Azarly of ClutchPoints.com.",
    "volta": "2026-12-20"
   },
   {
@@ -498,21 +471,21 @@
   },
   {
    "time": "14",
+   "atleta": "4278053",
+   "nome": "Davion Mitchell",
+   "status": "Out",
+   "data": "2026-12-18",
+   "nota": "Mitchell (hamstring) won't play in Friday's game against the Clippers, Eric Nehm of The Athletic reports.",
+   "volta": "2026-12-20"
+  },
+  {
+   "time": "14",
    "atleta": "3059319",
    "nome": "Andrew Wiggins",
    "status": "Out",
    "data": "2026-12-18",
    "nota": "Wiggins (personal) is out for Friday's game against the Clippers.",
    "volta": "2026-12-20"
-  },
-  {
-   "time": "14",
-   "atleta": "4278053",
-   "nome": "Davion Mitchell",
-   "status": "Day-To-Day",
-   "data": "2026-12-18",
-   "nota": "Mitchell (bilateral hamstring soreness) is doubtful for Friday's game against the Clippers.",
-   "volta": "2026-12-18"
   },
   {
    "time": "15",
@@ -637,7 +610,16 @@
    "nome": "Mohamed Diawara",
    "status": "Out",
    "data": "2026-12-18",
-   "nota": "Diawara (calf) has been ruled out for Friday's game against the Wizards.",
+   "nota": "Diawara (calf) will miss at least one week, Kristian Winfield of the New York Daily News reports.",
+   "volta": "2026-12-25"
+  },
+  {
+   "time": "18",
+   "atleta": "3914044",
+   "nome": "Landry Shamet",
+   "status": "Out",
+   "data": "2026-12-18",
+   "nota": "Shamet won't play Friday against the Wizards due to a right calf injury.",
    "volta": "2026-12-21"
   },
   {
@@ -707,10 +689,10 @@
    "time": "19",
    "atleta": "4277847",
    "nome": "Wendell Carter Jr.",
-   "status": "Day-To-Day",
+   "status": "Out",
    "data": "2026-12-18",
-   "nota": "Carter accumulated 11 points (4-6 FG, 3-4 3Pt) and eight rebounds across 21 minutes during Wednesday's 130-112 loss to Cleveland.",
-   "volta": "2026-12-18"
+   "nota": "Carter has been ruled out for Friday's game in Brooklyn due to a sprained left ankle.",
+   "volta": "2026-12-19"
   },
   {
    "time": "19",
@@ -813,20 +795,20 @@
   },
   {
    "time": "22",
-   "atleta": "3995",
-   "nome": "Jrue Holiday",
+   "atleta": "5217746",
+   "nome": "Yang Hansen",
    "status": "Out",
-   "data": "2026-12-17",
-   "nota": "Holiday (shoulder) is listed as out for Thursday's game versus the Pacers.",
+   "data": "2026-12-18",
+   "nota": "Hansen (ankle) is questionable for Saturday's game against Charlotte.",
    "volta": "2026-12-19"
   },
   {
    "time": "22",
-   "atleta": "5217746",
-   "nome": "Yang Hansen",
+   "atleta": "3995",
+   "nome": "Jrue Holiday",
    "status": "Out",
-   "data": "2026-12-16",
-   "nota": "Hansen (ankle) won't play in Thursday's game against the Pacers.",
+   "data": "2026-12-18",
+   "nota": "Holiday (shoulder) is questionable for Saturday's game in Charlotte.",
    "volta": "2026-12-19"
   },
   {
@@ -903,21 +885,12 @@
   },
   {
    "time": "28",
-   "atleta": "5093267",
-   "nome": "Collin Murray-Boyles",
-   "status": "Out",
-   "data": "2026-12-17",
-   "nota": "Murray-Boyles (shin) is questionable for Friday's game against the Warriors.",
-   "volta": "2026-12-18"
-  },
-  {
-   "time": "28",
    "atleta": "4431893",
    "nome": "Jamison Battle",
-   "status": "Day-To-Day",
-   "data": "2026-12-17",
-   "nota": "Battle (back) is questionable for Friday's game against the Warriors.",
-   "volta": "2026-12-18"
+   "status": "Out",
+   "data": "2026-12-18",
+   "nota": "Battle (back) won't play in Friday's game against the Warriors, Blake Murphy of Sportsnet.ca reports.",
+   "volta": "2026-12-20"
   },
   {
    "time": "28",
@@ -975,12 +948,12 @@
   },
   {
    "time": "27",
-   "atleta": "5160992",
-   "nome": "Alex Sarr",
-   "status": "Day-To-Day",
+   "atleta": "6583",
+   "nome": "Anthony Davis",
+   "status": "Out",
    "data": "2026-12-18",
-   "nota": "Sarr (illness) has been downgraded to questionable for Friday's game against the Knicks.",
-   "volta": "2026-12-18"
+   "nota": "Davis (back) has been ruled out for Friday's game against the Knicks.",
+   "volta": "2026-12-20"
   },
   {
    "time": "27",
