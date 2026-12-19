@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-19T15:54:19Z",
+ "atualizado": "2026-12-19T19:49:17Z",
  "lesoes": [
   {
    "time": "1",
@@ -97,7 +97,7 @@
    "nome": "Brandon Miller",
    "status": "Day-To-Day",
    "data": "2026-12-19",
-   "nota": "Miller exited Friday's 121-109 win over the Thunder at halftime due to concussion-like symptoms, ending the game with seven points (2-9 FG, 1-6 3Pt, 2-2 FT), five rebounds and four assists across 16 minutes.",
+   "nota": "Miller (concussion-like symptoms) is listed as probable for Saturday's game against the Trail Blazers.",
    "volta": "2026-12-19"
   },
   {
@@ -108,6 +108,15 @@
    "data": "2026-12-10",
    "nota": "Knueppel (hamstring) remains without a timetable for a return, Owen O'Connor of SI.com reports.",
    "volta": "2026-12-21"
+  },
+  {
+   "time": "4",
+   "atleta": "4871145",
+   "nome": "Josh Giddey",
+   "status": "Day-To-Day",
+   "data": "2026-12-19",
+   "nota": "Giddey accounted for 13 points (6-11 FG, 1-2 3Pt, 0-1 FT), 10 rebounds, 10 assists and two steals across 33 minutes in Friday's 111-107 win over the Spurs.",
+   "volta": "2026-12-19"
   },
   {
    "time": "4",
@@ -138,20 +147,11 @@
   },
   {
    "time": "6",
-   "atleta": "5105806",
-   "nome": "Jett Howard",
-   "status": "Out",
-   "data": "2026-12-18",
-   "nota": "Howard (knee) has been ruled out for Saturday's game against the Bulls.",
-   "volta": "2026-12-22"
-  },
-  {
-   "time": "6",
    "atleta": "5279129",
    "nome": "Sergio de Larrea",
    "status": "Out",
-   "data": "2026-12-18",
-   "nota": "De Larrea (knee) is listed as questionable for Saturday's game against the Bulls.",
+   "data": "2026-12-19",
+   "nota": "De Larrea (knee) is listed as doubtful for Saturday's game against the Bulls.",
    "volta": "2026-12-19"
   },
   {
@@ -159,9 +159,18 @@
    "atleta": "5148538",
    "nome": "Tarik Biberovic",
    "status": "Out",
+   "data": "2026-12-19",
+   "nota": "Biberovic (heel) has been ruled out for Saturday's game against Chicago.",
+   "volta": "2026-12-22"
+  },
+  {
+   "time": "6",
+   "atleta": "5105806",
+   "nome": "Jett Howard",
+   "status": "Out",
    "data": "2026-12-18",
-   "nota": "Biberovic (heel) is doubtful to play Saturday against the Bulls.",
-   "volta": "2026-12-19"
+   "nota": "Howard (knee) has been ruled out for Saturday's game against the Bulls.",
+   "volta": "2026-12-22"
   },
   {
    "time": "6",
@@ -192,39 +201,12 @@
   },
   {
    "time": "7",
-   "atleta": "3936099",
-   "nome": "Derrick Jones Jr.",
-   "status": "Day-To-Day",
-   "data": "2026-12-19",
-   "nota": "Jones (trade pending) is listed as questionable for Saturday's game against the Lakers.",
-   "volta": "2026-12-19"
-  },
-  {
-   "time": "7",
-   "atleta": "4066648",
-   "nome": "Rui Hachimura",
-   "status": "Day-To-Day",
-   "data": "2026-12-19",
-   "nota": "Hachimura (trade pending) is listed as questionable for Saturday's game against the Lakers.",
-   "volta": "2026-12-19"
-  },
-  {
-   "time": "7",
    "atleta": "4698719",
    "nome": "Trevon Brazile",
    "status": "Out",
    "data": "2026-12-19",
    "nota": "Brazile has been ruled out for Saturday's game against the Lakers due to a right thumb sprain.",
    "volta": "2026-12-21"
-  },
-  {
-   "time": "7",
-   "atleta": "2991139",
-   "nome": "Kris Dunn",
-   "status": "Day-To-Day",
-   "data": "2026-12-19",
-   "nota": "Dunn (trade) is questionable for Saturday's game against the Lakers.",
-   "volta": "2026-12-19"
   },
   {
    "time": "8",
@@ -669,6 +651,15 @@
   },
   {
    "time": "25",
+   "atleta": "4900671",
+   "nome": "Ajay Mitchell",
+   "status": "Out",
+   "data": "2026-12-19",
+   "nota": "The Thunder announced that Mitchell suffered a torn ACL and MCL in his left knee and will miss the remainder of the season, Shams Charania of ESPN reports.",
+   "volta": "2027-10-01"
+  },
+  {
+   "time": "25",
    "atleta": "2991350",
    "nome": "Alex Caruso",
    "status": "Day-To-Day",
@@ -683,15 +674,6 @@
    "status": "Day-To-Day",
    "data": "2026-12-19",
    "nota": "Williams exited Friday's 121-109 loss to the Hornets in the third quarter due to an apparent back injury and didn't return, finishing with three points (1-5 FG, 1-4 3Pt), five rebounds and an assist across 16 minutes.",
-   "volta": "2026-12-20"
-  },
-  {
-   "time": "25",
-   "atleta": "4900671",
-   "nome": "Ajay Mitchell",
-   "status": "Day-To-Day",
-   "data": "2026-12-19",
-   "nota": "Mitchell exited Friday's 121-109 loss to the Hornets in the second quarter and did not return due to an apparent left knee injury, finishing with 12 points (5-7 FG, 1-3 3Pt, 1-2 FT), four assists, two rebounds and one steal across 15 minute",
    "volta": "2026-12-20"
   },
   {
@@ -736,7 +718,7 @@
    "nome": "Wendell Carter Jr.",
    "status": "Day-To-Day",
    "data": "2026-12-19",
-   "nota": "Carter has been ruled out for Friday's game in Brooklyn due to a sprained left ankle.",
+   "nota": "Carter (ankle) is listed as questionable for Saturday's game in Atlanta.",
    "volta": "2026-12-19"
   },
   {

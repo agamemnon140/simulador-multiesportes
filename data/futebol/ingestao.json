@@ -4,7 +4,7 @@
   "premier": {
    "slug": "eng.1",
    "eventos": 380,
-   "encerrados": 151,
+   "encerrados": 155,
    "sem_placar": [],
    "travado": false,
    "erro": null,
@@ -14,7 +14,7 @@
   "laliga": {
    "slug": "esp.1",
    "eventos": 380,
-   "encerrados": 163,
+   "encerrados": 165,
    "sem_placar": [],
    "travado": false,
    "erro": null,
@@ -26,7 +26,7 @@
   "serie-a": {
    "slug": "ita.1",
    "eventos": 380,
-   "encerrados": 152,
+   "encerrados": 154,
    "sem_placar": [],
    "travado": false,
    "erro": null,
@@ -36,7 +36,7 @@
   "bundesliga": {
    "slug": "ger.1",
    "eventos": 306,
-   "encerrados": 118,
+   "encerrados": 123,
    "sem_placar": [],
    "travado": false,
    "erro": null,
@@ -66,7 +66,7 @@
   "holanda": {
    "slug": "ned.1",
    "eventos": 306,
-   "encerrados": 143,
+   "encerrados": 145,
    "sem_placar": [],
    "travado": false,
    "erro": null,
@@ -76,7 +76,7 @@
   "belgica": {
    "slug": "bel.1",
    "eventos": 306,
-   "encerrados": 127,
+   "encerrados": 129,
    "sem_placar": [],
    "travado": false,
    "erro": null,
@@ -86,7 +86,7 @@
   "turquia": {
    "slug": "tur.1",
    "eventos": 306,
-   "encerrados": 139,
+   "encerrados": 140,
    "sem_placar": [],
    "travado": false,
    "erro": null,
@@ -96,7 +96,7 @@
   "escocia": {
    "slug": "sco.1",
    "eventos": 198,
-   "encerrados": 105,
+   "encerrados": 109,
    "sem_placar": [],
    "travado": false,
    "erro": null,
@@ -106,7 +106,7 @@
   "grecia": {
    "slug": "gre.1",
    "eventos": 182,
-   "encerrados": 97,
+   "encerrados": 99,
    "sem_placar": [],
    "travado": false,
    "erro": null,
@@ -116,7 +116,7 @@
   "eng2": {
    "slug": "eng.2",
    "eventos": 552,
-   "encerrados": 258,
+   "encerrados": 264,
    "sem_placar": [],
    "travado": false,
    "erro": null
@@ -124,7 +124,7 @@
   "esp2": {
    "slug": "esp.2",
    "eventos": 462,
-   "encerrados": 199,
+   "encerrados": 202,
    "sem_placar": [],
    "travado": false,
    "erro": null
@@ -132,7 +132,7 @@
   "ita2": {
    "slug": "ita.2",
    "eventos": 380,
-   "encerrados": 173,
+   "encerrados": 177,
    "sem_placar": [],
    "travado": false,
    "erro": null
@@ -244,7 +244,7 @@
   "copa-franca": {
    "slug": "fra.coupe_de_france",
    "eventos": 132,
-   "encerrados": 110,
+   "encerrados": 120,
    "sem_placar": [],
    "travado": false,
    "erro": null
