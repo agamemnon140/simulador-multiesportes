@@ -4,7 +4,7 @@
   "premier": {
    "slug": "eng.1",
    "eventos": 380,
-   "encerrados": 150,
+   "encerrados": 151,
    "sem_placar": [],
    "travado": false,
    "erro": null,
@@ -14,7 +14,7 @@
   "laliga": {
    "slug": "esp.1",
    "eventos": 380,
-   "encerrados": 162,
+   "encerrados": 163,
    "sem_placar": [],
    "travado": false,
    "erro": null,
@@ -86,7 +86,7 @@
   "turquia": {
    "slug": "tur.1",
    "eventos": 306,
-   "encerrados": 138,
+   "encerrados": 139,
    "sem_placar": [],
    "travado": false,
    "erro": null,
@@ -116,7 +116,7 @@
   "eng2": {
    "slug": "eng.2",
    "eventos": 552,
-   "encerrados": 253,
+   "encerrados": 258,
    "sem_placar": [],
    "travado": false,
    "erro": null
@@ -124,7 +124,7 @@
   "esp2": {
    "slug": "esp.2",
    "eventos": 462,
-   "encerrados": 198,
+   "encerrados": 199,
    "sem_placar": [],
    "travado": false,
    "erro": null
@@ -132,7 +132,7 @@
   "ita2": {
    "slug": "ita.2",
    "eventos": 380,
-   "encerrados": 171,
+   "encerrados": 173,
    "sem_placar": [],
    "travado": false,
    "erro": null
@@ -140,7 +140,7 @@
   "ger2": {
    "slug": "ger.2",
    "eventos": 306,
-   "encerrados": 137,
+   "encerrados": 140,
    "sem_placar": [],
    "travado": false,
    "erro": null
@@ -244,7 +244,7 @@
   "copa-franca": {
    "slug": "fra.coupe_de_france",
    "eventos": 132,
-   "encerrados": 109,
+   "encerrados": 110,
    "sem_placar": [],
    "travado": false,
    "erro": null
