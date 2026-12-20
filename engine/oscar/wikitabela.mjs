@@ -2,10 +2,12 @@
 // (wikitexto cru). Cada página de categoria (ex.: "Actor Award for Outstanding Performance by a
 // Male Actor in a Leading Role") tem tabelas com um grupo de linhas por ano (a célula do ano com
 // rowspan) e o vencedor destacado em amarelo (#FAEB86) ou em negrito.
-// Devolve [{ ano, filme, pessoa, venceu }], com `ano` = ano dos filmes (não o da cerimônia).
+// Devolve [{ ano, filme, pessoa, pagina, venceu }], com `ano` = ano dos filmes (não o da cerimônia)
+// e `pagina` = o artigo do filme na Wikipédia (de onde saem bilheteria e notas da crítica).
 
 const limpar = (t) => t
   .replace(/<!--[\s\S]*?-->/g, '')
+  .replace(/\{\{\s*sortname\s*\|([^|}]+)\|([^|}]+)(?:\|([^|}]*))?[^}]*\}\}/gi, (_, a, b, alvo) => `[[${alvo?.trim() || `${a.trim()} ${b.trim()}`}|${a.trim()} ${b.trim()}]]`)
   .replace(/<ref[^>]*\/>/gi, '')
   .replace(/<ref[^>]*>[\s\S]*?<\/ref>/gi, '');
 
@@ -67,7 +69,7 @@ function anoDe(texto) {
 
 // Filme: link em itálico (''[[X|Y]]'' ou [[X|''Y'']]); pessoa: primeiro link que não é filme nem meta.
 function entidades(texto) {
-  const filmes = [], pessoas = [];
+  const filmes = [], pessoas = [], paginas = [];
   for (const m of texto.matchAll(RE_LINK)) {
     const [todo, alvo, rot] = m;
     // Itálico = sequência de 2 ou 5 apóstrofos colada no link (3 é só negrito).
@@ -75,13 +77,13 @@ function entidades(texto) {
     const ital = antes === 2 || antes === 5 || /^'{2}[^'].*''$|^'{5}/.test((rot ?? '').trim());
     if (ehMeta(alvo)) continue;
     const nome = textoPuro(rot ?? tirarParenteses(alvo)) || tirarParenteses(alvo);
-    if (ital) filmes.push(nome); else pessoas.push(nome);
+    if (ital) { filmes.push(nome); paginas.push(alvo.trim()); } else pessoas.push(nome);
   }
   if (!filmes.length) { // filme sem link: ''Título''
     const m = texto.match(/''([^'\[\]{}|]+)''/);
     if (m) filmes.push(m[1].trim());
   }
-  return { filmes, pessoas };
+  return { filmes, pessoas, paginas };
 }
 
 export function lerTabelasDePremio(wikitexto) {
@@ -99,15 +101,16 @@ export function lerTabelasDePremio(wikitexto) {
       let dados = cels;
       const prim = cels[0];
       const a = anoDe(prim.texto);
-      if (a && (prim.cab || /rowspan/i.test(prim.attrs) || /\[\[\d{4} in film|Awards?\|/.test(prim.texto))) {
+      const soAno = /^\s*(?:\[\[[^\]|]*\|)?\s*\d{4}(?:\/\d{2,4})?\s*(?:\]\])?\s*(?:\(\d+\w*\)|<br\s*\/?>.*)?\s*$/s.test(textoPuro(prim.texto) === String(a) ? String(a) : prim.texto);
+      if (a && (prim.cab || soAno || /rowspan/i.test(prim.attrs) || /\[\[\d{4} in film|Awards?\|/.test(prim.texto))) {
         ano = a; dados = cels.slice(1);
       }
       if (!ano || !dados.length) continue;
       const texto = dados.map((c) => c.texto).join(' || ');
-      const { filmes, pessoas } = entidades(texto);
+      const { filmes, pessoas, paginas } = entidades(texto);
       if (!filmes.length && !pessoas.length) continue;
       const negrito = /'''/.test(dados[0].texto.replace(/^'{2}(?!')|(?<!')'{2}$/g, ''));
-      out.push({ ano, filme: filmes[0] ?? '', pessoa: pessoas[0] ?? '', venceu: vencedor || negrito });
+      out.push({ ano, filme: filmes[0] ?? '', pessoa: pessoas[0] ?? '', pagina: paginas[0] ?? '', venceu: vencedor || negrito });
     }
   }
   return out;

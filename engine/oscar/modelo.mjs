@@ -17,6 +17,12 @@
 import { CATEGORIAS, PESSOAIS, chaveDe, chaveFilme } from './dados.mjs';
 
 export const PREMIOS = ['globo', 'cca', 'sag', 'dga', 'pga', 'wga', 'bafta'];
+// Grupos de críticos dos EUA (só o vencedor) e festivais: entram como contagem e marcas, não um
+// coeficiente por grupo (são poucos anos para tantos coeficientes).
+export const CRITICOS = ['nyfcc', 'lafca', 'nbr', 'nsfc'];
+export const EXTRAS = [...CRITICOS, 'festival', 'tiff'];
+const catCritico = (g, cat) => (cat.startsWith('roteiro') && g !== 'nbr' ? 'roteiro' : cat);
+const catFestival = (cat) => (PESSOAIS.has(cat) && (cat === 'ator' || cat === 'atriz') ? cat : PESSOAIS.has(cat) ? null : 'filme');
 
 // Que prêmio (e de que categoria dele) antecipa cada categoria do Oscar. O DGA entra no de filme
 // (diretor e filme andam juntos); o Globo tem um roteiro só, para original e adaptado.
@@ -41,20 +47,33 @@ export function vagas(categoria, ano, base) {
 }
 
 export const PADRAO = { desde: 2000, lambdaInd: 1, lambdaVenc: 1 };
+// Dados do artigo de cada filme que entram no modelo (decidido no backtest): 'filmes:nota'
+// (Metacritic) e 'filmes:bilheteria'. Ficam na lista de eventos como os prêmios.
+export const EXTRAS_FILME = ['filmes:nota', 'filmes:bilheteria'];
+
+// Críticos, festivais, nota e bilheteria ajudam em dezembro, quando só se sabe quem foi indicado ao
+// Globo e ao Critics Choice; quando chegam os vencedores deles e as indicações dos sindicatos e do
+// BAFTA, passam a atrapalhar (o backtest piora) e saem do modelo. O prêmio do público de Toronto
+// fica em todos os momentos. Esta é a regra que a projeção, o "e se" e o backtest usam.
+const DE_JANEIRO = ['globo:venc', 'cca:venc', 'sag:ind', 'dga:ind', 'pga:ind', 'wga:ind', 'bafta:ind', 'oscar:ind'];
+const SO_DEZEMBRO = new Set([...CRITICOS.map((g) => `${g}:venc`), 'festival:venc', 'filmes:nota', 'filmes:bilheteria']);
+export function eventosDoModelo(eventos) {
+  return eventos.some((e) => DE_JANEIRO.includes(e)) ? eventos.filter((e) => !SO_DEZEMBRO.has(e)) : eventos;
+}
 
 // Índice: base[premio][categoria][ano] = Map(chave → { filme, pessoa, venceu }).
 // O roteiro do Globo entra nas duas categorias de roteiro.
-export function prepararBase(linhas) {
-  const base = {};
+export function prepararBase(linhas, filmes = []) {
+  const base = { filmes: new Map(filmes.map((f) => [f.pagina, f])) };
   for (const r of linhas) {
     const cat = r.categoria;
     const ano = +r.ano;
-    const reg = { filme: r.filme, pessoa: r.pessoa, sub: r.sub ?? '', venceu: r.venceu === '1' || r.venceu === 1 || r.venceu === true };
+    const reg = { filme: r.filme, pessoa: r.pessoa, pagina: r.pagina ?? '', sub: r.sub ?? '', venceu: r.venceu === '1' || r.venceu === 1 || r.venceu === true };
     const chave = cat === 'roteiro' ? chaveFilme(r.filme) : chaveDe(cat, r);
     if (!chave) continue;
     const m = (((base[r.premio] ??= {})[cat] ??= {})[ano] ??= new Map());
     const ant = m.get(chave);
-    if (ant) ant.venceu ||= reg.venceu; else m.set(chave, reg);
+    if (ant) { ant.venceu ||= reg.venceu; ant.pagina ||= reg.pagina; } else m.set(chave, reg);
   }
   return base;
 }
@@ -63,9 +82,10 @@ export function prepararBase(linhas) {
 // vencedor. É assim que a projeção sabe em que ponto da temporada está.
 export function eventosNosDados(base, ano) {
   const ev = [];
-  for (const p of ['oscar', ...PREMIOS]) {
+  for (const p of ['oscar', ...PREMIOS, ...EXTRAS]) {
     const cats = Object.values(base[p] ?? {}).map((porAno) => porAno[ano]).filter(Boolean);
     if (!cats.length) continue;
+    if (EXTRAS.includes(p)) { ev.push(`${p}:venc`); continue; }
     ev.push(`${p}:ind`);
     if (p !== 'oscar' && cats.some((m) => [...m.values()].some((r) => r.venceu))) ev.push(`${p}:venc`);
   }
@@ -80,6 +100,11 @@ export function nomesCaracteristicas(categoria, eventos) {
     if (tem.has(`${p}:ind`)) nomes.push(`${p}_ind`);
     if (tem.has(`${p}:venc`)) nomes.push(`${p}_venc`);
   }
+  if (CRITICOS.some((g) => tem.has(`${g}:venc`))) nomes.push('criticos');
+  if (tem.has('festival:venc') && catFestival(categoria)) nomes.push('festival');
+  if (tem.has('tiff:venc')) nomes.push('tiff');
+  if (tem.has('filmes:nota')) nomes.push('nota');
+  if (tem.has('filmes:bilheteria')) nomes.push('bilheteria');
   // O "tamanho" do filme nos prêmios já anunciados: quantas indicações ele soma em todas as
   // categorias (dividido por 10). Separa o filme do ano de quem tem uma indicação só. Depois da
   // lista do Oscar, quem faz esse papel é o resto da lista do filme no Oscar (abaixo).
@@ -125,6 +150,27 @@ function totalPorFilme(base, ano, tem) {
   return t;
 }
 
+const cachePaginas = new WeakMap();
+function paginasDoAno(base, ano) {
+  let porAno = cachePaginas.get(base);
+  if (!porAno) { porAno = new Map(); cachePaginas.set(base, porAno); }
+  if (!porAno.has(ano)) {
+    const m = new Map();
+    for (const [p, cats] of Object.entries(base)) {
+      if (p === 'filmes') continue;
+      for (const porA of Object.values(cats)) for (const r of porA[ano]?.values() ?? []) {
+        if (!r.pagina) continue;
+        const k = chaveFilme(r.filme);
+        const l = m.get(k) ?? [];
+        if (!l.includes(r.pagina)) l.push(r.pagina);
+        m.set(k, l);
+      }
+    }
+    porAno.set(ano, m);
+  }
+  return porAno.get(ano);
+}
+
 // Roteiro original ou adaptado: o Globo não separa, então um filme que outro prêmio (ou o Oscar)
 // pôs na categoria oposta sai do grupo desta.
 function naOposta(base, categoria, ano) {
@@ -145,8 +191,9 @@ export function candidatos(base, categoria, ano, eventos, { fixos = {} } = {}) {
   const porChave = new Map();
   const pegar = (chave, reg) => {
     let c = porChave.get(chave);
-    if (!c) { c = { chave, filme: reg.filme, pessoa: reg.pessoa, x: {} }; porChave.set(chave, c); }
+    if (!c) { c = { chave, filme: reg.filme, pessoa: reg.pessoa, pagina: reg.pagina, x: {} }; porChave.set(chave, c); }
     if (!c.filme && reg.filme) c.filme = reg.filme;
+    if (!c.pagina && reg.pagina) c.pagina = reg.pagina;
     if (!c.pessoa && reg.pessoa) c.pessoa = reg.pessoa;
     return c;
   };
@@ -160,6 +207,30 @@ export function candidatos(base, categoria, ano, eventos, { fixos = {} } = {}) {
       c.x[`${p}_ind`] = 1;
       const venceu = fixo ? fixo.includes(chave) : reg.venceu;
       if (tem.has(`${p}:venc`) && venceu) c.x[`${p}_venc`] = 1;
+    }
+  }
+  // Críticos e festivais: somam às marcas de quem já está no grupo e põem no grupo quem venceu.
+  const pessoal = PESSOAIS.has(categoria);
+  for (const g of CRITICOS) {
+    if (!tem.has(`${g}:venc`)) continue;
+    for (const [chave, reg] of base[g]?.[catCritico(g, categoria)]?.[ano] ?? []) {
+      const c = pegar(chave, reg);
+      c.x.criticos = (c.x.criticos ?? 0) + 1;
+    }
+  }
+  const cf = catFestival(categoria);
+  if (tem.has('festival:venc') && cf) {
+    for (const [chave, reg] of base.festival?.[cf]?.[ano] ?? []) {
+      if (cf === 'filme' && pessoal) continue;
+      pegar(chave, reg).x.festival = 1;
+    }
+  }
+  if (tem.has('tiff:venc')) {
+    // Prêmio do público de Toronto é do filme: em atuação, marca quem está no filme (não põe no grupo).
+    const tiff = base.tiff?.filme?.[ano];
+    if (tiff) {
+      if (!pessoal) for (const [chave, reg] of tiff) pegar(chave, reg).x.tiff = reg.venceu ? 1 : 0.5;
+      else for (const c of porChave.values()) { const r = tiff.get(chaveFilme(c.filme)); if (r) c.x.tiff = r.venceu ? 1 : 0.5; }
     }
   }
   const oposta = naOposta(base, categoria, ano);
@@ -180,6 +251,20 @@ export function candidatos(base, categoria, ano, eventos, { fixos = {} } = {}) {
       c.x.osc_direcao = f.cats.has('direcao') ? 1 : 0;
       c.x.osc_roteiro = f.cats.has('roteiro_original') || f.cats.has('roteiro_adaptado') ? 1 : 0;
       c.x.osc_atuacoes = f.atuacoes - (PESSOAIS.has(categoria) ? 1 : 0);
+    }
+  }
+  if (tem.has('filmes:nota') || tem.has('filmes:bilheteria')) {
+    // A página do filme: a do candidato, ou a de qualquer linha do mesmo filme no ano.
+    const paginaDe = paginasDoAno(base, ano);
+    for (const c of porChave.values()) {
+      // Mais de um artigo para o mesmo filme (desambiguação, redirecionamento): o primeiro com dado.
+      const tem = (pg) => { const x = base.filmes.get(pg); return x && (x.mc !== '' || x.bilheteria_mi !== ''); };
+      const pg = [c.pagina, ...(paginaDe.get(chaveFilme(c.filme)) ?? [])].filter(Boolean).find(tem);
+      const f = pg ? base.filmes.get(pg) : null;
+      const mc = f?.mc !== '' && f?.mc != null ? +f.mc : null;
+      const bi = f?.bilheteria_mi !== '' && f?.bilheteria_mi != null ? +f.bilheteria_mi : null;
+      c.x.nota = mc != null ? (mc - 75) / 10 : 0;
+      c.x.bilheteria = bi ? Math.log10(bi) - 1.5 : 0;
     }
   }
   const lista = [...porChave.values()].map((c) => ({
@@ -388,7 +473,7 @@ export function simularCategoria(ajuste, cands, { k, n = 10000, rnd, comOscar = 
 
 // Previsão de uma categoria num ano, do ajuste ao Monte Carlo.
 export function preverCategoria(base, categoria, ano, eventos, { n = 10000, rnd, opcoes = {}, fixos = {}, rastro = false } = {}) {
-  const evAjuste = [...new Set([...eventos, ...Object.keys(fixos).map((p) => `${p}:venc`)])];
+  const evAjuste = eventosDoModelo([...new Set([...eventos, ...Object.keys(fixos).map((p) => `${p}:venc`)])]);
   const aj = ajustar(base, categoria, ano, evAjuste, opcoes);
   const { lista, comOscar } = candidatos(base, categoria, ano, evAjuste, { fixos });
   const sim = simularCategoria(aj, lista, { k: vagas(categoria, ano - 1, base), n, rnd, comOscar, rastro });

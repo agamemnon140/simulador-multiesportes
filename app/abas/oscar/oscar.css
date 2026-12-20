@@ -42,3 +42,5 @@
   .osc-destaque .v { font-size: 17px; }
   .osc-cerimonia { grid-template-columns: 1fr; }
 }
+.osc-selo.extra { border-style: dashed; }
+.osc-selo.extra.venceu { border-style: solid; }

@@ -49,5 +49,48 @@ export const PAGINAS = [
   ['bafta', 'ator_coadj', 'BAFTA Award for Best Actor in a Supporting Role'],
   ['bafta', 'atriz_coadj', 'BAFTA Award for Best Actress in a Supporting Role'],
   ['bafta', 'roteiro_original', 'BAFTA Award for Best Original Screenplay'],
-  ['bafta', 'roteiro_adaptado', 'BAFTA Award for Best Adapted Screenplay']
+  ['bafta', 'roteiro_adaptado', 'BAFTA Award for Best Adapted Screenplay'],
+
+  // Grupos de críticos dos EUA: as páginas só listam o vencedor de cada ano (`so_vencedor`).
+  // O LAFCA juntou ator e atriz numa categoria só a partir de 2022; as páginas antigas param ali.
+  ['nyfcc', 'filme', 'New York Film Critics Circle Award for Best Film', '', 'so_vencedor'],
+  ['nyfcc', 'direcao', 'New York Film Critics Circle Award for Best Director', '', 'so_vencedor'],
+  ['nyfcc', 'ator', 'New York Film Critics Circle Award for Best Actor', '', 'so_vencedor'],
+  ['nyfcc', 'atriz', 'New York Film Critics Circle Award for Best Actress', '', 'so_vencedor'],
+  ['nyfcc', 'ator_coadj', 'New York Film Critics Circle Award for Best Supporting Actor', '', 'so_vencedor'],
+  ['nyfcc', 'atriz_coadj', 'New York Film Critics Circle Award for Best Supporting Actress', '', 'so_vencedor'],
+  ['nyfcc', 'roteiro', 'New York Film Critics Circle Award for Best Screenplay', '', 'so_vencedor'],
+  ['lafca', 'filme', 'Los Angeles Film Critics Association Award for Best Film', '', 'so_vencedor'],
+  ['lafca', 'direcao', 'Los Angeles Film Critics Association Award for Best Director', '', 'so_vencedor'],
+  ['lafca', 'ator', 'Los Angeles Film Critics Association Award for Best Actor', '', 'so_vencedor'],
+  ['lafca', 'atriz', 'Los Angeles Film Critics Association Award for Best Actress', '', 'so_vencedor'],
+  ['lafca', 'ator_coadj', 'Los Angeles Film Critics Association Award for Best Supporting Actor', '', 'so_vencedor'],
+  ['lafca', 'atriz_coadj', 'Los Angeles Film Critics Association Award for Best Supporting Actress', '', 'so_vencedor'],
+  ['lafca', 'roteiro', 'Los Angeles Film Critics Association Award for Best Screenplay', '', 'so_vencedor'],
+  ['nbr', 'filme', 'National Board of Review Award for Best Film', '', 'so_vencedor'],
+  ['nbr', 'direcao', 'National Board of Review Award for Best Director', '', 'so_vencedor'],
+  ['nbr', 'ator', 'National Board of Review Award for Best Actor', '', 'so_vencedor'],
+  ['nbr', 'atriz', 'National Board of Review Award for Best Actress', '', 'so_vencedor'],
+  ['nbr', 'ator_coadj', 'National Board of Review Award for Best Supporting Actor', '', 'so_vencedor'],
+  ['nbr', 'atriz_coadj', 'National Board of Review Award for Best Supporting Actress', '', 'so_vencedor'],
+  ['nbr', 'roteiro_original', 'National Board of Review Award for Best Original Screenplay', '', 'so_vencedor'],
+  ['nbr', 'roteiro_adaptado', 'National Board of Review Award for Best Adapted Screenplay', '', 'so_vencedor'],
+  ['nsfc', 'filme', 'National Society of Film Critics Award for Best Picture', '', 'so_vencedor'],
+  ['nsfc', 'direcao', 'National Society of Film Critics Award for Best Director', '', 'so_vencedor'],
+  ['nsfc', 'ator', 'National Society of Film Critics Award for Best Actor', '', 'so_vencedor'],
+  ['nsfc', 'atriz', 'National Society of Film Critics Award for Best Actress', '', 'so_vencedor'],
+  ['nsfc', 'ator_coadj', 'National Society of Film Critics Award for Best Supporting Actor', '', 'so_vencedor'],
+  ['nsfc', 'atriz_coadj', 'National Society of Film Critics Award for Best Supporting Actress', '', 'so_vencedor'],
+  ['nsfc', 'roteiro', 'National Society of Film Critics Award for Best Screenplay', '', 'so_vencedor'],
+
+  // Festivais do ano: prêmio principal (Palma, Leão, Urso) e de atuação (Cannes, Copa Volpi);
+  // no Festival de Toronto, o prêmio do público (vencedor e os dois segundos colocados).
+  ['festival', 'filme', "Palme d'Or", 'cannes', 'so_vencedor'],
+  ['festival', 'filme', 'Golden Lion', 'veneza', 'so_vencedor'],
+  ['festival', 'filme', 'Golden Bear', 'berlim', 'so_vencedor'],
+  ['festival', 'ator', 'Cannes Film Festival Award for Best Actor', 'cannes', 'so_vencedor'],
+  ['festival', 'atriz', 'Cannes Film Festival Award for Best Actress', 'cannes', 'so_vencedor'],
+  ['festival', 'ator', 'Volpi Cup for Best Actor', 'veneza', 'so_vencedor'],
+  ['festival', 'atriz', 'Volpi Cup for Best Actress', 'veneza', 'so_vencedor'],
+  ['tiff', 'filme', "Toronto International Film Festival People's Choice Award"]
 ];

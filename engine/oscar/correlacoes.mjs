@@ -1,12 +1,20 @@
 // O quanto cada prêmio antecedente "acerta" o Oscar, por categoria, nos anos dados. É a tabela que
 // responde "qual prêmio mais se parece com o Oscar?", e o histórico de quem ganhou o quê.
 import { CATEGORIAS } from './dados.mjs';
-import { PRECURSORES } from './modelo.mjs';
+import { PRECURSORES, CRITICOS } from './modelo.mjs';
 
-export function correlacoes(base, anos) {
+// Críticos e festivais que antecipam cada categoria (só o vencedor é conhecido).
+export function extrasDe(cat) {
+  const l = CRITICOS.map((g) => [g, cat.startsWith('roteiro') && g !== 'nbr' ? 'roteiro' : cat]);
+  if (cat === 'filme') l.push(['festival', 'filme'], ['tiff', 'filme']);
+  if (cat === 'ator' || cat === 'atriz') l.push(['festival', cat]);
+  return l;
+}
+
+export function correlacoes(base, anos, { extras = false } = {}) {
   const out = {};
   for (const cat of CATEGORIAS) {
-    out[cat] = PRECURSORES[cat].map(([p, cf]) => {
+    out[cat] = (extras ? extrasDe(cat) : PRECURSORES[cat]).map(([p, cf]) => {
       let n = 0, venc = 0, vencOscar = 0, vencIndicado = 0, ind = 0, indIndicado = 0, oscarTinha = 0, oscarTinhaInd = 0;
       for (const a of anos) {
         const osc = base.oscar?.[cat]?.[a];
@@ -60,6 +68,24 @@ export function historico(base, anos) {
       }
       out[cat].push({ ano: a, filme: r.filme, pessoa: r.pessoa, premios });
     }
+  }
+  return out;
+}
+
+// Nota no Metacritic e bilheteria (mediana) do vencedor do Oscar e dos outros indicados, por categoria.
+export function notasEBilheteria(base, anos, dadosDe) {
+  const out = {};
+  const mediana = (l) => { const o = l.filter((x) => x != null).sort((a, b) => a - b); return o.length ? o[Math.floor(o.length / 2)] : null; };
+  for (const cat of CATEGORIAS) {
+    const v = { mc: [], bi: [] }, o = { mc: [], bi: [] };
+    for (const a of anos) {
+      for (const r of base.oscar?.[cat]?.[a]?.values() ?? []) {
+        const d = dadosDe(a, r);
+        const alvo = r.venceu ? v : o;
+        alvo.mc.push(d.mc); alvo.bi.push(d.bilheteria);
+      }
+    }
+    out[cat] = { mc_vencedor: mediana(v.mc), mc_outros: mediana(o.mc), bilheteria_vencedor: mediana(v.bi), bilheteria_outros: mediana(o.bi) };
   }
   return out;
 }

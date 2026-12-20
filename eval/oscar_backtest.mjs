@@ -24,21 +24,31 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { lerCsv } from '../engine/csv.mjs';
 import { mulberry32 } from '../engine/rng.mjs';
 import { CATEGORIAS } from '../engine/oscar/dados.mjs';
-import { prepararBase, ajustar, candidatos, simularCategoria, chancesVitoria, pesosSilver, chancesSilver, vagas } from '../engine/oscar/modelo.mjs';
+import { EXTRAS_FILME, eventosDoModelo, prepararBase, ajustar, candidatos, simularCategoria, chancesVitoria, pesosSilver, chancesSilver, vagas } from '../engine/oscar/modelo.mjs';
 
-const base = prepararBase(lerCsv(readFileSync(new URL('../data/oscar/indicacoes.csv', import.meta.url), 'utf8')));
+const lerDados = (f) => lerCsv(readFileSync(new URL(`../data/oscar/${f}`, import.meta.url), 'utf8'));
+const base = prepararBase(lerDados('indicacoes.csv'), lerDados('filmes.csv'));
 const ANOS = Array.from({ length: 26 }, (_, i) => 2000 + i);
-const DEZ = ['globo:ind', 'cca:ind'];
-const JAN = [...DEZ, 'globo:venc', 'cca:venc', 'sag:ind', 'dga:ind', 'pga:ind', 'wga:ind', 'bafta:ind'];
-const IND = [...JAN, 'oscar:ind'];
-const VESP = [...IND, 'sag:venc', 'dga:venc', 'pga:venc', 'wga:venc', 'bafta:venc'];
-export const MOMENTOS = { dezembro: DEZ, janeiro: JAN, 'indicações': IND, 'véspera': VESP };
+// Momentos, com os extras escolhidos: festivais e críticos de dezembro (NYFCC, LAFCA, NBR) já em
+// dezembro; o NSFC sai no começo de janeiro; nota e bilheteria valem desde o começo.
+export function momentos(extras = EXTRAS_PADRAO, regra = true) {
+  const tem = (e) => extras.includes(e);
+  const DEZ = ['globo:ind', 'cca:ind', ...['festival:venc', 'tiff:venc', 'nyfcc:venc', 'lafca:venc', 'nbr:venc', 'filmes:nota', 'filmes:bilheteria'].filter(tem)];
+  const JAN = [...DEZ, 'globo:venc', 'cca:venc', 'sag:ind', 'dga:ind', 'pga:ind', 'wga:ind', 'bafta:ind', ...['nsfc:venc'].filter(tem)];
+  const IND = [...JAN, 'oscar:ind'];
+  const VESP = [...IND, 'sag:venc', 'dga:venc', 'pga:venc', 'wga:venc', 'bafta:venc'];
+  const m = { dezembro: DEZ, janeiro: JAN, 'indicações': IND, 'véspera': VESP };
+  return regra ? Object.fromEntries(Object.entries(m).map(([k, v]) => [k, eventosDoModelo(v)])) : m;
+}
+const CRIT = ['nyfcc:venc', 'lafca:venc', 'nbr:venc', 'nsfc:venc'];
+const EXTRAS_PADRAO = [...CRIT, 'festival:venc', 'tiff:venc', ...EXTRAS_FILME];
 const PISO = 1e-3;
 const N = 4000;
 
-export function avaliar(opcoes = {}, { categorias = CATEGORIAS, momentos = Object.keys(MOMENTOS) } = {}) {
+export function avaliar(opcoes = {}, { categorias = CATEGORIAS, extras = EXTRAS_PADRAO, regra = true } = {}) {
   const res = {};
-  for (const m of momentos) {
+  const MOMENTOS = momentos(extras, regra);
+  for (const m of Object.keys(MOMENTOS)) {
     const ev = MOMENTOS[m];
     const comOscar = ev.includes('oscar:ind');
     const r = { ll: 0, llGrupo: 0, llIgual: 0, llSilver: 0, acerto: 0, acertoSilver: 0, brier: 0, nBrier: 0, n: 0, porCat: {} };
@@ -85,7 +95,20 @@ const f = (x) => (x == null ? '   —  ' : x.toFixed(3).padStart(6));
 const pc = (x) => (x == null ? '  — ' : `${Math.round(100 * x)}%`.padStart(4));
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  if (process.argv.includes('--lambda')) {
+  if (process.argv.includes('--extras')) {
+    const variantes = {
+      'só prêmios': [], '+ críticos': CRIT, '+ festivais': ['festival:venc'], '+ Toronto': ['tiff:venc'],
+      '+ nota (Metacritic)': ['filmes:nota'], '+ bilheteria': ['filmes:bilheteria'],
+      'críticos + festivais + Toronto': [...CRIT, 'festival:venc', 'tiff:venc'],
+      'tudo': [...CRIT, 'festival:venc', 'tiff:venc', 'filmes:nota', 'filmes:bilheteria']
+    };
+    console.log('variantes sem a regra de eventosDoModelo (cada extra em todos os momentos):');
+    console.log('variante                        dezembro  janeiro  indicações  véspera');
+    for (const [nome, ex] of Object.entries(variantes)) {
+      const r = avaliar({}, { extras: ex, regra: false });
+      console.log(nome.padEnd(30) + Object.values(r).map((x) => `${x.ll.toFixed(3)} (${Math.round(100 * x.acerto)}%)`.padStart(11)).join(' '));
+    }
+  } else if (process.argv.includes('--lambda')) {
     for (const l of [0.1, 0.3, 1, 3]) {
       const r = avaliar({ lambdaInd: l, lambdaVenc: l });
       console.log(`lambda ${l}: ` + Object.entries(r).map(([m, x]) => `${m} ${x.ll.toFixed(3)}`).join('  '));

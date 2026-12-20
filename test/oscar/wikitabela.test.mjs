@@ -28,12 +28,14 @@ const pagina = `{| class="wikitable"
 
 test('lê ano, pessoa, filme e vencedor (amarelo ou negrito) das tabelas da Wikipédia', () => {
   const r = lerTabelasDePremio(pagina);
-  assert.deepEqual(r, [
+  assert.deepEqual(r.map(({ pagina, ...x }) => x), [
     { ano: 2025, filme: 'Sinners', pessoa: 'Michael B. Jordan', venceu: true },
     { ano: 2025, filme: 'Marty Supreme', pessoa: 'Timothée Chalamet', venceu: false },
     { ano: 2026, filme: 'The Odyssey', pessoa: 'Matt Damon', venceu: false },
     { ano: 2026, filme: 'Elsinore', pessoa: 'Andrew Scott', venceu: false }
   ]);
+  assert.equal(r[0].pagina, 'Sinners (2025 film)');
+  assert.equal(r[2].pagina, 'The Odyssey (2026 film)');
 });
 
 test('a chave ignora acento, pontuação, artigo e subtítulo', () => {

@@ -6,8 +6,9 @@ import { readFileSync, existsSync } from 'node:fs';
 import { lerCsv } from '../../engine/csv.mjs';
 import { mulberry32 } from '../../engine/rng.mjs';
 import { CATEGORIAS, PESSOAIS } from '../../engine/oscar/dados.mjs';
-import { prepararBase, eventosNosDados, preverCategoria, ajustar, PRECURSORES, PREMIOS, vagas } from '../../engine/oscar/modelo.mjs';
-import { correlacoes, historico } from '../../engine/oscar/correlacoes.mjs';
+import { prepararBase, eventosNosDados, eventosDoModelo, preverCategoria, ajustar, PRECURSORES, PREMIOS, EXTRAS, EXTRAS_FILME, vagas } from '../../engine/oscar/modelo.mjs';
+import { correlacoes, historico, notasEBilheteria } from '../../engine/oscar/correlacoes.mjs';
+import { chaveFilme } from '../../engine/oscar/dados.mjs';
 
 const arq = (f) => new URL(`../../data/oscar/${f}`, import.meta.url);
 const ler = (f) => readFileSync(arq(f), 'utf8');
@@ -19,15 +20,44 @@ export const NOMES_CATEGORIA = {
 };
 export const NOMES_PREMIO = {
   oscar: 'Oscar', globo: 'Globo de Ouro', cca: 'Critics Choice', sag: 'SAG (Actor Awards)', dga: 'DGA (diretores)',
-  pga: 'PGA (produtores)', wga: 'WGA (roteiristas)', bafta: 'BAFTA'
+  pga: 'PGA (produtores)', wga: 'WGA (roteiristas)', bafta: 'BAFTA',
+  nyfcc: 'Críticos de Nova York', lafca: 'Críticos de Los Angeles', nbr: 'National Board of Review', nsfc: 'National Society of Film Critics',
+  festival: 'Cannes, Veneza ou Berlim', tiff: 'Público de Toronto'
 };
 const VESPERA = [...PREMIOS.flatMap((p) => [`${p}:ind`, `${p}:venc`]), 'oscar:ind'];
 const ANOS_HIST = (ate) => Array.from({ length: ate - 2000 }, (_, i) => 2000 + i);
 
 function carregar() {
   const linhas = lerCsv(ler('indicacoes.csv'));
+  const filmes = existsSync(arq('filmes.csv')) ? lerCsv(ler('filmes.csv')) : [];
   const calendario = existsSync(arq('calendario.csv')) ? lerCsv(ler('calendario.csv')) : [];
-  return { linhas, base: prepararBase(linhas), calendario };
+  return { linhas, base: prepararBase(linhas, filmes), calendario, temFilmes: filmes.length > 0 };
+}
+
+// Metacritic e bilheteria do filme do candidato, para mostrar (o modelo lê o mesmo em `x`).
+function dadosFilme(base, ano, c) {
+  const mc = c.x.nota != null && c.x.nota !== 0 ? Math.round(c.x.nota * 10 + 75) : null;
+  const bi = c.x.bilheteria != null && c.x.bilheteria !== 0 ? +(10 ** (c.x.bilheteria + 1.5)).toFixed(1) : null;
+  return { mc, bilheteria: bi };
+}
+
+// Dados do artigo do filme de uma linha qualquer (a página dela ou a de outra linha do mesmo filme).
+const paginasPorAno = new Map();
+function dadosPorPagina(base, ano, r) {
+  if (!paginasPorAno.has(ano)) {
+    const m = new Map();
+    for (const [p, cats] of Object.entries(base)) {
+      if (p === 'filmes') continue;
+      for (const porA of Object.values(cats)) for (const x of porA[ano]?.values() ?? []) if (x.pagina) (m.get(chaveFilme(x.filme)) ?? m.set(chaveFilme(x.filme), []).get(chaveFilme(x.filme))).push(x.pagina);
+    }
+    paginasPorAno.set(ano, m);
+  }
+  const pgs = [r.pagina, ...(paginasPorAno.get(ano).get(chaveFilme(r.filme)) ?? [])].filter(Boolean);
+  for (const pg of pgs) {
+    const f = base.filmes.get(pg);
+    if (f && (f.mc !== '' || f.bilheteria_mi !== '')) return { mc: f.mc !== '' ? +f.mc : null, bilheteria: f.bilheteria_mi !== '' ? +f.bilheteria_mi : null };
+  }
+  return { mc: null, bilheteria: null };
 }
 
 // O ano de filmes em disputa: o mais recente com algum dado.
@@ -45,18 +75,23 @@ export function datasDeCorte() {
 
 // `ate` (AAAA-MM-DD): só valem os eventos do calendário antes dessa data.
 export function projetar({ n = 10000, ate = null } = {}) {
-  const { linhas, base, calendario } = carregar();
+  const { linhas, base, calendario, temFilmes } = carregar();
   const ano = anoEmDisputa(linhas);
   const cerimonia = ano + 1;
   const dataDe = Object.fromEntries(calendario.map((c) => [c.evento, c.data]));
   let eventos = eventosNosDados(base, ano);
   if (ate) eventos = eventos.filter((e) => dataDe[e] && dataDe[e] < ate);
+  if (temFilmes) eventos.push(...EXTRAS_FILME);
+  const eventosModelo = eventosDoModelo(eventos);
   const comOscar = eventos.includes('oscar:ind');
   const datas = eventos.map((e) => dataDe[e]).filter(Boolean).sort();
   const atualizado = datas.at(-1) ?? `${ano}-12-01`;
 
   const categorias = CATEGORIAS.map((cat, i) => {
     const prev = preverCategoria(base, cat, ano, eventos, { n, rnd: mulberry32(9900 + i) });
+    // Notas e bilheteria para mostrar mesmo quando o modelo já não usa (de janeiro em diante).
+    const vista = preverCategoria(base, cat, ano, eventos.filter((e) => !e.startsWith('globo:v') && !e.startsWith('cca:v') && !/^(sag|dga|pga|wga|bafta|oscar):/.test(e)), { n: 1, rnd: mulberry32(1) });
+    const xVista = Object.fromEntries(vista.cands.map((c) => [c.chave, c.x]));
     const aj = prev.ajuste;
     const pessoal = PESSOAIS.has(cat);
     const cands = prev.cands
@@ -66,7 +101,14 @@ export function projetar({ n = 10000, ate = null } = {}) {
           if (!eventos.includes(`${p}:ind`)) continue;
           premios[p] = c.x[`${p}_venc`] ? 'v' : c.x[`${p}_ind`] ? 'i' : '';
         }
-        return { chave: c.chave, nome: pessoal ? c.pessoa : c.filme, filme: c.filme, pessoa: c.pessoa, ind: r4(c.ind), venc: r4(c.venc), premios };
+        const extras = {};
+        const xv = { ...(xVista[c.chave] ?? {}), ...c.x };
+        if (xVista[c.chave]) for (const k of ['criticos', 'festival', 'tiff', 'nota', 'bilheteria']) if (xVista[c.chave][k] != null) xv[k] = xVista[c.chave][k];
+        if (xv.criticos) extras.criticos = xv.criticos;
+        if (xv.festival) extras.festival = 1;
+        if (xv.tiff) extras.tiff = xv.tiff === 1 ? 'v' : 'i';
+        const f = dadosFilme(base, ano, { x: xv });
+        return { chave: c.chave, nome: pessoal ? c.pessoa : c.filme, filme: c.filme, pessoa: c.pessoa, ind: r4(c.ind), venc: r4(c.venc), premios, extras, ...f };
       })
       .sort((a, b) => b.venc - a.venc || b.ind - a.ind || a.nome.localeCompare(b.nome));
     // Quanto vale cada prêmio (multiplicador da chance relativa) no modelo de vitória completo.
@@ -133,12 +175,15 @@ export function projetar({ n = 10000, ate = null } = {}) {
     atualizado,
     n,
     eventos,
+    eventos_modelo: eventosModelo,
     com_oscar: comOscar,
     calendario: calendarioSaida,
     nomes_premio: NOMES_PREMIO,
     categorias,
     premios,
     correlacoes: correlacoes(base, anosHist),
+    correlacoes_extras: correlacoes(base, anosHist, { extras: true }),
+    notas_bilheteria: notasEBilheteria(base, anosHist, (a, r) => dadosPorPagina(base, a, r)),
     historico: historico(base, anosHist),
     anos_historico: [anosHist[0], anosHist.at(-1)],
     backtest,

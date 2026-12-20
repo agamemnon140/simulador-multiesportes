@@ -439,4 +439,12 @@ criar uma previsão.
 - "E se": escolher o vencedor de um prêmio que ainda não saiu; o motor reajusta no aparelho.
 - Backtest deixa-um-ano-fora, 2000–2025 (26 anos × 8 categorias). Porteira: depois da lista do Oscar, não pode
   perder da pontuação de Silver; antes, não pode perder da chance igual entre os candidatos.
+- Pedido seguinte do Henrique (20/12): críticos regionais, festivais, bilheteria e nota da crítica. Entraram os
+  quatro grupos de críticos nacionais (NYFCC, LAFCA, NBR, NSFC; só o vencedor, como contagem), Palma/Leão/Urso
+  e prêmios de atuação de Cannes e Veneza, o prêmio do público de Toronto (vencedor 1, 2º e 3º 0,5), e do
+  artigo de cada filme a nota no Metacritic e a bilheteria mundial (`scripts/oscar/filmes.mjs`; o Rotten
+  Tomatoes vem pouco preenchido e não entrou). No backtest ajudam muito em dezembro (perda 1,73 → 1,58, favorito
+  32% → 45%) e pioram de janeiro em diante, então saem quando chegam os vencedores do Globo/Critics Choice ou as
+  indicações dos sindicatos (`eventosDoModelo`); Toronto fica sempre (ajuda em todos os momentos). A
+  bilheteria é a de hoje: nos anos antigos inclui o que veio depois do Oscar, e parte do ganho pode ser isso.
 

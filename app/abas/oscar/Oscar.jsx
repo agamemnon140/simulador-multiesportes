@@ -8,7 +8,8 @@ import './oscar.css';
 
 const N_E_SE = 4000;
 const NOMES = projecao.nomes_premio;
-const CURTO = { globo: 'Globo', cca: 'Critics', sag: 'SAG', dga: 'DGA', pga: 'PGA', wga: 'WGA', bafta: 'BAFTA', oscar: 'Oscar' };
+const CURTO = { globo: 'Globo', cca: 'Critics', sag: 'SAG', dga: 'DGA', pga: 'PGA', wga: 'WGA', bafta: 'BAFTA', oscar: 'Oscar', nyfcc: 'NY', lafca: 'LA', nbr: 'NBR', nsfc: 'NSFC', festival: 'Festival', tiff: 'Toronto' };
+const NOME_EXTRA = { nyfcc: 'Críticos de Nova York', lafca: 'Críticos de Los Angeles', nbr: 'National Board of Review', nsfc: 'National Society of Film Critics', festival: 'festivais (Cannes, Veneza, Berlim)', tiff: 'prêmio do público de Toronto' };
 const NOME_CAT_FONTE = {
   filme: 'Filme', direcao: 'Direção', ator: 'Ator', atriz: 'Atriz', ator_coadj: 'Ator coadjuvante', atriz_coadj: 'Atriz coadjuvante',
   roteiro_original: 'Roteiro original', roteiro_adaptado: 'Roteiro adaptado', roteiro: 'Roteiro'
@@ -17,10 +18,12 @@ const SUB = { drama: 'drama', comedia: 'comédia ou musical' };
 const PESSOAIS = new Set(['ator', 'atriz', 'ator_coadj', 'atriz_coadj']);
 const catPorId = Object.fromEntries(projecao.categorias.map((c) => [c.id, c]));
 const candPor = Object.fromEntries(projecao.categorias.map((c) => [c.id, Object.fromEntries(c.candidatos.map((x) => [x.chave, x]))]));
+const mi = (x) => (x >= 1000 ? `$${num(x / 1000, 1)} bi` : x >= 10 ? `$${num(x)} mi` : `$${num(x, 1)} mi`);
 const num = (x, casas = 0) => x.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas });
 const nomeEvento = (e) => {
   const [p, t] = e.split(':');
   if (p === 'oscar') return t === 'ind' ? 'indicações ao Oscar' : 'cerimônia do Oscar';
+  if (NOME_EXTRA[p]) return NOME_EXTRA[p];
   return `${t === 'ind' ? 'indicações' : 'vencedores'} do ${NOMES[p].replace(/ \(.*\)/, '')}`;
 };
 const precursoresDe = (cat) => projecao.correlacoes[cat].map((x) => x.premio);
@@ -35,12 +38,17 @@ function Destaques({ itens }) {
   );
 }
 
-function Selos({ premios }) {
+function Selos({ premios, extras = {} }) {
   const lista = Object.entries(premios ?? {}).filter(([, s]) => s);
-  if (!lista.length) return <span className="discreto">nenhuma</span>;
+  const ex = [];
+  if (extras.criticos) ex.push(['criticos', `Críticos ×${extras.criticos}`, true, 'grupos de críticos dos EUA que o premiaram']);
+  if (extras.festival) ex.push(['festival', 'Festival', true, 'prêmio principal (ou de atuação) em Cannes, Veneza ou Berlim']);
+  if (extras.tiff) ex.push(['tiff', 'Toronto', extras.tiff === 'v', extras.tiff === 'v' ? 'venceu o prêmio do público de Toronto' : 'segundo ou terceiro no prêmio do público de Toronto']);
+  if (!lista.length && !ex.length) return <span className="discreto">nenhuma</span>;
   return (
     <span className="osc-selos">
       {lista.map(([p, s]) => <span key={p} className={`osc-selo ${s === 'v' ? 'venceu' : ''}`} title={`${NOMES[p]}: ${s === 'v' ? 'venceu' : 'indicado'}`}>{CURTO[p]}</span>)}
+      {ex.map(([k, r, cheio, t]) => <span key={k} className={`osc-selo extra ${cheio ? 'venceu' : ''}`} title={t}>{r}</span>)}
     </span>
   );
 }
@@ -119,7 +127,8 @@ export default function Oscar() {
         <h1>Oscar {projecao.temporada}</h1>
         <p className="sub">
           {projecao.cerimonia}ª cerimônia, filmes de {projecao.ano_filmes}. A chance de cada um sai do que os prêmios anteriores
-          (Globo de Ouro, Critics Choice, SAG, DGA, PGA, WGA e BAFTA) disseram até agora, pesados pelo quanto acertaram o Oscar desde 2000.
+          (Globo de Ouro, Critics Choice, SAG, DGA, PGA, WGA e BAFTA), os críticos, os festivais, a nota da crítica e a bilheteria disseram
+          até agora, pesados pelo quanto acertaram o Oscar desde 2000.
         </p>
         <Momento />
       </section>
@@ -151,7 +160,7 @@ export default function Oscar() {
 function Chances({ c, cenario }) {
   const antes = !projecao.com_oscar;
   const [ordem, setOrdem] = useState('venc');
-  const lista = [...c.candidatos].filter((x) => x.ind >= 0.005 || x.venc >= 0.0005).sort((a, b) => b[ordem] - a[ordem] || b.venc - a.venc);
+  const lista = [...c.candidatos].filter((x) => x.ind >= 0.005 || x.venc >= 0.0005).sort((a, b) => (b[ordem] ?? -1) - (a[ordem] ?? -1) || b.venc - a.venc);
   const resto = c.candidatos.length - lista.length;
   const col = (k, r) => <th className={`num clicavel ${ordem === k ? 'ordem' : ''}`} onClick={() => setOrdem(k)}>{r}</th>;
   const fav = [...c.candidatos].sort((a, b) => b.venc - a.venc).slice(0, 3);
@@ -163,26 +172,31 @@ function Chances({ c, cenario }) {
           <thead>
             <tr>
               <th className="fixa">{PESSOAIS.has(c.id) ? 'Quem' : c.id === 'direcao' ? 'Filme' : 'Filme'}</th>
-              <th>Prêmios até aqui</th>
               {antes && col('ind', 'Indicação')}
               {col('venc', 'Vitória')}
+              <th>Prêmios até aqui</th>
+              {col('mc', 'Crítica')}
+              {col('bilheteria', 'Bilheteria')}
             </tr>
           </thead>
           <tbody>
             {lista.map((x) => (
               <tr key={x.chave}>
                 <td className="fixa"><Candidato c={x} cat={c.id} /></td>
-                <td><Selos premios={x.premios} /></td>
                 {antes && <CelProb p={x.ind} />}
                 <CelProb p={x.venc} casas={x.venc > 0 && x.venc < 0.1 ? 1 : 0} />
+                <td><Selos premios={x.premios} extras={x.extras} /></td>
+                <td className="num">{x.mc ?? <span className="discreto">—</span>}</td>
+                <td className="num">{x.bilheteria != null ? mi(x.bilheteria) : <span className="discreto">—</span>}</td>
               </tr>
             ))}
             {antes && (
               <tr className="osc-surpresa">
                 <td className="fixa"><span className="osc-cand"><strong>Surpresa</strong><span className="discreto">alguém sem nenhuma indicação até aqui</span></span></td>
-                <td className="discreto">—</td>
                 <td className="num">{num(c.surpresa.ind, 1)} vaga(s)</td>
                 <CelProb p={c.surpresa.venc} casas={1} />
+                <td className="discreto">—</td>
+                <td /><td />
               </tr>
             )}
           </tbody>
@@ -193,7 +207,7 @@ function Chances({ c, cenario }) {
         {antes
           ? `Indicação: chance de estar entre os ${c.vagas} indicados ao Oscar (a lista sai em ${dataCurta(projecao.calendario.find((e) => e.evento === 'oscar:ind')?.data)}). Vitória: chance de levar a estatueta, já contando o risco de nem ser indicado. `
           : 'Chance de levar a estatueta entre os indicados. '}
-        Selo cheio: venceu o prêmio; contorno: indicado.{resto > 0 ? ` ${resto} candidato(s) com menos de 1% de chance de indicação ficaram de fora da lista.` : ''}
+        Selo cheio: venceu o prêmio; contorno: indicado. Crítica: nota no Metacritic (0 a 100). Bilheteria: mundial, em dólares, até hoje.{resto > 0 ? ` ${resto} candidato(s) com menos de 1% de chance de indicação ficaram de fora da lista.` : ''}
       </p>
     </section>
   );
@@ -266,6 +280,7 @@ function Correlacoes() {
   const modelo = catPorId[cat].modelo.completo;
   const hist = projecao.historico[cat];
   const precs = precursoresDe(cat);
+  const nb = projecao.notas_bilheteria[cat];
   return (
     <>
       <section className="cartao">
@@ -325,6 +340,39 @@ function Correlacoes() {
           Peso no modelo: por quanto vencer o prêmio multiplica a chance relativa de levar o Oscar, entre os indicados, na véspera
           da cerimônia (com todos os prêmios já entregues e o resto já contado). Prêmios que dizem a mesma coisa dividem o peso: por
           isso um prêmio que acerta muito sozinho pode pesar pouco se outro, mais certeiro, já disse o mesmo.
+        </p>
+      </section>
+      <section className="cartao">
+        <h2>Críticos e festivais</h2>
+        <p className="nota">Esses só anunciam o vencedor. Filmes de {a0} a {a1}.</p>
+        <div className="rolagem">
+          <table className="tabela">
+            <thead><tr><th className="fixa">Quem premia</th><th className="num">Vencedor levou o Oscar</th><th className="num">Vencedor foi indicado</th></tr></thead>
+            <tbody>
+              {projecao.correlacoes_extras[cat].map((x) => (
+                <tr key={x.premio}>
+                  <td className="fixa"><strong>{x.premio === 'festival' ? (cat === 'filme' ? 'Palma, Leão ou Urso de Ouro' : 'Prêmio de atuação em Cannes ou Veneza') : x.premio === 'tiff' ? 'Público de Toronto (vencedor)' : NOMES[x.premio]}</strong></td>
+                  <CelProb p={x.vencedor_leva} />
+                  <CelProb p={x.vencedor_indicado} />
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <h2>Crítica e bilheteria</h2>
+        <div className="rolagem">
+          <table className="tabela">
+            <thead><tr><th className="fixa">Mediana de</th><th className="num">Vencedor do Oscar</th><th className="num">Outros indicados</th></tr></thead>
+            <tbody>
+              <tr><td className="fixa">Nota no Metacritic</td><td className="num">{nb.mc_vencedor ?? '—'}</td><td className="num">{nb.mc_outros ?? '—'}</td></tr>
+              <tr><td className="fixa">Bilheteria mundial</td><td className="num">{nb.bilheteria_vencedor != null ? mi(nb.bilheteria_vencedor) : '—'}</td><td className="num">{nb.bilheteria_outros != null ? mi(nb.bilheteria_outros) : '—'}</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="nota">
+          Os grupos de críticos acertam bem quem vai ser indicado, mas erram muito o vencedor: premiam filmes e atuações que os
+          sindicatos e a Academia deixam de lado. Os festivais quase nunca dão o vencedor do Oscar; o prêmio do público de Toronto é o que
+          mais se aproxima. Bilheteria de hoje, inclusive o que veio depois do Oscar.
         </p>
       </section>
       <section className="cartao">
@@ -420,6 +468,16 @@ function Modelo() {
         filme (direção, roteiro, atuações). As 10.000 simulações sorteiam a lista e o vencedor de cada categoria.
       </p>
       <p>
+        Em dezembro, quando só se conhecem as indicações do Globo e do Critics Choice, entram também os <strong>grupos de críticos</strong> dos
+        EUA (Nova York, Los Angeles, National Board of Review e, em janeiro, a National Society of Film Critics: quantos deles premiaram o
+        candidato), os <strong>festivais</strong> (Palma, Leão ou Urso de Ouro; prêmio de atuação em Cannes ou Veneza), a <strong>nota da
+        crítica</strong> no Metacritic e a <strong>bilheteria</strong> mundial, tiradas do artigo de cada filme. Com isso, o favorito de dezembro
+        passa a acertar 45% das vezes, contra 30% só com os prêmios. Quando saem os vencedores do Globo e do Critics Choice e as indicações dos
+        sindicatos, esses dados passam a atrapalhar no backtest e saem; o prêmio do público de <strong>Toronto</strong> fica até o fim.
+        Cuidado com a bilheteria: é a de hoje, então nos filmes antigos inclui o que eles faturaram depois do Oscar, e parte do ganho no
+        backtest pode vir daí.
+      </p>
+      <p>
         As duas regressões têm penalidade (ridge): com uns 25 anos por categoria, um prêmio que quase sempre acerta (o DGA em direção acertou
         85%) teria peso infinito. E prêmios que dizem a mesma coisa dividem o peso, por isso o "peso no modelo" da aba Correlações não é a
         taxa de acerto de cada um.
@@ -461,8 +519,8 @@ function Modelo() {
       </p>
       <h2>Fontes</h2>
       <p>
-        Indicados e vencedores do Oscar e dos sete prêmios, de 1990 até hoje, nas páginas de cada categoria da Wikipédia em inglês (só os
-        fatos; texto em CC BY-SA 4.0). Datas da temporada: AwardsWatch, WGA e TheWrap. Os dados são conferidos a cada atualização do site.
+        Indicados e vencedores do Oscar, dos sete prêmios, dos quatro grupos de críticos e dos festivais, de 1990 até hoje, nas páginas de
+        cada categoria da Wikipédia em inglês; bilheteria e notas (Metacritic) no artigo de cada filme (só os fatos; texto em CC BY-SA 4.0). Datas da temporada: AwardsWatch, WGA e TheWrap. Os dados são conferidos a cada atualização do site.
       </p>
     </section>
   );

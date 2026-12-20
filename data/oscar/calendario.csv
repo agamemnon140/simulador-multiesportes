@@ -1,6 +1,12 @@
 evento,data,estimada,fonte
+festival:venc,2026-09-12,1,Berlim (fev.) e Cannes (maio) antes; a data é a do Leão de Ouro em Veneza
+tiff:venc,2026-09-20,1,prêmio do público no último dia do Festival de Toronto
+nyfcc:venc,2026-12-01,1,https://www.screendaily.com/news/you-can-see-everything-named-best-film-by-new-york-film-critics-circle/5222969.article
+nbr:venc,2026-12-02,0,https://www.worldofreel.com/blog/2026/12/2/project-hail-mary-wins-best-film-at-national-board-of-review-wild-horse-nine-wins-three-heart-of-the-beast-makes-top-10
 cca:ind,2026-12-04,0,https://awardswatch.com/2026-2027-film-awards-calendar/
+lafca:venc,2026-12-06,1,https://www.moviezine.se/nyheter/possible-love-arets-basta-film-los-angeles-film-critics
 globo:ind,2026-12-07,0,https://awardswatch.com/2026-2027-film-awards-calendar/
+nsfc:venc,2027-01-02,1,o NSFC costuma votar no primeiro sábado de janeiro
 cca:venc,2027-01-03,0,https://awardswatch.com/2026-2027-film-awards-calendar/
 sag:ind,2027-01-06,1,sem data anunciada; o SAG costuma anunciar na primeira quarta de janeiro (votação até 3/1)
 dga:ind,2027-01-07,0,https://awardswatch.com/2026-2027-film-awards-calendar/

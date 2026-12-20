@@ -4,10 +4,13 @@
 // venceu). Uma página por prêmio e categoria, com a tabela de todos os anos (scripts/oscar/paginas.mjs).
 //
 // Grava data/oscar/indicacoes.csv: uma linha por indicação desde os filmes de 1990, com
-//   premio, categoria, sub (drama/comedia no Globo), ano (dos filmes), filme, pessoa, venceu (1/0).
+//   premio, categoria, sub (drama/comedia no Globo; o festival), ano (dos filmes), filme, pessoa,
+//   venceu (1/0) e pagina (o artigo do filme, para scripts/oscar/filmes.mjs).
+// Além dos prêmios da temporada, os grupos de críticos dos EUA (NYFCC, LAFCA, NBR, NSFC) e os
+// festivais (Cannes, Veneza, Berlim e o prêmio do público de Toronto).
 // O calendário da temporada (data/oscar/calendario.csv) é mantido à mão, com a fonte no arquivo.
 //
-// Uso: node scripts/oscar/ingerir.mjs        (43 páginas, um pedido por segundo)
+// Uso: node scripts/oscar/ingerir.mjs        (~80 páginas, um pedido por segundo)
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { escreverCsv } from '../../engine/csv.mjs';
 import { lerTabelasDePremio } from '../../engine/oscar/wikitabela.mjs';
@@ -41,26 +44,27 @@ async function wikitexto(titulo) {
 
 const linhas = [];
 const vistos = new Set();
-for (const [premio, categoria, titulo, sub = ''] of PAGINAS) {
+for (const [premio, categoria, titulo, sub = '', modo = ''] of PAGINAS) {
   const lidas = lerTabelasDePremio(await wikitexto(titulo)).filter((x) => x.ano >= DESDE);
   const anos = new Set(lidas.map((x) => x.ano));
   // Página que mudou de formato não passa: ao menos 25 anos e um vencedor nos anos fechados.
-  if (anos.size < 25) throw new Error(`${titulo}: só ${anos.size} anos lidos desde ${DESDE}; a página mudou de formato?`);
+  if (anos.size < (modo === 'so_vencedor' ? 20 : 25)) throw new Error(`${titulo}: só ${anos.size} anos lidos desde ${DESDE}; a página mudou de formato?`);
   for (const x of lidas) {
     const chave = PESSOAIS.has(categoria) ? chavePessoa(x.pessoa) : chaveFilme(x.filme);
     if (!chave) continue;
-    const id = `${premio}|${categoria}|${x.ano}|${chave}`;
+    if (modo === 'so_vencedor') x.venceu = true;
+    const id = `${premio}|${categoria}|${sub}|${x.ano}|${chave}`;
     if (vistos.has(id)) { // linha repetida (nota de idioma, empate em outra tabela): fica o "venceu"
       if (x.venceu) linhas.find((l) => l.id === id).venceu = 1;
       continue;
     }
     vistos.add(id);
-    linhas.push({ id, premio, categoria, sub, ano: x.ano, filme: x.filme, pessoa: x.pessoa, venceu: x.venceu ? 1 : 0 });
+    linhas.push({ id, premio, categoria, sub, ano: x.ano, filme: x.filme, pessoa: x.pessoa, pagina: x.pagina, venceu: x.venceu ? 1 : 0 });
   }
   console.log(`${premio.padEnd(6)} ${categoria.padEnd(17)} ${lidas.length} indicações, ${anos.size} anos`);
   await espera(1000);
 }
 
 linhas.sort((a, b) => a.ano - b.ano || a.premio.localeCompare(b.premio) || a.categoria.localeCompare(b.categoria) || b.venceu - a.venceu || a.id.localeCompare(b.id));
-writeFileSync(new URL('indicacoes.csv', DIR), escreverCsv(linhas, ['premio', 'categoria', 'sub', 'ano', 'filme', 'pessoa', 'venceu']));
+writeFileSync(new URL('indicacoes.csv', DIR), escreverCsv(linhas, ['premio', 'categoria', 'sub', 'ano', 'filme', 'pessoa', 'venceu', 'pagina']));
 console.log(`data/oscar/indicacoes.csv: ${linhas.length} linhas`);
