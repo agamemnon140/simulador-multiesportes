@@ -125,6 +125,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
    marca as células e calcula o deslocamento. O fundo opaco e a sombra impedem o texto de vazar por trás. */
 .tabela .fixa, .tabela .fixa-col { position: sticky; left: var(--esq, 0); background: var(--cartao); z-index: 2; }
 @media (max-width: 600px) { .tabela .fixa-ult { box-shadow: 1px 0 0 var(--linha), 6px 0 6px -6px rgba(0,0,0,.25); } }
+/* Tabela longa (.rolagem.alta): rola também para baixo dentro do cartão, com o cabeçalho fixo em cima. */
+.rolagem.alta { max-height: 70vh; overflow-y: auto; overscroll-behavior: contain; }
+.rolagem.alta thead th { position: sticky; top: 0; z-index: 3; }
+.rolagem.alta thead th.fixa, .rolagem.alta thead th.fixa-col { z-index: 4; }
 .tabela th.clicavel { cursor: pointer; }
 .tabela th.ordem { color: var(--texto); }
 .tabela th.ordem::after, .tabela th.ord-desc::after { content: ' ↓'; }
