@@ -14,7 +14,7 @@
   "laliga": {
    "slug": "esp.1",
    "eventos": 380,
-   "encerrados": 168,
+   "encerrados": 171,
    "sem_placar": [],
    "travado": false,
    "erro": null,
@@ -26,7 +26,7 @@
   "serie-a": {
    "slug": "ita.1",
    "eventos": 380,
-   "encerrados": 159,
+   "encerrados": 160,
    "sem_placar": [],
    "travado": false,
    "erro": null,
@@ -36,7 +36,7 @@
   "bundesliga": {
    "slug": "ger.1",
    "eventos": 306,
-   "encerrados": 125,
+   "encerrados": 126,
    "sem_placar": [],
    "travado": false,
    "erro": null,
@@ -56,7 +56,7 @@
   "portugal": {
    "slug": "por.1",
    "eventos": 306,
-   "encerrados": 128,
+   "encerrados": 130,
    "sem_placar": [],
    "travado": false,
    "erro": null,
@@ -66,7 +66,7 @@
   "holanda": {
    "slug": "ned.1",
    "eventos": 306,
-   "encerrados": 150,
+   "encerrados": 151,
    "sem_placar": [],
    "travado": false,
    "erro": null,
@@ -76,7 +76,7 @@
   "belgica": {
    "slug": "bel.1",
    "eventos": 306,
-   "encerrados": 133,
+   "encerrados": 135,
    "sem_placar": [],
    "travado": false,
    "erro": null,
@@ -106,7 +106,7 @@
   "grecia": {
    "slug": "gre.1",
    "eventos": 182,
-   "encerrados": 103,
+   "encerrados": 104,
    "sem_placar": [],
    "travado": false,
    "erro": null,
@@ -124,7 +124,7 @@
   "esp2": {
    "slug": "esp.2",
    "eventos": 462,
-   "encerrados": 205,
+   "encerrados": 208,
    "sem_placar": [],
    "travado": false,
    "erro": null
@@ -243,8 +243,8 @@
   },
   "copa-franca": {
    "slug": "fra.coupe_de_france",
-   "eventos": 132,
-   "encerrados": 131,
+   "eventos": 148,
+   "encerrados": 132,
    "sem_placar": [],
    "travado": false,
    "erro": null
