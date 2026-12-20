@@ -26,7 +26,7 @@
   "serie-a": {
    "slug": "ita.1",
    "eventos": 380,
-   "encerrados": 155,
+   "encerrados": 156,
    "sem_placar": [],
    "travado": false,
    "erro": null,
@@ -66,7 +66,7 @@
   "holanda": {
    "slug": "ned.1",
    "eventos": 306,
-   "encerrados": 146,
+   "encerrados": 147,
    "sem_placar": [],
    "travado": false,
    "erro": null,
@@ -76,7 +76,7 @@
   "belgica": {
    "slug": "bel.1",
    "eventos": 306,
-   "encerrados": 131,
+   "encerrados": 132,
    "sem_placar": [],
    "travado": false,
    "erro": null,
@@ -96,7 +96,7 @@
   "escocia": {
    "slug": "sco.1",
    "eventos": 198,
-   "encerrados": 109,
+   "encerrados": 110,
    "sem_placar": [],
    "travado": false,
    "erro": null,
@@ -140,7 +140,7 @@
   "ger2": {
    "slug": "ger.2",
    "eventos": 306,
-   "encerrados": 141,
+   "encerrados": 142,
    "sem_placar": [],
    "travado": false,
    "erro": null
