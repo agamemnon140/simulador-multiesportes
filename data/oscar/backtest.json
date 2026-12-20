@@ -1,0 +1,177 @@
+{
+ "anos": [
+  2000,
+  2025
+ ],
+ "categorias_anos": 208,
+ "momentos": {
+  "dezembro": {
+   "perda": 1.736,
+   "perda_igual": 2.151,
+   "perda_silver": null,
+   "acerto": 0.298,
+   "acerto_silver": null,
+   "brier_indicacao": 0.149,
+   "por_categoria": {
+    "filme": {
+     "perda": 2.167,
+     "acerto": 0.269
+    },
+    "direcao": {
+     "perda": 1.717,
+     "acerto": 0.269
+    },
+    "ator": {
+     "perda": 1.858,
+     "acerto": 0.192
+    },
+    "atriz": {
+     "perda": 1.78,
+     "acerto": 0.308
+    },
+    "ator_coadj": {
+     "perda": 1.628,
+     "acerto": 0.269
+    },
+    "atriz_coadj": {
+     "perda": 1.72,
+     "acerto": 0.231
+    },
+    "roteiro_original": {
+     "perda": 1.447,
+     "acerto": 0.385
+    },
+    "roteiro_adaptado": {
+     "perda": 1.566,
+     "acerto": 0.462
+    }
+   }
+  },
+  "janeiro": {
+   "perda": 1.112,
+   "perda_igual": 2.328,
+   "perda_silver": null,
+   "acerto": 0.635,
+   "acerto_silver": null,
+   "brier_indicacao": 0.122,
+   "por_categoria": {
+    "filme": {
+     "perda": 1.297,
+     "acerto": 0.692
+    },
+    "direcao": {
+     "perda": 1.059,
+     "acerto": 0.692
+    },
+    "ator": {
+     "perda": 1.154,
+     "acerto": 0.654
+    },
+    "atriz": {
+     "perda": 1.043,
+     "acerto": 0.538
+    },
+    "ator_coadj": {
+     "perda": 0.82,
+     "acerto": 0.731
+    },
+    "atriz_coadj": {
+     "perda": 1.213,
+     "acerto": 0.692
+    },
+    "roteiro_original": {
+     "perda": 0.996,
+     "acerto": 0.577
+    },
+    "roteiro_adaptado": {
+     "perda": 1.316,
+     "acerto": 0.5
+    }
+   }
+  },
+  "indicações": {
+   "perda": 1.007,
+   "perda_igual": 1.659,
+   "perda_silver": 1.298,
+   "acerto": 0.659,
+   "acerto_silver": 0.673,
+   "brier_indicacao": null,
+   "por_categoria": {
+    "filme": {
+     "perda": 1.262,
+     "acerto": 0.692
+    },
+    "direcao": {
+     "perda": 0.93,
+     "acerto": 0.692
+    },
+    "ator": {
+     "perda": 1.088,
+     "acerto": 0.654
+    },
+    "atriz": {
+     "perda": 1.02,
+     "acerto": 0.615
+    },
+    "ator_coadj": {
+     "perda": 0.739,
+     "acerto": 0.731
+    },
+    "atriz_coadj": {
+     "perda": 0.98,
+     "acerto": 0.731
+    },
+    "roteiro_original": {
+     "perda": 0.944,
+     "acerto": 0.577
+    },
+    "roteiro_adaptado": {
+     "perda": 1.096,
+     "acerto": 0.577
+    }
+   }
+  },
+  "véspera": {
+   "perda": 0.672,
+   "perda_igual": 1.659,
+   "perda_silver": 1.077,
+   "acerto": 0.803,
+   "acerto_silver": 0.774,
+   "brier_indicacao": null,
+   "por_categoria": {
+    "filme": {
+     "perda": 0.949,
+     "acerto": 0.615
+    },
+    "direcao": {
+     "perda": 0.621,
+     "acerto": 0.846
+    },
+    "ator": {
+     "perda": 0.829,
+     "acerto": 0.769
+    },
+    "atriz": {
+     "perda": 0.503,
+     "acerto": 0.846
+    },
+    "ator_coadj": {
+     "perda": 0.567,
+     "acerto": 0.808
+    },
+    "atriz_coadj": {
+     "perda": 0.482,
+     "acerto": 0.923
+    },
+    "roteiro_original": {
+     "perda": 0.526,
+     "acerto": 0.846
+    },
+    "roteiro_adaptado": {
+     "perda": 0.896,
+     "acerto": 0.769
+    }
+   }
+  }
+ }
+}

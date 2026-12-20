@@ -23,7 +23,8 @@ export const LIMITES = {
   f2: { meses: [3, 4, 5, 6, 7, 8, 9, 10, 11], dias: 70 },
   xadrez: { meses: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], dias: 45 },
   aoe2: { meses: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], dias: 4 },
-  'copa-feminina': { meses: [6, 7], dias: 5 }
+  'copa-feminina': { meses: [6, 7], dias: 5 },
+  oscar: { meses: [1, 2], dias: 25 }
 };
 
 const diasEntre = (a, b) => Math.round((Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a}T12:00:00Z`)) / 864e5);

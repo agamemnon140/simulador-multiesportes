@@ -88,6 +88,11 @@ jobs:
         continue-on-error: true
         run: node scripts/aoe2/ladder.mjs --perfis 80
 
+      - name: Ingestão Oscar e prêmios antecedentes (Wikipédia)
+        id: coleta_oscar
+        continue-on-error: true
+        run: node scripts/oscar/ingerir.mjs
+
       - name: Projeções
         run: node scripts/projetar.mjs --gravar
       - run: npm test

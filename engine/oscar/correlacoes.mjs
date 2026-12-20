@@ -1,0 +1,65 @@
+// O quanto cada prêmio antecedente "acerta" o Oscar, por categoria, nos anos dados. É a tabela que
+// responde "qual prêmio mais se parece com o Oscar?", e o histórico de quem ganhou o quê.
+import { CATEGORIAS } from './dados.mjs';
+import { PRECURSORES } from './modelo.mjs';
+
+export function correlacoes(base, anos) {
+  const out = {};
+  for (const cat of CATEGORIAS) {
+    out[cat] = PRECURSORES[cat].map(([p, cf]) => {
+      let n = 0, venc = 0, vencOscar = 0, vencIndicado = 0, ind = 0, indIndicado = 0, oscarTinha = 0, oscarTinhaInd = 0;
+      for (const a of anos) {
+        const osc = base.oscar?.[cat]?.[a];
+        const pr = base[p]?.[cf]?.[a];
+        if (!osc?.size || !pr?.size) continue;
+        n++;
+        for (const [k, r] of pr) {
+          ind++;
+          if (osc.has(k)) indIndicado++;
+          if (!r.venceu) continue;
+          venc++;
+          if (osc.has(k)) vencIndicado++;
+          if (osc.get(k)?.venceu) vencOscar++;
+        }
+        for (const [k, r] of osc) {
+          if (!r.venceu) continue;
+          if (pr.get(k)?.venceu) oscarTinha++;
+          if (pr.has(k)) oscarTinhaInd++;
+        }
+      }
+      const t = (a, b) => (b ? +(a / b).toFixed(4) : null);
+      return {
+        premio: p,
+        anos: n,
+        vencedor_leva: t(vencOscar, venc), // o vencedor do prêmio ganhou o Oscar
+        vencedor_indicado: t(vencIndicado, venc), // o vencedor do prêmio foi indicado ao Oscar
+        indicado_indicado: t(indIndicado, ind), // indicado ao prêmio também indicado ao Oscar
+        oscar_tinha: t(oscarTinha, n), // o vencedor do Oscar tinha ganhado o prêmio
+        oscar_tinha_ind: t(oscarTinhaInd, n) // ... ou ao menos sido indicado
+      };
+    });
+  }
+  return out;
+}
+
+// Para cada categoria e ano: o vencedor do Oscar e o que ele levou (ou só concorreu) antes.
+export function historico(base, anos) {
+  const out = {};
+  for (const cat of CATEGORIAS) {
+    out[cat] = [];
+    for (const a of [...anos].reverse()) {
+      const osc = base.oscar?.[cat]?.[a];
+      if (!osc) continue;
+      const [k, r] = [...osc].find(([, x]) => x.venceu) ?? [];
+      if (!k) continue;
+      const premios = {};
+      for (const [p, cf] of PRECURSORES[cat]) {
+        const pr = base[p]?.[cf]?.[a];
+        if (!pr?.size) continue;
+        premios[p] = pr.get(k)?.venceu ? 'v' : pr.has(k) ? 'i' : '';
+      }
+      out[cat].push({ ano: a, filme: r.filme, pessoa: r.pessoa, premios });
+    }
+  }
+  return out;
+}
