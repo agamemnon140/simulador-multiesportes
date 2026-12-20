@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-20T01:54:42Z",
+ "atualizado": "2026-12-20T08:06:03Z",
  "lesoes": [
   {
    "time": "1",
@@ -349,7 +349,7 @@
    "nome": "Yanic Konan Niederhauser",
    "status": "Out",
    "data": "2026-12-20",
-   "nota": "Niederhauser totaled nine points (3-8 FG, 0-2 3Pt, 3-5 FT), seven rebounds and two blocks over 20 minutes during Friday's 117-106 loss to the Heat.",
+   "nota": "Niederhauser (toe) is listed as questionable for Sunday's game against the Pacers.",
    "volta": "2026-12-20"
   },
   {
@@ -729,6 +729,15 @@
    "data": "2026-10-31",
    "nota": "Holmgren underwent a biological treatment Friday to address a small patellar tendon tear and will miss at least 8-10 weeks, Nick Crain of Slam reports.",
    "volta": "2027-01-02"
+  },
+  {
+   "time": "19",
+   "atleta": "4348700",
+   "nome": "Goga Bitadze",
+   "status": "Out",
+   "data": "2026-12-20",
+   "nota": "Bitadze exited Saturday's 99-91 loss to the Hawks with a left shoulder strain and did not return, finishing with four points (2-2 FG), 12 rebounds, one assist and two turnovers in 23 minutes.",
+   "volta": "2026-12-21"
   },
   {
    "time": "19",
