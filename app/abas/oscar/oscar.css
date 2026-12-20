@@ -1,0 +1,46 @@
+/* Estilos só da aba do Oscar (os comuns ficam em app/estilo.css). */
+.osc-cand { display: flex; flex-direction: column; line-height: 1.25; white-space: nowrap; }
+.osc-cand .discreto { font-size: 12px; }
+.osc-selos { display: flex; flex-wrap: wrap; gap: 4px; }
+.osc-selo { border: 1px solid var(--acento); border-radius: 6px; padding: 0 5px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.osc-selo.venceu { background: var(--acento); color: var(--sobre-acento); }
+.osc-surpresa td { font-style: italic; }
+.osc-cats { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 10px; scrollbar-width: none; }
+.osc-cats::-webkit-scrollbar { display: none; }
+.osc-cats button { flex: none; border: 1px solid var(--linha); background: var(--cartao); color: inherit; border-radius: 999px; padding: 6px 12px; font-size: 13px; }
+.osc-cats button.ativo { border-color: var(--acento); background: var(--acento); color: var(--sobre-acento); font-weight: 700; }
+.osc-destaques { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 4px 0 8px; }
+.osc-destaque { border: 1px solid var(--linha); border-radius: 12px; padding: 10px; min-width: 0; }
+.osc-destaque .r { font-size: 11px; color: var(--discreto); text-transform: uppercase; letter-spacing: .4px; }
+.osc-destaque .v { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.osc-destaque .n { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.osc-calendario { list-style: none; padding: 0; margin: 0; }
+.osc-calendario li { display: grid; grid-template-columns: 56px 1fr auto; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--linha); font-size: 14px; }
+.osc-calendario li .data { font-variant-numeric: tabular-nums; font-weight: 700; }
+.osc-calendario li.feito { opacity: .6; }
+.osc-premio h3 { margin: 14px 0 4px; font-size: 15px; }
+.osc-lista { margin: 6px 0 10px; }
+.osc-lista .titulo { font-size: 12px; text-transform: uppercase; letter-spacing: .4px; color: var(--discreto); margin-bottom: 4px; }
+.osc-opcoes { display: flex; flex-wrap: wrap; gap: 6px; }
+.osc-opcoes button { border: 1px solid var(--linha); background: var(--cartao); color: inherit; border-radius: 10px; padding: 6px 10px; font-size: 13px; text-align: left; }
+.osc-opcoes button.ativo { border-color: var(--acento); background: var(--acento); color: var(--sobre-acento); font-weight: 700; }
+.osc-opcoes button.ativo .discreto { color: inherit; opacity: .8; }
+.osc-opcoes button:disabled { cursor: default; }
+.osc-opcoes button:disabled:not(.ativo) { opacity: .55; }
+.osc-marca { color: var(--discreto); }
+.osc-marca.v { color: var(--acento); font-weight: 800; }
+.osc-botao { background: var(--acento); color: var(--sobre-acento); border: 0; border-radius: 12px; padding: 12px 18px; font-weight: 700; font-size: 15px; width: 100%; margin: 4px 0 8px; }
+.osc-botao:disabled { opacity: .6; }
+.osc-cerimonia { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.osc-cerim-cat h3 { margin: 6px 0; font-size: 14px; }
+.osc-cerim-cat ol { margin: 0; padding-left: 20px; font-size: 13px; }
+.osc-cerim-cat li { padding: 2px 0; }
+.osc-cerim-cat li.venceu { font-weight: 800; }
+@media (max-width: 640px) {
+  .osc-destaques { gap: 6px; }
+  .osc-destaque { padding: 8px; }
+  .osc-destaque .v { font-size: 17px; }
+  .osc-cerimonia { grid-template-columns: 1fr; }
+}
+.osc-selo.extra { border-style: dashed; }
+.osc-selo.extra.venceu { border-style: solid; }

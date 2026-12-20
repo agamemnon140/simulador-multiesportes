@@ -11,5 +11,6 @@ export const ABAS = [
   { id: 'copa-feminina', nome: 'Copa Feminina', pronto: true, Componente: lazy(() => import('./abas/copa-feminina/CopaFeminina.jsx')) },
   { id: 'futebol', nome: 'Futebol europeu', pronto: true, Componente: lazy(() => import('./abas/futebol/Futebol.jsx')) },
   { id: 'xadrez', nome: 'Xadrez', pronto: true, Componente: lazy(() => import('./abas/xadrez/Xadrez.jsx')) },
-  { id: 'aoe2', nome: 'AoE2', pronto: true, Componente: lazy(() => import('./abas/aoe2/AoE2.jsx')) }
+  { id: 'aoe2', nome: 'AoE2', pronto: true, Componente: lazy(() => import('./abas/aoe2/AoE2.jsx')) },
+  { id: 'oscar', nome: 'Oscar', pronto: true, Componente: lazy(() => import('./abas/oscar/Oscar.jsx')) }
 ];

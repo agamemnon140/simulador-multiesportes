@@ -413,3 +413,38 @@ Como ficou (16/12/2026):
   vagas aos mais fortes com a forma variando, o resto de qualificatória, 16 quando o número não
   saiu), chave simples melhor de 5 e final melhor de 7, e a divisão típica do prêmio. A força é
   a da ladder até chegar o Elo de torneio.
+
+## Oscar
+
+Pedido do Henrique (20/12/2026): tratar o Oscar como esporte, ver as correlações com os prêmios antecedentes e
+criar uma previsão.
+
+- Fonte única: as páginas de cada categoria na Wikipédia em inglês (Oscar, Globo de Ouro, Critics Choice,
+  SAG/Actor Awards, DGA, PGA, WGA e BAFTA; 43 páginas, lista em `scripts/oscar/paginas.mjs`), lidas pelo
+  wikitexto cru. Cada uma tem a tabela de todos os anos, já com os indicados da temporada corrente. Vencedor é a
+  linha em amarelo (#FAEB86), azul-claro (#B0C4DE) ou negrito. Página que mudar de formato derruba a ingestão.
+- Categorias: as 8 principais (filme, direção, 4 de atuação, 2 de roteiro). Quem concorre é a pessoa nas
+  atuações e o filme nas outras; o nome vira chave sem acento, pontuação, artigo e subtítulo.
+- Modelo inspirado no de Nate Silver no FiveThirtyEight (2009–2013), mas com o peso de cada prêmio tirado de
+  regressão: logística para a indicação (antes da lista do Oscar) e logit condicional para a vitória, as duas
+  com ridge (λ = 1, escolhido no backtest). Treino nos filmes de 2000 em diante.
+- O modelo de cada momento usa só os eventos já acontecidos (indicações e vencedores de cada prêmio), e é
+  reajustado nos anos de treino com esses mesmos eventos. O momento da temporada sai dos próprios dados; o
+  calendário (`data/oscar/calendario.csv`, à mão) só dá as datas.
+- Extras que o backtest aprovou: o "tamanho" do filme (indicações somadas em todas as categorias dos prêmios já
+  anunciados) antes da lista do Oscar e, depois dela, as outras indicações do filme no Oscar. O Globo tem um só
+  roteiro: um filme que outro prêmio pôs em roteiro original sai do grupo de adaptado, e vice-versa.
+- Surpresas: a parte das vagas que vai para quem não tinha indicação nenhuma é sorteada pela distribuição
+  histórica.
+- "E se": escolher o vencedor de um prêmio que ainda não saiu; o motor reajusta no aparelho.
+- Backtest deixa-um-ano-fora, 2000–2025 (26 anos × 8 categorias). Porteira: depois da lista do Oscar, não pode
+  perder da pontuação de Silver; antes, não pode perder da chance igual entre os candidatos.
+- Pedido seguinte do Henrique (20/12): críticos regionais, festivais, bilheteria e nota da crítica. Entraram os
+  quatro grupos de críticos nacionais (NYFCC, LAFCA, NBR, NSFC; só o vencedor, como contagem), Palma/Leão/Urso
+  e prêmios de atuação de Cannes e Veneza, o prêmio do público de Toronto (vencedor 1, 2º e 3º 0,5), e do
+  artigo de cada filme a nota no Metacritic e a bilheteria mundial (`scripts/oscar/filmes.mjs`; o Rotten
+  Tomatoes vem pouco preenchido e não entrou). No backtest ajudam muito em dezembro (perda 1,73 → 1,58, favorito
+  32% → 45%) e pioram de janeiro em diante, então saem quando chegam os vencedores do Globo/Critics Choice ou as
+  indicações dos sindicatos (`eventosDoModelo`); Toronto fica sempre (ajuda em todos os momentos). A
+  bilheteria é a de hoje: nos anos antigos inclui o que veio depois do Oscar, e parte do ganho pode ser isso.
+
