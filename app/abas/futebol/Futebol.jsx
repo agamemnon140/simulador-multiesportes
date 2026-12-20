@@ -544,7 +544,7 @@ function Vagas() {
               : ' Aqui, o ranking como ficaria se fechasse no fim de 2026-27, guardando uma vaga para o campeão de 2027-28, que ainda vai pesar.'}
             {' '}"Real" soma 2024-25 e 2025-26, já disputadas. A FIFA deve levar o Mundial a 48 clubes, mas ainda não publicou as vagas; até lá vale a regra de 12.{(m.cenarios ?? []).map((V) => ` "Com ${V}" é um cenário: a chance se a UEFA tiver ${V} vagas (a mesma fatia de 12 em 32), com as mesmas regras, inclusive o limite de dois por país.`)}
           </p>
-          <div className="rolagem">
+          <div className="rolagem alta">
             <table className="tabela">
               <thead><tr><th className="num">#</th><th className="fixa">Clube</th><th className="num">Real</th><th className="num">Projetado</th><th className="num">Vaga</th>{(m.cenarios ?? []).map((V) => <th key={V} className="num" title={`Chance se a UEFA tiver ${V} vagas`}>Com {V}</th>)}<th className="num" title="Chance de ganhar a Champions 2026-27">Título 26-27</th>{m.com_2027_28 && <><th className="num" title="Chance de jogar a fase de liga da Champions 2027-28">Joga 27-28</th><th className="num" title="Chance de ganhar a Champions 2027-28">Título 27-28</th></>}</tr></thead>
               <tbody>
