@@ -171,7 +171,7 @@ id,torneio_id,torneio,superficie,coberto,nivel,chave,data,ordem,rodada,melhor_de
 2026-580-33,2026-580,Australian Open,duro,0,G,128,2026-01-19,33,R128,5,SU55,Denis Shapovalov,Y09V,Yunchaokete Bu,6-3 7-6(3) 6-1,21,,,,23,120,26.77,24,83,69,96,58
 2026-580-34,2026-580,Australian Open,duro,0,G,128,2026-01-19,34,R128,5,V812,Botic van de Zandschulp,N0AE,Brandon Nakashima,6-3 4-6 7-6(1) 7-6(3),,27,,,75,30,30.29,24.46,143,99,126,88
 2026-580-35,2026-580,Australian Open,duro,0,G,128,2026-01-19,35,R128,5,H0BH,Rinky Hijikata,ME82,Adrian Mannarino,6-3 6-3 6-1,,,,,114,69,24.9,37.56,89,60,74,37
-2026-580-36,2026-580,Australian Open,duro,0,G,128,2026-01-19,36,R128,5,M0IF,Francesco Maestrelli,A0GC,Terence Atmane,6-4 3-6 6-7(4) 6-1 6-1,,,,,141,64,23.08,24.03,134,96,145,94
+2026-580-36,2026-580,Australian Open,duro,0,G,128,2026-01-19,36,R128,5,M0IF,Francesco Maestrelli,A0GC,Terence Atmane,6-4 3-6 6-7(4) 6-1 6-1,,,Q,,141,64,23.08,24.03,134,96,145,94
 2026-580-37,2026-580,Australian Open,duro,0,G,128,2026-01-19,37,R128,5,MQ75,Kamil Majchrzak,F0BY,Jacob Fearnley,7-6(2) 7-5 3-6 7-6(3),,,,,59,77,30.02,24.52,155,98,143,88
 2026-580-38,2026-580,Australian Open,duro,0,G,128,2026-01-19,38,R128,5,W367,Stan Wawrinka,DB63,Laslo Djere,5-7 6-3 6-4 7-6(4),,,,,139,92,40.81,30.63,116,87,150,94
 2026-580-39,2026-580,Australian Open,duro,0,G,128,2026-01-19,39,R128,5,D643,Novak Djokovic,MO44,Pedro Martinez,6-3 6-2 6-2,4,,,,4,71,38.66,28.73,57,52,98,52
@@ -218,7 +218,7 @@ id,torneio_id,torneio,superficie,coberto,nivel,chave,data,ordem,rodada,melhor_de
 2026-580-80,2026-580,Australian Open,duro,0,G,128,2026-01-21,80,R64,5,TD51,Frances Tiafoe,C0DF,Francisco Comesana,6-4 6-3 4-6 6-2,29,,,,34,68,28,25.29,108,77,124,74
 2026-580-81,2026-580,Australian Open,duro,0,G,128,2026-01-22,81,R64,5,KE29,Karen Khachanov,B0NN,Nishesh Basavareddy,6-1 6-4 6-3,15,,,,18,242,29.67,20.73,70,55,93,49
 2026-580-82,2026-580,Australian Open,duro,0,G,128,2026-01-22,82,R64,5,M0NI,Jakub Mensik,J0DZ,Rafael Jodar,6-2 6-4 6-4,16,,,,17,150,20.39,19.35,90,59,85,47
-2026-580-83,2026-580,Australian Open,duro,0,G,128,2026-01-22,83,R64,5,D643,Novak Djokovic,M0IF,Francesco Maestrelli,6-3 6-2 6-2,4,Q,,,4,141,38.67,23.09,78,54,93,45
+2026-580-83,2026-580,Australian Open,duro,0,G,128,2026-01-22,83,R64,5,D643,Novak Djokovic,M0IF,Francesco Maestrelli,6-3 6-2 6-2,4,,,Q,4,141,38.67,23.09,78,54,93,45
 2026-580-84,2026-580,Australian Open,duro,0,G,128,2026-01-22,84,R64,5,M0EJ,Lorenzo Musetti,SU87,Lorenzo Sonego,6-3 6-3 6-4,5,,,,5,40,23.89,30.7,87,57,116,60
 2026-580-85,2026-580,Australian Open,duro,0,G,128,2026-01-22,85,R64,5,S0S1,Ben Shelton,S0IA,Dane Sweeny,6-3 6-2 6-2,8,,,,7,182,23.29,24.94,64,53,80,44
 2026-580-86,2026-580,Australian Open,duro,0,G,128,2026-01-22,86,R64,5,D0FJ,Luciano Darderi,B0BI,Sebastian Baez,6-3 1-6 6-4 6-3,22,,,,25,36,23.94,25.07,104,62,106,60
@@ -885,7 +885,7 @@ id,torneio_id,torneio,superficie,coberto,nivel,chave,data,ordem,rodada,melhor_de
 2026-4462-19,2026-4462,Bucharest,saibro,0,250,28,2026-04-03,19,QF,3,V812,Botic van de Zandschulp,D923,Damir Dzumhur,6-3 6-3,8,,,,62,74,30.5,33.87,64,43,59,29
 2026-360-20,2026-360,Marrakech,saibro,0,250,28,2026-04-03,20,R16,3,U182,Camilo Ugo Carabelli,B0ID,Ignacio Buse,6-3 3-6 7-5,,7,,,67,59,26.8,22.02,90,63,97,64
 2026-4462-20,2026-4462,Bucharest,saibro,0,250,28,2026-04-03,20,R16,3,M0N7,Daniel Merida,ME82,Adrian Mannarino,4-6 6-2 6-2,,2,,,136,43,21.52,37.76,90,55,65,32
-2026-360-21,2026-360,Marrakech,saibro,0,250,28,2026-04-03,21,QF,3,D0FJ,Luciano Darderi,H997,Yannick Hanfmann,W/O,,,,,19,61,24.13,34.39,,,,
+2026-360-21,2026-360,Marrakech,saibro,0,250,28,2026-04-03,21,QF,3,D0FJ,Luciano Darderi,H997,Yannick Hanfmann,W/O,1,8,,,19,61,24.13,34.39,,,,
 2026-4462-21,2026-4462,Bucharest,saibro,0,250,28,2026-04-03,21,R16,3,D0DW,Titouan Droguet,B0BI,Sebastian Baez,6-4 6-4,,5,,,122,50,24.8,25.26,65,41,50,29
 2026-717-22,2026-717,Houston,saibro,0,250,28,2026-04-03,22,R16,3,T0HA,Learner Tien,B0NN,Nishesh Basavareddy,6-3 3-6 6-1,3,,,,22,193,20.33,20.92,78,54,87,52
 2026-360-22,2026-360,Marrakech,saibro,0,250,28,2026-04-03,22,R16,3,V0DZ,Luca Van Assche,GJ37,Tallon Griekspoor,6-4 1-6 6-3,,2,,,109,30,21.89,29.75,68,48,94,59
@@ -1006,7 +1006,7 @@ id,torneio_id,torneio,superficie,coberto,nivel,chave,data,ordem,rodada,melhor_de
 2026-425-19,2026-425,Barcelona,saibro,0,500,32,2026-04-15,19,R16,3,N771,Cameron Norrie,Q02L,Ethan Quinn,6-3 4-6 6-4,7,,,,24,50,30.64,22.09,102,65,105,62
 2026-308-20,2026-308,Munich,saibro,0,500,32,2026-04-15,20,R16,3,KI82,Vit Kopriva,D0FJ,Luciano Darderi,2-6 6-4 6-1,,6,,,78,21,28.83,24.16,88,54,78,43
 2026-425-20,2026-425,Barcelona,saibro,0,500,32,2026-04-15,20,R16,3,J0DZ,Rafael Jodar,U182,Camilo Ugo Carabelli,6-3 6-3,,,,,55,64,19.58,26.83,60,39,69,35
-2026-425-21,2026-425,Barcelona,saibro,0,500,32,2026-04-15,21,R16,3,M0FH,Tomas Machac,A0E2,Carlos Alcaraz,W/O,,,,,47,2,25.5,22.95,,,,
+2026-425-21,2026-425,Barcelona,saibro,0,500,32,2026-04-15,21,R16,3,M0FH,Tomas Machac,A0E2,Carlos Alcaraz,W/O,,1,,,47,2,25.5,22.95,,,,
 2026-308-21,2026-308,Munich,saibro,0,500,32,2026-04-16,21,R16,3,Z355,Alexander Zverev,D0F6,Gabriel Diallo,6-1 6-2,1,,,,3,37,28.99,24.56,40,30,53,24
 2026-308-22,2026-308,Munich,saibro,0,500,32,2026-04-16,22,R16,3,C0AU,Francisco Cerundolo,V812,Botic van de Zandschulp,6-3 6-0,5,,,,19,49,27.67,30.53,40,27,54,23
 2026-425-22,2026-425,Barcelona,saibro,0,500,32,2026-04-16,22,R16,3,M0EJ,Lorenzo Musetti,MW02,Corentin Moutet,6-3 6-4,2,,,,9,31,24.12,26.99,64,43,59,34
@@ -1249,15 +1249,15 @@ id,torneio_id,torneio,superficie,coberto,nivel,chave,data,ordem,rodada,melhor_de
 2026-414-17,2026-414,Hamburg,saibro,0,500,32,2026-05-19,17,R16,3,AE14,Daniel Altmaier,S0S1,Ben Shelton,4-6 7-6(4) 6-4,,2.0,,,65,6,27.68,23.61,106,67,111,68
 2026-322-13,2026-322,Geneva,saibro,0,250,28,2026-05-20,13,R16,3,P09Z,Alexei Popyrin,FB98,Taylor Fritz,6-4 6-4,,1.0,,,61,8,26.79,28.56,55,42,63,39
 2026-322-14,2026-322,Geneva,saibro,0,250,28,2026-05-20,14,R16,3,N0BS,Mariano Navone,N771,Cameron Norrie,6-4 6-4,,3.0,,,42,22,25.22,30.74,52,35,80,43
-2026-322-15,2026-322,Geneva,saibro,0,250,28,2026-05-20,15,R16,3,T0HA,Learner Tien,TE51,Stefanos Tsitsipas,7-6(4) 7-6(2),4.0,,,,20,82,20.46,27.77,82,57,89,54
+2026-322-15,2026-322,Geneva,saibro,0,250,28,2026-05-20,15,R16,3,T0HA,Learner Tien,TE51,Stefanos Tsitsipas,7-6(4) 7-6(2),4.0,,,WC,20,82,20.46,27.77,82,57,89,54
 2026-322-16,2026-322,Geneva,saibro,0,250,28,2026-05-20,16,R16,3,RH16,Casper Ruud,C0JP,Raphael Collignon,7-6(2) 6-2,6.0,,,,17,64,27.41,24.35,59,44,68,37
-2026-322-17,2026-322,Geneva,saibro,0,250,28,2026-05-20,17,R16,3,MU94,Jaume Munar,C0DF,Francisco Comesana,6-4 6-4,8.0,,,,39,114,29.04,25.62,52,40,67,43
+2026-322-17,2026-322,Geneva,saibro,0,250,28,2026-05-20,17,R16,3,MU94,Jaume Munar,C0DF,Francisco Comesana,6-4 6-4,8.0,,,Q,39,114,29.04,25.62,52,40,67,43
 2026-414-18,2026-414,Hamburg,saibro,0,500,32,2026-05-20,18,R16,3,HH26,Ugo Humbert,KE29,Karen Khachanov,6-3 3-6 7-6(3),,5.0,,,34,15,27.9,30,93,64,91,63
-2026-322-18,2026-322,Geneva,saibro,0,250,28,2026-05-20,18,R16,3,BK92,Alexander Bublik,B0MM,Edas Butvilas,6-4 6-3,2.0,,,,10,253,28.92,21.82,60,42,67,39
+2026-322-18,2026-322,Geneva,saibro,0,250,28,2026-05-20,18,R16,3,BK92,Alexander Bublik,B0MM,Edas Butvilas,6-4 6-3,2.0,,,Q,10,253,28.92,21.82,60,42,67,39
 2026-414-19,2026-414,Hamburg,saibro,0,500,32,2026-05-20,19,R16,3,K0AZ,Aleksandar Kovacevic,AG37,Felix Auger-Aliassime,4-6 7-5 6-4,,1.0,,,94,5,27.72,25.78,97,64,89,59
 2026-322-19,2026-322,Geneva,saibro,0,250,28,2026-05-20,19,R16,3,RC91,Arthur Rinderknech,DB63,Laslo Djere,4-6 7-6(4) 6-1,5.0,,,,24,238,30.82,30.96,104,70,110,67
 2026-414-20,2026-414,Hamburg,saibro,0,500,32,2026-05-20,20,R16,3,B0ID,Ignacio Buse,M0NI,Jakub Mensik,6-0 6-3,,,,,57,28,22.15,20.71,51,37,37,18
-2026-322-20,2026-322,Geneva,saibro,0,250,28,2026-05-20,20,R16,3,M0QI,Alex Michelsen,W367,Stan Wawrinka,7-6(1) 7-6(4),,,,,41,119,21.73,41.14,74,51,74,48
+2026-322-20,2026-322,Geneva,saibro,0,250,28,2026-05-20,20,R16,3,M0QI,Alex Michelsen,W367,Stan Wawrinka,7-6(1) 7-6(4),,,,WC,41,119,21.73,41.14,74,51,74,48
 2026-414-21,2026-414,Hamburg,saibro,0,500,32,2026-05-20,21,R16,3,PL56,Tommy Paul,EA24,Tomas Martin Etcheverry,6-7(5) 7-6(5) 7-6(7),6.0,,,,26,25,29.01,26.84,140,86,123,79
 2026-414-22,2026-414,Hamburg,saibro,0,500,32,2026-05-20,22,R16,3,U182,Camilo Ugo Carabelli,TD51,Frances Tiafoe,7-6(3) 7-6(4),,8.0,,,68,21,26.92,28.33,79,51,72,44
 2026-414-23,2026-414,Hamburg,saibro,0,500,32,2026-05-20,23,R16,3,DH58,Alex de Minaur,DH50,Alejandro Davidovich Fokina,6-2 4-6 6-4,3.0,,,,9,23,27.25,26.96,96,58,97,54
@@ -1343,7 +1343,7 @@ id,torneio_id,torneio,superficie,coberto,nivel,chave,data,ordem,rodada,melhor_de
 2026-520-65,2026-520,Roland Garros,saibro,0,G,128,2026-05-26,65,R64,5,DH58,Alex de Minaur,B0PG,Alexander Blockx,W/O,8,,,,7,37,27.27,21.13,,,,
 2026-520-66,2026-520,Roland Garros,saibro,0,G,128,2026-05-27,66,R64,5,D0C1,Jesper de Jong,C0NB,Federico Cina,6-3 6-1 6-3,,,LL,Q,106,238,25.99,19.16,75,52,66,34
 2026-520-67,2026-520,Roland Garros,saibro,0,G,128,2026-05-27,67,R64,5,KE29,Karen Khachanov,TA29,Marco Trungelliti,7-6(5) 5-7 6-1 7-6(4),13,,,,15,81,30.02,36.32,137,91,136,81
-2026-520-68,2026-520,Roland Garros,saibro,0,G,128,2026-05-27,68,R64,5,T0A1,Thiago Agustin Tirante,DH50,Alejandro Davidovich Fokina,4-6 7-6(4) 6-1 6-3,,21,,,60,23,25.13,26.98,111,76,111,67
+2026-520-68,2026-520,Roland Garros,saibro,0,G,128,2026-05-27,68,R64,5,T0A1,Thiago Agustin Tirante,DH50,Alejandro Davidovich Fokina,4-6 7-6(4) 6-1 6-3,,21,Q,,60,23,25.13,26.98,111,76,111,67
 2026-520-69,2026-520,Roland Garros,saibro,0,G,128,2026-05-27,69,R64,5,RE44,Andrey Rublev,U182,Camilo Ugo Carabelli,6-1 1-6 6-3 7-6(5),11,,,,13,59,28.6,26.94,133,80,121,71
 2026-520-70,2026-520,Roland Garros,saibro,0,G,128,2026-05-27,70,R64,5,M0NI,Jakub Mensik,N0BS,Mariano Navone,6-3 2-6 6-4 1-6 7-6(11),26,,,,27,38,20.73,25.24,166,102,161,102
 2026-520-71,2026-520,Roland Garros,saibro,0,G,128,2026-05-27,71,R64,5,HB64,Quentin Halys,HH26,Ugo Humbert,6-4 7-6(4) 7-6(8),,32,,,90,32,29.58,27.92,116,81,118,77
@@ -1373,7 +1373,7 @@ id,torneio_id,torneio,superficie,coberto,nivel,chave,data,ordem,rodada,melhor_de
 2026-520-95,2026-520,Roland Garros,saibro,0,G,128,2026-05-29,95,R64,5,A0FC,Matteo Arnaldi,TE51,Stefanos Tsitsipas,7-6(2) 5-7 6-3 6-2,,,,,104,79,25.26,27.8,128,87,117,75
 2026-520-96,2026-520,Roland Garros,saibro,0,G,128,2026-05-29,96,R64,5,TE30,Alejandro Tabilo,VA25,Valentin Vacherot,W/O,,16,,,36,19,28.99,27.53,,,,
 2026-520-97,2026-520,Roland Garros,saibro,0,G,128,2026-05-29,97,R32,5,RE44,Andrey Rublev,BT72,Nuno Borges,7-5 7-6(2) 7-6(2),11,,,,13,51,28.61,29.27,115,78,114,75
-2026-520-98,2026-520,Roland Garros,saibro,0,G,128,2026-05-29,98,R32,5,CD85,Pablo Carreno Busta,T0A1,Thiago Agustin Tirante,7-6(0) 7-5 3-6 6-4,,,,,89,60,34.88,25.13,126,85,143,82
+2026-520-98,2026-520,Roland Garros,saibro,0,G,128,2026-05-29,98,R32,5,CD85,Pablo Carreno Busta,T0A1,Thiago Agustin Tirante,7-6(0) 7-5 3-6 6-4,,,,Q,89,60,34.88,25.13,126,85,143,82
 2026-520-99,2026-520,Roland Garros,saibro,0,G,128,2026-05-29,99,R32,5,J0DZ,Rafael Jodar,M0QI,Alex Michelsen,7-6(2) 6-7(5) 4-6 6-3 6-3,27,,,,29,42,19.7,21.76,161,101,187,107
 2026-520-100,2026-520,Roland Garros,saibro,0,G,128,2026-05-29,100,R32,5,M0NI,Jakub Mensik,DH58,Alex de Minaur,0-6 6-2 6-2 6-3,26,8,,,27,7,20.74,27.28,95,54,89,45
 2026-520-101,2026-520,Roland Garros,saibro,0,G,128,2026-05-29,101,R32,5,D0C1,Jesper de Jong,KE29,Karen Khachanov,7-5 5-7 6-2 6-7(2) 6-2,,13,LL,,106,15,25.99,30.02,166,110,149,95
@@ -1414,7 +1414,7 @@ id,torneio_id,torneio,superficie,coberto,nivel,chave,data,ordem,rodada,melhor_de
 2026-321-5,2026-321,Stuttgart,grama,0,250,28,2026-06-09,5,R32,3,GC88,Marcos Giron,BD06,Roberto Bautista Agut,7-6(3) 7-5,,,,,88,116,32.88,38.15,75,55,72,49
 2026-440-5,2026-440,'s-Hertogenbosch,grama,0,250,28,2026-06-09,5,R32,3,D0DT,Martin Damm,MU94,Jaume Munar,6-4 6-4,,,Q,,114,44,,29.09,59,43,54,37
 2026-321-6,2026-321,Stuttgart,grama,0,250,28,2026-06-09,6,R32,3,SY67,Sho Shimabukuro,HB64,Quentin Halys,6-4 6-2,,,Q,,104,92,28.86,29.62,44,33,56,30
-2026-440-6,2026-440,'s-Hertogenbosch,grama,0,250,28,2026-06-09,6,R32,3,Z371,Zhizhen Zhang,B0CD,Jenson Brooksby,7-6(4) 5-7 6-1,,,,,214,73,29.64,25.62,110,72,92,54
+2026-440-6,2026-440,'s-Hertogenbosch,grama,0,250,28,2026-06-09,6,R32,3,Z371,Zhizhen Zhang,B0CD,Jenson Brooksby,7-6(4) 5-7 6-1,,,PR,,214,73,29.64,25.62,110,72,92,54
 2026-321-7,2026-321,Stuttgart,grama,0,250,28,2026-06-09,7,R32,3,TD51,Frances Tiafoe,AE14,Daniel Altmaier,7-6(3) 4-6 6-4,6,,,,26,85,28.38,27.74,96,68,110,72
 2026-440-7,2026-440,'s-Hertogenbosch,grama,0,250,28,2026-06-09,7,R32,3,ME82,Adrian Mannarino,D0F6,Gabriel Diallo,6-4 3-6 7-5,,,,,46,54,37.94,24.71,89,56,100,57
 2026-321-8,2026-321,Stuttgart,grama,0,250,28,2026-06-09,8,R32,3,D994,James Duckworth,D0LJ,Diego Dedura,6-4 6-3,,,,WC,79,262,34.38,18.24,55,42,61,37
@@ -1508,8 +1508,8 @@ id,torneio_id,torneio,superficie,coberto,nivel,chave,data,ordem,rodada,melhor_de
 2026-311-25,2026-311,Queen's Club,grama,0,500,32,2026-06-19,25,R16,3,HH26,Ugo Humbert,M0JF,Hamad Medjedovic,2-6 7-6(4) 7-6(5),,,,,33,67,27.98,22.92,106,75,102,78
 2026-500-25,2026-500,Halle,grama,0,500,32,2026-06-19,25,QF,3,Z355,Alexander Zverev,C0JP,Raphael Collignon,7-6(10) 7-6(2),1,,,Q,3,51,29.16,24.43,80,65,91,65
 2026-500-26,2026-500,Halle,grama,0,500,32,2026-06-19,26,QF,3,FB98,Taylor Fritz,S0S1,Ben Shelton,6-7(5) 7-6(8) 7-6(3),5,3,,,9,5,28.64,23.69,120,91,123,88
-2026-311-26,2026-311,Queen's Club,grama,0,500,32,2026-06-19,26,QF,3,C0AU,Francisco Cerundolo,F0DM,Arthur Fery,7-6(1) 3-6 6-4,7,,,,27,140,27.85,23.94,117,67,100,57
-2026-500-27,2026-500,Halle,grama,0,500,32,2026-06-19,27,QF,3,AE14,Daniel Altmaier,MM58,Daniil Medvedev,6-4 6-7(6) 6-4,,4,,,81,7,27.77,30.35,125,79,95,63
+2026-311-26,2026-311,Queen's Club,grama,0,500,32,2026-06-19,26,QF,3,C0AU,Francisco Cerundolo,F0DM,Arthur Fery,7-6(1) 3-6 6-4,7,,,WC,27,140,27.85,23.94,117,67,100,57
+2026-500-27,2026-500,Halle,grama,0,500,32,2026-06-19,27,QF,3,AE14,Daniel Altmaier,MM58,Daniil Medvedev,6-4 6-7(6) 6-4,,4,WC,,81,7,27.77,30.35,125,79,95,63
 2026-311-27,2026-311,Queen's Club,grama,0,500,32,2026-06-19,27,QF,3,HH26,Ugo Humbert,H0BH,Rinky Hijikata,6-1 6-2,,,,Q,33,104,27.98,25.32,51,36,43,21
 2026-311-28,2026-311,Queen's Club,grama,0,500,32,2026-06-19,28,QF,3,PL56,Tommy Paul,DH50,Alejandro Davidovich Fokina,6-3 7-6(4),8,4,,,28,22,29.09,27.04,70,50,56,40
 2026-500-28,2026-500,Halle,grama,0,500,32,2026-06-19,28,QF,3,TD51,Frances Tiafoe,AG37,Felix Auger-Aliassime,3-6 6-3 7-6(12),,2,,,26,4,28.41,25.86,109,73,101,69
@@ -1537,7 +1537,7 @@ id,torneio_id,torneio,superficie,coberto,nivel,chave,data,ordem,rodada,melhor_de
 2026-741-7,2026-741,Eastbourne,grama,0,250,28,2026-06-23,7,R32,3,H0DC,Giles Hussey,A0FC,Matteo Arnaldi,6-4 6-2,,,Q,Q,293,35,29.08,25.33,48,35,72,38
 2026-741-8,2026-741,Eastbourne,grama,0,250,28,2026-06-23,8,R32,3,B0CD,Jenson Brooksby,V832,Aleksandar Vukic,7-5 6-1,,,,Q,67,103,25.66,30.21,60,39,59,28
 2026-741-9,2026-741,Eastbourne,grama,0,250,28,2026-06-23,9,R32,3,T0A1,Thiago Agustin Tirante,S0EX,Hamish Stewart,7-5 6-2,,,,LL,54,305,25.2,26.9,58,42,55,35
-2026-8994-10,2026-8994,Mallorca,grama,0,250,28,2026-06-23,10,R16,3,BT72,Nuno Borges,SL28,Jan-Lennard Struff,6-4 7-5,,,,,53,77,29.34,36.16,75,56,67,43
+2026-8994-10,2026-8994,Mallorca,grama,0,250,28,2026-06-23,10,R16,3,BT72,Nuno Borges,SL28,Jan-Lennard Struff,6-4 7-5,,,,WC,53,77,29.34,36.16,75,56,67,43
 2026-741-10,2026-741,Eastbourne,grama,0,250,28,2026-06-23,10,R32,3,AE14,Daniel Altmaier,K0AZ,Aleksandar Kovacevic,6-4 7-6(4),,,,,59,70,27.78,27.82,64,49,73,50
 2026-8994-11,2026-8994,Mallorca,grama,0,250,28,2026-06-23,11,R16,3,M0CI,Fabian Marozsan,TE30,Alejandro Tabilo,6-2 6-3,,4,,,62,33,26.71,29.06,54,36,66,34
 2026-741-11,2026-741,Eastbourne,grama,0,250,28,2026-06-23,11,R32,3,F0DM,Arthur Fery,B0FV,Roman Andres Burruchaga,6-2 4-6 7-5,,,WC,,118,66,23.95,24.41,85,58,100,60
@@ -1547,7 +1547,7 @@ id,torneio_id,torneio,superficie,coberto,nivel,chave,data,ordem,rodada,melhor_de
 2026-8994-14,2026-8994,Mallorca,grama,0,250,28,2026-06-23,14,R16,3,KI95,Miomir Kecmanovic,SU87,Lorenzo Sonego,2-6 7-6(4) 6-4,,,,,51,72,26.81,31.12,95,62,87,60
 2026-8994-15,2026-8994,Mallorca,grama,0,250,28,2026-06-23,15,R32,3,B0ID,Ignacio Buse,TE51,Stefanos Tsitsipas,7-6(4) 6-3,5,,,,34,88,22.25,27.86,78,56,68,46
 2026-8994-16,2026-8994,Mallorca,grama,0,250,28,2026-06-23,16,R16,3,D0FJ,Luciano Darderi,H997,Yannick Hanfmann,7-5 6-3,1,,,,16,55,24.35,34.61,108,66,55,37
-2026-741-13,2026-741,Eastbourne,grama,0,250,28,2026-06-24,13,R16,3,C0C8,Juan Manuel Cerundolo,F0DM,Arthur Fery,6-2 7-6(2),8,,,,45,118,24.61,23.95,71,48,58,36
+2026-741-13,2026-741,Eastbourne,grama,0,250,28,2026-06-24,13,R16,3,C0C8,Juan Manuel Cerundolo,F0DM,Arthur Fery,6-2 7-6(2),8,,,WC,45,118,24.61,23.95,71,48,58,36
 2026-741-14,2026-741,Eastbourne,grama,0,250,28,2026-06-24,14,R16,3,HB64,Quentin Halys,H0DC,Giles Hussey,6-1 7-5,,,LL,Q,101,293,29.66,29.08,52,40,64,32
 2026-741-15,2026-741,Eastbourne,grama,0,250,28,2026-06-24,15,R16,3,S0TM,Toby Samuel,T0A1,Thiago Agustin Tirante,6-1 7-6(7),,,LL,,142,54,23.8,25.2,53,41,72,39
 2026-741-16,2026-741,Eastbourne,grama,0,250,28,2026-06-24,16,R16,3,HH26,Ugo Humbert,B0CD,Jenson Brooksby,6-3 6-2,6,,,,30,67,28,25.66,60,43,54,30
@@ -1558,7 +1558,7 @@ id,torneio_id,torneio,superficie,coberto,nivel,chave,data,ordem,rodada,melhor_de
 2026-8994-19,2026-8994,Mallorca,grama,0,250,28,2026-06-24,19,R16,3,DH50,Alejandro Davidovich Fokina,W09E,Adam Walton,6-4 7-5,2,,,Q,25,92,27.05,27.19,52,44,72,46
 2026-741-19,2026-741,Eastbourne,grama,0,250,28,2026-06-24,19,R16,3,CH12,Jan Choinski,G0EU,Felix Gill,6-4 6-7(4) 6-2,,,Q,LL,106,220,30.04,24.06,86,66,100,63
 2026-741-20,2026-741,Eastbourne,grama,0,250,28,2026-06-24,20,R16,3,D0CO,Jack Draper,P0HT,Jack Pinnington Jones,7-5 6-4,,,,WC,160,145,24.5,23.24,63,46,64,40
-2026-8994-20,2026-8994,Mallorca,grama,0,250,28,2026-06-24,20,R16,3,D875,Grigor Dimitrov,S0NV,Abdullah Shelbayh,6-2 6-4,,,,,164,299,35.11,22.6,59,40,70,36
+2026-8994-20,2026-8994,Mallorca,grama,0,250,28,2026-06-24,20,R16,3,D875,Grigor Dimitrov,S0NV,Abdullah Shelbayh,6-2 6-4,,,WC,LL,164,299,35.11,22.6,59,40,70,36
 2026-741-21,2026-741,Eastbourne,grama,0,250,28,2026-06-25,21,QF,3,S0TM,Toby Samuel,C0C8,Juan Manuel Cerundolo,6-3 6-4,,8,LL,,142,45,23.8,24.61,73,47,61,37
 2026-8994-21,2026-8994,Mallorca,grama,0,250,28,2026-06-25,21,QF,3,M0CI,Fabian Marozsan,KI95,Miomir Kecmanovic,6-4 6-3,,,,,62,51,26.71,26.82,56,41,60,36
 2026-741-22,2026-741,Eastbourne,grama,0,250,28,2026-06-25,22,QF,3,BU13,Zizou Bergs,CH12,Jan Choinski,6-3 6-3,,,,Q,48,106,27.06,30.04,50,36,68,35
@@ -1566,9 +1566,9 @@ id,torneio_id,torneio,superficie,coberto,nivel,chave,data,ordem,rodada,melhor_de
 2026-741-23,2026-741,Eastbourne,grama,0,250,28,2026-06-25,23,QF,3,D0CO,Jack Draper,D0F6,Gabriel Diallo,6-1 6-4,,,,,160,91,24.51,24.75,44,34,57,29
 2026-8994-23,2026-8994,Mallorca,grama,0,250,28,2026-06-25,23,QF,3,Q02L,Ethan Quinn,KI82,Vit Kopriva,5-7 7-5 6-3,,,,,63,68,22.29,29.03,85,63,91,59
 2026-741-24,2026-741,Eastbourne,grama,0,250,28,2026-06-25,24,QF,3,HH26,Ugo Humbert,HB64,Quentin Halys,6-3 6-4,6,,,LL,30,101,28,29.66,51,41,61,38
-2026-8994-24,2026-8994,Mallorca,grama,0,250,28,2026-06-25,24,QF,3,DH50,Alejandro Davidovich Fokina,D875,Grigor Dimitrov,6-3 6-3,2,,,,25,164,27.05,35.11,50,37,60,31
+2026-8994-24,2026-8994,Mallorca,grama,0,250,28,2026-06-25,24,QF,3,DH50,Alejandro Davidovich Fokina,D875,Grigor Dimitrov,6-3 6-3,2,,,WC,25,164,27.05,35.11,50,37,60,31
 2026-8994-25,2026-8994,Mallorca,grama,0,250,28,2026-06-26,25,SF,3,Q02L,Ethan Quinn,BT72,Nuno Borges,6-1 6-2,,,,,63,53,22.29,29.35,42,32,40,19
-2026-741-25,2026-741,Eastbourne,grama,0,250,28,2026-06-26,25,SF,3,BU13,Zizou Bergs,S0TM,Toby Samuel,4-6 7-6(5) 6-2,,,,,48,142,27.06,23.8,95,58,90,56
+2026-741-25,2026-741,Eastbourne,grama,0,250,28,2026-06-26,25,SF,3,BU13,Zizou Bergs,S0TM,Toby Samuel,4-6 7-6(5) 6-2,,,,LL,48,142,27.06,23.8,95,58,90,56
 2026-741-26,2026-741,Eastbourne,grama,0,250,28,2026-06-26,26,SF,3,HH26,Ugo Humbert,D0CO,Jack Draper,7-5 6-3,6,,,,30,160,28,24.51,78,53,64,41
 2026-8994-26,2026-8994,Mallorca,grama,0,250,28,2026-06-26,26,SF,3,DH50,Alejandro Davidovich Fokina,M0CI,Fabian Marozsan,5-7 6-2 6-4,2,,,,25,62,27.06,26.72,80,61,92,60
 2026-8994-27,2026-8994,Mallorca,grama,0,250,28,2026-06-27,27,F,3,DH50,Alejandro Davidovich Fokina,Q02L,Ethan Quinn,7-6(4) 6-3,2,,,,25,63,27.06,22.29,70,48,69,42
@@ -1700,7 +1700,7 @@ id,torneio_id,torneio,superficie,coberto,nivel,chave,data,ordem,rodada,melhor_de
 2026-540-125,2026-540,Wimbledon,grama,0,G,128,2026-07-10,125,SF,5,Z355,Alexander Zverev,F0DM,Arthur Fery,7-6(0) 6-2 6-4,2,,,WC,3,114,29.22,24,79,62,98,53
 2026-540-126,2026-540,Wimbledon,grama,0,G,128,2026-07-10,126,SF,5,S0AG,Jannik Sinner,D643,Novak Djokovic,6-4 6-4 6-4,1,7,,,1,8,24.9,39.13,72,55,97,59
 2026-540-127,2026-540,Wimbledon,grama,0,G,128,2026-07-12,127,F,5,S0AG,Jannik Sinner,Z355,Alexander Zverev,6-7(7) 7-6(2) 6-3 6-4,1,2,,,1,3,24.9,29.23,130,98,138,96
-2026-314-1,2026-314,Gstaad,saibro,0,250,28,2026-07-13,1,R32,3,S0LA,Dominic Stricker,MU94,Jaume Munar,6-2 6-4,,8,,,360,44,23.91,29.19,54,35,61,30
+2026-314-1,2026-314,Gstaad,saibro,0,250,28,2026-07-13,1,R32,3,S0LA,Dominic Stricker,MU94,Jaume Munar,6-2 6-4,,8,WC,,360,44,23.91,29.19,54,35,61,30
 2026-316-1,2026-316,Bastad,saibro,0,250,28,2026-07-13,1,R32,3,D0C1,Jesper de Jong,G0FW,Vilius Gaubas,7-6(1) 7-5,,,,,73,128,26.12,21.54,77,55,89,54
 2026-439-1,2026-439,Umag,saibro,0,250,28,2026-07-13,1,R32,3,D923,Damir Dzumhur,R0GO,Henrique Rocha,6-2 6-1,,,,,108,124,34.15,22.27,48,30,54,21
 2026-314-2,2026-314,Gstaad,saibro,0,250,28,2026-07-13,2,R32,3,C0JP,Raphael Collignon,S0GR,Timofey Skatov,3-6 7-6(1) 6-4,7,,,Q,42,163,24.5,25.47,105,68,109,67
@@ -1819,7 +1819,7 @@ id,torneio_id,torneio,superficie,coberto,nivel,chave,data,ordem,rodada,melhor_de
 2026-319-20,2026-319,Kitzbuhel,saibro,0,250,28,2026-07-22,20,R16,3,MV14,Alex Molcan,AE14,Daniel Altmaier,6-3 3-6 7-5,,,,,81,61,28.64,27.86,91,55,97,56
 2026-7290-17,2026-7290,Estoril,saibro,0,250,28,2026-07-23,17,R16,3,V0DZ,Luca Van Assche,CD85,Pablo Carreno Busta,6-3 4-6 6-2,,8,,,78,65,22.2,35.03,80,49,73,44
 2026-7290-18,2026-7290,Estoril,saibro,0,250,28,2026-07-23,18,R16,3,F0F2,Jaime Faria,B0GR,Gonzalo Bueno,6-2 6-4,,,,Q,88,180,22.96,22.3,48,34,55,30
-2026-7290-19,2026-7290,Estoril,saibro,0,250,28,2026-07-23,19,R16,3,RE44,Andrey Rublev,S0GR,Timofey Skatov,6-1 6-1,1,,,,14,163,28.76,25.5,39,29,42,15
+2026-7290-19,2026-7290,Estoril,saibro,0,250,28,2026-07-23,19,R16,3,RE44,Andrey Rublev,S0GR,Timofey Skatov,6-1 6-1,1,,,LL,14,163,28.76,25.5,39,29,42,15
 2026-7290-20,2026-7290,Estoril,saibro,0,250,28,2026-07-23,20,R16,3,D0FJ,Luciano Darderi,MO44,Pedro Martinez,6-0 6-1,2,,,Q,21,159,24.43,29.24,33,28,36,13
 2026-319-21,2026-319,Kitzbuhel,saibro,0,250,28,2026-07-23,21,QF,3,EA24,Tomas Martin Etcheverry,B0ID,Ignacio Buse,6-2 7-5,4,5,,,31,35,27.01,22.33,57,40,61,35
 2026-319-22,2026-319,Kitzbuhel,saibro,0,250,28,2026-07-23,22,QF,3,HB64,Quentin Halys,N0BS,Mariano Navone,7-5 6-3,,,,,83,47,29.74,25.4,59,44,56,35
@@ -1838,7 +1838,7 @@ id,torneio_id,torneio,superficie,coberto,nivel,chave,data,ordem,rodada,melhor_de
 2026-418-1,2026-418,Washington,duro,0,500,32,2026-07-27,1,R32,3,M0EJ,Lorenzo Musetti,A0FC,Matteo Arnaldi,6-0 3-1 RET,4,,,,15,35,24.4,25.42,24,20,28,11
 2026-418-2,2026-418,Washington,duro,0,500,32,2026-07-27,2,R32,3,TE30,Alejandro Tabilo,GJ37,Tallon Griekspoor,7-6(3) 4-6 6-4,,,,,30,67,29.15,30.07,97,70,91,67
 2026-418-3,2026-418,Washington,duro,0,500,32,2026-07-27,3,R32,3,FB98,Taylor Fritz,BU13,Zizou Bergs,6-3 6-4,3,,,,10,36,28.75,27.15,63,46,55,33
-2026-7480-1,2026-7480,Los Cabos,duro,0,250,28,2026-07-28,1,R32,3,TA46,Bernard Tomic,H0CD,Alex Hernandez,6-1 6-0,,,,Q,171,498,33.77,27.1,34,28,49,21
+2026-7480-1,2026-7480,Los Cabos,duro,0,250,28,2026-07-28,1,R32,3,TA46,Bernard Tomic,H0CD,Alex Hernandez,6-1 6-0,,,LL,Q,171,498,33.77,27.1,34,28,49,21
 2026-7480-2,2026-7480,Los Cabos,duro,0,250,28,2026-07-28,2,R32,3,B0EJ,Tristan Boyer,D0F6,Gabriel Diallo,7-5 6-2,,,Q,,162,99,25.27,24.84,50,37,62,36
 2026-7480-3,2026-7480,Los Cabos,duro,0,250,28,2026-07-28,3,R32,3,W0BH,Coleman Wong,B0NO,Darwin Blanch,6-3 6-4,,,,,108,226,22.14,18.83,52,42,57,36
 2026-418-4,2026-418,Washington,duro,0,500,32,2026-07-28,4,R32,3,N552,Kei Nishikori,S0RE,Juncheng Shang,6-7(3) 6-3 6-4,,,WC,PR,721,270,36.58,21.48,97,70,109,72
@@ -1880,7 +1880,7 @@ id,torneio_id,torneio,superficie,coberto,nivel,chave,data,ordem,rodada,melhor_de
 2026-7480-21,2026-7480,Los Cabos,duro,0,250,28,2026-07-31,21,QF,3,G0IX,Arthur Gea,C0AU,Francisco Cerundolo,6-7(11) 6-4 6-0,,3,,,127,20,21.57,27.96,104,72,102,61
 2026-7480-22,2026-7480,Los Cabos,duro,0,250,28,2026-07-31,22,QF,3,W0BH,Coleman Wong,B0CD,Jenson Brooksby,6-1 7-5,,,,,108,77,22.15,25.76,65,45,54,32
 2026-418-23,2026-418,Washington,duro,0,500,32,2026-07-31,23,R16,3,S0S1,Ben Shelton,HH26,Ugo Humbert,6-7(3) 6-3 6-4,,,,,8,29,23.81,28.1,98,69,95,62
-2026-7480-23,2026-7480,Los Cabos,duro,0,250,28,2026-07-31,23,QF,3,N771,Cameron Norrie,TA46,Bernard Tomic,6-1 6-0,5,,,,39,171,30.94,33.77,30,24,57,22
+2026-7480-23,2026-7480,Los Cabos,duro,0,250,28,2026-07-31,23,QF,3,N771,Cameron Norrie,TA46,Bernard Tomic,6-1 6-0,5,,,LL,39,171,30.94,33.77,30,24,57,22
 2026-418-24,2026-418,Washington,duro,0,500,32,2026-07-31,24,R16,3,TE30,Alejandro Tabilo,A0GC,Terence Atmane,6-3 7-6(6),,,,,30,56,29.16,24.56,68,48,67,45
 2026-7480-24,2026-7480,Los Cabos,duro,0,250,28,2026-07-31,24,QF,3,SU55,Denis Shapovalov,S0GD,Dalibor Svrcina,6-4 6-2,8,,,,68,116,27.29,23.83,52,28,73,34
 2026-418-25,2026-418,Washington,duro,0,500,32,2026-07-31,25,QF,3,N0AE,Brandon Nakashima,DH58,Alex de Minaur,7-6(5) 6-4,,1,,,33,6,24.99,27.45,93,60,65,42
@@ -1929,7 +1929,7 @@ id,torneio_id,torneio,superficie,coberto,nivel,chave,data,ordem,rodada,melhor_de
 2026-421-34,2026-421,Canada Masters,duro,0,M,96,2026-08-05,34,R128,3,GJ37,Tallon Griekspoor,SU87,Lorenzo Sonego,7-6(5) 7-5,,,,,69,88,30.09,31.24,71,52,76,50
 2026-421-35,2026-421,Canada Masters,duro,0,M,96,2026-08-05,35,R128,3,M0CI,Fabian Marozsan,M0HU,Shintaro Mochizuki,6-4 6-3,,,,Q,61,117,26.82,23.18,60,38,56,29
 2026-421-36,2026-421,Canada Masters,duro,0,M,96,2026-08-05,36,R128,3,V812,Botic van de Zandschulp,M0GZ,Giovanni Mpetshi Perricard,6-2 3-6 6-3,,,,,70,91,30.84,23.08,91,59,84,52
-2026-421-37,2026-421,Canada Masters,duro,0,M,96,2026-08-05,37,R64,3,D0FJ,Luciano Darderi,D0F6,Gabriel Diallo,6-4 2-3 RET,19,,,,22,108,24.47,24.86,38,29,45,31
+2026-421-37,2026-421,Canada Masters,duro,0,M,96,2026-08-05,37,R64,3,D0FJ,Luciano Darderi,D0F6,Gabriel Diallo,6-4 2-3 RET,19,,,WC,22,108,24.47,24.86,38,29,45,31
 2026-421-38,2026-421,Canada Masters,duro,0,M,96,2026-08-05,38,R64,3,DH58,Alex de Minaur,D994,James Duckworth,6-2 7-6(6),3,,,,7,86,27.46,34.54,74,50,79,44
 2026-421-39,2026-421,Canada Masters,duro,0,M,96,2026-08-05,39,R64,3,TD51,Frances Tiafoe,C977,Marin Cilic,5-7 6-2 6-2,15,,,,20,85,28.54,37.85,77,57,102,60
 2026-421-40,2026-421,Canada Masters,duro,0,M,96,2026-08-05,40,R64,3,H997,Yannick Hanfmann,C0E9,Flavio Cobolli,7-6(5) 7-6(2),,6,,,57,9,34.73,24.25,93,54,88,49
@@ -1941,7 +1941,7 @@ id,torneio_id,torneio,superficie,coberto,nivel,chave,data,ordem,rodada,melhor_de
 2026-421-46,2026-421,Canada Masters,duro,0,M,96,2026-08-05,46,R64,3,S0S1,Ben Shelton,B0CD,Jenson Brooksby,6-3 7-5,5,,,,10,74,23.82,25.77,61,43,66,41
 2026-421-47,2026-421,Canada Masters,duro,0,M,96,2026-08-05,47,R64,3,RH16,Casper Ruud,C0C8,Juan Manuel Cerundolo,6-1 6-2,9,,,,14,52,27.62,24.72,45,33,36,16
 2026-421-48,2026-421,Canada Masters,duro,0,M,96,2026-08-05,48,R64,3,N771,Cameron Norrie,B0ID,Ignacio Buse,6-3 6-3,,29,,,37,33,30.95,22.36,51,34,61,32
-2026-421-49,2026-421,Canada Masters,duro,0,M,96,2026-08-05,49,R64,3,HB71,Hubert Hurkacz,TE30,Alejandro Tabilo,6-4 7-6(4),,25,,,72,26,29.48,29.18,71,48,70,43
+2026-421-49,2026-421,Canada Masters,duro,0,M,96,2026-08-05,49,R64,3,HB71,Hubert Hurkacz,TE30,Alejandro Tabilo,6-4 7-6(4),,25,PR,,72,26,29.48,29.18,71,48,70,43
 2026-421-50,2026-421,Canada Masters,duro,0,M,96,2026-08-05,50,R64,3,T0A1,Thiago Agustin Tirante,FB98,Taylor Fritz,7-5 6-3,,7,,,65,8,25.32,28.77,53,43,73,43
 2026-421-51,2026-421,Canada Masters,duro,0,M,96,2026-08-05,51,R64,3,F0F1,Arthur Fils,S0K7,Zachary Svajda,6-4 3-6 6-1,18,,,,24,87,22.15,23.68,77,50,83,44
 2026-421-52,2026-421,Canada Masters,duro,0,M,96,2026-08-05,52,R64,3,RC91,Arthur Rinderknech,KI95,Miomir Kecmanovic,6-7(5) 6-4 6-4,23,,,,29,62,31.04,26.93,117,74,110,68
@@ -1994,7 +1994,7 @@ id,torneio_id,torneio,superficie,coberto,nivel,chave,data,ordem,rodada,melhor_de
 2026-422-5,2026-422,Cincinnati Masters,duro,0,M,96,2026-08-14,5,R128,3,SU55,Denis Shapovalov,ME82,Adrian Mannarino,6-1 6-4,,,,,48,52,27.33,38.13,56,37,60,30
 2026-422-6,2026-422,Cincinnati Masters,duro,0,M,96,2026-08-14,6,R128,3,SL28,Jan-Lennard Struff,B0FV,Roman Andres Burruchaga,7-6(4) 2-6 6-3,,,,,43,61,36.3,24.56,113,69,90,58
 2026-422-7,2026-422,Cincinnati Masters,duro,0,M,96,2026-08-14,7,R128,3,T0A1,Thiago Agustin Tirante,CH12,Jan Choinski,7-6(9) 6-7(7) 7-6(4),,,,,50,77,25.34,30.18,118,85,124,85
-2026-422-8,2026-422,Cincinnati Masters,duro,0,M,96,2026-08-14,8,R128,3,H0BH,Rinky Hijikata,MC65,Gael Monfils,2-6 7-6(5) 6-3,,,,,95,305,25.47,39.95,101,65,123,73
+2026-422-8,2026-422,Cincinnati Masters,duro,0,M,96,2026-08-14,8,R128,3,H0BH,Rinky Hijikata,MC65,Gael Monfils,2-6 7-6(5) 6-3,,,WC,,95,305,25.47,39.95,101,65,123,73
 2026-422-9,2026-422,Cincinnati Masters,duro,0,M,96,2026-08-14,9,R128,3,A0GC,Terence Atmane,F724,Marton Fucsovics,3-1 RET,,,,,45,82,24.59,34.51,15,11,14,6
 2026-422-10,2026-422,Cincinnati Masters,duro,0,M,96,2026-08-14,10,R128,3,B0GG,Mattia Bellucci,S0K7,Zachary Svajda,7-6(0) 7-6(4),,,,,81,84,25.2,23.71,86,59,85,54
 2026-422-11,2026-422,Cincinnati Masters,duro,0,M,96,2026-08-14,11,R128,3,HB71,Hubert Hurkacz,SY67,Sho Shimabukuro,6-2 6-4,,,,LL,69,90,29.5,29.04,48,38,62,35
@@ -2103,7 +2103,7 @@ id,torneio_id,torneio,superficie,coberto,nivel,chave,data,ordem,rodada,melhor_de
 2026-6242-18,2026-6242,Winston-Salem,duro,0,250,48,2026-08-25,18,R64,3,K0AZ,Aleksandar Kovacevic,B0WL,Felix Balshaw,6-4 7-6(4),,,,Q,89,257,27.99,20.19,62,49,59,44
 2026-6242-19,2026-6242,Winston-Salem,duro,0,250,48,2026-08-25,19,R32,3,D0FJ,Luciano Darderi,B0GG,Mattia Bellucci,2-6 6-4 6-2,2,,,,22,96,24.53,25.23,79,52,85,53
 2026-6242-20,2026-6242,Winston-Salem,duro,0,250,48,2026-08-25,20,R32,3,V812,Botic van de Zandschulp,V0DP,Adolfo Daniel Vallejo,6-2 6-0,13,,,,71,61,30.89,22.32,48,33,42,17
-2026-6242-21,2026-6242,Winston-Salem,duro,0,250,48,2026-08-26,21,R32,3,F0DM,Arthur Fery,H0K0,Cruz Hewitt,6-1 7-5,4,,,,37,368,24.12,17.71,64,41,61,30
+2026-6242-21,2026-6242,Winston-Salem,duro,0,250,48,2026-08-26,21,R32,3,F0DM,Arthur Fery,H0K0,Cruz Hewitt,6-1 7-5,4,,,WC,37,368,24.12,17.71,64,41,61,30
 2026-6242-22,2026-6242,Winston-Salem,duro,0,250,48,2026-08-26,22,R32,3,B0ID,Ignacio Buse,W09E,Adam Walton,6-2 5-7 6-3,3,,,,36,93,22.42,27.36,70,48,98,54
 2026-6242-23,2026-6242,Winston-Salem,duro,0,250,48,2026-08-26,23,R32,3,C0C8,Juan Manuel Cerundolo,S0DE,Dhakshineswar Suresh,7-6(10) 6-3,8,,,LL,51,394,24.78,26.41,76,55,77,52
 2026-6242-24,2026-6242,Winston-Salem,duro,0,250,48,2026-08-26,24,R32,3,K0AZ,Aleksandar Kovacevic,V0DZ,Luca Van Assche,6-1 7-6(6),,11,,,89,40,27.99,22.29,65,47,61,35
@@ -2122,7 +2122,7 @@ id,torneio_id,torneio,superficie,coberto,nivel,chave,data,ordem,rodada,melhor_de
 2026-6242-37,2026-6242,Winston-Salem,duro,0,250,48,2026-08-27,37,R16,3,F0DM,Arthur Fery,R0KD,Mees Rottgering,6-3 6-3,4,,,Q,37,389,24.13,19.14,58,37,68,38
 2026-6242-38,2026-6242,Winston-Salem,duro,0,250,48,2026-08-27,38,R16,3,C0C8,Juan Manuel Cerundolo,B0BI,Sebastian Baez,6-2 4-0 RET,8,10,,,51,50,24.78,25.66,38,26,40,16
 2026-6242-39,2026-6242,Winston-Salem,duro,0,250,48,2026-08-27,39,R16,3,D994,James Duckworth,SU87,Lorenzo Sonego,7-5 6-3,,,,,79,91,34.6,31.3,68,48,62,40
-2026-6242-40,2026-6242,Winston-Salem,duro,0,250,48,2026-08-27,40,R16,3,M0CI,Fabian Marozsan,D0DT,Martin Damm,2-6 6-3 6-3,15,,,,63,92,26.89,,76,51,75,49
+2026-6242-40,2026-6242,Winston-Salem,duro,0,250,48,2026-08-27,40,R16,3,M0CI,Fabian Marozsan,D0DT,Martin Damm,2-6 6-3 6-3,15,,,WC,63,92,26.89,,76,51,75,49
 2026-6242-41,2026-6242,Winston-Salem,duro,0,250,48,2026-08-27,41,QF,3,BM95,Benjamin Bonzi,V812,Botic van de Zandschulp,7-6(5) 6-4,,13,,,109,71,30.21,30.9,70,49,99,59
 2026-6242-42,2026-6242,Winston-Salem,duro,0,250,48,2026-08-28,42,QF,3,B0ID,Ignacio Buse,C0C8,Juan Manuel Cerundolo,7-6(4) 4-6 6-2,3,8,,,36,51,22.43,24.78,104,63,96,53
 2026-6242-43,2026-6242,Winston-Salem,duro,0,250,48,2026-08-28,43,QF,3,F0DM,Arthur Fery,K0AZ,Aleksandar Kovacevic,3-6 7-5 6-3,4,,,,37,89,24.13,28,78,57,88,58
@@ -2397,7 +2397,7 @@ id,torneio_id,torneio,superficie,coberto,nivel,chave,data,ordem,rodada,melhor_de
 2026-9210-7,2026-9210,Laver Cup,duro,1,A,2,2026-09-26,7,RR,3,A0E2,Carlos Alcaraz,FB98,Taylor Fritz,6-3 4-6 13-11,,,,,3,10,23.39,28.91,66,40,77,44
 2026-7581-17,2026-7581,Chengdu,duro,0,250,28,2026-09-26,17,R16,3,DH50,Alejandro Davidovich Fokina,C0C8,Juan Manuel Cerundolo,6-4 6-4,2,,,,29,53,27.31,24.86,55,42,57,38
 2026-4713-17,2026-4713,Hangzhou,duro,0,250,28,2026-09-26,17,R16,3,SX50,Roman Safiullin,HB64,Quentin Halys,5-7 6-3 6-4,,4,,,102,49,29.14,29.92,97,66,77,58
-2026-7581-18,2026-7581,Chengdu,duro,0,250,28,2026-09-26,18,R16,3,MP20,Alexandre Muller,C0NB,Federico Cina,7-6(3) 6-1,,,Q,,135,170,29.65,19.49,61,47,66,40
+2026-7581-18,2026-7581,Chengdu,duro,0,250,28,2026-09-26,18,R16,3,MP20,Alexandre Muller,C0NB,Federico Cina,7-6(3) 6-1,,,Q,LL,135,170,29.65,19.49,61,47,66,40
 2026-4713-18,2026-4713,Hangzhou,duro,0,250,28,2026-09-26,18,R16,3,Y09V,Yunchaokete Bu,MQ75,Kamil Majchrzak,7-6(4) 6-7(5) 6-2,,8,,,111,73,24.68,30.7,109,76,112,73
 2026-7581-19,2026-7581,Chengdu,duro,0,250,28,2026-09-26,19,R16,3,HB71,Hubert Hurkacz,D0DT,Martin Damm,4-6 6-3 6-4,5,,,,46,106,29.62,22.99,81,59,78,51
 2026-4713-19,2026-4713,Hangzhou,duro,0,250,28,2026-09-26,19,R16,3,MM58,Daniil Medvedev,R0EB,Valentin Royer,7-6(6) 6-3,1,,,,6,104,30.62,25.33,72,52,76,48
@@ -2438,7 +2438,7 @@ id,torneio_id,torneio,superficie,coberto,nivel,chave,data,ordem,rodada,melhor_de
 2026-329-9,2026-329,Tokyo,duro,0,500,32,2026-10-01,9,R32,3,J0AZ,Kyrian Jacquet,R0DG,Holger Rune,6-3 6-1,,,,,86,188,25.39,23.43,44,33,40,21
 2026-747-9,2026-747,Beijing,duro,0,500,32,2026-10-01,9,R32,3,C0AU,Francisco Cerundolo,V812,Botic van de Zandschulp,5-7 6-4 6-3,,,,Q,22,41,28.13,30.99,112,71,112,68
 2026-329-10,2026-329,Tokyo,duro,0,500,32,2026-10-01,10,R32,3,TE51,Stefanos Tsitsipas,EA24,Tomas Martin Etcheverry,4-6 6-3 6-4,,,Q,,44,30,28.14,27.21,73,59,84,57
-2026-747-10,2026-747,Beijing,duro,0,500,32,2026-10-01,10,R32,3,SX50,Roman Safiullin,C0E9,Flavio Cobolli,6-3 6-2,,4,,,84,7,29.15,24.41,59,41,60,32
+2026-747-10,2026-747,Beijing,duro,0,500,32,2026-10-01,10,R32,3,SX50,Roman Safiullin,C0E9,Flavio Cobolli,6-3 6-2,,4,SE,,84,7,29.15,24.41,59,41,60,32
 2026-329-11,2026-329,Tokyo,duro,0,500,32,2026-10-01,11,R32,3,TD51,Frances Tiafoe,N552,Kei Nishikori,6-4 6-4,2,,,,8,436,28.7,36.76,54,38,52,34
 2026-747-11,2026-747,Beijing,duro,0,500,32,2026-10-01,11,R32,3,Z355,Alexander Zverev,N771,Cameron Norrie,7-6(1) 6-4,1,,,,2,40,29.45,31.11,68,52,67,43
 2026-747-12,2026-747,Beijing,duro,0,500,32,2026-10-01,12,R32,3,S0RE,Juncheng Shang,B0BI,Sebastian Baez,5-7 6-3 7-5,,,,,250,51,21.66,25.76,107,64,118,66
@@ -2450,12 +2450,12 @@ id,torneio_id,torneio,superficie,coberto,nivel,chave,data,ordem,rodada,melhor_de
 2026-747-15,2026-747,Beijing,duro,0,500,32,2026-10-01,15,R32,3,M0NI,Jakub Mensik,BK92,Alexander Bublik,6-4 7-6(5),8,,,,14,20,21.08,29.29,68,50,82,51
 2026-329-16,2026-329,Tokyo,duro,0,500,32,2026-10-01,16,R32,3,BK40,Matteo Berrettini,DH50,Alejandro Davidovich Fokina,1-6 7-6(1) 6-4,,,,,47,26,30.47,27.32,96,63,90,61
 2026-747-16,2026-747,Beijing,duro,0,500,32,2026-10-02,16,R16,3,KE29,Karen Khachanov,MV14,Alex Molcan,7-5 6-3,,,,Q,27,96,30.37,28.84,52,44,51,34
-2026-329-17,2026-329,Tokyo,duro,0,500,32,2026-10-02,17,R16,3,MU94,Jaume Munar,F0F2,Jaime Faria,6-1 6-1,,,Q,,64,61,29.41,23.16,38,27,45,18
+2026-329-17,2026-329,Tokyo,duro,0,500,32,2026-10-02,17,R16,3,MU94,Jaume Munar,F0F2,Jaime Faria,6-1 6-1,,,Q,LL,64,61,29.41,23.16,38,27,45,18
 2026-747-17,2026-747,Beijing,duro,0,500,32,2026-10-02,17,R32,3,MM58,Daniil Medvedev,CD85,Pablo Carreno Busta,6-4 6-2,3,,,Q,6,66,30.64,35.23,51,39,61,33
 2026-329-18,2026-329,Tokyo,duro,0,500,32,2026-10-02,18,R16,3,VA25,Valentin Vacherot,TE51,Stefanos Tsitsipas,4-6 7-6(5) 6-4,8,,,Q,18,44,27.88,28.14,93,65,97,68
 2026-747-18,2026-747,Beijing,duro,0,500,32,2026-10-02,18,R16,3,HB71,Hubert Hurkacz,G0IX,Arthur Gea,7-6(5) 6-7(5) 6-2,,,,Q,39,58,29.64,21.75,109,77,97,67
 2026-329-19,2026-329,Tokyo,duro,0,500,32,2026-10-02,19,R16,3,J0AZ,Kyrian Jacquet,D0FJ,Luciano Darderi,6-3 7-6(5),,,,,86,19,25.39,24.63,63,50,76,49
-2026-747-19,2026-747,Beijing,duro,0,500,32,2026-10-02,19,R16,3,D643,Novak Djokovic,Y09V,Yunchaokete Bu,4-6 7-6(2) 6-2,6,,,,11,104,39.37,24.7,97,69,100,62
+2026-747-19,2026-747,Beijing,duro,0,500,32,2026-10-02,19,R16,3,D643,Novak Djokovic,Y09V,Yunchaokete Bu,4-6 7-6(2) 6-2,6,,,WC,11,104,39.37,24.7,97,69,100,62
 2026-329-20,2026-329,Tokyo,duro,0,500,32,2026-10-02,20,R16,3,F0F1,Arthur Fils,TD51,Frances Tiafoe,6-3 7-5,,2,Q,,9,8,22.3,28.7,62,46,64,41
 2026-747-20,2026-747,Beijing,duro,0,500,32,2026-10-03,20,R16,3,DH58,Alex de Minaur,HB64,Quentin Halys,3-6 7-6(5) 7-5,5,,,,10,50,27.63,29.94,107,68,115,72
 2026-329-21,2026-329,Tokyo,duro,0,500,32,2026-10-03,21,R16,3,SU55,Denis Shapovalov,TE30,Alejandro Tabilo,7-5 3-6 6-4,,,,,46,31,27.47,29.34,92,57,90,56
@@ -2509,7 +2509,7 @@ id,torneio_id,torneio,superficie,coberto,nivel,chave,data,ordem,rodada,melhor_de
 2026-5014-27,2026-5014,Shanghai,duro,0,M,96,2026-10-08,27,R128,3,C0C8,Juan Manuel Cerundolo,M0AW,Nicolas Mejia,6-4 6-4,,,,Q,55,119,24.89,26.66,54,38,53,32
 2026-5014-28,2026-5014,Shanghai,duro,0,M,96,2026-10-08,28,R128,3,SL28,Jan-Lennard Struff,L0IL,Martin Landaluce,6-4 6-4,,,,,59,73,36.45,20.75,88,55,62,37
 2026-5014-29,2026-5014,Shanghai,duro,0,M,96,2026-10-08,29,R128,3,V812,Botic van de Zandschulp,M0N7,Daniel Merida,1-6 6-3 6-4,,,,,41,44,31.01,22.03,93,54,73,43
-2026-5014-30,2026-5014,Shanghai,duro,0,M,96,2026-10-08,30,R128,3,Y09V,Yunchaokete Bu,V0DZ,Luca Van Assche,7-6(3) 6-3,,,,,93,45,24.72,22.41,58,49,73,47
+2026-5014-30,2026-5014,Shanghai,duro,0,M,96,2026-10-08,30,R128,3,Y09V,Yunchaokete Bu,V0DZ,Luca Van Assche,7-6(3) 6-3,,,WC,,93,45,24.72,22.41,58,49,73,47
 2026-5014-31,2026-5014,Shanghai,duro,0,M,96,2026-10-08,31,R128,3,BU13,Zizou Bergs,KI82,Vit Kopriva,6-3 6-1,,,,,39,68,27.35,29.31,43,33,64,31
 2026-5014-32,2026-5014,Shanghai,duro,0,M,96,2026-10-08,32,R128,3,S0GD,Dalibor Svrcina,N771,Cameron Norrie,6-3 3-6 6-4,,,Q,,126,40,24.02,31.13,104,59,75,42
 2026-5014-33,2026-5014,Shanghai,duro,0,M,96,2026-10-09,33,R64,3,DH58,Alex de Minaur,MV14,Alex Molcan,W/O,9,,,,9,84,27.64,28.85,,,,
@@ -2606,7 +2606,7 @@ id,torneio_id,torneio,superficie,coberto,nivel,chave,data,ordem,rodada,melhor_de
 2026-496-10,2026-496,Lyon,duro,1,250,28,2026-10-20,10,R32,3,J0AZ,Kyrian Jacquet,BK40,Matteo Berrettini,7-6(4) 7-5,,,Q,,85,43,25.44,30.52,87,61,70,50
 2026-7485-10,2026-7485,Brussels,duro,1,250,28,2026-10-20,10,R32,3,C0JP,Raphael Collignon,B0NN,Nishesh Basavareddy,3-6 6-3 6-4,,,,Q,55,134,24.77,21.47,98,57,81,50
 2026-496-11,2026-496,Lyon,duro,1,250,28,2026-10-20,11,R32,3,N0AE,Brandon Nakashima,M0JF,Hamad Medjedovic,7-6(4) 6-7(4) 6-2,5,,,,17,76,25.21,23.26,95,75,93,69
-2026-7485-20,2026-7485,Brussels,duro,1,250,28,2026-10-20,20,R16,3,F0F1,Arthur Fils,MU94,Jaume Munar,W/O,,,,,10,51,22.36,29.46,,,,
+2026-7485-20,2026-7485,Brussels,duro,1,250,28,2026-10-20,20,R16,3,F0F1,Arthur Fils,MU94,Jaume Munar,W/O,1,,,,10,51,22.36,29.46,,,,
 2026-9410-11,2026-9410,Almaty,duro,1,250,28,2026-10-21,11,R16,3,D994,James Duckworth,D0FJ,Luciano Darderi,7-5 7-6(7),,2,,,73,23,34.75,24.68,78,58,79,53
 2026-7485-11,2026-7485,Brussels,duro,1,250,28,2026-10-21,11,R16,3,C0AU,Francisco Cerundolo,D0DT,Martin Damm,6-4 7-6(4),3,,,,21,107,28.19,23.06,70,50,69,44
 2026-9410-12,2026-9410,Almaty,duro,1,250,28,2026-10-21,12,R32,3,B0GG,Mattia Bellucci,EA24,Tomas Martin Etcheverry,7-6(5) 2-6 6-4,,6,,,68,29,25.39,27.26,101,68,95,70
@@ -2621,7 +2621,7 @@ id,torneio_id,torneio,superficie,coberto,nivel,chave,data,ordem,rodada,melhor_de
 2026-9410-15,2026-9410,Almaty,duro,1,250,28,2026-10-21,15,R16,3,ME82,Adrian Mannarino,RE44,Andrey Rublev,6-4 3-6 6-3,,4,,,79,22,38.31,29,99,67,95,60
 2026-7485-15,2026-7485,Brussels,duro,1,250,28,2026-10-21,15,R32,3,GB88,David Goffin,BU70,Remy Bertola,3-6 6-3 6-4,,,,,657,219,35.87,28.14,103,63,80,51
 2026-496-15,2026-496,Lyon,duro,1,250,28,2026-10-21,15,R16,3,PL56,Tommy Paul,BM95,Benjamin Bonzi,6-4 6-7(4) 6-3,4,,,,15,100,29.43,30.37,89,69,96,65
-2026-9410-16,2026-9410,Almaty,duro,1,250,28,2026-10-21,16,R16,3,TE51,Stefanos Tsitsipas,K926,Mikhail Kukushkin,6-1 6-2,7,,,,39,389,28.19,38.82,40,33,50,22
+2026-9410-16,2026-9410,Almaty,duro,1,250,28,2026-10-21,16,R16,3,TE51,Stefanos Tsitsipas,K926,Mikhail Kukushkin,6-1 6-2,7,,,WC,39,389,28.19,38.82,40,33,50,22
 2026-7485-16,2026-7485,Brussels,duro,1,250,28,2026-10-21,16,R16,3,SL28,Jan-Lennard Struff,O0A2,Gauthier Onclin,6-4 6-2,,,,,58,178,36.49,25.65,57,40,51,30
 2026-496-16,2026-496,Lyon,duro,1,250,28,2026-10-22,16,R16,3,AE14,Daniel Altmaier,GH92,Borna Gojo,6-3 6-4,,,,Q,65,148,28.11,28.65,51,38,66,38
 2026-9410-17,2026-9410,Almaty,duro,1,250,28,2026-10-22,17,R16,3,A0GC,Terence Atmane,B0GG,Mattia Bellucci,6-7(4) 7-6(2) 7-6(5),,,,,98,68,24.79,25.39,118,82,107,78
@@ -2632,7 +2632,7 @@ id,torneio_id,torneio,superficie,coberto,nivel,chave,data,ordem,rodada,melhor_de
 2026-496-18,2026-496,Lyon,duro,1,250,28,2026-10-22,18,R16,3,FB98,Taylor Fritz,H996,Pierre-Hugues Herbert,6-2 7-5,,,,Q,14,290,28.98,35.6,52,42,75,43
 2026-9410-19,2026-9410,Almaty,duro,1,250,28,2026-10-22,19,R16,3,MM58,Daniil Medvedev,SY67,Sho Shimabukuro,6-2 6-1,1,,,,5,109,30.7,29.23,39,31,46,21
 2026-7485-19,2026-7485,Brussels,duro,1,250,28,2026-10-22,19,R16,3,BU13,Zizou Bergs,D923,Damir Dzumhur,6-2 6-4,6,,,,41,83,27.39,34.43,56,42,53,32
-2026-496-19,2026-496,Lyon,duro,1,250,28,2026-10-22,19,R16,3,C0E9,Flavio Cobolli,W367,Stan Wawrinka,6-2 6-4,1,,,,6,140,24.46,41.57,49,38,50,30
+2026-496-19,2026-496,Lyon,duro,1,250,28,2026-10-22,19,R16,3,C0E9,Flavio Cobolli,W367,Stan Wawrinka,6-2 6-4,1,,,WC,6,140,24.46,41.57,49,38,50,30
 2026-496-20,2026-496,Lyon,duro,1,250,28,2026-10-22,20,R16,3,N0AE,Brandon Nakashima,J0AZ,Kyrian Jacquet,6-4 6-3,5,,,Q,17,85,25.22,25.45,53,38,76,42
 2026-9410-20,2026-9410,Almaty,duro,1,250,28,2026-10-22,20,R16,3,BK92,Alexander Bublik,M0CI,Fabian Marozsan,W/O,3,,,,19,64,29.35,27.04,,,,
 2026-9410-21,2026-9410,Almaty,duro,1,250,28,2026-10-23,21,QF,3,BG23,Nikoloz Basilashvili,ME82,Adrian Mannarino,6-3 6-1,,,Q,,128,79,34.66,38.32,56,38,49,27
@@ -2696,23 +2696,23 @@ id,torneio_id,torneio,superficie,coberto,nivel,chave,data,ordem,rodada,melhor_de
 2026-328-19,2026-328,Basel,duro,1,500,32,2026-10-29,19,R16,3,VA25,Valentin Vacherot,J0DZ,Rafael Jodar,7-6(4) 2-6 7-6(5),,3,,,31,11,27.95,20.11,115,75,107,75
 2026-337-20,2026-337,Vienna,duro,1,500,32,2026-10-29,20,R16,3,MM58,Daniil Medvedev,N771,Cameron Norrie,4-6 6-3 7-6(1),3,,,,5,41,30.71,31.18,108,71,100,61
 2026-328-20,2026-328,Basel,duro,1,500,32,2026-10-29,20,R16,3,F0F1,Arthur Fils,M0QI,Alex Michelsen,4-6 6-3 7-6(5),2,,,,8,34,22.38,22.18,111,72,97,65
-2026-337-21,2026-337,Vienna,duro,1,500,32,2026-10-29,21,R16,3,A0E2,Carlos Alcaraz,BG23,Nikoloz Basilashvili,6-1 7-6(11),,,,,3,95,23.48,34.68,71,47,69,40
+2026-337-21,2026-337,Vienna,duro,1,500,32,2026-10-29,21,R16,3,A0E2,Carlos Alcaraz,BG23,Nikoloz Basilashvili,6-1 7-6(11),,,WC,,3,95,23.48,34.68,71,47,69,40
 2026-328-21,2026-328,Basel,duro,1,500,32,2026-10-29,21,R16,3,FB98,Taylor Fritz,SU55,Denis Shapovalov,6-4 6-3,6,,,,13,52,29,27.54,57,42,70,41
 2026-337-22,2026-337,Vienna,duro,1,500,32,2026-10-29,22,R16,3,F0DM,Arthur Fery,M0EJ,Lorenzo Musetti,6-4 5-7 6-4,,,,,35,26,24.3,24.66,103,66,93,60
 2026-328-22,2026-328,Basel,duro,1,500,32,2026-10-29,22,R16,3,L0BV,Jiri Lehecka,AE14,Daniel Altmaier,7-5 6-4,8,,,,21,60,24.97,28.13,63,44,78,47
 2026-337-23,2026-337,Vienna,duro,1,500,32,2026-10-29,23,R16,3,Z355,Alexander Zverev,GJ37,Tallon Griekspoor,6-4 7-5,1,,,,2,50,29.52,30.32,53,44,69,47
-2026-328-23,2026-328,Basel,duro,1,500,32,2026-10-29,23,R16,3,SL28,Jan-Lennard Struff,D643,Novak Djokovic,6-7(4) 7-5 7-6(5),,,,,47,12,36.51,39.44,121,90,106,82
+2026-328-23,2026-328,Basel,duro,1,500,32,2026-10-29,23,R16,3,SL28,Jan-Lennard Struff,D643,Novak Djokovic,6-7(4) 7-5 7-6(5),,,,WC,47,12,36.51,39.44,121,90,106,82
 2026-337-24,2026-337,Vienna,duro,1,500,32,2026-10-29,24,R16,3,BK40,Matteo Berrettini,C0E9,Flavio Cobolli,5-2 RET,,4,,,48,6,30.55,24.48,25,17,32,17
 2026-328-24,2026-328,Basel,duro,1,500,32,2026-10-29,24,R16,3,K0EP,Jerome Kym,S0S1,Ben Shelton,6-3 6-7(4) 7-6(1),,1,,,222,4,23.71,24.05,92,65,111,69
 2026-337-25,2026-337,Vienna,duro,1,500,32,2026-10-30,25,QF,3,MM58,Daniil Medvedev,ME82,Adrian Mannarino,6-2 6-3,3,,,Q,5,73,30.72,38.34,49,34,62,33
 2026-328-25,2026-328,Basel,duro,1,500,32,2026-10-30,25,QF,3,VA25,Valentin Vacherot,R0DG,Holger Rune,6-3 3-6 6-3,,,,,31,1202,27.95,23.5,91,61,88,57
-2026-337-26,2026-337,Vienna,duro,1,500,32,2026-10-30,26,QF,3,A0E2,Carlos Alcaraz,PL56,Tommy Paul,6-4 7-6(2),,7,,,3,14,23.49,29.45,84,57,67,46
+2026-337-26,2026-337,Vienna,duro,1,500,32,2026-10-30,26,QF,3,A0E2,Carlos Alcaraz,PL56,Tommy Paul,6-4 7-6(2),,7,WC,,3,14,23.49,29.45,84,57,67,46
 2026-328-26,2026-328,Basel,duro,1,500,32,2026-10-30,26,QF,3,FB98,Taylor Fritz,F0F1,Arthur Fils,6-2 2-0 RET,6,2,,,13,8,29,22.38,25,19,34,14
 2026-337-27,2026-337,Vienna,duro,1,500,32,2026-10-30,27,QF,3,Z355,Alexander Zverev,F0DM,Arthur Fery,6-0 6-2,1,,,,2,35,29.53,24.3,34,28,42,19
 2026-328-27,2026-328,Basel,duro,1,500,32,2026-10-30,27,QF,3,L0BV,Jiri Lehecka,K0EP,Jerome Kym,6-4 6-2,8,,,,21,222,24.98,23.71,57,41,59,33
 2026-337-28,2026-337,Vienna,duro,1,500,32,2026-10-30,28,QF,3,DH58,Alex de Minaur,BK40,Matteo Berrettini,7-6(4) 6-2,5,,,,10,48,27.7,30.55,73,51,66,40
 2026-328-28,2026-328,Basel,duro,1,500,32,2026-10-30,28,QF,3,SL28,Jan-Lennard Struff,BT72,Nuno Borges,6-2 6-3,,,,,47,53,36.52,29.69,51,34,41,20
-2026-337-29,2026-337,Vienna,duro,1,500,32,2026-10-31,29,SF,3,A0E2,Carlos Alcaraz,MM58,Daniil Medvedev,6-4 7-6(2),,3,,,3,5,23.49,30.72,66,43,68,39
+2026-337-29,2026-337,Vienna,duro,1,500,32,2026-10-31,29,SF,3,A0E2,Carlos Alcaraz,MM58,Daniil Medvedev,6-4 7-6(2),,3,WC,,3,5,23.49,30.72,66,43,68,39
 2026-328-29,2026-328,Basel,duro,1,500,32,2026-10-31,29,SF,3,VA25,Valentin Vacherot,FB98,Taylor Fritz,7-6(5) 6-3,,6,,,31,13,27.96,29.01,69,49,58,40
 2026-337-30,2026-337,Vienna,duro,1,500,32,2026-10-31,30,SF,3,DH58,Alex de Minaur,Z355,Alexander Zverev,6-4 1-6 7-6(4),5,1,,,10,2,27.7,29.53,80,55,109,69
 2026-328-30,2026-328,Basel,duro,1,500,32,2026-10-31,30,SF,3,L0BV,Jiri Lehecka,SL28,Jan-Lennard Struff,3-6 7-5 6-4,8,,,,21,47,24.98,36.52,97,68,93,60
@@ -2752,7 +2752,7 @@ id,torneio_id,torneio,superficie,coberto,nivel,chave,data,ordem,rodada,melhor_de
 2026-352-32,2026-352,Paris Masters,duro,1,M,56,2026-11-04,32,R32,3,EA24,Tomas Martin Etcheverry,DH58,Alex de Minaur,7-6(2) 6-3,,8,,,31,9,27.3,27.71,85,57,59,39
 2026-352-33,2026-352,Paris Masters,duro,1,M,56,2026-11-04,33,R32,3,B0ID,Ignacio Buse,MM58,Daniil Medvedev,6-4 6-4,,4,,,33,5,22.61,30.73,67,44,59,37
 2026-352-34,2026-352,Paris Masters,duro,1,M,56,2026-11-04,34,R32,3,H0BH,Rinky Hijikata,D643,Novak Djokovic,2-6 6-3 6-3,,10,Q,,83,11,25.7,39.45,89,56,93,58
-2026-352-35,2026-352,Paris Masters,duro,1,M,56,2026-11-04,35,R32,3,BT72,Nuno Borges,KE29,Karen Khachanov,6-3 6-4,,,,,49,25,29.71,30.46,50,40,60,37
+2026-352-35,2026-352,Paris Masters,duro,1,M,56,2026-11-04,35,R32,3,BT72,Nuno Borges,KE29,Karen Khachanov,6-3 6-4,,,LL,,49,25,29.71,30.46,50,40,60,37
 2026-352-36,2026-352,Paris Masters,duro,1,M,56,2026-11-04,36,R32,3,FB98,Taylor Fritz,MV14,Alex Molcan,6-7(6) 7-5 7-6(5),11,,,Q,12,78,29.02,28.93,104,82,129,89
 2026-352-37,2026-352,Paris Masters,duro,1,M,56,2026-11-04,37,R32,3,BK40,Matteo Berrettini,HH26,Ugo Humbert,7-6(3) 7-5,,,,,43,38,30.56,28.36,78,54,67,45
 2026-352-38,2026-352,Paris Masters,duro,1,M,56,2026-11-04,38,R32,3,A0E2,Carlos Alcaraz,M0QI,Alex Michelsen,7-6(4) 6-3,2,,,,3,35,23.5,22.19,69,51,72,44
@@ -2763,13 +2763,13 @@ id,torneio_id,torneio,superficie,coberto,nivel,chave,data,ordem,rodada,melhor_de
 2026-352-43,2026-352,Paris Masters,duro,1,M,56,2026-11-05,43,R16,3,S0S1,Ben Shelton,RC91,Arthur Rinderknech,3-6 6-4 7-6(5),3,,,,4,68,24.07,31.29,81,63,94,68
 2026-352-44,2026-352,Paris Masters,duro,1,M,56,2026-11-05,44,R16,3,H0BH,Rinky Hijikata,EA24,Tomas Martin Etcheverry,2-6 6-3 7-5,,,Q,,83,31,25.7,27.3,79,58,83,56
 2026-352-45,2026-352,Paris Masters,duro,1,M,56,2026-11-05,45,R16,3,V0DZ,Luca Van Assche,M0EJ,Lorenzo Musetti,7-5 3-6 6-4,,,,,47,24,22.49,24.68,101,65,83,54
-2026-352-46,2026-352,Paris Masters,duro,1,M,56,2026-11-05,46,R16,3,BT72,Nuno Borges,B0ID,Ignacio Buse,6-0 6-2,,,,,49,33,29.71,22.61,40,30,56,25
+2026-352-46,2026-352,Paris Masters,duro,1,M,56,2026-11-05,46,R16,3,BT72,Nuno Borges,B0ID,Ignacio Buse,6-0 6-2,,,LL,,49,33,29.71,22.61,40,30,56,25
 2026-352-47,2026-352,Paris Masters,duro,1,M,56,2026-11-05,47,R16,3,FB98,Taylor Fritz,F0F1,Arthur Fils,6-3 6-4,11,6,,,12,7,29.02,22.4,51,41,61,36
 2026-352-48,2026-352,Paris Masters,duro,1,M,56,2026-11-05,48,R16,3,RH16,Casper Ruud,SL28,Jan-Lennard Struff,6-3 6-3,,,,,23,39,27.87,36.53,47,36,48,29
 2026-352-49,2026-352,Paris Masters,duro,1,M,56,2026-11-06,49,QF,3,S0S1,Ben Shelton,PL56,Tommy Paul,6-4 4-6 6-3,3,12,,,4,14,24.08,29.47,77,58,77,54
 2026-352-50,2026-352,Paris Masters,duro,1,M,56,2026-11-06,50,QF,3,V0DZ,Luca Van Assche,H0BH,Rinky Hijikata,6-4 6-7(4) 7-5,,,,Q,47,83,22.49,25.7,109,72,103,62
 2026-352-51,2026-352,Paris Masters,duro,1,M,56,2026-11-06,51,QF,3,A0E2,Carlos Alcaraz,FB98,Taylor Fritz,6-7(10) 7-5 6-3,2,11,,,3,12,23.51,29.02,125,79,109,70
-2026-352-52,2026-352,Paris Masters,duro,1,M,56,2026-11-06,52,QF,3,RH16,Casper Ruud,BT72,Nuno Borges,7-6(5) 6-4,,,,,23,49,27.87,29.71,73,54,60,46
+2026-352-52,2026-352,Paris Masters,duro,1,M,56,2026-11-06,52,QF,3,RH16,Casper Ruud,BT72,Nuno Borges,7-6(5) 6-4,,,,LL,23,49,27.87,29.71,73,54,60,46
 2026-352-53,2026-352,Paris Masters,duro,1,M,56,2026-11-07,53,SF,3,S0S1,Ben Shelton,V0DZ,Luca Van Assche,5-7 6-3 6-4,3,,,,4,47,24.08,22.49,85,63,92,59
 2026-352-54,2026-352,Paris Masters,duro,1,M,56,2026-11-07,54,SF,3,A0E2,Carlos Alcaraz,RH16,Casper Ruud,6-4 6-4,2,,,,3,23,23.51,27.88,49,40,71,42
 2026-429-25,2026-429,Stockholm,duro,0,250,28,2026-11-08,25,R32,3,C0C8,Juan Manuel Cerundolo,Y218,Elias Ymer,6-1 7-6(4),,,,WC,54,254,24.98,30.58,59,41,66,38
