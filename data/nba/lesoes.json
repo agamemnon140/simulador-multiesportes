@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-20T23:30:40Z",
+ "atualizado": "2026-12-21T05:34:00Z",
  "lesoes": [
   {
    "time": "1",
@@ -185,10 +185,10 @@
    "time": "7",
    "atleta": "4698719",
    "nome": "Trevon Brazile",
-   "status": "Day-To-Day",
-   "data": "2026-12-20",
-   "nota": "Brazile has been ruled out for Saturday's game against the Lakers due to a right thumb sprain.",
-   "volta": "2026-12-21"
+   "status": "Out",
+   "data": "2026-12-21",
+   "nota": "Brazile (thumb) is out for Monday's game against the Clippers.",
+   "volta": "2026-12-23"
   },
   {
    "time": "8",
@@ -198,24 +198,6 @@
    "data": "2026-12-20",
    "nota": "Duren (hamstring) has been ruled out for Sunday's game against the Celtics.",
    "volta": "2026-12-22"
-  },
-  {
-   "time": "8",
-   "atleta": "2596112",
-   "nome": "Javonte Green",
-   "status": "Out",
-   "data": "2026-12-19",
-   "nota": "Green (adductor) is questionable for Sunday's game against the Celtics.",
-   "volta": "2026-12-20"
-  },
-  {
-   "time": "8",
-   "atleta": "4278562",
-   "nome": "Paul Reed",
-   "status": "Out",
-   "data": "2026-12-19",
-   "nota": "Reed (ankle) is questionable to face the Celtics on Sunday.",
-   "volta": "2026-12-20"
   },
   {
    "time": "8",
@@ -237,12 +219,12 @@
   },
   {
    "time": "9",
-   "atleta": "4997536",
-   "nome": "Gui Santos",
-   "status": "Day-To-Day",
-   "data": "2026-12-20",
-   "nota": "Santos (pelvis) has been upgraded to probable for Sunday's game against Milwaukee.",
-   "volta": "2026-12-20"
+   "atleta": "4066436",
+   "nome": "De'Anthony Melton",
+   "status": "Out",
+   "data": "2026-12-21",
+   "nota": "Melton (knee) is listed as out for Sunday's game versus Milwaukee.",
+   "volta": "2026-12-22"
   },
   {
    "time": "9",
@@ -252,24 +234,6 @@
    "data": "2026-12-20",
    "nota": "Green (abdomen) has been ruled out for Sunday's game against the Bucks.",
    "volta": "2026-12-22"
-  },
-  {
-   "time": "9",
-   "atleta": "4066436",
-   "nome": "De'Anthony Melton",
-   "status": "Day-To-Day",
-   "data": "2026-12-19",
-   "nota": "Melton (knee) is listed as questionable for Sunday's game against the Bucks.",
-   "volta": "2026-12-20"
-  },
-  {
-   "time": "9",
-   "atleta": "3975",
-   "nome": "Stephen Curry",
-   "status": "Day-To-Day",
-   "data": "2026-12-19",
-   "nota": "Curry (elbow) is questionable for Sunday's game against the Bucks.",
-   "volta": "2026-12-20"
   },
   {
    "time": "9",
@@ -320,19 +284,10 @@
    "time": "11",
    "atleta": "5105854",
    "nome": "Braden Smith",
-   "status": "Day-To-Day",
-   "data": "2026-12-20",
-   "nota": "Smith (shoulder) is listed as questionable for Sunday's game against the Clippers.",
-   "volta": "2026-12-20"
-  },
-  {
-   "time": "11",
-   "atleta": "5157066",
-   "nome": "Johnny Furphy",
    "status": "Out",
-   "data": "2026-12-20",
-   "nota": "Furphy (reconditioning) is listed as questionable for Sunday's game against the Clippers.",
-   "volta": "2026-12-20"
+   "data": "2026-12-21",
+   "nota": "Smith (shoulder) is listed as out for Sunday's game versus the Clippers.",
+   "volta": "2026-12-21"
   },
   {
    "time": "11",
@@ -363,30 +318,21 @@
   },
   {
    "time": "12",
+   "atleta": "4432170",
+   "nome": "Isaiah Jackson",
+   "status": "Day-To-Day",
+   "data": "2026-12-21",
+   "nota": "Jackson will not return to Sunday's game against the Pacers due to an illness, Tomer Azarly of ClutchPoints.com reports.",
+   "volta": "2026-12-21"
+  },
+  {
+   "time": "12",
    "atleta": "5108024",
    "nome": "Yanic Konan Niederhauser",
    "status": "Out",
    "data": "2026-12-20",
    "nota": "Niederhauser (toe) is listed as out for Sunday's game versus the Pacers, NBA writer Justin Russo reports.",
    "volta": "2026-12-21"
-  },
-  {
-   "time": "12",
-   "atleta": "3913176",
-   "nome": "Brandon Ingram",
-   "status": "Day-To-Day",
-   "data": "2026-12-20",
-   "nota": "Ingram (head) is listed as probable for Sunday's game versus Indiana, NBA writer Justin Russo reports.",
-   "volta": "2026-12-20"
-  },
-  {
-   "time": "12",
-   "atleta": "4432170",
-   "nome": "Isaiah Jackson",
-   "status": "Day-To-Day",
-   "data": "2026-12-20",
-   "nota": "Jackson (head) has been upgraded to probable for Sunday's game against Indiana, NBA writer Justin Russo reports.",
-   "volta": "2026-12-20"
   },
   {
    "time": "12",
@@ -417,38 +363,20 @@
   },
   {
    "time": "13",
-   "atleta": "5060631",
-   "nome": "Adou Thiero",
-   "status": "Day-To-Day",
-   "data": "2026-12-20",
-   "nota": "Thiero (face) is out for Saturday's game against the Nuggets.",
-   "volta": "2026-12-21"
-  },
-  {
-   "time": "13",
    "atleta": "3907498",
    "nome": "Matisse Thybulle",
    "status": "Day-To-Day",
-   "data": "2026-12-20",
-   "nota": "Thybulle (knee) has been ruled out for Saturday's game against the Nuggets, Ryan Ward of SI.com reports.",
+   "data": "2026-12-21",
+   "nota": "Thybulle (knee) is questionable for Monday's game against the Pacers, Thuc Nhi Nguyen of the Los Angeles Times reports.",
    "volta": "2026-12-21"
   },
   {
    "time": "13",
-   "atleta": "3945274",
-   "nome": "Luka Doncic",
+   "atleta": "5060631",
+   "nome": "Adou Thiero",
    "status": "Day-To-Day",
-   "data": "2026-12-20",
-   "nota": "Doncic has been ruled out for Saturday's game against the Nuggets due to a right calf contusion, Dave McMenamin of ESPN.com reports.",
-   "volta": "2026-12-21"
-  },
-  {
-   "time": "13",
-   "atleta": "4683774",
-   "nome": "Bronny James",
-   "status": "Out",
-   "data": "2026-12-19",
-   "nota": "James (illness) is out for Saturday's game in Denver, Dave McMenamin of ESPN.com reports.",
+   "data": "2026-12-21",
+   "nota": "Thiero (face) is questionable for Monday's game against the Pacers, Thuc Nhi Nguyen of the Los Angeles Times reports.",
    "volta": "2026-12-21"
   },
   {
@@ -521,6 +449,15 @@
    "status": "Out",
    "data": "2026-12-20",
    "nota": "Wiggins (back) has been ruled out for Sunday's game against the Kings.",
+   "volta": "2026-12-21"
+  },
+  {
+   "time": "15",
+   "atleta": "4395725",
+   "nome": "Tyler Herro",
+   "status": "Out",
+   "data": "2026-12-21",
+   "nota": "Herro (back) is listed as out for Sunday's game against the Warriors.",
    "volta": "2026-12-21"
   },
   {
@@ -638,7 +575,7 @@
    "status": "Day-To-Day",
    "data": "2026-12-16",
    "nota": "New Orleans recalled Johnson from the G League's Laketown Squadron on Wednesday.",
-   "volta": "2026-12-20"
+   "volta": "2026-12-21"
   },
   {
    "time": "18",
@@ -876,6 +813,15 @@
   },
   {
    "time": "22",
+   "atleta": "3995",
+   "nome": "Jrue Holiday",
+   "status": "Day-To-Day",
+   "data": "2026-12-21",
+   "nota": "Holiday is questionable for Monday's game against the Nets due to left shoulder soreness.",
+   "volta": "2026-12-21"
+  },
+  {
+   "time": "22",
    "atleta": "6606",
    "nome": "Damian Lillard",
    "status": "Out",
@@ -918,15 +864,6 @@
    "data": "2026-10-21",
    "nota": "Simmons underwent successful surgery Tuesday to repair a torn right Achilles tendon, James Ham of ESPN 1320 Sacramento reports.",
    "volta": "2027-10-01"
-  },
-  {
-   "time": "24",
-   "atleta": "6440",
-   "nome": "Tobias Harris",
-   "status": "Out",
-   "data": "2026-12-20",
-   "nota": "Harris (calf) has been ruled out for Sunday's game against the Pelicans, Carolina Teague reports.",
-   "volta": "2026-12-21"
   },
   {
    "time": "24",

@@ -2074,5 +2074,697 @@
     ]
    }
   ]
+ },
+ {
+  "id": "611-2027",
+  "nome": "Adelaide International",
+  "inicio": "2027-01-11",
+  "fim": "2027-01-17",
+  "local": "Adelaide, Australia",
+  "major": false,
+  "jogos": [
+   {
+    "id": "187862",
+    "data": "2027-01-11T05:00Z",
+    "rodada": "Round 1",
+    "estado": "STATUS_SCHEDULED",
+    "lados": [
+     {
+      "ordem": 2,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     },
+     {
+      "ordem": 1,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     }
+    ]
+   },
+   {
+    "id": "187870",
+    "data": "2027-01-11T05:00Z",
+    "rodada": "Round 1",
+    "estado": "STATUS_SCHEDULED",
+    "lados": [
+     {
+      "ordem": 2,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     },
+     {
+      "ordem": 1,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     }
+    ]
+   },
+   {
+    "id": "187871",
+    "data": "2027-01-11T05:00Z",
+    "rodada": "Round 1",
+    "estado": "STATUS_SCHEDULED",
+    "lados": [
+     {
+      "ordem": 2,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     },
+     {
+      "ordem": 1,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     }
+    ]
+   },
+   {
+    "id": "187869",
+    "data": "2027-01-11T05:00Z",
+    "rodada": "Round 1",
+    "estado": "STATUS_SCHEDULED",
+    "lados": [
+     {
+      "ordem": 2,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     },
+     {
+      "ordem": 1,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     }
+    ]
+   },
+   {
+    "id": "187873",
+    "data": "2027-01-11T05:00Z",
+    "rodada": "Round 1",
+    "estado": "STATUS_SCHEDULED",
+    "lados": [
+     {
+      "ordem": 2,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     },
+     {
+      "ordem": 1,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     }
+    ]
+   },
+   {
+    "id": "187875",
+    "data": "2027-01-11T05:00Z",
+    "rodada": "Round 1",
+    "estado": "STATUS_SCHEDULED",
+    "lados": [
+     {
+      "ordem": 2,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     },
+     {
+      "ordem": 1,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     }
+    ]
+   },
+   {
+    "id": "187868",
+    "data": "2027-01-11T05:00Z",
+    "rodada": "Round 1",
+    "estado": "STATUS_SCHEDULED",
+    "lados": [
+     {
+      "ordem": 2,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     },
+     {
+      "ordem": 1,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     }
+    ]
+   },
+   {
+    "id": "187877",
+    "data": "2027-01-11T05:00Z",
+    "rodada": "Round 1",
+    "estado": "STATUS_SCHEDULED",
+    "lados": [
+     {
+      "ordem": 2,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     },
+     {
+      "ordem": 1,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     }
+    ]
+   },
+   {
+    "id": "187867",
+    "data": "2027-01-11T05:00Z",
+    "rodada": "Round 1",
+    "estado": "STATUS_SCHEDULED",
+    "lados": [
+     {
+      "ordem": 2,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     },
+     {
+      "ordem": 1,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     }
+    ]
+   },
+   {
+    "id": "187879",
+    "data": "2027-01-11T05:00Z",
+    "rodada": "Round 1",
+    "estado": "STATUS_SCHEDULED",
+    "lados": [
+     {
+      "ordem": 2,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     },
+     {
+      "ordem": 1,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     }
+    ]
+   },
+   {
+    "id": "187880",
+    "data": "2027-01-11T05:00Z",
+    "rodada": "Round 1",
+    "estado": "STATUS_SCHEDULED",
+    "lados": [
+     {
+      "ordem": 2,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     },
+     {
+      "ordem": 1,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     }
+    ]
+   },
+   {
+    "id": "187866",
+    "data": "2027-01-11T05:00Z",
+    "rodada": "Round 1",
+    "estado": "STATUS_SCHEDULED",
+    "lados": [
+     {
+      "ordem": 2,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     },
+     {
+      "ordem": 1,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     }
+    ]
+   },
+   {
+    "id": "187865",
+    "data": "2027-01-11T05:00Z",
+    "rodada": "Round 1",
+    "estado": "STATUS_SCHEDULED",
+    "lados": [
+     {
+      "ordem": 2,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     },
+     {
+      "ordem": 1,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     }
+    ]
+   },
+   {
+    "id": "187864",
+    "data": "2027-01-11T05:00Z",
+    "rodada": "Round 1",
+    "estado": "STATUS_SCHEDULED",
+    "lados": [
+     {
+      "ordem": 2,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     },
+     {
+      "ordem": 1,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     }
+    ]
+   },
+   {
+    "id": "187861",
+    "data": "2027-01-11T05:00Z",
+    "rodada": "Round 1",
+    "estado": "STATUS_SCHEDULED",
+    "lados": [
+     {
+      "ordem": 2,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     },
+     {
+      "ordem": 1,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     }
+    ]
+   },
+   {
+    "id": "187863",
+    "data": "2027-01-11T05:00Z",
+    "rodada": "Round 1",
+    "estado": "STATUS_SCHEDULED",
+    "lados": [
+     {
+      "ordem": 2,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     },
+     {
+      "ordem": 1,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     }
+    ]
+   },
+   {
+    "id": "187906",
+    "data": "2027-01-13T05:00Z",
+    "rodada": "Round 2",
+    "estado": "STATUS_SCHEDULED",
+    "lados": [
+     {
+      "ordem": 2,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     },
+     {
+      "ordem": 1,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     }
+    ]
+   },
+   {
+    "id": "187899",
+    "data": "2027-01-13T05:00Z",
+    "rodada": "Round 2",
+    "estado": "STATUS_SCHEDULED",
+    "lados": [
+     {
+      "ordem": 2,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     },
+     {
+      "ordem": 1,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     }
+    ]
+   },
+   {
+    "id": "187900",
+    "data": "2027-01-13T05:00Z",
+    "rodada": "Round 2",
+    "estado": "STATUS_SCHEDULED",
+    "lados": [
+     {
+      "ordem": 2,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     },
+     {
+      "ordem": 1,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     }
+    ]
+   },
+   {
+    "id": "187901",
+    "data": "2027-01-13T05:00Z",
+    "rodada": "Round 2",
+    "estado": "STATUS_SCHEDULED",
+    "lados": [
+     {
+      "ordem": 2,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     },
+     {
+      "ordem": 1,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     }
+    ]
+   },
+   {
+    "id": "187902",
+    "data": "2027-01-13T05:00Z",
+    "rodada": "Round 2",
+    "estado": "STATUS_SCHEDULED",
+    "lados": [
+     {
+      "ordem": 2,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     },
+     {
+      "ordem": 1,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     }
+    ]
+   },
+   {
+    "id": "187903",
+    "data": "2027-01-13T05:00Z",
+    "rodada": "Round 2",
+    "estado": "STATUS_SCHEDULED",
+    "lados": [
+     {
+      "ordem": 2,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     },
+     {
+      "ordem": 1,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     }
+    ]
+   },
+   {
+    "id": "187904",
+    "data": "2027-01-13T05:00Z",
+    "rodada": "Round 2",
+    "estado": "STATUS_SCHEDULED",
+    "lados": [
+     {
+      "ordem": 2,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     },
+     {
+      "ordem": 1,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     }
+    ]
+   },
+   {
+    "id": "187905",
+    "data": "2027-01-13T05:00Z",
+    "rodada": "Round 2",
+    "estado": "STATUS_SCHEDULED",
+    "lados": [
+     {
+      "ordem": 2,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     },
+     {
+      "ordem": 1,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     }
+    ]
+   },
+   {
+    "id": "187874",
+    "data": "2027-01-14T05:00Z",
+    "rodada": "Quarterfinal",
+    "estado": "STATUS_SCHEDULED",
+    "lados": [
+     {
+      "ordem": 2,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     },
+     {
+      "ordem": 1,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     }
+    ]
+   },
+   {
+    "id": "187872",
+    "data": "2027-01-14T05:00Z",
+    "rodada": "Quarterfinal",
+    "estado": "STATUS_SCHEDULED",
+    "lados": [
+     {
+      "ordem": 2,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     },
+     {
+      "ordem": 1,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     }
+    ]
+   },
+   {
+    "id": "187876",
+    "data": "2027-01-14T05:00Z",
+    "rodada": "Quarterfinal",
+    "estado": "STATUS_SCHEDULED",
+    "lados": [
+     {
+      "ordem": 2,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     },
+     {
+      "ordem": 1,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     }
+    ]
+   },
+   {
+    "id": "187878",
+    "data": "2027-01-14T05:00Z",
+    "rodada": "Quarterfinal",
+    "estado": "STATUS_SCHEDULED",
+    "lados": [
+     {
+      "ordem": 2,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     },
+     {
+      "ordem": 1,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     }
+    ]
+   },
+   {
+    "id": "187882",
+    "data": "2027-01-15T05:00Z",
+    "rodada": "Semifinal",
+    "estado": "STATUS_SCHEDULED",
+    "lados": [
+     {
+      "ordem": 2,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     },
+     {
+      "ordem": 1,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     }
+    ]
+   },
+   {
+    "id": "187881",
+    "data": "2027-01-15T05:00Z",
+    "rodada": "Semifinal",
+    "estado": "STATUS_CANCELED",
+    "lados": [
+     {
+      "ordem": 2,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     },
+     {
+      "ordem": 1,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     }
+    ]
+   },
+   {
+    "id": "187883",
+    "data": "2027-01-16T05:00Z",
+    "rodada": "Final",
+    "estado": "STATUS_SCHEDULED",
+    "lados": [
+     {
+      "ordem": 2,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     },
+     {
+      "ordem": 1,
+      "nome": "TBD",
+      "chave": "tbd",
+      "seed": null,
+      "venceu": false
+     }
+    ]
+   }
+  ]
  }
 ]
