@@ -4,6 +4,7 @@
 import { mulberry32 } from '../rng.mjs';
 import { copiar, jogar, jogoUnico, novaLinha, somar, ordenar } from '../futebol/torneio.mjs';
 import { previsao } from '../futebol/forca.mjs';
+import { criarImpacto } from '../impacto.mjs';
 
 // Ordem dos jogos de cada grupo pela posição do sorteio (1 a 4), rodada a rodada.
 export const RODADAS = [[[0, 1], [2, 3]], [[0, 2], [3, 1]], [[3, 0], [1, 2]]];
@@ -51,8 +52,10 @@ function placarEscolhido(f, casa, fora, ctx, rnd, alfa, escolha) {
 }
 
 // forca: a de hoje; reais: indiceReais; escolhas: { idDoJogo: 'casa'|'empate'|'fora' } para
-// jogos de grupo e { R1: time } para a repescagem.
-export function simularCopa(forca, torneio, p, { n = 20000, semente = 2027, reais = new Map(), escolhas = {}, rastro = false } = {}) {
+// jogos de grupo e { R1: time } para a repescagem. impacto: true mede, em cada jogo de grupo
+// ainda sem placar, a chance de passar às oitavas e de ganhar o grupo por resultado
+// [casa, empate, fora] (engine/impacto.mjs), pela chave do jogo (grupo + posições do sorteio).
+export function simularCopa(forca, torneio, p, { n = 20000, semente = 2027, reais = new Map(), escolhas = {}, rastro = false, impacto: querImpacto = false } = {}) {
   const rnd = mulberry32(semente);
   const ctxDe = contextoCopa(p, torneio.sede);
   const alfa = p.alfa;
@@ -64,6 +67,8 @@ export function simularCopa(forca, torneio, p, { n = 20000, semente = 2027, reai
   const probJogo = {};
   const finais = new Map();
   let r1 = null;
+  const chaveJogo = (j) => `${j.grupo}${j.pos[0]}${j.pos[1]}`;
+  const imp = querImpacto ? criarImpacto(jogosDosGrupos(torneio).map(chaveJogo), [...todos], ['oitavas', 'primeiro'], 3) : null;
 
   for (let s = 0; s < n; s++) {
     const f = copiar(forca);
@@ -95,7 +100,8 @@ export function simularCopa(forca, torneio, p, { n = 20000, semente = 2027, reai
       else [gc, gf] = jogar(f, j.casa, j.fora, ctx, rnd, alfa);
       somar(tab, j.casa, j.fora, gc, gf, h2h[j.grupo]);
       if (trilha) trilha.grupos.push({ id: j.id, grupo: j.grupo, rodada: j.rodada, casa: j.casa, fora: j.fora, gc, gf, real: !!real });
-      const k = `${j.grupo}${j.pos[0]}${j.pos[1]}`;
+      const k = chaveJogo(j);
+      if (imp && !real) imp.resultado(k, gc > gf ? 0 : gc === gf ? 1 : 2);
       const pj = (probJogo[k] ??= { casa: 0, empate: 0, fora: 0 });
       pj[gc > gf ? 'casa' : gc < gf ? 'fora' : 'empate']++;
     }
@@ -104,6 +110,7 @@ export function simularCopa(forca, torneio, p, { n = 20000, semente = 2027, reai
       const chave = Object.fromEntries(ts.map((t) => [t, rnd()]));
       ordem[g] = ordenar(ts, tab, 'fifa', h2h[g], chave);
       ordem[g].forEach((t, i) => { res[t].pos[i]++; res[t].pontos += tab[t].P; });
+      if (imp) { imp.valor(ordem[g][0], 'primeiro'); imp.valor(ordem[g][0], 'oitavas'); imp.valor(ordem[g][1], 'oitavas'); }
       if (trilha) trilha.classificacao[g] = ordem[g].map((t) => ({ time: t, ...tab[t] }));
     }
 
@@ -127,6 +134,7 @@ export function simularCopa(forca, torneio, p, { n = 20000, semente = 2027, reai
     const kf = [a, b].sort().join('|');
     finais.set(kf, (finais.get(kf) ?? 0) + 1);
     if (trilha) r1 = { ...trilha, campeao: fin.vencedor };
+    if (imp) imp.fechar();
   }
 
   const times = [...todos].map((t) => {
@@ -142,7 +150,10 @@ export function simularCopa(forca, torneio, p, { n = 20000, semente = 2027, reai
     return [k, { casa: v.casa / s, empate: v.empate / s, fora: v.fora / s }];
   }));
   const finaisProvaveis = [...finais.entries()].sort((x, y) => y[1] - x[1]).slice(0, 8).map(([k, c]) => ({ times: k.split('|'), p: c / n }));
-  return { n, times, jogos, finais: finaisProvaveis, ...(rastro ? { rastro: r1 } : {}) };
+  const impacto = imp ? imp.resumir({
+    participantes: Object.fromEntries(jogosDosGrupos(torneio).map((j) => [chaveJogo(j), [j.casa, j.fora]])), extras: 2
+  }) : null;
+  return { n, times, jogos, finais: finaisProvaveis, impacto, ...(rastro ? { rastro: r1 } : {}) };
 }
 
 // Chance de um jogo com a força de hoje (antes do torneio), para a lista de jogos.

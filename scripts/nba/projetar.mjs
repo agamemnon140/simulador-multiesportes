@@ -72,7 +72,9 @@ export function projetar({ n = 10000, ate = null } = {}) {
     if (m >= 5) (voltam[l.time] ??= {})[l.atleta] = m;
   }
 
-  const sim = simularTemporada(elo, jog, daTemporada, conf, { n, lesionados, voltam, tirados: foraDaTemporada, hoje: hojeLesoes });
+  // Jogos da lista da tela (os 120 próximos), com o impacto de cada resultado.
+  const listados = ate ? null : daTemporada.filter((j) => j.placar_casa === null).slice(0, 120).map((j) => j.id);
+  const sim = simularTemporada(elo, jog, daTemporada, conf, { n, lesionados, voltam, tirados: foraDaTemporada, hoje: hojeLesoes, impacto: listados });
 
   const recorde = {};
   for (const j of disputados.filter((x) => x.tipo === 'REG' && !ehFinalDaCopa(x))) {
@@ -98,7 +100,7 @@ export function projetar({ n = 10000, ate = null } = {}) {
   const forcaPorTime = Object.fromEntries(sim.times.map((t) => [t.time, t.forca]));
   const proximos = daTemporada.filter((j) => j.placar_casa === null).slice(0, 120).map((j) => {
     const d = diferenca(elo, j, { casa: forcaPorTime[j.casa], fora: forcaPorTime[j.fora] });
-    return { id: j.id, data: j.data, casa: j.casa, fora: j.fora, nota: j.nota, prob: probElo(d), linha: Math.round(d / elo.p.eloPorPonto * 2) / 2, prob_sim: porId[j.id] ?? null };
+    return { id: j.id, data: j.data, casa: j.casa, fora: j.fora, nota: j.nota, prob: probElo(d), linha: Math.round(d / elo.p.eloPorPonto * 2) / 2, prob_sim: porId[j.id] ?? null, impacto: sim.impacto?.[j.id] ?? null };
   });
   const resultados = disputados.slice(-40).map(({ id, data, casa, fora, placar_casa, placar_fora, nota: nt }) => ({ id, data, casa, fora, placar_casa, placar_fora, nota: nt }));
 

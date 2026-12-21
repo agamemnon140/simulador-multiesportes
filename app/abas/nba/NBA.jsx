@@ -5,6 +5,9 @@ import { CelProb, BarraJogo, Segmentado } from '../../comum/Prob.jsx';
 import { pct, dataCurta, sinal } from '../../comum/formatos.js';
 import Evolucao from '../../comum/Evolucao.jsx';
 import Escudo, { logoNBA } from '../../comum/Escudo.jsx';
+import Impacto from '../../comum/Impacto.jsx';
+
+const METRICAS = { playoffs: 'playoffs', top6: 'top 6 (sem play-in)' };
 import { simularChave, probSerie, probJogo, idSerie } from '../../../engine/nba/chave.mjs';
 
 const N_E_SE = 3000;
@@ -248,7 +251,9 @@ function Jogos({ escolhas, setEscolhas }) {
   });
   return (
     <section className="cartao">
-      <p className="nota">Toque num time para fixar a vitória dele. Os jogos dos próximos 7 dias já contam com os desfalques da lista de lesões.</p>
+      <p className="nota">Toque num time para fixar a vitória dele. Os jogos dos próximos 7 dias já contam com os desfalques da lista de lesões.
+        Embaixo de cada jogo, a chance de playoffs (ou de ficar no top 6, fugindo do play-in) dos times que mais dependem dele, hoje e
+        em cada resultado.</p>
       {porDia.map(([dia, jogos]) => (
         <div key={dia} className="bloco-jogos">
           <h2>{dataCurta(dia)}</h2>
@@ -265,6 +270,7 @@ function Jogos({ escolhas, setEscolhas }) {
                   <span className="p">{pct(j.prob)}</span><Escudo src={logoNBA(sigla[j.casa])} /><strong>{sigla[j.casa]}</strong>
                 </button>
                 <span className="linha">{j.linha > 0 ? sigla[j.casa] : sigla[j.fora]} {sinal(-Math.abs(j.linha))}</span>
+                <Impacto impacto={j.impacto} colunas={[[1, `${sigla[j.fora]} vence`], [0, `${sigla[j.casa]} vence`]]} metricas={METRICAS} nome={(t) => sigla[t] ?? t} />
               </div>
             );
           })}

@@ -6,6 +6,7 @@ import { normal, mulberry32 } from '../rng.mjs';
 import { diferenca, probElo, atualizarElo } from './modelo.mjs';
 import { montarTabela, semear } from './desempate.mjs';
 import { SIGLAS, conf, divisao, DIVISOES } from './times.mjs';
+import { criarImpacto } from '../impacto.mjs';
 
 const PROB_EMPATE = 0.003;
 
@@ -81,8 +82,10 @@ export function probPlayoff(estado, casa, fora, tipo, qbs = {}) {
 // jogos: todos os jogos da temporada corrente (disputados e não). opcoes.escolhas fixa
 // vencedores ({ id: 'casa' | 'fora' | 'empate' }); opcoes.qbs troca o QB titular por time.
 // Com `rastro: true` devolve também a última temporada sorteada inteira (jogos, tabela final,
-// seeds e mata-mata), para a seção "Uma temporada".
-export function simularTemporada(estado, jogos, { n = 10000, semente = 2027, escolhas = {}, qbs = {}, rastro: querRastro = false } = {}) {
+// seeds e mata-mata), para a seção "Uma temporada". Com `impacto: true` devolve, para cada jogo
+// que falta, a chance de playoffs, título de divisão e bye dos times mais afetados em cada
+// resultado (engine/impacto.mjs).
+export function simularTemporada(estado, jogos, { n = 10000, semente = 2027, escolhas = {}, qbs = {}, rastro: querRastro = false, impacto: querImpacto = false } = {}) {
   const rnd = mulberry32(semente);
   // QB titular dos jogos sem QB anunciado (todos depois do próximo, e os playoffs): o último
   // titular conhecido do time, como na tela. Sem isso o jogo usava a média de QB do time, e um
@@ -102,6 +105,7 @@ export function simularTemporada(estado, jogos, { n = 10000, semente = 2027, esc
   }
   const jogosProb = Object.fromEntries(faltam.map((j) => [j.id, 0]));
   let rastro = null;
+  const imp = querImpacto ? criarImpacto(faltam.map((j) => j.id), SIGLAS, ['playoffs', 'divisao', 'bye'], 2) : null;
 
   for (let i = 0; i < n; i++) {
     const e = copiaElo(estado);
@@ -110,6 +114,7 @@ export function simularTemporada(estado, jogos, { n = 10000, semente = 2027, esc
     for (const j of faltam) {
       const m = jogar(e, j, rnd, escolhas, qbs, true);
       if (m > 0) jogosProb[j.id]++; else if (m === 0) jogosProb[j.id] += 0.5;
+      if (imp && m !== 0) imp.resultado(j.id, m > 0 ? 0 : 1);
       resultados.push({ casa: j.casa, fora: j.fora, pc: Math.max(m, 0), pf: Math.max(-m, 0) });
       if (sorteados) sorteados.push({ id: j.id, semana: j.semana, casa: j.casa, fora: j.fora, margem: m });
     }
@@ -123,8 +128,14 @@ export function simularTemporada(estado, jogos, { n = 10000, semente = 2027, esc
         res[t].playoffs++;
         if (k < 4) res[t].divisao++;
         if (k === 0) res[t].bye++;
+        if (imp) {
+          imp.valor(t, 'playoffs');
+          if (k < 4) imp.valor(t, 'divisao');
+          if (k === 0) imp.valor(t, 'bye');
+        }
       });
     }
+    if (imp) imp.fechar();
     const mm = querRastro ? [] : null;
     const campeao = playoffs(e, seeds, rnd, escolhas, qbs, res, mm);
     if (querRastro) {
@@ -147,5 +158,6 @@ export function simularTemporada(estado, jogos, { n = 10000, semente = 2027, esc
     };
   });
   const proximos = faltam.map((j) => ({ id: j.id, prob_casa: jogosProb[j.id] / n }));
-  return { n, times, proximos, rastro };
+  const impacto = imp ? imp.resumir({ participantes: Object.fromEntries(faltam.map((j) => [j.id, [j.casa, j.fora]])) }) : null;
+  return { n, times, proximos, rastro, impacto };
 }

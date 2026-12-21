@@ -5,6 +5,7 @@ import { copiar, jogar, novaLinha, somar, ordenar, idaEVolta, jogoUnico } from '
 import { contextoDe } from './modelo.mjs';
 import { vagasDaLiga } from './competicoes.mjs';
 import { bonusDaFase, pontosDoJogo, BONUS_RODADA, pontosFifa, FIFA } from './pontuacao.mjs';
+import { criarImpacto } from '../impacto.mjs';
 
 const sub = (forca, clubes) => ({
   atk: Object.fromEntries(clubes.map((c) => [c, forca.atk[c]])),
@@ -24,7 +25,9 @@ function escolhido(f, c, fo, ctx, rnd, alfa, esc) {
 
 // Uma liga nacional. liga: de engine/futebol/competicoes.mjs (desempate, zonas, divisao).
 // jogos: os da temporada corrente nessa liga, com e sem placar, em ordem de data.
-export function simularLiga(forca, liga, jogos, p, gols, { n = 10000, semente = 2027, escolhas = {}, rastro = false, coletar = null } = {}) {
+// impacto: ids de jogos que faltam cujo efeito (título, Champions, vaga europeia, rebaixamento)
+// se mede, por resultado [casa, empate, fora] (engine/impacto.mjs).
+export function simularLiga(forca, liga, jogos, p, gols, { n = 10000, semente = 2027, escolhas = {}, rastro = false, coletar = null, impacto: idsImpacto = null } = {}) {
   const rnd = mulberry32(semente);
   const ctxDe = contextoDe(p, gols);
   const clubes = [...new Set(jogos.flatMap((j) => [j.casa, j.fora]))].sort();
@@ -38,6 +41,8 @@ export function simularLiga(forca, liga, jogos, p, gols, { n = 10000, semente = 
   const probJogo = Object.fromEntries(faltam.map((j) => [j.id, [0, 0, 0]]));
   const split = liga.split;
   let r1 = null;
+  const z = liga.zonas, v = vagasDaLiga(z);
+  const imp = idsImpacto ? criarImpacto(idsImpacto, clubes, ['titulo', 'champions', 'europeu', 'rebaixa'], 3) : null;
 
   for (let s = 0; s < n; s++) {
     const f = copiar(sub(forca, clubes));
@@ -49,6 +54,7 @@ export function simularLiga(forca, liga, jogos, p, gols, { n = 10000, semente = 
       const [gc, gf] = escolhas[j.id] ? escolhido(f, j.casa, j.fora, ctx, rnd, p.alfa, escolhas[j.id]) : jogar(f, j.casa, j.fora, ctx, rnd, p.alfa);
       somar(tab, j.casa, j.fora, gc, gf, h2h);
       probJogo[j.id][gc > gf ? 0 : gc === gf ? 1 : 2]++;
+      if (imp) imp.resultado(j.id, gc > gf ? 0 : gc === gf ? 1 : 2);
       if (rastro) sorteados.push({ id: j.id, data: j.data, casa: j.casa, fora: j.fora, gc, gf });
     }
     const chave = Object.fromEntries(clubes.map((c) => [c, rnd()]));
@@ -69,11 +75,19 @@ export function simularLiga(forca, liga, jogos, p, gols, { n = 10000, semente = 
       ordem = [...ordenar(metades[0], tab, liga.desempate, h2h, chave), ...ordenar(metades[1], tab, liga.desempate, h2h, chave)];
     }
     if (coletar) coletar(s, ordem);
+    if (imp) {
+      ordem.forEach((c, i) => {
+        if (i === 0) imp.valor(c, 'titulo');
+        if (i < v.champions) imp.valor(c, 'champions');
+        if (i < v.conference) imp.valor(c, 'europeu');
+        if (z.rebaixa && i >= N - z.rebaixa) imp.valor(c, 'rebaixa');
+      });
+      imp.fechar();
+    }
     ordem.forEach((c, i) => { const r = res[c]; r.pos[i]++; r.pontos += tab[c].P; r.gp += tab[c].GP; r.gc += tab[c].GC; });
     if (rastro && s === 0) r1 = { jogos: sorteados, classificacao: ordem.map((c) => ({ clube: c, ...tab[c] })), campeao: ordem[0] };
   }
 
-  const z = liga.zonas, v = vagasDaLiga(z);
   const times = clubes.map((c) => {
     const r = res[c], pos = r.pos.map((x) => x / n);
     const soma = (a, b) => pos.slice(a, b).reduce((x, y) => x + y, 0);
@@ -83,7 +97,8 @@ export function simularLiga(forca, liga, jogos, p, gols, { n = 10000, semente = 
     };
   });
   const jogosProb = Object.fromEntries(Object.entries(probJogo).map(([id, v]) => [id, v.map((x) => x / n)]));
-  return { n, times, jogos: jogosProb, ...(rastro ? { rastro: r1 } : {}) };
+  const impacto = imp ? imp.resumir({ participantes: Object.fromEntries(faltam.map((j) => [j.id, [j.casa, j.fora]])) }) : null;
+  return { n, times, jogos: jogosProb, impacto, ...(rastro ? { rastro: r1 } : {}) };
 }
 
 // Fase de liga de 36 (Champions, Europa League, Conference) e o mata-mata, como no
@@ -139,7 +154,8 @@ export function mataMata(f, ord, { rnd, alfa, ctxDe, comp, real = () => null, pl
   return fin;
 }
 
-export function simularUefa(forca, comp, jogos, p, gols, { n = 10000, semente = 2027, rastro = false, coletar = null } = {}) {
+// impacto: ids de jogos da fase de liga cujo efeito (top 8, mata-mata) se mede.
+export function simularUefa(forca, comp, jogos, p, gols, { n = 10000, semente = 2027, rastro = false, coletar = null, impacto: idsImpacto = null } = {}) {
   const rnd = mulberry32(semente);
   const ctxDe = contextoDe(p, gols);
   const fase = jogos.filter((j) => j.fase === 'league-phase');
@@ -161,6 +177,7 @@ export function simularUefa(forca, comp, jogos, p, gols, { n = 10000, semente = 
   const probJogo = Object.fromEntries(faltam.map((j) => [j.id, [0, 0, 0]]));
   const bonusRodada = BONUS_RODADA[comp.id];
   let r1 = null;
+  const imp = idsImpacto ? criarImpacto(idsImpacto, clubes, ['top8', 'mata_mata', 'titulo'], 3) : null;
 
   for (let s = 0; s < n; s++) {
     const f = copiar(sub(forca, clubes));
@@ -173,6 +190,7 @@ export function simularUefa(forca, comp, jogos, p, gols, { n = 10000, semente = 
       const [a, b] = pontosDoJogo(gc, gf); pts[j.casa] += a; pts[j.fora] += b;
       const [x, y] = pontosFifa(gc, gf); fifa[j.casa] += x; fifa[j.fora] += y;
       probJogo[j.id][gc > gf ? 0 : gc === gf ? 1 : 2]++;
+      if (imp) imp.resultado(j.id, gc > gf ? 0 : gc === gf ? 1 : 2);
       if (rastro) sorteados.push({ id: j.id, casa: j.casa, fora: j.fora, gc, gf });
     }
     const chave = Object.fromEntries(clubes.map((c) => [c, rnd()]));
@@ -189,6 +207,11 @@ export function simularUefa(forca, comp, jogos, p, gols, { n = 10000, semente = 
     const direto = (c) => { fifa[c] -= FIFA.fase; };
     const fin = mataMata(f, ord, { rnd, alfa: p.alfa, ctxDe, comp: comp.id, real, placar, entra, direto, fases });
     res[fin.vencedor].titulo++;
+    if (imp) {
+      ord.forEach((c, i) => { if (i < 8) imp.valor(c, 'top8'); if (i < 24) imp.valor(c, 'mata_mata'); });
+      imp.valor(fin.vencedor, 'titulo');
+      imp.fechar();
+    }
     for (const c of clubes) res[c].pontos_uefa += pts[c];
     if (coletar) coletar(s, pts, fin.vencedor, fifa);
     if (rastro && s === 0) r1 = { jogos: sorteados, classificacao: ord.map((c) => ({ clube: c, ...tab[c] })), mata_mata: fases, campeao: fin.vencedor };
@@ -198,7 +221,8 @@ export function simularUefa(forca, comp, jogos, p, gols, { n = 10000, semente = 
     return { clube: c, atual: base[c], pos_media: r.pos / n, top8: r.top8 / n, playoff: r.playoff / n,
       oitavas: r.oitavas / n, quartas: r.quartas / n, semis: r.semis / n, final: r.final / n, titulo: r.titulo / n, pontos_uefa: r.pontos_uefa / n };
   });
-  return { n, times, jogos: Object.fromEntries(Object.entries(probJogo).map(([id, v]) => [id, v.map((x) => x / n)])), ...(rastro ? { rastro: r1 } : {}) };
+  const impacto = imp ? imp.resumir({ participantes: Object.fromEntries(faltam.map((j) => [j.id, [j.casa, j.fora]])) }) : null;
+  return { n, times, jogos: Object.fromEntries(Object.entries(probJogo).map(([id, v]) => [id, v.map((x) => x / n)])), impacto, ...(rastro ? { rastro: r1 } : {}) };
 }
 
 // Sorteio da fase de liga de 36 (desde 2024-25): quatro potes de 9, oito jogos por clube, dois

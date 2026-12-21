@@ -5,6 +5,7 @@ import { CelProb, Segmentado } from '../../comum/Prob.jsx';
 import { pct, dataCurta, sinal } from '../../comum/formatos.js';
 import Evolucao from '../../comum/Evolucao.jsx';
 import { Bandeira } from '../../comum/Escudo.jsx';
+import Impacto from '../../comum/Impacto.jsx';
 import './copa.css';
 
 const N_E_SE = 4000;
@@ -18,6 +19,9 @@ const Sel = ({ t, curto }) => (
     ? <span className="discreto">{rotuloVaga(t)}</span>
     : <span className="sel"><Bandeira emoji={NOMES[t].bandeira} />{curto ? null : ' '}{NOMES[t].nome}</span>
 );
+// Rótulo curto de um lado no impacto de um jogo (a ficha é estreita): a bandeira de quem vence.
+const vence = (t) => (/^R\d$/.test(t) ? 'Repesc.' : <Bandeira emoji={NOMES[t].bandeira} />);
+const METRICAS = { oitavas: 'passar de fase', primeiro: '1º do grupo' };
 const mes = (m) => ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'][+m.split('-')[1] - 1] + ' ' + m.split('-')[0];
 
 export default function CopaFeminina() {
@@ -288,7 +292,10 @@ function Grupos({ times, escolhas, escolher, probJogos }) {
   const grupos = Object.entries(projecao.torneio.grupos);
   return (
     <>
-      <p className="nota">Toque no resultado de um jogo (vitória de um lado ou empate) para fixá-lo e ver como as chances mudam.</p>
+      <p className="nota">
+        Toque no resultado de um jogo (vitória de um lado ou empate) para fixá-lo e ver como as chances mudam. Embaixo de cada jogo, a
+        chance das seleções que mais dependem dele (passar de fase ou ganhar o grupo) hoje e em cada resultado.
+      </p>
       <div className="grade-grupos">
         {grupos.map(([g, ts]) => {
           const membros = ts.flatMap((t) => (/^R\d$/.test(t) ? projecao.repescagem.find((r) => r.id === t) : null) ? [projecao.repescagem.find((r) => r.id === t).a, projecao.repescagem.find((r) => r.id === t).b] : [t]);
@@ -327,6 +334,7 @@ function Grupos({ times, escolhas, escolher, probJogos }) {
                         <span className="p">{pct(pr.fora)}</span> <Sel t={j.fora} />
                       </button>
                       {j.real && <span className="placar-real">{j.real.gc}–{j.real.gf}</span>}
+                      <Impacto impacto={j.impacto} colunas={[[0, vence(j.casa)], [1, 'Empate'], [2, vence(j.fora)]]} metricas={METRICAS} nome={(t) => <Sel t={t} />} />
                     </div>
                   );
                 })}
