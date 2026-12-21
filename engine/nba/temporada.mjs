@@ -14,6 +14,7 @@ import { mulberry32, normal } from '../rng.mjs';
 import { diferenca, probElo, atualizarElo } from './modelo.mjs';
 import { forcaTime } from './jogadores.mjs';
 import { ehFinalDaCopa } from './replay.mjs';
+import { criarImpacto } from '../impacto.mjs';
 
 function dataMais(d, dias) {
   const x = new Date(`${d}T12:00:00Z`);
@@ -33,7 +34,7 @@ function sortearMargem(e, d, rnd) {
 
 // conf: { idTime: 'Leste' | 'Oeste' }
 export function simularTemporada(elo, jog, jogos, conf, opcoes = {}) {
-  const { n = 10000, semente = 2027, escolhas = {}, lesionados = [], tirados = [], hoje, diasLesao = 7, voltam = {}, dpForca = 0.8, rastro: querRastro = false } = opcoes;
+  const { n = 10000, semente = 2027, escolhas = {}, lesionados = [], tirados = [], hoje, diasLesao = 7, voltam = {}, dpForca = 0.8, rastro: querRastro = false, impacto: idsImpacto = null } = opcoes;
   let rastro = null;
   const rnd = mulberry32(semente);
   const times = Object.keys(conf);
@@ -79,6 +80,8 @@ export function simularTemporada(elo, jog, jogos, conf, opcoes = {}) {
     vitorias: 0, top6: 0, playin: 0, playoffs: 0, seed1: 0, semis: 0, final_conf: 0, final: 0, titulo: 0, seeds: Array(15).fill(0)
   }]));
   const probJogo = Object.fromEntries(faltam.map((j) => [j.id, 0]));
+  // impacto: ids dos jogos que faltam cujo efeito em playoffs e top 6 (fugir do play-in) se mede.
+  const imp = idsImpacto ? criarImpacto(idsImpacto, times, ['playoffs', 'top6'], 2) : null;
 
   for (let i = 0; i < n; i++) {
     desvio = Object.fromEntries(times.map((t) => [t, dpForca * normal(rnd)]));
@@ -102,6 +105,7 @@ export function simularTemporada(elo, jog, jogos, conf, opcoes = {}) {
       else if (escolhas[j.id] === 'fora') m = -Math.max(1, Math.abs(sortearMargem(e, Math.abs(d), rnd)));
       else m = sortearMargem(e, d, rnd);
       if (m > 0) probJogo[j.id]++;
+      if (imp) imp.resultado(j.id, m > 0 ? 0 : 1);
       atualizarElo(e, j, m);
       registrar(j, m);
     }
@@ -157,6 +161,7 @@ export function simularTemporada(elo, jog, jogos, conf, opcoes = {}) {
       const oitavo = jogoUnico(p78, v910, true);
       const seeds = [...ord.slice(0, 6), v78, oitavo];
       for (const t of seeds) res[t].playoffs++;
+      if (imp) { for (const t of seeds) imp.valor(t, 'playoffs'); for (const t of ord.slice(0, 6)) imp.valor(t, 'top6'); }
       const sd = (t) => seeds.indexOf(t);
       const par = (a, b) => (sd(a) < sd(b) ? serie(a, b) : serie(b, a));
       fase = `1ª rodada ${c}`;
@@ -175,6 +180,7 @@ export function simularTemporada(elo, jog, jogos, conf, opcoes = {}) {
     const campeao = serie(melhor, melhor === a ? b : a);
     res[campeao].titulo++;
     for (const t of times) res[t].vitorias += v[t];
+    if (imp) imp.fechar();
     if (querRastro) rastro = { campeao, mata_mata: mm, ordens, tabela: Object.fromEntries(times.map((t) => [t, { v: v[t], saldo: saldo[t] }])) };
   }
 
@@ -187,6 +193,7 @@ export function simularTemporada(elo, jog, jogos, conf, opcoes = {}) {
         seeds: r.seeds.map((x) => x / n), forca: forca.desfalcado[t], forca_cheio: forca.cheio[t], forca_playoff: forcaPlayoffTime[t] };
     }),
     proximos: faltam.map((j) => ({ id: j.id, prob_casa: probJogo[j.id] / n })),
+    impacto: imp ? imp.resumir({ participantes: Object.fromEntries(faltam.map((j) => [j.id, [j.casa, j.fora]])) }) : null,
     rastro
   };
 }

@@ -448,3 +448,14 @@ criar uma previsão.
   indicações dos sindicatos (`eventosDoModelo`); Toronto fica sempre (ajuda em todos os momentos). A
   bilheteria é a de hoje: nos anos antigos inclui o que veio depois do Oscar, e parte do ganho pode ser isso.
 
+
+## Impacto de cada resultado nas fichas de jogo (12/2026)
+
+- Cada ficha de jogo da NFL, NBA, futebol europeu (ligas e fase de liga das copas da UEFA) e Copa Feminina mostra a
+  chance dos times mais afetados hoje e em cada resultado, como o "o que este jogo muda" do 538. Sai da mesma
+  simulação da projeção, separada por resultado (`engine/impacto.mjs`): não há simulação extra.
+- Para cada time vale a métrica que mais muda com aquele jogo: NFL playoffs, título da divisão ou bye; NBA
+  playoffs ou top 6; ligas título, vaga na Champions, vaga europeia ou rebaixamento; UEFA top 8, mata-mata ou
+  título; Copa passar de fase ou ganhar o grupo.
+- Os dois times do jogo aparecem se a variação passar de 2 erros de Monte Carlo; até dois outros times, se
+  passar de 3 pontos e de 3 erros. Só na projeção publicada (a Action); o "e se" no aparelho não recalcula.

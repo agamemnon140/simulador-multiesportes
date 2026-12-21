@@ -28,7 +28,7 @@ export function projetar({ n = 20000, ate = null } = {}) {
   const p = PADRAO;
   const { forca } = rodar(jogos, p);
   const reais = indiceReais(jogos, '2027-01-01');
-  const sim = simularCopa(forca, torneio, p, { n, reais });
+  const sim = simularCopa(forca, torneio, p, { n, reais, impacto: !ate });
   const atualizado = jogos.at(-1).data;
 
   const participantes = sim.times.map((t) => t.time);
@@ -60,7 +60,7 @@ export function projetar({ n = 20000, ate = null } = {}) {
     const k = `${j.grupo}${j.pos[0]}${j.pos[1]}`;
     const real = reais.get(`${j.casa}|${j.fora}`) ?? null;
     const fixos = !/^R\d$/.test(j.casa) && !/^R\d$/.test(j.fora);
-    return { ...j, sim: sim.jogos[k], hoje: fixos ? chanceDoJogo(forca, p, torneio.sede, j.casa, j.fora) : null, real };
+    return { ...j, sim: sim.jogos[k], hoje: fixos ? chanceDoJogo(forca, p, torneio.sede, j.casa, j.fora) : null, real, impacto: real ? null : sim.impacto?.[k] ?? null };
   });
 
   // Classificação real de cada grupo (só jogos da Copa já disputados; zerada até a estreia).

@@ -63,10 +63,12 @@ export function projetar({ n = 10000, ate = null } = {}) {
   };
   const clube = (c) => ({ nome: times[c]?.nome ?? c, sigla: times[c]?.sigla ?? '', curto: times[c]?.curto ?? times[c]?.nome ?? c });
 
-  const proximosDe = (lista, probs) => lista.filter((j) => j.gc === null && j.estado !== 'cancelado').slice(0, 60).map((j) => {
+  // Os jogos da lista da tela: os 60 próximos de cada competição (o impacto é medido só neles).
+  const listados = (lista) => lista.filter((j) => j.gc === null && j.estado !== 'cancelado').slice(0, 60);
+  const proximosDe = (lista, probs, impacto) => listados(lista).map((j) => {
     const pr = previsao(forca, j.casa, j.fora, { ...ctxJogo(j) });
     return { id: j.id, data: j.data, hora: j.hora, casa: j.casa, fora: j.fora, fase: j.fase,
-      p: [r3(pr.pH), r3(pr.pD), r3(pr.pA)], gols: [+pr.lC.toFixed(2), +pr.lF.toFixed(2)], sim: probs?.[j.id]?.map(r3) ?? null };
+      p: [r3(pr.pH), r3(pr.pD), r3(pr.pA)], gols: [+pr.lC.toFixed(2), +pr.lF.toFixed(2)], sim: probs?.[j.id]?.map(r3) ?? null, impacto: impacto?.[j.id] ?? null };
   });
   const ctxJogo = (j) => { const total = (gols[j.comp] ?? gols._geral).total, pc = j.neutro ? 0.5 : p.pesoCasa; return { mc: total * pc, mf: total * (1 - pc), par: p.par }; };
   const ultimosDe = (lista) => lista.filter((j) => j.gc !== null).slice(-12).reverse().map((j) => ({ id: j.id, data: j.data, casa: j.casa, fora: j.fora, gc: j.gc, gf: j.gf }));
@@ -79,7 +81,7 @@ export function projetar({ n = 10000, ate = null } = {}) {
     if (!js.length) continue;
     if (travado(L.id)) { ligas.push({ id: L.id, nome: L.nome, travado: ingestao.competicoes[L.id] }); continue; }
     const ordemSim = (ordens[L.id] = new Array(n));
-    const sim = simularLiga(forca, L, js, p, gols, { n, coletar: (s, ordem) => { ordemSim[s] = ordem; } });
+    const sim = simularLiga(forca, L, js, p, gols, { n, coletar: (s, ordem) => { ordemSim[s] = ordem; }, impacto: ate ? null : listados(js).map((j) => j.id) });
     for (const t of sim.times) usados.add(t.clube);
     const jogadas = Math.max(...sim.times.map((t) => t.atual.J));
     ligas.push({
@@ -88,7 +90,7 @@ export function projetar({ n = 10000, ate = null } = {}) {
       times: sim.times.map((t) => ({ ...t, pos: t.pos.map(r3), titulo: r3(t.titulo), champions: r3(t.champions), europa: r3(t.europa), conference: r3(t.conference), rebaixa: r3(t.rebaixa),
         pontos: +t.pontos.toFixed(2), saldo: +t.saldo.toFixed(2), ...nota(t.clube) }))
         .sort((a, b) => b.pontos - a.pontos),
-      proximos: proximosDe(js, sim.jogos), ultimos: ultimosDe(js),
+      proximos: proximosDe(js, sim.jogos, sim.impacto), ultimos: ultimosDe(js),
       conferencia: { football_data: ingestao.competicoes[L.id]?.football_data ?? null, divergencias: ingestao.competicoes[L.id]?.conferencia?.length ?? null }
     });
   }
@@ -117,7 +119,7 @@ export function projetar({ n = 10000, ate = null } = {}) {
     const js = daTemp.filter((j) => j.comp === id);
     if (!js.length) continue;
     if (travado(id)) { uefa.push({ id, nome: c.nome, travado: ingestao.competicoes[id] }); continue; }
-    const sim = simularUefa(forca, c, js, p, gols, { n, semente: 2027 + k, coletar: coletar(id) });
+    const sim = simularUefa(forca, c, js, p, gols, { n, semente: 2027 + k, coletar: coletar(id), impacto: ate ? null : listados(js).map((j) => j.id) });
     if (!sim) continue;
     for (const t of sim.times) usados.add(t.clube);
     uefa.push({
@@ -128,7 +130,7 @@ export function projetar({ n = 10000, ate = null } = {}) {
         o.pos_media = +o.pos_media.toFixed(2);
         return o;
       }).sort((a, b) => b.titulo - a.titulo),
-      proximos: proximosDe(js, sim.jogos), ultimos: ultimosDe(js)
+      proximos: proximosDe(js, sim.jogos, sim.impacto), ultimos: ultimosDe(js)
     });
   }
 

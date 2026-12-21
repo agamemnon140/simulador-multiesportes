@@ -6,6 +6,10 @@ import { pct, dataCurta, sinal } from '../../comum/formatos.js';
 import Evolucao from '../../comum/Evolucao.jsx';
 import './futebol.css';
 import Escudo, { logoClube } from '../../comum/Escudo.jsx';
+import Impacto from '../../comum/Impacto.jsx';
+
+// Métricas do impacto de cada resultado (ligas e fase de liga das copas da UEFA).
+const METRICAS = { titulo: 'título', champions: 'vaga na Champions', europeu: 'vaga europeia', rebaixa: 'rebaixamento', top8: 'top 8 (direto às oitavas)', mata_mata: 'mata-mata' };
 
 const N_E_SE = 3000;
 const NOMES = projecao.nomes;
@@ -29,6 +33,7 @@ const bandeiraPais = (p) => BANDEIRA[p] ?? BANDEIRA_PAIS[p] ?? '🏳️';
 const PAIS_DA_LIGA = Object.fromEntries(projecao.ligas.map((l) => [l.id, l.pais]));
 const nome = (c) => NOMES[c]?.nome ?? c;
 const curto = (c) => NOMES[c]?.curto ?? nome(c);
+const sigla = (c) => NOMES[c]?.sigla || curto(c);
 const decimal = (x, casas = 1) => x.toFixed(casas).replace('.', ',');
 const ROTULO_UEFA = { champions: 'Champions', europa: 'Europa League', conference: 'Conference' };
 
@@ -324,6 +329,10 @@ function Jogos({ c, escolhas, escolher, probSim }) {
   return (
     <section className="cartao">
       {escolher && <p className="nota">Toque em vitória, empate ou derrota para fixar o resultado e ver como a tabela muda. Toque de novo para soltar.</p>}
+      <p className="nota">
+        Embaixo de cada jogo, a chance dos clubes que mais dependem dele hoje e em cada resultado, na métrica que mais muda para cada um
+        ({c.zonas ? 'título, vaga na Champions, vaga europeia ou rebaixamento' : 'top 8, mata-mata ou título'}).
+      </p>
       {grupos.length === 0 && <p className="nota">Nenhum jogo marcado no calendário publicado pela ESPN.</p>}
       {grupos.map(([data, js]) => (
         <div key={data} className="bloco-jogos">
@@ -339,6 +348,8 @@ function Jogos({ c, escolhas, escolher, probSim }) {
                 <Lado r="empate" className="empate"><span className="p">{pct(pr[1])}</span></Lado>
                 <Lado r="fora" className="fora"><span className="p">{pct(pr[2])}</span> <span className="nome"><Escudo src={logoClube(j.fora)} tam={18} />{curto(j.fora)}</span></Lado>
                 <span className="gols discreto">{decimal(j.gols[0])} × {decimal(j.gols[1])} gols esperados</span>
+                <Impacto impacto={j.impacto} colunas={[[0, `${sigla(j.casa)} vence`], [1, 'Empate'], [2, `${sigla(j.fora)} vence`]]}
+                  metricas={METRICAS} ruins={['rebaixa']} nome={curto} />
               </div>
             );
           })}

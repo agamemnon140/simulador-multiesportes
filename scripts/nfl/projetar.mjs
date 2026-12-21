@@ -34,7 +34,7 @@ export function projetar({ n = 20000, ate = null } = {}) {
   const { estado } = replay(jogos, qbs);
   const temporada = estado.temporada;
   const daTemporada = jogos.filter((j) => j.temporada === temporada);
-  const sim = simularTemporada(estado, daTemporada, { n });
+  const sim = simularTemporada(estado, daTemporada, { n, impacto: !ate });
   const disputados = daTemporada.filter((j) => j.placar_casa !== null);
   const ultimo = disputados.at(-1)?.data ?? null;
 
@@ -72,7 +72,8 @@ export function projetar({ n = 20000, ate = null } = {}) {
       id: j.id, tipo: j.tipo, semana: j.semana, data: j.data, casa: j.casa, fora: j.fora,
       qb_casa: j.qb_casa, qb_fora: j.qb_fora, qb_casa_id: j.qb_casa_id, qb_fora_id: j.qb_fora_id,
       prob_elo: probElo(diff), linha_elo: Math.round(diff / estado.p.pontosPorElo * 2) / 2,
-      prob_sim: porId[j.id] ?? null, linha_vegas: j.linha_vegas
+      prob_sim: porId[j.id] ?? null, linha_vegas: j.linha_vegas,
+      impacto: sim.impacto?.[j.id] ?? null
     };
   });
 

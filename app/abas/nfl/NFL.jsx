@@ -6,6 +6,9 @@ import { pct, dataCurta, sinal } from '../../comum/formatos.js';
 import Evolucao from '../../comum/Evolucao.jsx';
 import { simularPlayoffs, probPlayoff } from '../../../engine/nfl/temporada.mjs';
 import Escudo, { logoNFL } from '../../comum/Escudo.jsx';
+import Impacto from '../../comum/Impacto.jsx';
+
+const METRICAS = { playoffs: 'playoffs', divisao: 'título da divisão', bye: 'bye (seed 1)' };
 
 const nome = (t) => projecao.times.find((x) => x.time === t)?.nome ?? t;
 
@@ -431,7 +434,11 @@ function Jogos({ escolhas, setEscolhas }) {
 
   return (
     <section className="cartao">
-      <p className="nota">Toque num time para fixar a vitória dele e ver como as chances mudam. Toque de novo para soltar.</p>
+      <p className="nota">
+        Toque num time para fixar a vitória dele e ver como as chances mudam. Toque de novo para soltar. Embaixo de cada jogo, a
+        chance dos times que mais dependem dele (playoffs, título da divisão ou bye, o que mais muda para cada um) hoje e em cada
+        resultado, na projeção publicada.
+      </p>
       {grupos.map(([nome, jogos]) => (
         <div key={nome} className="bloco-jogos">
           <h2>{nome}</h2>
@@ -454,6 +461,7 @@ function Jogos({ escolhas, setEscolhas }) {
                   {fav} {sinal(-Math.abs(j.linha_elo), 1)}
                   {j.linha_vegas != null && <span className="discreto"> · LV {sinal(-Math.abs(j.linha_vegas), 1)}</span>}
                 </span>
+                <Impacto impacto={j.impacto} colunas={[[1, `${j.fora} vence`], [0, `${j.casa} vence`]]} metricas={METRICAS} />
               </div>
             );
           })}
