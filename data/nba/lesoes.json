@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-22T11:59:39Z",
+ "atualizado": "2026-12-22T19:16:52Z",
  "lesoes": [
   {
    "time": "1",
@@ -68,27 +68,27 @@
    "time": "17",
    "atleta": "4432194",
    "nome": "Day'Ron Sharpe",
-   "status": "Out",
-   "data": "2026-12-21",
+   "status": "Day-To-Day",
+   "data": "2026-12-22",
    "nota": "Sharpe (hip) has been ruled out for Monday's game against the Trail Blazers.",
-   "volta": "2026-12-23"
-  },
-  {
-   "time": "17",
-   "atleta": "5101761",
-   "nome": "Mikel Brown Jr.",
-   "status": "Out",
-   "data": "2026-12-21",
-   "nota": "Brown (back/rest) has been ruled out for Monday's game against the Trail Blazers.",
    "volta": "2026-12-23"
   },
   {
    "time": "17",
    "atleta": "4397688",
    "nome": "Trey Murphy III",
-   "status": "Out",
-   "data": "2026-12-21",
+   "status": "Day-To-Day",
+   "data": "2026-12-22",
    "nota": "Murphy (knees/rest) has been ruled out for Monday's game against the Trail Blazers.",
+   "volta": "2026-12-23"
+  },
+  {
+   "time": "17",
+   "atleta": "5101761",
+   "nome": "Mikel Brown Jr.",
+   "status": "Day-To-Day",
+   "data": "2026-12-22",
+   "nota": "Brown (back/rest) has been ruled out for Monday's game against the Trail Blazers.",
    "volta": "2026-12-23"
   },
   {
@@ -113,8 +113,8 @@
    "time": "4",
    "atleta": "4397189",
    "nome": "Jalen Smith",
-   "status": "Out",
-   "data": "2026-12-20",
+   "status": "Day-To-Day",
+   "data": "2026-12-22",
    "nota": "Smith (calf) has been ruled out for Monday's game at Miami.",
    "volta": "2026-12-23"
   },
@@ -131,8 +131,8 @@
    "time": "5",
    "atleta": "4576087",
    "nome": "Peyton Watson",
-   "status": "Out",
-   "data": "2026-12-21",
+   "status": "Day-To-Day",
+   "data": "2026-12-22",
    "nota": "Watson (back) has been ruled out for Monday's game against New York, Danny Cunningham of Sports Radio 92.3 The Fan Cleveland reports.",
    "volta": "2026-12-23"
   },
@@ -212,10 +212,19 @@
    "time": "7",
    "atleta": "4698719",
    "nome": "Trevon Brazile",
-   "status": "Out",
-   "data": "2026-12-21",
+   "status": "Day-To-Day",
+   "data": "2026-12-22",
    "nota": "Brazile (thumb) is out for Monday's game against the Clippers.",
    "volta": "2026-12-23"
+  },
+  {
+   "time": "8",
+   "atleta": "3908845",
+   "nome": "John Collins",
+   "status": "Day-To-Day",
+   "data": "2026-12-22",
+   "nota": "Collins (right hamstring soreness) is questionable for Tuesday's game against the Thunder.",
+   "volta": "2026-12-22"
   },
   {
    "time": "8",
@@ -243,6 +252,15 @@
    "data": "2026-11-24",
    "nota": "Prince underwent arthroscopic right knee surgery Nov. 18 and will be re-evaluated in four weeks, Eric Vincent of ClutchPoints.com reports.",
    "volta": "2026-12-27"
+  },
+  {
+   "time": "9",
+   "atleta": "3975",
+   "nome": "Stephen Curry",
+   "status": "Day-To-Day",
+   "data": "2026-12-22",
+   "nota": "Curry (elbow) is questionable to face the Mavs on Tuesday.",
+   "volta": "2026-12-22"
   },
   {
    "time": "9",
@@ -309,38 +327,29 @@
   },
   {
    "time": "10",
-   "atleta": "2991235",
-   "nome": "Steven Adams",
-   "status": "Day-To-Day",
-   "data": "2026-12-21",
-   "nota": "Adams (back) won't play Sunday in Toronto.",
-   "volta": "2026-12-23"
-  },
-  {
-   "time": "10",
    "atleta": "4432639",
    "nome": "Jabari Smith Jr.",
+   "status": "Out",
+   "data": "2026-12-22",
+   "nota": "Smith (ankle) has been ruled out for Wednesday's game against the 76ers, Varun Shankar of the Houston Chronicle reports.",
+   "volta": "2026-12-27"
+  },
+  {
+   "time": "11",
+   "atleta": "5105854",
+   "nome": "Braden Smith",
    "status": "Day-To-Day",
-   "data": "2026-12-20",
-   "nota": "Smith (ankle) won't return to Sunday's game versus Toronto, Adam Wexler of Sportstalk 790 Houston reports.",
+   "data": "2026-12-22",
+   "nota": "Smith (illness) has been ruled out for Monday's game against the Lakers.",
    "volta": "2026-12-23"
   },
   {
    "time": "11",
    "atleta": "2530530",
    "nome": "T.J. McConnell",
-   "status": "Out",
+   "status": "Day-To-Day",
    "data": "2026-12-22",
    "nota": "McConnell (hamstring) is out for Monday's meeting with the Lakers.",
-   "volta": "2026-12-23"
-  },
-  {
-   "time": "11",
-   "atleta": "5105854",
-   "nome": "Braden Smith",
-   "status": "Out",
-   "data": "2026-12-21",
-   "nota": "Smith (illness) has been ruled out for Monday's game against the Lakers.",
    "volta": "2026-12-23"
   },
   {
@@ -372,20 +381,20 @@
   },
   {
    "time": "12",
-   "atleta": "4432170",
-   "nome": "Isaiah Jackson",
-   "status": "Out",
-   "data": "2026-12-21",
-   "nota": "Jackson (illness) has been ruled out for Monday's game against Denver.",
+   "atleta": "4396907",
+   "nome": "Darius Garland",
+   "status": "Day-To-Day",
+   "data": "2026-12-22",
+   "nota": "Garland (rest) has been ruled out for Monday's game against the Nuggets.",
    "volta": "2026-12-23"
   },
   {
    "time": "12",
-   "atleta": "4396907",
-   "nome": "Darius Garland",
-   "status": "Out",
-   "data": "2026-12-21",
-   "nota": "Garland (rest) has been ruled out for Monday's game against the Nuggets.",
+   "atleta": "4432170",
+   "nome": "Isaiah Jackson",
+   "status": "Day-To-Day",
+   "data": "2026-12-22",
+   "nota": "Jackson (illness) has been ruled out for Monday's game against Denver.",
    "volta": "2026-12-23"
   },
   {
@@ -410,8 +419,8 @@
    "time": "13",
    "atleta": "5060631",
    "nome": "Adou Thiero",
-   "status": "Out",
-   "data": "2026-12-21",
+   "status": "Day-To-Day",
+   "data": "2026-12-22",
    "nota": "Thiero (face) has been ruled out for Monday's game against the Pacers.",
    "volta": "2026-12-23"
   },
@@ -449,7 +458,7 @@
    "status": "Day-To-Day",
    "data": "2026-12-15",
    "nota": "Lovering will come off the bench in Tuesday's tilt with the 76ers.",
-   "volta": "2026-12-21"
+   "volta": "2026-12-27"
   },
   {
    "time": "29",
@@ -527,8 +536,8 @@
    "time": "16",
    "atleta": "4592492",
    "nome": "Bones Hyland",
-   "status": "Out",
-   "data": "2026-12-21",
+   "status": "Day-To-Day",
+   "data": "2026-12-22",
    "nota": "Hyland (ankle) has been ruled out for Monday's game against the Suns.",
    "volta": "2026-12-23"
   },
@@ -579,10 +588,19 @@
   },
   {
    "time": "18",
+   "atleta": "3914044",
+   "nome": "Landry Shamet",
+   "status": "Day-To-Day",
+   "data": "2026-12-22",
+   "nota": "Shamet (calf) is out for Monday's game against the Cavaliers.",
+   "volta": "2026-12-23"
+  },
+  {
+   "time": "18",
    "atleta": "3934672",
    "nome": "Jalen Brunson",
-   "status": "Out",
-   "data": "2026-12-21",
+   "status": "Day-To-Day",
+   "data": "2026-12-22",
    "nota": "Brunson received a cortisone shot to relieve the discomfort in his left wrist and is considered day-to-day, Stefan Bondy of The New York Post reports Monday.",
    "volta": "2026-12-23"
   },
@@ -593,15 +611,6 @@
    "status": "Out",
    "data": "2026-12-20",
    "nota": "McBride (groin) is listed as out for Monday's game versus Cleveland, Stefan Bondy of The New York Post reports.",
-   "volta": "2026-12-23"
-  },
-  {
-   "time": "18",
-   "atleta": "3914044",
-   "nome": "Landry Shamet",
-   "status": "Out",
-   "data": "2026-12-20",
-   "nota": "Shamet (calf) is out for Monday's game against the Cavaliers.",
    "volta": "2026-12-23"
   },
   {
@@ -620,7 +629,7 @@
    "status": "Out",
    "data": "2026-12-16",
    "nota": "Clarkson (foot) will be re-evaluated in one week, Stefan Bondy of The New York Post reports.",
-   "volta": "2026-12-23"
+   "volta": "2026-12-25"
   },
   {
    "time": "25",
@@ -743,8 +752,8 @@
    "time": "20",
    "atleta": "5099752",
    "nome": "Rayan Rupert",
-   "status": "Out",
-   "data": "2026-12-21",
+   "status": "Day-To-Day",
+   "data": "2026-12-22",
    "nota": "Rupert (personal) has been ruled out for Monday's game against Charlotte.",
    "volta": "2026-12-23"
   },
@@ -768,6 +777,15 @@
   },
   {
    "time": "21",
+   "atleta": "3155526",
+   "nome": "Dillon Brooks",
+   "status": "Day-To-Day",
+   "data": "2026-12-22",
+   "nota": "Brooks (knee) has been ruled out for Monday's game at Minnesota.",
+   "volta": "2026-12-23"
+  },
+  {
+   "time": "21",
    "atleta": "4278585",
    "nome": "Collin Gillespie",
    "status": "Out",
@@ -786,15 +804,6 @@
   },
   {
    "time": "21",
-   "atleta": "3155526",
-   "nome": "Dillon Brooks",
-   "status": "Out",
-   "data": "2026-12-21",
-   "nota": "Brooks (knee) has been ruled out for Monday's game at Minnesota.",
-   "volta": "2026-12-23"
-  },
-  {
-   "time": "21",
    "atleta": "4701232",
    "nome": "Mark Williams",
    "status": "Out",
@@ -804,20 +813,20 @@
   },
   {
    "time": "22",
+   "atleta": "4279888",
+   "nome": "Ja Morant",
+   "status": "Day-To-Day",
+   "data": "2026-12-22",
+   "nota": "Morant (nose) won't return to Monday's game versus the Nets.",
+   "volta": "2026-12-23"
+  },
+  {
+   "time": "22",
    "atleta": "4066211",
    "nome": "Robert Williams III",
    "status": "Day-To-Day",
    "data": "2026-12-22",
    "nota": "Williams (knee) has been ruled out for the remainder of Monday's game against Brooklyn.",
-   "volta": "2026-12-21"
-  },
-  {
-   "time": "22",
-   "atleta": "4279888",
-   "nome": "Ja Morant",
-   "status": "Out",
-   "data": "2026-12-22",
-   "nota": "Morant (nose) won't return to Monday's game versus the Nets.",
    "volta": "2026-12-23"
   },
   {
@@ -867,10 +876,19 @@
   },
   {
    "time": "24",
+   "atleta": "5105337",
+   "nome": "Maliq Brown",
+   "status": "Day-To-Day",
+   "data": "2026-12-22",
+   "nota": "Brown (back) scored eight points (3-3 FG, 2-2 3Pt) and added a rebound across 10 minutes off the bench in Saturday's 102-98 preseason loss to the Suns.",
+   "volta": "2026-12-27"
+  },
+  {
+   "time": "24",
    "atleta": "4395630",
    "nome": "Devin Vassell",
-   "status": "Out",
-   "data": "2026-12-21",
+   "status": "Day-To-Day",
+   "data": "2026-12-22",
    "nota": "Vassell (hip) will not play in Monday's game against Milwaukee due to right hip tightness, Don Harris of News 4 San Antonio reports.",
    "volta": "2026-12-23"
   },
@@ -878,8 +896,8 @@
    "time": "24",
    "atleta": "5104157",
    "nome": "Victor Wembanyama",
-   "status": "Out",
-   "data": "2026-12-21",
+   "status": "Day-To-Day",
+   "data": "2026-12-22",
    "nota": "Wembanyama (rest) has been ruled out for Monday's game against the Bucks, Don Harris of News 4 San Antonio reports.",
    "volta": "2026-12-23"
   },
@@ -948,21 +966,21 @@
   },
   {
    "time": "26",
+   "atleta": "4432811",
+   "nome": "Josh Green",
+   "status": "Out",
+   "data": "2026-12-22",
+   "nota": "Green (ankle) was spotted participating in shooting drills during Tuesday's practice, per Shreyas Laddha of The Salt Lake Tribune.",
+   "volta": "2026-12-26"
+  },
+  {
+   "time": "26",
    "atleta": "5041955",
    "nome": "Darryn Peterson",
    "status": "Out",
    "data": "2026-12-15",
    "nota": "Peterson is expected to miss one to two weeks with a strained groin, Tim MacMahon of ESPN.com reports.",
-   "volta": "2026-12-23"
-  },
-  {
-   "time": "26",
-   "atleta": "4432811",
-   "nome": "Josh Green",
-   "status": "Out",
-   "data": "2026-12-05",
-   "nota": "Green's sprained right ankle is scheduled for re-evaluation in roughly 10 days, Eric Spyropoulos of the Jazz's official site reports.",
-   "volta": "2026-12-23"
+   "volta": "2026-12-26"
   },
   {
    "time": "27",
