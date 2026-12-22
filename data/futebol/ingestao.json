@@ -4,21 +4,21 @@
   "premier": {
    "slug": "eng.1",
    "eventos": 380,
-   "encerrados": 159,
+   "encerrados": 160,
    "sem_placar": [],
    "travado": false,
    "erro": null,
-   "football_data": 150,
+   "football_data": 160,
    "conferencia": []
   },
   "laliga": {
    "slug": "esp.1",
    "eventos": 380,
-   "encerrados": 171,
+   "encerrados": 172,
    "sem_placar": [],
    "travado": false,
    "erro": null,
-   "football_data": 162,
+   "football_data": 172,
    "conferencia": [
     "2026-10-10 Vallecano 0-5 Ath Bilbao: não achado na ESPN"
    ]
@@ -30,7 +30,7 @@
    "sem_placar": [],
    "travado": false,
    "erro": null,
-   "football_data": 150,
+   "football_data": 160,
    "conferencia": []
   },
   "bundesliga": {
@@ -40,7 +40,7 @@
    "sem_placar": [],
    "travado": false,
    "erro": null,
-   "football_data": 117,
+   "football_data": 126,
    "conferencia": []
   },
   "ligue-1": {
@@ -56,21 +56,21 @@
   "portugal": {
    "slug": "por.1",
    "eventos": 306,
-   "encerrados": 130,
+   "encerrados": 132,
    "sem_placar": [],
    "travado": false,
    "erro": null,
-   "football_data": 125,
+   "football_data": 132,
    "conferencia": []
   },
   "holanda": {
    "slug": "ned.1",
-   "eventos": 306,
+   "eventos": 305,
    "encerrados": 151,
    "sem_placar": [],
    "travado": false,
    "erro": null,
-   "football_data": 142,
+   "football_data": 151,
    "conferencia": []
   },
   "belgica": {
@@ -80,17 +80,17 @@
    "sem_placar": [],
    "travado": false,
    "erro": null,
-   "football_data": 126,
+   "football_data": 135,
    "conferencia": []
   },
   "turquia": {
    "slug": "tur.1",
    "eventos": 306,
-   "encerrados": 143,
+   "encerrados": 144,
    "sem_placar": [],
    "travado": false,
    "erro": null,
-   "football_data": 135,
+   "football_data": 144,
    "conferencia": []
   },
   "escocia": {
@@ -100,7 +100,7 @@
    "sem_placar": [],
    "travado": false,
    "erro": null,
-   "football_data": 105,
+   "football_data": 111,
    "conferencia": []
   },
   "grecia": {
@@ -110,7 +110,7 @@
    "sem_placar": [],
    "travado": false,
    "erro": null,
-   "football_data": 97,
+   "football_data": 104,
    "conferencia": []
   },
   "eng2": {
@@ -124,7 +124,7 @@
   "esp2": {
    "slug": "esp.2",
    "eventos": 462,
-   "encerrados": 208,
+   "encerrados": 209,
    "sem_placar": [],
    "travado": false,
    "erro": null
