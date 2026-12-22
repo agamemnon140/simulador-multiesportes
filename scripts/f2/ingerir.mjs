@@ -79,10 +79,16 @@ async function calendario() {
   return linhas;
 }
 
+// Fonte fora do ar (os arquivos somem e cada pedido dá 404): não apaga o que já temos. Grava só
+// o que veio; o resto fica como estava e o carimbo de frescor da aba mostra que os dados pararam.
+const gravar = (arquivo, linhas, colunas) => {
+  if (linhas.length) writeFileSync(new URL(arquivo, DIR), escreverCsv(linhas, colunas));
+  else console.warn(`${arquivo}: a fonte não devolveu nada; mantido o arquivo anterior`);
+};
 const f2 = await resultados('formula2', 2017);
-writeFileSync(new URL('sessoes.csv', DIR), escreverCsv(f2, COLUNAS));
+gravar('sessoes.csv', f2, COLUNAS);
 const f3 = await resultados('formula3', 2019);
-writeFileSync(new URL('f3_sessoes.csv', DIR), escreverCsv(f3, COLUNAS));
+gravar('f3_sessoes.csv', f3, COLUNAS);
 const cal = await calendario();
-writeFileSync(new URL('calendario.csv', DIR), escreverCsv(cal, ['temporada', 'rodada', 'gp', 'circuito', 'pista', 'local', 'pais', 'sprint', 'data_quali', 'data_sprint', 'data']));
+gravar('calendario.csv', cal, ['temporada', 'rodada', 'gp', 'circuito', 'pista', 'local', 'pais', 'sprint', 'data_quali', 'data_sprint', 'data']);
 console.log(`F2: ${f2.length} linhas; F3: ${f3.length}; calendário: ${cal.length} rodadas`);
