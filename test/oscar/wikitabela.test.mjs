@@ -28,7 +28,7 @@ const pagina = `{| class="wikitable"
 
 test('lê ano, pessoa, filme e vencedor (amarelo ou negrito) das tabelas da Wikipédia', () => {
   const r = lerTabelasDePremio(pagina);
-  assert.deepEqual(r.map(({ pagina, ...x }) => x), [
+  assert.deepEqual(r.map(({ pagina, tabela, secao, ...x }) => x), [
     { ano: 2025, filme: 'Sinners', pessoa: 'Michael B. Jordan', venceu: true },
     { ano: 2025, filme: 'Marty Supreme', pessoa: 'Timothée Chalamet', venceu: false },
     { ano: 2026, filme: 'The Odyssey', pessoa: 'Matt Damon', venceu: false },
@@ -36,6 +36,26 @@ test('lê ano, pessoa, filme e vencedor (amarelo ou negrito) das tabelas da Wiki
   ]);
   assert.equal(r[0].pagina, 'Sinners (2025 film)');
   assert.equal(r[2].pagina, 'The Odyssey (2026 film)');
+});
+
+test('subtítulo dentro do ano (som: mixagem e edição antes de 2020) vira a seção', () => {
+  const r = lerTabelasDePremio(`{| class="wikitable"
+|-
+! Year !! Film !! Nominees
+|-
+! rowspan="4" | [[2018 in film|2018]]
+! colspan="2" | Best Sound Mixing
+|- style="background:#FAEB86"
+|'''''[[Bohemian Rhapsody (film)|Bohemian Rhapsody]]''''' || '''[[Paul Massey]]'''
+|-
+! colspan="2" | Best Sound Editing
+|-
+| ''[[A Quiet Place (film)|A Quiet Place]]'' || [[Ethan Van der Ryn]]
+|}`);
+  assert.deepEqual(r.map((x) => [x.ano, x.filme, x.secao, x.venceu]), [
+    [2018, 'Bohemian Rhapsody', 'Best Sound Mixing', true],
+    [2018, 'A Quiet Place', 'Best Sound Editing', false]
+  ]);
 });
 
 test('a chave ignora acento, pontuação, artigo e subtítulo', () => {

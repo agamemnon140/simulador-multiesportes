@@ -6,27 +6,27 @@
  "categorias_anos": 208,
  "momentos": {
   "dezembro": {
-   "perda": 1.581,
-   "perda_igual": 2.425,
+   "perda": 1.584,
+   "perda_igual": 2.426,
    "perda_silver": null,
-   "acerto": 0.452,
+   "acerto": 0.442,
    "acerto_silver": null,
-   "brier_indicacao": 0.12,
+   "brier_indicacao": 0.119,
    "por_categoria": {
     "filme": {
-     "perda": 1.988,
-     "acerto": 0.462
+     "perda": 2.017,
+     "acerto": 0.385
     },
     "direcao": {
-     "perda": 1.337,
+     "perda": 1.338,
      "acerto": 0.423
     },
     "ator": {
-     "perda": 1.656,
+     "perda": 1.655,
      "acerto": 0.385
     },
     "atriz": {
-     "perda": 1.542,
+     "perda": 1.541,
      "acerto": 0.462
     },
     "ator_coadj": {
@@ -38,25 +38,25 @@
      "acerto": 0.346
     },
     "roteiro_original": {
-     "perda": 1.366,
+     "perda": 1.36,
      "acerto": 0.462
     },
     "roteiro_adaptado": {
-     "perda": 1.606,
+     "perda": 1.605,
      "acerto": 0.577
     }
    }
   },
   "janeiro": {
-   "perda": 1.093,
+   "perda": 1.09,
    "perda_igual": 2.397,
    "perda_silver": null,
-   "acerto": 0.649,
+   "acerto": 0.644,
    "acerto_silver": null,
-   "brier_indicacao": 0.117,
+   "brier_indicacao": 0.115,
    "por_categoria": {
     "filme": {
-     "perda": 1.332,
+     "perda": 1.283,
      "acerto": 0.654
     },
     "direcao": {
@@ -64,24 +64,24 @@
      "acerto": 0.692
     },
     "ator": {
-     "perda": 1.157,
+     "perda": 1.158,
      "acerto": 0.615
     },
     "atriz": {
-     "perda": 0.948,
+     "perda": 0.945,
      "acerto": 0.654
     },
     "ator_coadj": {
-     "perda": 0.792,
+     "perda": 0.794,
      "acerto": 0.731
     },
     "atriz_coadj": {
-     "perda": 1.221,
+     "perda": 1.22,
      "acerto": 0.692
     },
     "roteiro_original": {
-     "perda": 0.999,
-     "acerto": 0.615
+     "perda": 1.026,
+     "acerto": 0.577
     },
     "roteiro_adaptado": {
      "perda": 1.236,
@@ -90,19 +90,19 @@
    }
   },
   "indicações": {
-   "perda": 0.974,
-   "perda_igual": 1.658,
-   "perda_silver": 1.292,
-   "acerto": 0.668,
-   "acerto_silver": 0.683,
+   "perda": 0.989,
+   "perda_igual": 1.659,
+   "perda_silver": 1.298,
+   "acerto": 0.659,
+   "acerto_silver": 0.673,
    "brier_indicacao": null,
    "por_categoria": {
     "filme": {
-     "perda": 1.254,
+     "perda": 1.269,
      "acerto": 0.654
     },
     "direcao": {
-     "perda": 0.942,
+     "perda": 0.913,
      "acerto": 0.654
     },
     "ator": {
@@ -122,8 +122,8 @@
      "acerto": 0.731
     },
     "roteiro_original": {
-     "perda": 0.835,
-     "acerto": 0.654
+     "perda": 0.97,
+     "acerto": 0.577
     },
     "roteiro_adaptado": {
      "perda": 1.063,
@@ -132,20 +132,20 @@
    }
   },
   "véspera": {
-   "perda": 0.669,
-   "perda_igual": 1.658,
-   "perda_silver": 1.071,
-   "acerto": 0.784,
-   "acerto_silver": 0.779,
+   "perda": 0.676,
+   "perda_igual": 1.659,
+   "perda_silver": 1.077,
+   "acerto": 0.788,
+   "acerto_silver": 0.774,
    "brier_indicacao": null,
    "por_categoria": {
     "filme": {
-     "perda": 0.971,
-     "acerto": 0.654
+     "perda": 0.975,
+     "acerto": 0.615
     },
     "direcao": {
      "perda": 0.646,
-     "acerto": 0.769
+     "acerto": 0.808
     },
     "ator": {
      "perda": 0.824,
@@ -164,8 +164,8 @@
      "acerto": 0.923
     },
     "roteiro_original": {
-     "perda": 0.504,
-     "acerto": 0.731
+     "perda": 0.556,
+     "acerto": 0.769
     },
     "roteiro_adaptado": {
      "perda": 0.884,

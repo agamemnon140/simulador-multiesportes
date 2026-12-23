@@ -1,5 +1,5 @@
 // Bilheteria e notas da crítica de cada filme que aparece em data/oscar/indicacoes.csv (de 1999 em
-// diante), tiradas do artigo do filme na Wikipédia em inglês: a bilheteria mundial do quadro de
+// diante; as séries do Emmy ficam de fora), tiradas do artigo do filme na Wikipédia em inglês: a bilheteria mundial do quadro de
 // informações ("gross") e as notas do Rotten Tomatoes (% de críticas positivas) e do Metacritic
 // (0–100) citadas na seção de recepção. 50 artigos por pedido à API.
 //
@@ -14,6 +14,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { lerCsv, escreverCsv } from '../../engine/csv.mjs';
 import { extrairDadosFilme } from '../../engine/oscar/filme.mjs';
+import { TV } from '../../engine/oscar/dados.mjs';
 
 const arq = (f) => new URL(`../../data/oscar/${f}`, import.meta.url);
 const CABECALHO = { 'User-Agent': 'simulador-multiesportes (+https://github.com/agamemnon140/simulador-multiesportes)' };
@@ -22,7 +23,8 @@ const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
 const ind = lerCsv(readFileSync(arq('indicacoes.csv'), 'utf8'));
 const anoMax = Math.max(...ind.map((r) => +r.ano));
 const anoDe = new Map();
-for (const r of ind) if (r.pagina && +r.ano >= 1999) anoDe.set(r.pagina, Math.max(anoDe.get(r.pagina) ?? 0, +r.ano));
+// Séries de TV não têm bilheteria.
+for (const r of ind) if (r.pagina && +r.ano >= 1999 && !TV.includes(r.categoria)) anoDe.set(r.pagina, Math.max(anoDe.get(r.pagina) ?? 0, +r.ano));
 
 const antigos = existsSync(arq('filmes.csv')) ? lerCsv(readFileSync(arq('filmes.csv'), 'utf8')) : [];
 const porPagina = new Map(antigos.map((r) => [r.pagina, r]));

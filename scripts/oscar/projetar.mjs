@@ -1,13 +1,14 @@
 // Projeção do Oscar: em que ponto da temporada de prêmios estamos, a chance de indicação e de
-// vitória de cada candidato nas 8 categorias principais, o quanto cada prêmio antecedente acerta
+// vitória de cada candidato nas 8 categorias principais e nas 12 outras (técnicas, trilha, canção,
+// animação, internacional, documentário), a previsão do Emmy (séries e atuações), o quanto cada prêmio antecedente acerta
 // o Oscar e o histórico de quem ganhou o quê. O "e se" (escolher vencedores de prêmios que
 // ainda não saíram) roda no navegador com o mesmo motor, a partir de data/oscar/indicacoes.csv.
 import { readFileSync, existsSync } from 'node:fs';
 import { lerCsv } from '../../engine/csv.mjs';
 import { mulberry32 } from '../../engine/rng.mjs';
-import { CATEGORIAS, PESSOAIS } from '../../engine/oscar/dados.mjs';
-import { prepararBase, eventosNosDados, eventosDoModelo, preverCategoria, ajustar, PRECURSORES, PREMIOS, EXTRAS, EXTRAS_FILME, vagas } from '../../engine/oscar/modelo.mjs';
-import { correlacoes, historico, notasEBilheteria } from '../../engine/oscar/correlacoes.mjs';
+import { CATEGORIAS, TECNICAS, TV, PESSOAIS } from '../../engine/oscar/dados.mjs';
+import { prepararBase, eventosNosDados, eventosDoModelo, preverCategoria, ajustar, PRECURSORES, PREMIOS, SINDICATOS, EXTRAS_FILME, vagas } from '../../engine/oscar/modelo.mjs';
+import { correlacoes, historico, notasEBilheteria, repeticaoEmmy } from '../../engine/oscar/correlacoes.mjs';
 import { chaveFilme } from '../../engine/oscar/dados.mjs';
 
 const arq = (f) => new URL(`../../data/oscar/${f}`, import.meta.url);
@@ -16,15 +17,24 @@ const r4 = (x) => +x.toFixed(4);
 
 export const NOMES_CATEGORIA = {
   filme: 'Melhor filme', direcao: 'Direção', ator: 'Ator', atriz: 'Atriz', ator_coadj: 'Ator coadjuvante',
-  atriz_coadj: 'Atriz coadjuvante', roteiro_original: 'Roteiro original', roteiro_adaptado: 'Roteiro adaptado'
+  atriz_coadj: 'Atriz coadjuvante', roteiro_original: 'Roteiro original', roteiro_adaptado: 'Roteiro adaptado',
+  fotografia: 'Fotografia', montagem: 'Montagem', direcao_arte: 'Direção de arte', figurino: 'Figurino', maquiagem: 'Maquiagem e penteado',
+  som: 'Som', efeitos: 'Efeitos visuais', trilha: 'Trilha sonora', cancao: 'Canção original', animacao: 'Animação',
+  internacional: 'Filme internacional', documentario: 'Documentário',
+  serie_drama: 'Série de drama', serie_comedia: 'Série de comédia', serie_limitada: 'Minissérie ou antologia',
+  ator_drama: 'Ator em drama', atriz_drama: 'Atriz em drama', ator_comedia: 'Ator em comédia', atriz_comedia: 'Atriz em comédia',
+  ator_limitada: 'Ator em minissérie', atriz_limitada: 'Atriz em minissérie'
 };
 export const NOMES_PREMIO = {
   oscar: 'Oscar', globo: 'Globo de Ouro', cca: 'Critics Choice', sag: 'SAG (Actor Awards)', dga: 'DGA (diretores)',
   pga: 'PGA (produtores)', wga: 'WGA (roteiristas)', bafta: 'BAFTA',
   nyfcc: 'Críticos de Nova York', lafca: 'Críticos de Los Angeles', nbr: 'National Board of Review', nsfc: 'National Society of Film Critics',
-  festival: 'Cannes, Veneza ou Berlim', tiff: 'Público de Toronto'
+  festival: 'Cannes, Veneza ou Berlim', tiff: 'Público de Toronto', emmy: 'Emmy',
+  asc: 'ASC (fotógrafos)', ace: 'ACE Eddie (montadores)', adg: 'ADG (diretores de arte)', cdg: 'CDG (figurinistas)',
+  muahs: 'MUAHS (maquiadores)', cas: 'CAS (mixagem de som)', mpse: 'MPSE (edição de som)', ves: 'VES (efeitos visuais)', annie: 'Annie (animação)'
 };
-const VESPERA = [...PREMIOS.flatMap((p) => [`${p}:ind`, `${p}:venc`]), 'oscar:ind'];
+const VESPERA = [...PREMIOS, ...SINDICATOS].flatMap((p) => [`${p}:ind`, `${p}:venc`]).concat('oscar:ind', 'emmy:ind');
+const GRUPO = (cat) => (TV.includes(cat) ? 'emmy' : TECNICAS.includes(cat) ? 'tecnica' : 'principal');
 const ANOS_HIST = (ate) => Array.from({ length: ate - 2000 }, (_, i) => 2000 + i);
 
 function carregar() {
@@ -87,10 +97,13 @@ export function projetar({ n = 10000, ate = null } = {}) {
   const datas = eventos.map((e) => dataDe[e]).filter(Boolean).sort();
   const atualizado = datas.at(-1) ?? `${ano}-12-01`;
 
-  const categorias = CATEGORIAS.map((cat, i) => {
+  const reDepois = new RegExp(`^(sag|dga|pga|wga|bafta|oscar|emmy|${SINDICATOS.join('|')}):`);
+  const todas = [...CATEGORIAS, ...TECNICAS, ...TV];
+  const comEmmy = eventos.includes('emmy:ind');
+  const categorias = todas.map((cat, i) => {
     const prev = preverCategoria(base, cat, ano, eventos, { n, rnd: mulberry32(9900 + i) });
     // Notas e bilheteria para mostrar mesmo quando o modelo já não usa (de janeiro em diante).
-    const vista = preverCategoria(base, cat, ano, eventos.filter((e) => !e.startsWith('globo:v') && !e.startsWith('cca:v') && !/^(sag|dga|pga|wga|bafta|oscar):/.test(e)), { n: 1, rnd: mulberry32(1) });
+    const vista = preverCategoria(base, cat, ano, eventos.filter((e) => !e.startsWith('globo:v') && !e.startsWith('cca:v') && !reDepois.test(e)), { n: 1, rnd: mulberry32(1) });
     const xVista = Object.fromEntries(vista.cands.map((c) => [c.chave, c.x]));
     const aj = prev.ajuste;
     const pessoal = PESSOAIS.has(cat);
@@ -101,6 +114,7 @@ export function projetar({ n = 10000, ate = null } = {}) {
           if (!eventos.includes(`${p}:ind`)) continue;
           premios[p] = c.x[`${p}_venc`] ? 'v' : c.x[`${p}_ind`] ? 'i' : '';
         }
+        if (GRUPO(cat) === 'emmy') premios.emmy = c.x.emmy_anterior ? 'v' : c.x.emmy_ind_anterior ? 'i' : '';
         const extras = {};
         const xv = { ...(xVista[c.chave] ?? {}), ...c.x };
         if (xVista[c.chave]) for (const k of ['criticos', 'festival', 'tiff', 'nota', 'bilheteria']) if (xVista[c.chave][k] != null) xv[k] = xVista[c.chave][k];
@@ -115,6 +129,8 @@ export function projetar({ n = 10000, ate = null } = {}) {
     const completo = ajustar(base, cat, ano, VESPERA);
     return {
       id: cat,
+      grupo: GRUPO(cat),
+      com_lista: GRUPO(cat) === 'emmy' ? comEmmy : comOscar,
       nome: NOMES_CATEGORIA[cat],
       vagas: vagas(cat, ano - 1, base),
       candidatos: cands,
@@ -129,10 +145,10 @@ export function projetar({ n = 10000, ate = null } = {}) {
 
   // Listas de indicados dos prêmios desta temporada (para a seção Prêmios e o "e se").
   const premios = [];
-  for (const p of PREMIOS) {
+  for (const p of [...PREMIOS, ...SINDICATOS]) {
     if (!eventos.includes(`${p}:ind`)) continue;
     const vistos = new Set();
-    for (const cat of [...CATEGORIAS, 'roteiro']) {
+    for (const cat of [...CATEGORIAS, 'roteiro', ...TECNICAS, ...TV]) {
       const m = base[p]?.[cat]?.[ano];
       if (!m?.size) continue;
       const pessoal = PESSOAIS.has(cat);
@@ -142,7 +158,7 @@ export function projetar({ n = 10000, ate = null } = {}) {
         if (vistos.has(id)) continue;
         vistos.add(id);
         const ind = [...m].filter(([, r]) => (r.sub || '') === sub).map(([chave, r]) => ({ chave, nome: pessoal ? r.pessoa : r.filme, filme: r.filme, venceu: eventos.includes(`${p}:venc`) && r.venceu }));
-        premios.push({ premio: p, categoria: cat, sub, decidido: eventos.includes(`${p}:venc`), indicados: ind });
+        premios.push({ premio: p, categoria: cat, grupo: cat === 'roteiro' ? 'principal' : GRUPO(cat), sub, decidido: eventos.includes(`${p}:venc`), indicados: ind });
       }
     }
   }
@@ -153,17 +169,19 @@ export function projetar({ n = 10000, ate = null } = {}) {
     tipo: c.evento.split(':')[1],
     data: c.data,
     estimada: c.estimada === '1',
-    feito: c.evento === 'oscar:venc' ? false : eventos.includes(c.evento)
+    feito: c.evento === 'oscar:venc' || c.evento === 'emmy:venc' ? false : eventos.includes(c.evento)
   }));
 
   const anosHist = ANOS_HIST(ano);
-  const backtest = existsSync(arq('backtest.json')) ? JSON.parse(ler('backtest.json')) : null;
+  const lerJson = (f) => (existsSync(arq(f)) ? JSON.parse(ler(f)) : null);
+  const backtest = lerJson('backtest.json');
   const evolucao = {};
   const previsoes = [];
   for (const c of categorias) {
     for (const x of c.candidatos) {
       if (x.venc >= 0.001 || x.ind >= 0.01) evolucao[`${c.id}|${x.chave}`] = { venc: x.venc, ind: x.ind };
-      if (x.venc >= 0.001) previsoes.push({ jogo: `${cerimonia}:${c.id}:${x.chave}`, data_jogo: dataDe['oscar:venc'] ?? null, indicacao: x.ind, vitoria: x.venc });
+      const emmy = c.grupo === 'emmy';
+      if (x.venc >= 0.001) previsoes.push({ jogo: `${emmy ? 'emmy' : ''}${cerimonia}:${c.id}:${x.chave}`, data_jogo: dataDe[emmy ? 'emmy:venc' : 'oscar:venc'] ?? null, indicacao: x.ind, vitoria: x.venc });
     }
   }
 
@@ -181,12 +199,16 @@ export function projetar({ n = 10000, ate = null } = {}) {
     nomes_premio: NOMES_PREMIO,
     categorias,
     premios,
-    correlacoes: correlacoes(base, anosHist),
+    correlacoes: correlacoes(base, anosHist, { categorias: todas }),
     correlacoes_extras: correlacoes(base, anosHist, { extras: true }),
+    correlacoes_emmy: repeticaoEmmy(base, anosHist, TV),
     notas_bilheteria: notasEBilheteria(base, anosHist, (a, r) => dadosPorPagina(base, a, r)),
-    historico: historico(base, anosHist),
+    historico: historico(base, anosHist, todas),
     anos_historico: [anosHist[0], anosHist.at(-1)],
     backtest,
+    backtest_tecnicas: lerJson('backtest_tecnicas.json'),
+    backtest_emmy: lerJson('backtest_emmy.json'),
+    emmy: { cerimonia_ano: cerimonia, edicao: cerimonia - 1948, com_lista: comEmmy }, // 1º Emmy em 1949
     previsoes,
     evolucao
   };

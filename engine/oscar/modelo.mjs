@@ -14,9 +14,16 @@
 // Eventos: cada prêmio tem dois momentos, "ind" (indicações) e "venc" (vencedor). O modelo de um
 // momento da temporada usa só os eventos já acontecidos e é reajustado com esses mesmos eventos em
 // todos os anos de treino, então a chance de dezembro é honesta para dezembro.
-import { CATEGORIAS, PESSOAIS, chaveDe, chaveFilme } from './dados.mjs';
+import { CATEGORIAS, TECNICAS, TV, PESSOAIS, alvoDe, chaveDe, chaveFilme } from './dados.mjs';
 
 export const PREMIOS = ['globo', 'cca', 'sag', 'dga', 'pga', 'wga', 'bafta'];
+// Sindicatos das categorias técnicas: fotógrafos (ASC), montadores (ACE Eddie), diretores de arte
+// (ADG), figurinistas (CDG), maquiadores (MUAHS), mixadores (CAS) e editores de som (MPSE Golden
+// Reel), efeitos visuais (VES) e animação (Annie).
+export const SINDICATOS = ['asc', 'ace', 'adg', 'cdg', 'muahs', 'cas', 'mpse', 'ves', 'annie'];
+const ehTecnica = new Set(TECNICAS);
+const ehTV = new Set(TV);
+const ehPrincipal = new Set(CATEGORIAS); // só as 8 principais do cinema usam críticos, festivais e Toronto
 // Grupos de críticos dos EUA (só o vencedor) e festivais: entram como contagem e marcas, não um
 // coeficiente por grupo (são poucos anos para tantos coeficientes).
 export const CRITICOS = ['nyfcc', 'lafca', 'nbr', 'nsfc'];
@@ -34,12 +41,36 @@ export const PRECURSORES = {
   ator_coadj: [['globo', 'ator_coadj'], ['cca', 'ator_coadj'], ['sag', 'ator_coadj'], ['bafta', 'ator_coadj']],
   atriz_coadj: [['globo', 'atriz_coadj'], ['cca', 'atriz_coadj'], ['sag', 'atriz_coadj'], ['bafta', 'atriz_coadj']],
   roteiro_original: [['globo', 'roteiro'], ['cca', 'roteiro_original'], ['wga', 'roteiro_original'], ['bafta', 'roteiro_original']],
-  roteiro_adaptado: [['globo', 'roteiro'], ['cca', 'roteiro_adaptado'], ['wga', 'roteiro_adaptado'], ['bafta', 'roteiro_adaptado']]
+  roteiro_adaptado: [['globo', 'roteiro'], ['cca', 'roteiro_adaptado'], ['wga', 'roteiro_adaptado'], ['bafta', 'roteiro_adaptado']],
+  fotografia: [['asc', 'fotografia'], ['cca', 'fotografia'], ['bafta', 'fotografia']],
+  montagem: [['ace', 'montagem'], ['cca', 'montagem'], ['bafta', 'montagem']],
+  direcao_arte: [['adg', 'direcao_arte'], ['cca', 'direcao_arte'], ['bafta', 'direcao_arte']],
+  figurino: [['cdg', 'figurino'], ['cca', 'figurino'], ['bafta', 'figurino']],
+  maquiagem: [['muahs', 'maquiagem'], ['cca', 'maquiagem'], ['bafta', 'maquiagem']],
+  som: [['cas', 'som'], ['mpse', 'som'], ['cca', 'som'], ['bafta', 'som']],
+  efeitos: [['ves', 'efeitos'], ['cca', 'efeitos'], ['bafta', 'efeitos']],
+  trilha: [['globo', 'trilha'], ['cca', 'trilha'], ['bafta', 'trilha']],
+  cancao: [['globo', 'cancao'], ['cca', 'cancao']],
+  animacao: [['annie', 'animacao'], ['pga', 'animacao'], ['globo', 'animacao'], ['cca', 'animacao'], ['bafta', 'animacao']],
+  internacional: [['globo', 'internacional'], ['cca', 'internacional'], ['bafta', 'internacional']],
+  documentario: [['pga', 'documentario'], ['dga', 'documentario'], ['bafta', 'documentario']],
+  // Emmy: Globo de Ouro, Critics Choice, SAG e, nas séries, PGA e WGA de TV (todos antes do Emmy).
+  serie_drama: [['globo', 'serie_drama'], ['cca', 'serie_drama'], ['sag', 'serie_drama'], ['pga', 'serie_drama'], ['wga', 'serie_drama']],
+  serie_comedia: [['globo', 'serie_comedia'], ['cca', 'serie_comedia'], ['sag', 'serie_comedia'], ['pga', 'serie_comedia'], ['wga', 'serie_comedia']],
+  serie_limitada: [['globo', 'serie_limitada'], ['cca', 'serie_limitada'], ['pga', 'serie_limitada']],
+  ator_drama: [['globo', 'ator_drama'], ['cca', 'ator_drama'], ['sag', 'ator_drama']],
+  atriz_drama: [['globo', 'atriz_drama'], ['cca', 'atriz_drama'], ['sag', 'atriz_drama']],
+  ator_comedia: [['globo', 'ator_comedia'], ['cca', 'ator_comedia'], ['sag', 'ator_comedia']],
+  atriz_comedia: [['globo', 'atriz_comedia'], ['cca', 'atriz_comedia'], ['sag', 'atriz_comedia']],
+  ator_limitada: [['globo', 'ator_limitada'], ['cca', 'ator_limitada'], ['sag', 'ator_limitada']],
+  atriz_limitada: [['globo', 'atriz_limitada'], ['cca', 'atriz_limitada'], ['sag', 'atriz_limitada']]
 };
 
 // Quantos indicados por categoria. Melhor filme: 5 até 2008, de 5 a 10 (pelo voto) de 2011 a 2020
-// e 10 desde 2021; para o ano projetado vale o número do ano anterior.
+// e 10 desde 2021; para o ano projetado vale o número do ano anterior. Nas técnicas também vale o
+// número do ano (efeitos e maquiagem tinham 3, animação 3 em alguns anos, canção de 2 a 5).
 export function vagas(categoria, ano, base) {
+  if (ehTecnica.has(categoria) || ehTV.has(categoria)) return base?.[alvoDe(categoria)]?.[categoria]?.[ano]?.size || 5;
   if (categoria !== 'filme') return 5;
   const osc = base?.oscar?.filme?.[ano];
   if (osc?.size) return osc.size;
@@ -47,6 +78,8 @@ export function vagas(categoria, ano, base) {
 }
 
 export const PADRAO = { desde: 2000, lambdaInd: 1, lambdaVenc: 1 };
+// No Emmy o sinal dos prêmios anteriores é fraco e a penalidade maior ganha no backtest (λ 3).
+export const PADRAO_EMMY = { ...PADRAO, lambdaInd: 3, lambdaVenc: 3 };
 // Dados do artigo de cada filme que entram no modelo (decidido no backtest): 'filmes:nota'
 // (Metacritic) e 'filmes:bilheteria'. Ficam na lista de eventos como os prêmios.
 export const EXTRAS_FILME = ['filmes:nota', 'filmes:bilheteria'];
@@ -82,12 +115,15 @@ export function prepararBase(linhas, filmes = []) {
 // vencedor. É assim que a projeção sabe em que ponto da temporada está.
 export function eventosNosDados(base, ano) {
   const ev = [];
-  for (const p of ['oscar', ...PREMIOS, ...EXTRAS]) {
-    const cats = Object.values(base[p] ?? {}).map((porAno) => porAno[ano]).filter(Boolean);
+  for (const p of ['oscar', 'emmy', ...PREMIOS, ...SINDICATOS, ...EXTRAS]) {
+    // Nos prêmios com cinema e TV, o momento é o das categorias principais de cinema: as outras saem no
+    // mesmo dia ou, quando saem antes (PGA de documentário, WGA de TV), esperam por elas.
+    const vale = (cat) => (p === 'emmy' || SINDICATOS.includes(p) || EXTRAS.includes(p) ? true : ehPrincipal.has(cat) || cat === 'roteiro');
+    const cats = Object.entries(base[p] ?? {}).filter(([cat]) => vale(cat)).map(([, porAno]) => porAno[ano]).filter(Boolean);
     if (!cats.length) continue;
     if (EXTRAS.includes(p)) { ev.push(`${p}:venc`); continue; }
     ev.push(`${p}:ind`);
-    if (p !== 'oscar' && cats.some((m) => [...m.values()].some((r) => r.venceu))) ev.push(`${p}:venc`);
+    if (p !== 'oscar' && p !== 'emmy' && cats.some((m) => [...m.values()].some((r) => r.venceu))) ev.push(`${p}:venc`);
   }
   return ev;
 }
@@ -100,21 +136,34 @@ export function nomesCaracteristicas(categoria, eventos) {
     if (tem.has(`${p}:ind`)) nomes.push(`${p}_ind`);
     if (tem.has(`${p}:venc`)) nomes.push(`${p}_venc`);
   }
-  if (CRITICOS.some((g) => tem.has(`${g}:venc`))) nomes.push('criticos');
-  if (tem.has('festival:venc') && catFestival(categoria)) nomes.push('festival');
-  if (tem.has('tiff:venc')) nomes.push('tiff');
-  if (tem.has('filmes:nota')) nomes.push('nota');
-  if (tem.has('filmes:bilheteria')) nomes.push('bilheteria');
+  const tecnica = ehTecnica.has(categoria);
+  const tv = ehTV.has(categoria);
+  const alvo = alvoDe(categoria);
+  const principal = ehPrincipal.has(categoria);
+  if (principal && CRITICOS.some((g) => tem.has(`${g}:venc`))) nomes.push('criticos');
+  if (principal && tem.has('festival:venc') && catFestival(categoria)) nomes.push('festival');
+  if (principal && tem.has('tiff:venc')) nomes.push('tiff');
+  if (!tv && tem.has('filmes:nota')) nomes.push('nota');
+  if (!tv && tem.has('filmes:bilheteria')) nomes.push('bilheteria');
+  // No Emmy, o do ano anterior na mesma categoria (as séries e os atores se repetem de um ano para o outro).
+  if (tv) nomes.push('emmy_ind_anterior', 'emmy_anterior');
   // O "tamanho" do filme nos prêmios já anunciados: quantas indicações ele soma em todas as
   // categorias (dividido por 10). Separa o filme do ano de quem tem uma indicação só. Depois da
   // lista do Oscar, quem faz esse papel é o resto da lista do filme no Oscar (abaixo).
-  if (!tem.has('oscar:ind') && PREMIOS.some((p) => tem.has(`${p}:ind`))) nomes.push('filme_total');
+  if (!tem.has(`${alvo}:ind`) && PREMIOS.some((p) => tem.has(`${p}:ind`))) nomes.push('filme_total');
   // Depois das indicações do Oscar: o resto da lista do filme (o "tamanho" dele na cerimônia).
-  if (tem.has('oscar:ind') && !PESSOAIS.has(categoria)) {
+  if (tv && tem.has('emmy:ind')) {
+    // Depois das indicações do Emmy: a série indicada a melhor série, e quantas atuações dela.
+    if (!categoria.startsWith('serie')) nomes.push('emmy_serie');
+    nomes.push('emmy_atuacoes');
+  }
+  if (!tv && tem.has('oscar:ind') && !PESSOAIS.has(categoria)) {
     if (categoria !== 'filme') nomes.push('osc_filme');
     if (categoria !== 'direcao') nomes.push('osc_direcao');
     if (!categoria.startsWith('roteiro')) nomes.push('osc_roteiro');
     nomes.push('osc_atuacoes');
+    // Nas técnicas: quantas outras indicações técnicas o filme tem (o filme "de artesanato" do ano).
+    if (tecnica) nomes.push('osc_tecnicas');
   }
   return nomes;
 }
@@ -122,13 +171,29 @@ export function nomesCaracteristicas(categoria, eventos) {
 // Filmes com indicação ao Oscar no ano, por chave de filme: categorias e nº de atuações.
 function filmesNoOscar(base, ano) {
   const f = new Map();
-  for (const cat of CATEGORIAS) {
+  for (const cat of [...CATEGORIAS, ...TECNICAS]) {
     for (const r of base.oscar?.[cat]?.[ano]?.values() ?? []) {
       const k = chaveFilme(r.filme);
       if (!k) continue;
-      const x = f.get(k) ?? { cats: new Set(), atuacoes: 0 };
+      const x = f.get(k) ?? { cats: new Set(), atuacoes: 0, tecnicas: 0 };
       x.cats.add(cat);
       if (PESSOAIS.has(cat)) x.atuacoes++;
+      if (ehTecnica.has(cat)) x.tecnicas++;
+      f.set(k, x);
+    }
+  }
+  return f;
+}
+
+// Séries com indicação ao Emmy no ano: se concorre a melhor série e quantas atuações tem.
+function seriesNoEmmy(base, ano) {
+  const f = new Map();
+  for (const cat of TV) {
+    for (const r of base.emmy?.[cat]?.[ano]?.values() ?? []) {
+      const k = chaveFilme(r.filme);
+      if (!k) continue;
+      const x = f.get(k) ?? { serie: false, atuacoes: 0 };
+      if (cat.startsWith('serie')) x.serie = true; else x.atuacoes++;
       f.set(k, x);
     }
   }
@@ -136,11 +201,13 @@ function filmesNoOscar(base, ano) {
 }
 
 // Indicações de cada filme (por chave) nos prêmios antecedentes já anunciados, em todas as categorias.
-function totalPorFilme(base, ano, tem) {
+function totalPorFilme(base, ano, tem, tv = false) {
   const t = new Map();
   for (const p of PREMIOS) {
     if (!tem.has(`${p}:ind`)) continue;
-    for (const porAno of Object.values(base[p] ?? {})) {
+    for (const [cat, porAno] of Object.entries(base[p] ?? {})) {
+      // O tamanho do filme é medido nas categorias principais; o da série, nas de TV.
+      if (tv ? !ehTV.has(cat) : ehTecnica.has(cat) || ehTV.has(cat)) continue;
       for (const r of porAno[ano]?.values() ?? []) {
         const k = chaveFilme(r.filme);
         if (k) t.set(k, (t.get(k) ?? 0) + 1);
@@ -187,7 +254,9 @@ function naOposta(base, categoria, ano) {
 export function candidatos(base, categoria, ano, eventos, { fixos = {} } = {}) {
   const tem = new Set(eventos);
   const nomes = nomesCaracteristicas(categoria, eventos);
-  const oscar = base.oscar?.[categoria]?.[ano];
+  const alvo = alvoDe(categoria);
+  const tv = ehTV.has(categoria);
+  const oscar = base[alvo]?.[categoria]?.[ano]; // a lista do prêmio previsto (Oscar ou Emmy)
   const porChave = new Map();
   const pegar = (chave, reg) => {
     let c = porChave.get(chave);
@@ -211,21 +280,22 @@ export function candidatos(base, categoria, ano, eventos, { fixos = {} } = {}) {
   }
   // Críticos e festivais: somam às marcas de quem já está no grupo e põem no grupo quem venceu.
   const pessoal = PESSOAIS.has(categoria);
+  const principal = ehPrincipal.has(categoria); // nas técnicas e na TV, críticos e festivais não entram
   for (const g of CRITICOS) {
-    if (!tem.has(`${g}:venc`)) continue;
+    if (!principal || !tem.has(`${g}:venc`)) continue;
     for (const [chave, reg] of base[g]?.[catCritico(g, categoria)]?.[ano] ?? []) {
       const c = pegar(chave, reg);
       c.x.criticos = (c.x.criticos ?? 0) + 1;
     }
   }
   const cf = catFestival(categoria);
-  if (tem.has('festival:venc') && cf) {
+  if (principal && tem.has('festival:venc') && cf) {
     for (const [chave, reg] of base.festival?.[cf]?.[ano] ?? []) {
       if (cf === 'filme' && pessoal) continue;
       pegar(chave, reg).x.festival = 1;
     }
   }
-  if (tem.has('tiff:venc')) {
+  if (principal && tem.has('tiff:venc')) {
     // Prêmio do público de Toronto é do filme: em atuação, marca quem está no filme (não põe no grupo).
     const tiff = base.tiff?.filme?.[ano];
     if (tiff) {
@@ -235,25 +305,42 @@ export function candidatos(base, categoria, ano, eventos, { fixos = {} } = {}) {
   }
   const oposta = naOposta(base, categoria, ano);
   for (const k of [...porChave.keys()]) if (oposta.has(k) && !oscar?.has(k)) porChave.delete(k);
+  if (tv) {
+    // Indicados ao Emmy do ano anterior entram no grupo (quem já foi indicado tende a voltar).
+    for (const [chave, reg] of base.emmy?.[categoria]?.[ano - 1] ?? []) {
+      const c = pegar(chave, reg);
+      c.x.emmy_ind_anterior = 1;
+      if (reg.venceu) c.x.emmy_anterior = 1;
+    }
+  }
   if (PREMIOS.some((p) => tem.has(`${p}:ind`))) { // calculado sempre: o treino da vitória antes da lista usa
-    const tot = totalPorFilme(base, ano, tem);
+    const tot = totalPorFilme(base, ano, tem, tv);
     for (const c of porChave.values()) c.x.filme_total = (tot.get(chaveFilme(c.filme)) ?? 0) / 10;
   }
-  const comOscar = tem.has('oscar:ind') && oscar?.size;
+  const comOscar = tem.has(`${alvo}:ind`) && oscar?.size;
   if (comOscar) {
     // Depois das indicações, os candidatos são só os indicados.
     for (const k of [...porChave.keys()]) if (!oscar.has(k)) porChave.delete(k);
     for (const [k, reg] of oscar) pegar(k, reg);
-    const filmes = filmesNoOscar(base, ano);
-    for (const c of porChave.values()) {
-      const f = filmes.get(chaveFilme(c.filme)) ?? { cats: new Set(), atuacoes: 0 };
+    if (tv) {
+      const series = seriesNoEmmy(base, ano);
+      for (const c of porChave.values()) {
+        const f = series.get(chaveFilme(c.filme)) ?? { serie: false, atuacoes: 0 };
+        c.x.emmy_serie = f.serie ? 1 : 0;
+        c.x.emmy_atuacoes = f.atuacoes - (PESSOAIS.has(categoria) ? 1 : 0);
+      }
+    }
+    const filmes = tv ? new Map() : filmesNoOscar(base, ano);
+    for (const c of tv ? [] : porChave.values()) {
+      const f = filmes.get(chaveFilme(c.filme)) ?? { cats: new Set(), atuacoes: 0, tecnicas: 0 };
       c.x.osc_filme = f.cats.has('filme') ? 1 : 0;
       c.x.osc_direcao = f.cats.has('direcao') ? 1 : 0;
       c.x.osc_roteiro = f.cats.has('roteiro_original') || f.cats.has('roteiro_adaptado') ? 1 : 0;
       c.x.osc_atuacoes = f.atuacoes - (PESSOAIS.has(categoria) ? 1 : 0);
+      if (ehTecnica.has(categoria)) c.x.osc_tecnicas = Math.max(0, f.tecnicas - 1) / 3;
     }
   }
-  if (tem.has('filmes:nota') || tem.has('filmes:bilheteria')) {
+  if (!tv && (tem.has('filmes:nota') || tem.has('filmes:bilheteria'))) {
     // A página do filme: a do candidato, ou a de qualquer linha do mesmo filme no ano.
     const paginaDe = paginasDoAno(base, ano);
     for (const c of porChave.values()) {
@@ -359,23 +446,24 @@ export function ajustarCondicional(grupos, d, lambda) {
 
 // Ajusta as duas etapas de uma categoria nos anos [desde, anoAlvo), com os eventos dados.
 export function ajustar(base, categoria, anoAlvo, eventos, opcoes = {}) {
-  const { desde, lambdaInd, lambdaVenc, anosTreino } = { ...PADRAO, ...opcoes };
-  const evTreino = eventos.filter((e) => e !== 'oscar:ind');
-  const comOscar = eventos.includes('oscar:ind');
+  const { desde, lambdaInd, lambdaVenc, anosTreino } = { ...(ehTV.has(categoria) ? PADRAO_EMMY : PADRAO), ...opcoes };
+  const alvo = alvoDe(categoria);
+  const evTreino = eventos.filter((e) => e !== `${alvo}:ind`);
+  const comOscar = eventos.includes(`${alvo}:ind`);
   const anos = anosTreino ?? Array.from({ length: anoAlvo - desde }, (_, i) => desde + i);
   const linhasInd = [];
   const gruposVenc = [];
   const foraPorAno = [];
   let nomesInd = null;
   for (const ano of anos) {
-    if (!base.oscar?.[categoria]?.[ano]?.size) continue;
+    if (!base[alvo]?.[categoria]?.[ano]?.size) continue;
     // Etapa 1: grupo sem a lista do Oscar.
     const pre = candidatos(base, categoria, ano, evTreino);
     nomesInd = pre.nomes;
     for (const c of pre.lista) linhasInd.push({ v: c.v, y: c.indicado ? 1 : 0 });
     foraPorAno.push(pre.fora);
     // Etapa 2: entre os indicados (com as características do Oscar se já saiu a lista).
-    const pos = candidatos(base, categoria, ano, comOscar ? eventos : [...evTreino, 'oscar:ind']);
+    const pos = candidatos(base, categoria, ano, comOscar ? eventos : [...evTreino, `${alvo}:ind`]);
     const nomes = nomesCaracteristicas(categoria, comOscar ? eventos : evTreino);
     const linhas = pos.lista.map((c) => nomes.map((n) => c.x[n] ?? 0));
     const vencedor = pos.lista.findIndex((c) => c.venceu);
@@ -488,7 +576,7 @@ export function pesosSilver(base, categoria, anos) {
   for (const [p, cf] of PRECURSORES[categoria]) {
     let ganhou = 0, acertou = 0;
     for (const a of anos) {
-      const osc = base.oscar?.[categoria]?.[a];
+      const osc = base[alvoDe(categoria)]?.[categoria]?.[a];
       const pr = base[p]?.[cf]?.[a];
       if (!osc || !pr) continue;
       for (const [k, r] of pr) if (r.venceu) { ganhou++; if (osc.get(k)?.venceu) acertou++; }
