@@ -4,7 +4,8 @@ name: Publicar
 # pela própria Action não dispara outra). Roda a cada push em main, a cada hora e à mão (o
 # GitHub pula parte das rodadas agendadas quando está carregado; de hora em hora sobra margem).
 # A ingestão de cada esporte é um passo próprio que pode falhar sem derrubar os outros: a
-# projeção daquele esporte fica com os dados da véspera.
+# projeção daquele esporte fica com os dados da véspera. Cada passo tem limite de tempo: em
+# 23/12/2026 a ingestão do xadrez passou de 1h40 e segurou a fila de publicação.
 
 on:
   push:
@@ -37,60 +38,72 @@ jobs:
       - name: Ingestão NFL (nflverse)
         id: coleta_nfl
         continue-on-error: true
+        timeout-minutes: 20
         run: node scripts/nfl/ingerir.mjs
 
       - name: Ingestão NBA (ESPN)
         id: coleta_nba
         continue-on-error: true
+        timeout-minutes: 20
         run: node scripts/nba/ingerir.mjs
 
       - name: Ingestão Copa Feminina (base de jogos de seleções femininas)
         id: coleta_copa-feminina
         continue-on-error: true
+        timeout-minutes: 20
         run: node scripts/copa-feminina/ingerir.mjs
       - name: Ingestão ATP (TennisMyLife e ESPN)
         id: coleta_atp
         continue-on-error: true
+        timeout-minutes: 20
         run: node scripts/atp/ingerir.mjs
 
       - name: Ingestão futebol europeu (ESPN, football-data.co.uk, UEFA)
         id: coleta_futebol
         continue-on-error: true
+        timeout-minutes: 20
         run: node scripts/futebol/ingerir.mjs
 
       - name: Ingestão F1 (Jolpica)
         id: coleta_f1
         continue-on-error: true
+        timeout-minutes: 20
         run: node scripts/f1/ingerir.mjs
 
       - name: Ingestão F1 (OpenF1, safety car, chuva e pneus)
         id: coleta_f1_openf1
         continue-on-error: true
+        timeout-minutes: 20
         run: node scripts/f1/ingerir_openf1.mjs && node scripts/f1/ingerir_pneus.mjs
 
       - name: Ingestão F1 (Jolpica, voltas e pit stops) e parâmetros das pistas
         id: coleta_f1_voltas
         continue-on-error: true
+        timeout-minutes: 20
         run: node scripts/f1/ingerir_voltas.mjs --minutos 15 && node scripts/f1/pistas_voltas.mjs
 
       - name: Ingestão F2 e F3 (Open Sports Data)
         id: coleta_f2
         continue-on-error: true
+        timeout-minutes: 20
         run: node scripts/f2/ingerir.mjs
 
       - name: Ingestão xadrez (Lichess)
         id: coleta_xadrez
         continue-on-error: true
+        timeout-minutes: 20
         run: node scripts/xadrez/ingerir.mjs
 
       - name: Ingestão AoE2 (ladder do aoe2companion)
         id: coleta_aoe2
         continue-on-error: true
+        timeout-minutes: 20
         run: node scripts/aoe2/ladder.mjs --perfis 80
 
       - name: Ingestão Oscar e prêmios antecedentes (Wikipédia)
         id: coleta_oscar
         continue-on-error: true
+        timeout-minutes: 20
         run: node scripts/oscar/ingerir.mjs && node scripts/oscar/filmes.mjs
 
       - name: Ingestão bilheteria (Wikipédia e visitas aos artigos)
