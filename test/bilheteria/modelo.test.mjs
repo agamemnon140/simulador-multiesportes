@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { prepararBase, anterioresDe, visitasEm, ridge, curvaDeCartaz, comParcial, soStreaming } from '../../engine/bilheteria/modelo.mjs';
+import { prepararBase, anterioresDe, visitasEm, ridge, curvaDeCartaz, comParcial, soStreaming, pesarPalpites, comPalpite } from '../../engine/bilheteria/modelo.mjs';
 import { simularDraft } from '../../engine/bilheteria/draft.mjs';
 import { mulberry32 } from '../../engine/rng.mjs';
 
@@ -47,4 +47,21 @@ test('draft: filmes já fechados dão resultado certo, menos o orçamento', () =
   assert.equal(Math.round(r.Lucas.media), 800);
   assert.equal(Math.round(r.Matt.media), 789);
   assert.equal(r.Lucas.vence, 1);
+});
+
+test('fama da obra de origem: a mais vista vale; roteiro original é 0; não medida é null', () => {
+  const base = prepararBase([{ ...filme('A', '2020-01-01', 1), origem: 'X|Y' }, { ...filme('B', '2020-01-01', 1), origem: 'Z' }, filme('C', '2020-01-01', 1)],
+    [], [{ pagina: 'A', origem: 'X', visitas: '50' }, { pagina: 'A', origem: 'Y', visitas: '900' }]);
+  assert.equal(base.get('A').fama, 900);
+  assert.equal(base.get('B').fama, null);
+  assert.equal(base.get('C').fama, 0);
+});
+
+test('palpite que sempre acerta leva o peso máximo; com poucos passados, fica só o modelo', () => {
+  const passados = Array.from({ length: 20 }, (_, i) => ({ y: 5 + i / 10, palpite: 5 + i / 10, mu: 5 + (i % 3) }));
+  const h = pesarPalpites(passados);
+  assert.ok(Math.abs(h.peso - 0.8) < 1e-9);
+  assert.ok(Math.abs(comPalpite({ mu: 4, sd: 1 }, Math.exp(6), h).mu - (5.6 + h.vies)) < 1e-9);
+  assert.equal(pesarPalpites(passados.slice(0, 10)), null);
+  assert.deepEqual(comPalpite({ mu: 4, sd: 1 }, 700, null), { mu: 4, sd: 1 });
 });

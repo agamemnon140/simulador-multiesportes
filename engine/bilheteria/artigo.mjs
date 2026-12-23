@@ -107,9 +107,10 @@ export function lerEstreia(s) {
 
 // Artigos da obra de origem (jogo, livro, brinquedo) no campo based_on: {{Based on|obra|autor}}, em que só o
 // primeiro parâmetro é a obra; sem o modelo, os links em itálico.
+const NAO_E_OBRA = /^(?:(?:File|Category|:).*|(?:Marvel|DC|Image|Dark Horse) Comics|DC Entertainment|(?:The )?Walt Disney.*)$/i;
 export function lerOrigem(s) {
   const t = s ?? '';
-  const links = (x, re) => [...x.matchAll(re)].map((m) => m[1].trim()).filter((l) => !/^(?:File|Category|:)/i.test(l));
+  const links = (x, re) => [...x.matchAll(re)].map((m) => m[1].trim()).filter((l) => !NAO_E_OBRA.test(l));
   const TODOS = /\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|[^\]]*)?\]\]/g;
   const saida = [];
   for (const m of t.matchAll(/\{\{\s*based ?on\s*\|/gi)) {

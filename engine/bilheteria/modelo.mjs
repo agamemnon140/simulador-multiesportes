@@ -33,14 +33,14 @@ export function raizDoTitulo(nome) {
 }
 
 // Tabelas → base: filmes com números e a ligação com os anteriores e as visitas.
-export function prepararBase(filmes, visitas = []) {
+export function prepararBase(filmes, visitas = [], origens = []) {
   const porPagina = new Map();
   for (const r of filmes) {
     porPagina.set(r.pagina, {
       pagina: r.pagina, nome: r.nome, estreia: r.estreia, distribuidora: r.distribuidora ?? '',
       orcamento: +r.orcamento_mi || null, bilheteria: +r.bilheteria_mi || null,
       generos: new Set((r.generos ?? '').split('|').filter(Boolean)), refilmagem: r.refilmagem === '1' || r.refilmagem === 1,
-      anteriores: (r.anteriores ?? '').split('|').filter(Boolean), visitas: null
+      anteriores: (r.anteriores ?? '').split('|').filter(Boolean), visitas: null, fama: r.origem ? null : 0
     });
   }
   // O resumo do filme antigo costuma anunciar a continuação: vale como ligação no outro sentido.
@@ -67,6 +67,11 @@ export function prepararBase(filmes, visitas = []) {
     // Quase ninguém na semana da estreia: o artigo mudou de nome e as visitas ficaram no título antigo.
     if (v.d7 !== '' && v.d7 != null && +v.d7 < 300) continue;
     if (f) f.visitas = Object.fromEntries([...ANTECEDENCIAS.map((a) => [a, v[`d${a}`]]), ['hoje', v.hoje]].map(([k, x]) => [k, x === '' || x == null ? null : +x]));
+  }
+  // Fama da obra de origem: visitas por dia ao artigo mais visto entre os dela. 0: roteiro original; null: não medida.
+  for (const o of origens) {
+    const f = porPagina.get(o.pagina);
+    if (f) f.fama = Math.max(f.fama ?? 0, +o.visitas);
   }
   return porPagina;
 }
@@ -191,7 +196,7 @@ export function ridge(X, y, w, lambda) {
 // O backtest só aprova as visitas perto da estreia; de longe, só quando não há orçamento para dar o porte.
 export const visitasAjudam = (dias, comOrcamento) => dias <= 90 || !comOrcamento;
 
-export const PARAMS = { lambda: 10, outroGrupo: 0.1, lambdaVisitas: 5, meiaVida: 10, folga: 1.2, desde: '2005-01-01' };
+export const PARAMS = { lambda: 10, outroGrupo: 0.1, lambdaVisitas: 5, lambdaMarca: 5, meiaVida: 10, folga: 1.2, desde: '2005-01-01' };
 
 // Filmes que ensinam: circuito comercial, já fora de cartaz, sem os meses de cinema fechado.
 export const serveDeTreino = (f, ate) =>
@@ -211,21 +216,30 @@ export function treinar(base, ate, { dias = null, comOrcamento = true, alvo = 'b
   // Continuações e filmes sem série têm regressões próprias; o outro grupo entra com peso pequeno.
   const ajustar = (serie) => ridge(X, y, w.map((v, i) => v * (!!X[i].serie === serie ? 1 : p.outroGrupo)), p.lambda);
   const daSerie = ajustar(true), semSerie = ajustar(false);
-  const m = { prever: (x) => (x.serie ? daSerie : semSerie).prever(x) };
-  let prever = (x) => m.prever(x), usados = X.map((x, i) => i), nVisitas = 0;
+  const semMarca = (x) => (x.serie ? daSerie : semSerie).prever(x);
+  // Marca: o que a fama da obra de origem (jogo, livro, brinquedo) corrige na primeira regressão, treinado nos
+  // filmes em que ela foi medida. Só sem orçamento: com ele, o backtest não melhora, porque estúdio já gasta mais
+  // em marca famosa.
+  const comFama = filmes.map((f, i) => i).filter((i) => filmes[i].estreia >= FAMA_DESDE && filmes[i].fama != null);
+  const daMarca = !comOrcamento && comFama.length >= 100
+    ? ridge(comFama.map((i) => marcaX(X[i], filmes[i].fama, semMarca(X[i]))), comFama.map((i) => y[i] - semMarca(X[i])), comFama.map((i) => w[i]), p.lambdaMarca) : null;
+  const m = { prever: (x, fama) => semMarca(x) + (daMarca && fama != null ? daMarca.prever(marcaX(x, fama, semMarca(x))) : 0) };
+  const famaDe = (i) => (filmes[i].estreia >= FAMA_DESDE ? filmes[i].fama : null);
+  const mus1 = X.map((x, i) => m.prever(x, famaDe(i)));
+  let prever = (x, fama) => m.prever(x, fama), usados = X.map((x, i) => i), nVisitas = 0;
   if (dias != null) {
     const com = filmes.map((f, i) => [i, visitasEm(f, dias)]).filter(([, v]) => v != null && v > 0);
     nVisitas = com.length;
     if (nVisitas >= 60) {
-      const V = com.map(([i, v]) => interesseX(X[i], v, m.prever(X[i])));
-      const c = ridge(V, com.map(([i]) => y[i] - m.prever(X[i])), com.map(([i]) => w[i]), p.lambdaVisitas);
-      prever = (x, v) => m.prever(x) + (v > 0 ? c.prever(interesseX(x, v, m.prever(x))) : 0);
+      const V = com.map(([i, v]) => interesseX(X[i], v, mus1[i]));
+      const c = ridge(V, com.map(([i]) => y[i] - mus1[i]), com.map(([i]) => w[i]), p.lambdaVisitas);
+      prever = (x, fama, v) => { const mu = m.prever(x, fama); return mu + (v > 0 ? c.prever(interesseX(x, v, mu)) : 0); };
       usados = com.map(([i]) => i);
     }
   }
   // Tamanho do erro: muda com o porte previsto e com ser continuação. Regressão do |erro|.
   const visDe = (i) => (dias == null ? null : visitasEm(filmes[i], dias));
-  const mus = usados.map((i) => prever(X[i], visDe(i)));
+  const mus = usados.map((i) => prever(X[i], famaDe(i), visDe(i)));
   const e = usados.map((i, j) => y[i] - mus[j]), we = usados.map((i) => w[i]);
   const ms = ridge(usados.map((i, j) => desvioX(X[i], mus[j])), e.map((v) => ln(Math.max(0.05, Math.abs(v)))), we, 5);
   const bruto = (x, mu) => Math.exp(ms.prever(desvioX(x, mu)));
@@ -234,11 +248,18 @@ export function treinar(base, ate, { dias = null, comOrcamento = true, alvo = 'b
     n: filmes.length, nVisitas,
     prever: (f, { finais, visitas = dias == null ? null : visitasEm(f, dias) } = {}) => {
       const x = caracteristicas(f, base, { comOrcamento, finais });
-      const mu = prever(x, visitas);
+      const mu = prever(x, f.fama, visitas);
       return { mu, sd: Math.min(1.6, Math.max(0.25, bruto(x, mu) * escala * p.folga)) };
     }
   };
 }
+
+// A fama é medida 180 dias antes da estreia, com visualizações que existem desde julho de 2015.
+const FAMA_DESDE = '2016-04-01';
+const marcaX = (x, fama, mu) => {
+  const tem = fama > 0 ? 1 : 0, z = tem * Math.max(-2, Math.min(4, ln(1 + fama) - 6));
+  return { um: 1, tem, fama: z, alta: Math.max(0, z - 1), serie: x.serie ?? 0, famaSerie: x.serie ? z : 0, porte: mu - 4.5 };
+};
 
 const interesseX = (x, v, mu) => {
   const z = Math.max(-3, Math.min(4, ln(1 + v) - 7));
@@ -246,6 +267,38 @@ const interesseX = (x, v, mu) => {
 };
 
 const desvioX = (x, mu) => ({ um: 1, serie: x.serie ?? 0, porte: Math.max(-2, Math.min(3, mu - 4.5)), terror: x.g_terror ?? 0, anos: x.serie ? x.anos : 0 });
+
+// ---------- palpite de fora ----------
+
+// Palpites publicados (data/bilheteria/palpites.csv) de filmes que já saíram de cartaz até `ate`, ao lado do que
+// o modelo diria no dia em que cada um saiu. Tudo no logaritmo.
+export function palpitesPassados(base, palpites, ate) {
+  const modelos = new Map();
+  return palpites.map((p) => {
+    const f = base.get(p.pagina);
+    if (!f?.bilheteria || !(f.estreia > p.data) || diasEntre(f.estreia, ate) <= 100) return null;
+    const k = `${p.data}|${!!f.orcamento}`;
+    if (!modelos.has(k)) modelos.set(k, treinar(base, p.data, { comOrcamento: !!f.orcamento }));
+    return { f, data: p.data, y: ln(f.bilheteria), palpite: ln(+p.mundial_mi), ...modelos.get(k).prever(f) };
+  }).filter(Boolean);
+}
+
+// Peso do palpite na mistura com o modelo, viés e desvio da mistura, por mínimos quadrados sobre os passados. O peso
+// tem teto: sozinhos, os poucos passados dariam tudo ao palpite, mas ele é de dezembro e só o modelo vê o que muda
+// depois (interesse, orçamento, o filme anterior). Com 80% o erro típico no backtest não piora.
+const PESO_MAXIMO = 0.8;
+export function pesarPalpites(passados) {
+  const n = passados.length;
+  if (n < 15) return null;
+  const media = (g) => passados.reduce((s, o) => s + g(o), 0) / n;
+  const d = (o) => o.palpite - o.mu, e = (o) => o.y - o.mu;
+  const dm = media(d), em = media(e);
+  const peso = Math.max(0, Math.min(PESO_MAXIMO, media((o) => (d(o) - dm) * (e(o) - em)) / media((o) => (d(o) - dm) ** 2)));
+  const vies = em - peso * dm;
+  return { n, peso, vies, sd: Math.sqrt(passados.reduce((s, o) => s + (e(o) - peso * d(o) - vies) ** 2, 0) / (n - 2)) };
+}
+
+export const comPalpite = ({ mu, sd }, valor, h) => (h && valor ? { mu: mu + h.peso * (ln(valor) - mu) + h.vies, sd: h.sd } : { mu, sd });
 
 // ---------- filme em cartaz ----------
 
