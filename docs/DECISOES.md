@@ -447,6 +447,24 @@ criar uma previsão.
   32% → 45%) e pioram de janeiro em diante, então saem quando chegam os vencedores do Globo/Critics Choice ou as
   indicações dos sindicatos (`eventosDoModelo`); Toronto fica sempre (ajuda em todos os momentos). A
   bilheteria é a de hoje: nos anos antigos inclui o que veio depois do Oscar, e parte do ganho pode ser isso.
+- Pedido de 23/12: categorias "below the line" e prêmios de TV.
+  - As outras 12 categorias do Oscar (fotografia, montagem, direção de arte, figurino, maquiagem, som, efeitos,
+    trilha, canção, animação, internacional, documentário), todas pela chave do filme, com o sindicato da área
+    (ASC, ACE, ADG, CDG, MUAHS, CAS, MPSE, VES, Annie; PGA/DGA no documentário e PGA na animação) e as categorias
+    iguais de BAFTA, Critics Choice e Globo. Críticos e festivais não entram; depois da lista, conta quantas
+    outras indicações técnicas o filme tem. Som antes de 2020 = mixagem. Vagas = número de indicados do ano.
+    Backtest próprio (`--tecnicas`, λ 1): véspera 0,867 contra 1,065 do Silver; dezembro só empata com a chance
+    igual (1,80 × 1,84).
+  - Emmy (9 categorias: séries de drama, comédia e minissérie e as atuações principais) com Globo, Critics
+    Choice, SAG, PGA e WGA de TV e o Emmy do ano anterior. Tudo fica no ano da temporada de prêmios (Emmy de
+    set/Y+1 = ano Y, com o Globo de jan/Y+1). O sinal é fraco: o Globo de janeiro premia o ano anterior, e muita
+    série do Emmy estreia de janeiro a maio. Backtest `--emmy` com λ 3 (melhor que 1): lista 1,59 contra 1,64 do
+    Silver; antes da lista, favorito acerta 1 em 4. DGA de TV ficou de fora (tabela com rowspan na série).
+  - Leitura da Wikipédia: só a tabela principal de cada ano (`soTabelaPrincipal`), sem as listas de
+    pré-selecionados; filme em itálico com nome de ano ("1917", "2046") não é mais a célula do ano (o erro
+    apagava a temporada 2019 em Melhor filme, roteiro original, WGA e Critics Choice).
+  - O momento de cada prêmio é o das categorias principais de cinema: PGA de documentário e WGA de TV, que
+    saem antes, esperam.
 
 
 ## Impacto de cada resultado nas fichas de jogo (12/2026)

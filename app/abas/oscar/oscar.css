@@ -44,3 +44,4 @@
 }
 .osc-selo.extra { border-style: dashed; }
 .osc-selo.extra.venceu { border-style: solid; }
+.osc-cats-rotulo { flex: none; align-self: center; font-size: 11px; text-transform: uppercase; letter-spacing: .4px; color: var(--discreto); padding-right: 2px; }

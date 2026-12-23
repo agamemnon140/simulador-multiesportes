@@ -2,7 +2,7 @@
 // (wikitexto cru). Cada página de categoria (ex.: "Actor Award for Outstanding Performance by a
 // Male Actor in a Leading Role") tem tabelas com um grupo de linhas por ano (a célula do ano com
 // rowspan) e o vencedor destacado em amarelo (#FAEB86) ou em negrito.
-// Devolve [{ ano, filme, pessoa, pagina, venceu }], com `ano` = ano dos filmes (não o da cerimônia)
+// Devolve [{ ano, filme, pessoa, pagina, venceu, tabela, secao }], com `ano` = ano dos filmes (não o da cerimônia)
 // e `pagina` = o artigo do filme na Wikipédia (de onde saem bilheteria e notas da crítica).
 
 const limpar = (t) => t
@@ -89,10 +89,14 @@ function entidades(texto) {
 export function lerTabelasDePremio(wikitexto) {
   const txt = limpar(wikitexto);
   const out = [];
-  const tabelas = txt.match(/\{\|[\s\S]*?\n\|\}/g) ?? [];
-  for (const tab of tabelas) {
+  const tabelas = [...txt.matchAll(/\{\|[\s\S]*?\n\|\}/g)];
+  for (const [iTab, achado] of tabelas.entries()) {
+    const tab = achado[0];
     if (/Table key|Indicates the winner/i.test(tab.slice(0, 600))) continue;
-    let ano = null;
+    // Seção da página em que a tabela está: as de pré-selecionados ("Shortlisted finalists") não são indicações.
+    const secaoPagina = [...txt.slice(0, achado.index).matchAll(/^==+\s*(.+?)\s*==+\s*$/gm)].at(-1)?.[1] ?? '';
+    if (/shortlist|finalist/i.test(secaoPagina)) continue;
+    let ano = null, secao = '';
     for (const bloco of tab.split(/\n\|-[^\n]*/).slice(1)) {
       const cels = celulasDaLinha(bloco);
       if (!cels.length) continue;
@@ -102,16 +106,41 @@ export function lerTabelasDePremio(wikitexto) {
       const prim = cels[0];
       const a = anoDe(prim.texto);
       const soAno = /^\s*(?:\[\[[^\]|]*\|)?\s*\d{4}(?:\/\d{2,4})?\s*(?:\]\])?\s*(?:\(\d+\w*\)|<br\s*\/?>.*)?\s*$/s.test(textoPuro(prim.texto) === String(a) ? String(a) : prim.texto);
-      if (a && (prim.cab || soAno || /rowspan/i.test(prim.attrs) || /\[\[\d{4} in film|Awards?\|/.test(prim.texto))) {
+      // Filme em itálico que é um ano ("1917", "2046") não é a célula do ano.
+      const italico = /^\s*'{2}(?!')|^\s*'{5}/.test(prim.texto);
+      if (a && !italico && (prim.cab || soAno || /rowspan/i.test(prim.attrs) || /\[\[\d{4} in film|Awards?\|/.test(prim.texto))) {
+        if (a !== ano) secao = '';
         ano = a; dados = cels.slice(1);
       }
       if (!ano || !dados.length) continue;
+      // Subtítulo dentro do ano ("Best Sound Mixing" / "Best Sound Editing"): vale até o próximo.
+      if (dados.every((c) => c.cab && /colspan/i.test(c.attrs))) { secao = textoPuro(dados[0].texto); continue; }
       const texto = dados.map((c) => c.texto).join(' || ');
       const { filmes, pessoas, paginas } = entidades(texto);
       if (!filmes.length && !pessoas.length) continue;
       const negrito = /'''/.test(dados[0].texto.replace(/^'{2}(?!')|(?<!')'{2}$/g, ''));
-      out.push({ ano, filme: filmes[0] ?? '', pessoa: pessoas[0] ?? '', pagina: paginas[0] ?? '', venceu: vencedor || negrito });
+      out.push({ ano, filme: filmes[0] ?? '', pessoa: pessoas[0] ?? '', pagina: paginas[0] ?? '', venceu: vencedor || negrito, tabela: iTab, secao });
     }
   }
   return out;
+}
+
+// Uma página às vezes tem, além da tabela de indicados, outras que também têm ano e filme
+// (recordes, prêmios especiais, filmes estrangeiros indicados). Em cada ano fica só uma tabela: das com
+// vencedor naquele ano (se houver) e, entre elas, a com mais linhas (no empate, a primeira).
+export function soTabelaPrincipal(lidas) {
+  const grupos = new Map();
+  for (const x of lidas) {
+    const k = `${x.ano}|${x.tabela}`;
+    const g = grupos.get(k) ?? { ano: x.ano, t: x.tabela, n: 0, venc: false };
+    g.n++; g.venc ||= x.venceu;
+    grupos.set(k, g);
+  }
+  const ficam = new Set();
+  for (const gs of Map.groupBy([...grupos.values()], (g) => g.ano).values()) {
+    const comVenc = gs.filter((g) => g.venc);
+    const m = (comVenc.length ? comVenc : gs).reduce((a, b) => (b.n > a.n || (b.n === a.n && b.t < a.t) ? b : a));
+    ficam.add(`${m.ano}|${m.t}`);
+  }
+  return lidas.filter((x) => ficam.has(`${x.ano}|${x.tabela}`));
 }

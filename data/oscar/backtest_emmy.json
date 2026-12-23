@@ -1,0 +1,193 @@
+{
+ "anos": [
+  2000,
+  2025
+ ],
+ "categorias_anos": 234,
+ "momentos": {
+  "dezembro": {
+   "perda": 2.287,
+   "perda_igual": 2.482,
+   "perda_silver": null,
+   "acerto": 0.209,
+   "acerto_silver": null,
+   "brier_indicacao": 0.187,
+   "por_categoria": {
+    "serie_drama": {
+     "perda": 2.206,
+     "acerto": 0.423
+    },
+    "serie_comedia": {
+     "perda": 2.242,
+     "acerto": 0.346
+    },
+    "serie_limitada": {
+     "perda": 2.174,
+     "acerto": 0.077
+    },
+    "ator_drama": {
+     "perda": 2.409,
+     "acerto": 0.154
+    },
+    "atriz_drama": {
+     "perda": 2.491,
+     "acerto": 0.077
+    },
+    "ator_comedia": {
+     "perda": 2.131,
+     "acerto": 0.269
+    },
+    "atriz_comedia": {
+     "perda": 2.206,
+     "acerto": 0.346
+    },
+    "ator_limitada": {
+     "perda": 2.358,
+     "acerto": 0.192
+    },
+    "atriz_limitada": {
+     "perda": 2.368,
+     "acerto": 0
+    }
+   }
+  },
+  "janeiro": {
+   "perda": 2.289,
+   "perda_igual": 2.602,
+   "perda_silver": null,
+   "acerto": 0.256,
+   "acerto_silver": null,
+   "brier_indicacao": 0.167,
+   "por_categoria": {
+    "serie_drama": {
+     "perda": 2.141,
+     "acerto": 0.538
+    },
+    "serie_comedia": {
+     "perda": 2.24,
+     "acerto": 0.346
+    },
+    "serie_limitada": {
+     "perda": 2.109,
+     "acerto": 0.115
+    },
+    "ator_drama": {
+     "perda": 2.541,
+     "acerto": 0.154
+    },
+    "atriz_drama": {
+     "perda": 2.533,
+     "acerto": 0.192
+    },
+    "ator_comedia": {
+     "perda": 2.053,
+     "acerto": 0.346
+    },
+    "atriz_comedia": {
+     "perda": 2.309,
+     "acerto": 0.269
+    },
+    "ator_limitada": {
+     "perda": 2.356,
+     "acerto": 0.192
+    },
+    "atriz_limitada": {
+     "perda": 2.315,
+     "acerto": 0.154
+    }
+   }
+  },
+  "março": {
+   "perda": 2.28,
+   "perda_igual": 2.602,
+   "perda_silver": null,
+   "acerto": 0.239,
+   "acerto_silver": null,
+   "brier_indicacao": 0.167,
+   "por_categoria": {
+    "serie_drama": {
+     "perda": 2.141,
+     "acerto": 0.462
+    },
+    "serie_comedia": {
+     "perda": 2.205,
+     "acerto": 0.308
+    },
+    "serie_limitada": {
+     "perda": 2.119,
+     "acerto": 0.115
+    },
+    "ator_drama": {
+     "perda": 2.532,
+     "acerto": 0.115
+    },
+    "atriz_drama": {
+     "perda": 2.509,
+     "acerto": 0.192
+    },
+    "ator_comedia": {
+     "perda": 2.04,
+     "acerto": 0.346
+    },
+    "atriz_comedia": {
+     "perda": 2.326,
+     "acerto": 0.269
+    },
+    "ator_limitada": {
+     "perda": 2.333,
+     "acerto": 0.192
+    },
+    "atriz_limitada": {
+     "perda": 2.316,
+     "acerto": 0.154
+    }
+   }
+  },
+  "indicações": {
+   "perda": 1.586,
+   "perda_igual": 1.719,
+   "perda_silver": 1.644,
+   "acerto": 0.385,
+   "acerto_silver": 0.419,
+   "brier_indicacao": null,
+   "por_categoria": {
+    "serie_drama": {
+     "perda": 1.285,
+     "acerto": 0.577
+    },
+    "serie_comedia": {
+     "perda": 1.781,
+     "acerto": 0.346
+    },
+    "serie_limitada": {
+     "perda": 1.368,
+     "acerto": 0.5
+    },
+    "ator_drama": {
+     "perda": 1.797,
+     "acerto": 0.154
+    },
+    "atriz_drama": {
+     "perda": 1.825,
+     "acerto": 0.231
+    },
+    "ator_comedia": {
+     "perda": 1.577,
+     "acerto": 0.423
+    },
+    "atriz_comedia": {
+     "perda": 1.473,
+     "acerto": 0.462
+    },
+    "ator_limitada": {
+     "perda": 1.554,
+     "acerto": 0.385
+    },
+    "atriz_limitada": {
+     "perda": 1.612,
+     "acerto": 0.385
+    }
+   }
+  }
+ }
+}

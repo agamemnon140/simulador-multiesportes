@@ -3,7 +3,16 @@
 // "Chloé Zhao", "Wicked: For Good"), então a chave tira acentos, pontuação e artigo inicial.
 
 export const CATEGORIAS = ['filme', 'direcao', 'ator', 'atriz', 'ator_coadj', 'atriz_coadj', 'roteiro_original', 'roteiro_adaptado'];
-export const PESSOAIS = new Set(['ator', 'atriz', 'ator_coadj', 'atriz_coadj']);
+// As outras categorias do Oscar (técnicas, trilha e canção, animação, internacional, documentário):
+// todas do filme. Canção também vai pela chave do filme (duas canções do mesmo filme viram uma).
+export const TECNICAS = ['fotografia', 'montagem', 'direcao_arte', 'figurino', 'maquiagem', 'som', 'efeitos', 'trilha', 'cancao', 'animacao', 'internacional', 'documentario'];
+export const TODAS = [...CATEGORIAS, ...TECNICAS];
+// Emmy (TV): séries e atuações principais. O ano é o da temporada de prêmios, como no cinema: o
+// Emmy de setembro de 2027 fica no ano 2026, junto com o Globo de Ouro de janeiro de 2027.
+export const TV = ['serie_drama', 'serie_comedia', 'serie_limitada', 'ator_drama', 'atriz_drama', 'ator_comedia', 'atriz_comedia', 'ator_limitada', 'atriz_limitada'];
+export const PESSOAIS = new Set(['ator', 'atriz', 'ator_coadj', 'atriz_coadj', 'ator_drama', 'atriz_drama', 'ator_comedia', 'atriz_comedia', 'ator_limitada', 'atriz_limitada']);
+// O prêmio que cada categoria prevê.
+export const alvoDe = (categoria) => (TV.includes(categoria) ? 'emmy' : 'oscar');
 
 const basico = (s) => (s ?? '')
   .normalize('NFKD').replace(/[\u0300-\u036f]/g, '')

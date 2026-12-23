@@ -1,0 +1,241 @@
+{
+ "anos": [
+  2000,
+  2025
+ ],
+ "categorias_anos": 311,
+ "momentos": {
+  "dezembro": {
+   "perda": 1.795,
+   "perda_igual": 1.841,
+   "perda_silver": null,
+   "acerto": 0.228,
+   "acerto_silver": null,
+   "brier_indicacao": 0.231,
+   "por_categoria": {
+    "fotografia": {
+     "perda": 1.996,
+     "acerto": 0.192
+    },
+    "montagem": {
+     "perda": 2.054,
+     "acerto": 0.269
+    },
+    "direcao_arte": {
+     "perda": 2.037,
+     "acerto": 0.115
+    },
+    "figurino": {
+     "perda": 2.032,
+     "acerto": 0.154
+    },
+    "maquiagem": {
+     "perda": 1.762,
+     "acerto": 0.115
+    },
+    "som": {
+     "perda": 2.028,
+     "acerto": 0.038
+    },
+    "efeitos": {
+     "perda": 1.62,
+     "acerto": 0.231
+    },
+    "trilha": {
+     "perda": 1.52,
+     "acerto": 0.538
+    },
+    "cancao": {
+     "perda": 1.954,
+     "acerto": 0.269
+    },
+    "animacao": {
+     "perda": 1.049,
+     "acerto": 0.52
+    },
+    "internacional": {
+     "perda": 1.847,
+     "acerto": 0.308
+    },
+    "documentario": {
+     "perda": 1.609,
+     "acerto": 0
+    }
+   }
+  },
+  "janeiro": {
+   "perda": 1.53,
+   "perda_igual": 2.327,
+   "perda_silver": null,
+   "acerto": 0.479,
+   "acerto_silver": null,
+   "brier_indicacao": 0.153,
+   "por_categoria": {
+    "fotografia": {
+     "perda": 1.519,
+     "acerto": 0.423
+    },
+    "montagem": {
+     "perda": 1.669,
+     "acerto": 0.308
+    },
+    "direcao_arte": {
+     "perda": 1.467,
+     "acerto": 0.577
+    },
+    "figurino": {
+     "perda": 1.181,
+     "acerto": 0.615
+    },
+    "maquiagem": {
+     "perda": 2.012,
+     "acerto": 0.423
+    },
+    "som": {
+     "perda": 1.737,
+     "acerto": 0.231
+    },
+    "efeitos": {
+     "perda": 1.336,
+     "acerto": 0.615
+    },
+    "trilha": {
+     "perda": 1.388,
+     "acerto": 0.615
+    },
+    "cancao": {
+     "perda": 1.399,
+     "acerto": 0.462
+    },
+    "animacao": {
+     "perda": 0.61,
+     "acerto": 0.8
+    },
+    "internacional": {
+     "perda": 1.941,
+     "acerto": 0.385
+    },
+    "documentario": {
+     "perda": 2.061,
+     "acerto": 0.308
+    }
+   }
+  },
+  "indicações": {
+   "perda": 1.002,
+   "perda_igual": 1.531,
+   "perda_silver": 1.196,
+   "acerto": 0.63,
+   "acerto_silver": 0.727,
+   "brier_indicacao": null,
+   "por_categoria": {
+    "fotografia": {
+     "perda": 0.919,
+     "acerto": 0.731
+    },
+    "montagem": {
+     "perda": 1.305,
+     "acerto": 0.462
+    },
+    "direcao_arte": {
+     "perda": 1.041,
+     "acerto": 0.654
+    },
+    "figurino": {
+     "perda": 0.97,
+     "acerto": 0.577
+    },
+    "maquiagem": {
+     "perda": 0.863,
+     "acerto": 0.615
+    },
+    "som": {
+     "perda": 1.331,
+     "acerto": 0.462
+    },
+    "efeitos": {
+     "perda": 0.96,
+     "acerto": 0.769
+    },
+    "trilha": {
+     "perda": 0.779,
+     "acerto": 0.692
+    },
+    "cancao": {
+     "perda": 0.893,
+     "acerto": 0.577
+    },
+    "animacao": {
+     "perda": 0.514,
+     "acerto": 0.84
+    },
+    "internacional": {
+     "perda": 1.094,
+     "acerto": 0.577
+    },
+    "documentario": {
+     "perda": 1.334,
+     "acerto": 0.615
+    }
+   }
+  },
+  "véspera": {
+   "perda": 0.867,
+   "perda_igual": 1.531,
+   "perda_silver": 1.065,
+   "acerto": 0.682,
+   "acerto_silver": 0.678,
+   "brier_indicacao": null,
+   "por_categoria": {
+    "fotografia": {
+     "perda": 0.706,
+     "acerto": 0.692
+    },
+    "montagem": {
+     "perda": 1.001,
+     "acerto": 0.615
+    },
+    "direcao_arte": {
+     "perda": 1.089,
+     "acerto": 0.577
+    },
+    "figurino": {
+     "perda": 0.993,
+     "acerto": 0.5
+    },
+    "maquiagem": {
+     "perda": 0.735,
+     "acerto": 0.769
+    },
+    "som": {
+     "perda": 0.932,
+     "acerto": 0.692
+    },
+    "efeitos": {
+     "perda": 0.57,
+     "acerto": 0.808
+    },
+    "trilha": {
+     "perda": 0.682,
+     "acerto": 0.808
+    },
+    "cancao": {
+     "perda": 0.893,
+     "acerto": 0.577
+    },
+    "animacao": {
+     "perda": 0.504,
+     "acerto": 0.88
+    },
+    "internacional": {
+     "perda": 1.062,
+     "acerto": 0.654
+    },
+    "documentario": {
+     "perda": 1.223,
+     "acerto": 0.615
+    }
+   }
+  }
+ }
+}
