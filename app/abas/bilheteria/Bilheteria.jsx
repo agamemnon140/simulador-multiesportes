@@ -6,7 +6,7 @@ import { mulberry32 } from '../../../engine/rng.mjs';
 import { simularDraft, ESCOLHAS, ORCAMENTO_BOMBA } from '../../../engine/bilheteria/draft.mjs';
 import './bilheteria.css';
 
-const { ano, filmes, drafts, backtest } = projecao;
+const { ano, filmes, drafts, backtest, pesoPalpite } = projecao;
 const por = new Map(filmes.map((f) => [f.pagina, f]));
 const num = (x, casas = 0) => x.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas });
 // Acima de 100, arredonda de 5 em 5: a precisão do modelo não passa disso.
@@ -60,7 +60,7 @@ function Destaques({ itens }) {
 const LISTAS = {
   estreia: { nome: 'Vão estrear', filtro: (f) => f.estado === 'estreia', ordem: (a, b) => b.mediana - a.mediana },
   cartaz: { nome: 'Em cartaz', filtro: (f) => f.estado === 'cartaz' && f.parcial, ordem: (a, b) => b.mediana - a.mediana },
-  proximo: { nome: `Top ${ano + 1}`, filtro: (f) => f.estreia.startsWith(`${ano + 1}`) && f.top10 != null, ordem: (a, b) => b.top10 - a.top10 || b.mediana - a.mediana },
+  proximo: { nome: `Top ${ano + 1}`, filtro: (f) => f.estreia.startsWith(`${ano + 1}`) && f.top10 != null, ordem: (a, b) => b.mediana - a.mediana },
   atual: { nome: `Top ${ano}`, filtro: (f) => f.estreia.startsWith(`${ano}`) && f.mediana && (f.parcial || f.estado === 'estreia'), ordem: (a, b) => b.mediana - a.mediana }
 };
 
@@ -84,6 +84,7 @@ function Filmes() {
           <table className="tabela" key={lista}>
             <thead>
               <tr>
+                <th className="num">#</th>
                 <th className="fixa">Filme</th>
                 {comParcial && <th className="num">Até hoje</th>}
                 <th className="num">Previsão</th>
@@ -97,8 +98,9 @@ function Filmes() {
               </tr>
             </thead>
             <tbody>
-              {linhas.map((f) => (
+              {linhas.map((f, i) => (
                 <tr key={f.pagina}>
+                  <td className="num discreto">{i + 1}</td>
                   <td className="fixa">
                     <button className="bil-filme" onClick={() => { setAberto(f.pagina); scrollTo({ top: 0, behavior: 'smooth' }); }}>
                       <strong>{f.nome}</strong><span className="discreto">{mesAno(f.estreia)}</span>
@@ -123,7 +125,7 @@ function Filmes() {
           Milhões de dólares, bilheteria mundial. A previsão é o valor do meio: metade das vezes o filme faz mais, metade faz menos; em 8 de
           cada 10 casos fica dentro da faixa. Toque no filme para ver de onde sai o número.
           {linhas.some((f) => f.sdOrc) ? ' * orçamento ainda não divulgado, estimado pelo modelo.' : ''}
-          {comPalpite ? ' The Direct: palpite do site em 7 de dezembro, para comparar; não entra na conta.' : ''}
+          {comPalpite ? ' The Direct: palpite publicado pelo site em dezembro do ano anterior à estreia; entra na previsão com o peso que o histórico dele merece.' : ''}
         </p>
       </section>
     </>
@@ -133,10 +135,11 @@ function Filmes() {
 function Ficha({ f, fechar }) {
   const itens = [];
   if (f.parcial) itens.push(['Faturou até agora', dolar(f.parcial)]);
-  if (f.antes && f.sd) itens.push(['O que o modelo dava antes da estreia', dolar(redondo(f.antes))]);
+  if (f.antes && f.sd) itens.push(['A previsão antes da estreia', dolar(redondo(f.antes))]);
   if (f.anterior) itens.push([`Filme anterior: ${f.anterior.nome} (${f.anterior.ano})`, dolar(redondo(f.anterior.bilheteria))]);
   itens.push([f.sdOrc ? 'Orçamento estimado (não divulgado)' : 'Orçamento', dolar(f.orc)]);
   if (f.interesse != null) itens.push(['Interesse na Wikipédia', `${num(f.visitas)} visitas por dia, acima de ${Math.max(0, Math.round(100 * f.interesse) - 1)}% dos que vão estrear`]);
+  if (f.palpite && f.estado === 'estreia') itens.push(['Só pelo modelo', dolar(redondo(f.palpite.modelo))]);
   if (f.palpite) itens.push([`Palpite do ${f.palpite.fonte}`, dolar(f.palpite.valor)]);
   itens.push(['Bilheteria menos orçamento, em média', dolar(f.lucro)]);
   return (
@@ -299,10 +302,11 @@ function Montar() {
           <h2>{s.fase === 'bomba' ? 'Melhores bombas' : 'Melhores escolhas'}</h2>
           <div className="rolagem">
             <table className="tabela" key={s.fase}>
-              <thead><tr><th className="fixa">Filme</th><th className="num">Saldo médio</th><th className="num">Bilheteria</th><th className="num">Faixa de 80%</th><th className="num">Orçamento</th></tr></thead>
+              <thead><tr><th className="num">#</th><th className="fixa">Filme</th><th className="num">Saldo médio</th><th className="num">Bilheteria</th><th className="num">Faixa de 80%</th><th className="num">Orçamento</th></tr></thead>
               <tbody>
-                {livres.slice(0, 30).map((f) => (
+                {livres.slice(0, 30).map((f, i) => (
                   <tr key={f.pagina}>
+                    <td className="num discreto">{i + 1}</td>
                     <td className="fixa"><button className="bil-filme" onClick={() => escolher(f.pagina)} aria-label={`Escolher ${f.nome}`}><strong>+ {f.nome}</strong><span className="discreto">{dataCurta(f.estreia)}</span></button></td>
                     <td className={`num ${f.lucro < 0 ? 'bil-neg' : 'bil-pos'}`}><strong>{saldo(redondo(Math.abs(f.lucro)) * Math.sign(f.lucro))}</strong></td>
                     <td className="num">{mi(f.mediana)}</td>
@@ -349,6 +353,15 @@ function Modelo() {
           não há orçamento divulgado.
         </p>
         <p>
+          Se o orçamento não foi divulgado, conta também a fama da obra de origem (jogo, livro, brinquedo): as visitas ao artigo dela na
+          Wikipédia seis meses antes da estreia. É o que diz ao modelo que Zelda não é um roteiro desconhecido.
+        </p>
+        <p>
+          Todo dezembro o site The Direct publica quanto espera dos maiores filmes do ano seguinte.
+          {b?.palpites ? ` Nos ${b.palpites.modelo.n} que já saíram, de 2023 para cá, o erro típico dele foi ×${num(b.palpites.palpite.fator, 2)}, o do modelo ×${num(b.palpites.modelo.fator, 2)} e o da mistura dos dois ×${num(b.palpites.mistura.fator, 2)}.` : ''} Por
+          isso, nos filmes que estão na lista, a previsão é a mistura{pesoPalpite ? `, com ${pct(pesoPalpite)} de peso para o palpite, descontado o quanto ele costuma exagerar` : ''}. Os outros ficam só com o modelo.
+        </p>
+        <p>
           Quando o filme estreia, entra o que ele já faturou e a parte do total que filmes parecidos costumam fazer até aquele dia. Lançamentos
           de fim de ano usam a curva de outros lançamentos de fim de ano, que duram mais.
         </p>
@@ -365,6 +378,7 @@ function Modelo() {
               <thead><tr><th className="fixa">Quando</th><th className="num">Erro típico</th><th className="num">Conta simples</th><th className="num">Erro acima de 3×</th><th className="num">Conta simples</th><th className="num">Dentro da faixa</th><th className="num">Filmes</th></tr></thead>
               <tbody>
                 {[['180', '6 meses antes'], ['60', '2 meses antes'], ['7', '1 semana antes']].map(([d, n]) => linha(n, b.antes[d].modelo, b.antes[d].simples))}
+                {b.palpites && linha('Com o The Direct', b.palpites.mistura)}
                 {Object.entries(b.cartaz).map(([k, s]) => linha(`${k} em cartaz`, s))}
               </tbody>
             </table>
@@ -381,7 +395,8 @@ function Modelo() {
         <h2>O que ele não sabe</h2>
         <p>
           Trailer, crítica, pré-venda e mudança de data só aparecem pelo interesse na Wikipédia. O modelo também não sabe quando um filme é o
-          encerramento de uma saga ou volta com o elenco original. Nesses casos, compare com a coluna The Direct.
+          encerramento de uma saga ou volta com o elenco original. Nos filmes que o The Direct acompanha, o palpite do site cobre parte
+          disso; nos outros, desconfie mais.
         </p>
         <p className="nota">
           Fontes: artigos de cada filme na Wikipédia em inglês (que citam Box Office Mojo e The Numbers) e visualizações da Wikimedia. Escolhas do

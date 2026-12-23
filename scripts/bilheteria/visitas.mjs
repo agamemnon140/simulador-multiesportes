@@ -3,6 +3,10 @@
 // de pessoas nas 4 semanas que terminam 360, 270, 180, 120, 90, 60, 30, 14, 7 e 1 dias antes da estreia, e
 // nas 4 semanas até ontem (coluna `hoje`, para os que ainda vão estrear).
 //
+// Mede também a fama da obra de origem (jogo, livro, brinquedo): visitas por dia ao artigo dela nos 90 dias que
+// terminam 180 dias antes da estreia do filme, antes de a campanha inflar o número (ou até ontem, se ainda não
+// chegou lá). Grava data/bilheteria/origens.csv.
+//
 // Grava data/bilheteria/visitas.csv. Filme que já estreou não é pedido de novo; --tudo refaz.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { lerCsv, escreverCsv } from '../../engine/csv.mjs';
@@ -57,3 +61,24 @@ await Promise.all(Array.from({ length: 4 }, async () => { while (fila.length) aw
 const linhas = [...antigas.values()].sort((a, b) => a.pagina.localeCompare(b.pagina));
 writeFileSync(arq('visitas.csv'), escreverCsv(linhas, ['pagina', ...ANTECEDENCIAS.map((a) => `d${a}`), 'hoje']));
 console.log(`data/bilheteria/visitas.csv: ${linhas.length} filmes, ${feitos} pedidos agora`);
+
+// ---- obra de origem ----
+const COL_ORIGENS = ['pagina', 'origem', 'fim', 'visitas'];
+const chave = (r) => `${r.pagina}|${r.origem}`;
+const medidas = new Map((existsSync(arq('origens.csv')) ? lerCsv(readFileSync(arq('origens.csv'), 'utf8')) : []).map((r) => [chave(r), r]));
+const pares = lerCsv(readFileSync(arq('filmes.csv'), 'utf8')).filter((f) => f.estreia && (f.bilheteria_mi || f.estreia > dia(hoje, -30)))
+  .flatMap((f) => (f.origem ?? '').split('|').filter(Boolean).map((origem) => ({ pagina: f.pagina, origem, fim: [dia(f.estreia, -180), ontem].sort()[0] })))
+  .filter((p) => dia(p.fim, -89) >= INICIO);
+const validos = new Set(pares.map(chave));
+for (const k of medidas.keys()) if (!validos.has(k)) medidas.delete(k);
+const pedir = pares.filter((p) => tudo || medidas.get(chave(p))?.fim !== p.fim);
+const filaObras = [...pedir];
+await Promise.all(Array.from({ length: 4 }, async () => {
+  while (filaObras.length) {
+    const p = filaObras.shift();
+    const v = await diarias(p.origem, dia(p.fim, -89), p.fim);
+    medidas.set(chave(p), { ...p, visitas: +([...v.values()].reduce((s, x) => s + x, 0) / 90).toFixed(1) });
+  }
+}));
+writeFileSync(arq('origens.csv'), escreverCsv([...medidas.values()].sort((a, b) => chave(a).localeCompare(chave(b))), COL_ORIGENS));
+console.log(`data/bilheteria/origens.csv: ${medidas.size} obras de origem, ${pedir.length} pedidos agora`);

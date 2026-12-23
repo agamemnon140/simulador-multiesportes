@@ -4,7 +4,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { lerCsv } from '../../engine/csv.mjs';
 import { mulberry32, normal } from '../../engine/rng.mjs';
 import {
-  prepararBase, treinar, visitasEm, anterioresDe, soStreaming, distribuidoraDe, diasEntre, curvaDeCartaz, comParcial, visitasAjudam
+  prepararBase, treinar, visitasEm, anterioresDe, soStreaming, distribuidoraDe, diasEntre, curvaDeCartaz, comParcial, visitasAjudam, palpitesPassados, pesarPalpites, comPalpite
 } from '../../engine/bilheteria/modelo.mjs';
 import { simularDraft, lucroEsperado } from '../../engine/bilheteria/draft.mjs';
 
@@ -23,14 +23,16 @@ const cauda = (mu, sd, v) => {
 
 export function projetar({ n = 20000 } = {}) {
   const linhas = ler('filmes.csv');
-  const base = prepararBase(linhas, ler('visitas.csv'));
+  const base = prepararBase(linhas, ler('visitas.csv'), ler('origens.csv'));
   const revisado = new Map(linhas.map((r) => [r.pagina, r.revisado]));
   const semanas = ler('semanas.csv');
   // "Hoje" sai dos dados, para a mesma base dar sempre o mesmo arquivo.
   const hoje = [...revisado.values(), ...semanas.map((s) => s.data)].filter(Boolean).sort().at(-1);
   const ano = +hoje.slice(0, 4);
   const curva = curvaDeCartaz(ler('curva.csv'));
-  const palpites = new Map(ler('palpites.csv').map((p) => [p.pagina, p]));
+  const listaPalpites = ler('palpites.csv');
+  const palpites = new Map(listaPalpites.map((p) => [p.pagina, p]));
+  const histPalpites = pesarPalpites(palpitesPassados(base, listaPalpites, hoje));
   const draft = ler('draft.csv');
   const noDraft = new Set(draft.map((d) => d.pagina));
 
@@ -50,7 +52,8 @@ export function projetar({ n = 20000 } = {}) {
     const vis = falta > 0 ? f.visitas?.hoje : visitasEm(f, 7);
     const comVis = vis != null && vis > 0 && visitasAjudam(dias, !!f.orcamento);
     const op = { finais, visitas: comVis ? vis : null };
-    const p = modelo(comVis ? dias : null, !!f.orcamento).prever(f, op);
+    const so = modelo(comVis ? dias : null, !!f.orcamento).prever(f, op);
+    const p = comPalpite(so, +palpites.get(f.pagina)?.mundial_mi, histPalpites);
     let orc = f.orcamento, sdOrc = 0;
     if (!orc) { const o = modelo(vis > 0 ? dias : null, false, 'orcamento').prever(f, { finais, visitas: vis > 0 ? vis : null }); orc = Math.exp(o.mu); sdOrc = o.sd; }
     let { mu, sd } = p, piso = 0;
@@ -60,7 +63,7 @@ export function projetar({ n = 20000 } = {}) {
       if (cartaz > EM_CARTAZ) { mu = Math.log(piso); sd = 0; }
       else ({ mu, sd } = comParcial(p, piso, curva(diasEntre(f.estreia, revisado.get(f.pagina)), f.estreia, piso)));
     }
-    return { mu, sd, piso, orc, sdOrc, antes: p.mu, vis: falta > 0 && vis > 0 ? vis : null };
+    return { mu, sd, piso, orc, sdOrc, antes: p.mu, so: so.mu, vis: falta > 0 && vis > 0 ? vis : null };
   };
 
   const interessam = [...base.values()]
@@ -83,7 +86,7 @@ export function projetar({ n = 20000 } = {}) {
       anterior: ant[0] ? { nome: ant[0].nome, ano: +ant[0].estreia.slice(0, 4), bilheteria: r1(ant[0].bilheteria) } : null,
       n_serie: ant.length, refilmagem: f.refilmagem, generos: [...f.generos],
       visitas: p.vis == null ? null : Math.round(p.vis),
-      palpite: pal ? { fonte: pal.fonte, data: pal.data, valor: +pal.mundial_mi } : null
+      palpite: pal ? { fonte: pal.fonte, data: pal.data, valor: +pal.mundial_mi, modelo: r1(Math.exp(p.so)) } : null
     });
   }
 
@@ -128,7 +131,7 @@ export function projetar({ n = 20000 } = {}) {
   const backtest = existsSync(new URL('backtest.json', DIR)) ? JSON.parse(readFileSync(new URL('backtest.json', DIR), 'utf8')) : null;
   return {
     esporte: 'bilheteria', temporada: `${ano}-${ano + 1}`, atualizado: hoje, n, ano,
-    filmes: visiveis, drafts, backtest,
+    filmes: visiveis, drafts, backtest, pesoPalpite: histPalpites ? r3(histPalpites.peso) : null,
     // Guarda o que interessa para medir depois: os 90 dias antes da estreia e o tempo em cartaz.
     previsoes: visiveis.filter((f) => f.estado !== 'fim' && f.mediana >= 50 && diasEntre(hoje, f.estreia) <= 90).map((f) => ({ jogo: f.pagina, data_jogo: f.estreia, mediana: f.mediana, baixo: f.baixo, alto: f.alto, parcial: f.parcial })),
     evolucao: Object.fromEntries(visiveis.filter((f) => f.estado !== 'fim' && f.mediana >= 100).map((f) => [f.pagina, { mediana: f.mediana }]))

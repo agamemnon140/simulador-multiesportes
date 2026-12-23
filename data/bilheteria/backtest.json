@@ -8,60 +8,60 @@
    "modelo": {
     "n": 484,
     "fator": 1.638,
-    "rmse": 0.851,
+    "rmse": 0.852,
     "vies": -0.12,
-    "grandes": 0.186,
+    "grandes": 0.184,
     "cobertura": 0.808
    },
    "simples": {
     "n": 484,
     "fator": 1.747,
     "rmse": 1.22,
-    "vies": -0.345,
+    "vies": -0.344,
     "grandes": 0.264
    }
   },
   "60": {
    "modelo": {
     "n": 484,
-    "fator": 1.656,
+    "fator": 1.658,
     "rmse": 0.894,
     "vies": -0.072,
-    "grandes": 0.198,
+    "grandes": 0.202,
     "cobertura": 0.802
    },
    "simples": {
     "n": 484,
     "fator": 1.747,
     "rmse": 1.22,
-    "vies": -0.345,
+    "vies": -0.344,
     "grandes": 0.264
    }
   },
   "180": {
    "modelo": {
     "n": 484,
-    "fator": 1.755,
-    "rmse": 0.937,
+    "fator": 1.761,
+    "rmse": 0.938,
     "vies": -0.131,
     "grandes": 0.211,
-    "cobertura": 0.775
+    "cobertura": 0.773
    },
    "simples": {
     "n": 484,
     "fator": 1.747,
     "rmse": 1.22,
-    "vies": -0.345,
+    "vies": -0.344,
     "grandes": 0.264
    }
   },
   "sem_orcamento_180": {
    "n": 484,
-   "fator": 1.827,
-   "rmse": 1.01,
-   "vies": 0.063,
-   "grandes": 0.248,
-   "cobertura": 0.864
+   "fator": 1.82,
+   "rmse": 1.018,
+   "vies": 0.085,
+   "grandes": 0.252,
+   "cobertura": 0.86
   }
  },
  "cartaz": {
@@ -77,17 +77,42 @@
    "n": 90,
    "fator": 1.228,
    "rmse": 0.341,
-   "vies": 0.059,
+   "vies": 0.06,
    "grandes": 0.022,
    "cobertura": 0.856
   },
   "2º mês": {
    "n": 90,
-   "fator": 1.093,
+   "fator": 1.094,
    "rmse": 0.186,
    "vies": 0.012,
    "grandes": 0,
    "cobertura": 0.889
+  }
+ },
+ "palpites": {
+  "modelo": {
+   "n": 37,
+   "fator": 1.748,
+   "rmse": 0.858,
+   "vies": 0.33,
+   "grandes": 0.189,
+   "cobertura": 0.595
+  },
+  "palpite": {
+   "n": 37,
+   "fator": 1.442,
+   "rmse": 0.549,
+   "vies": -0.167,
+   "grandes": 0.081
+  },
+  "mistura": {
+   "n": 37,
+   "fator": 1.292,
+   "rmse": 0.585,
+   "vies": -0.006,
+   "grandes": 0.054,
+   "cobertura": 0.703
   }
  }
 }

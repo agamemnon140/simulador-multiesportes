@@ -500,9 +500,18 @@ filme que vai estrear ou dos maiores do ano.
   com a previsão de antes da estreia pela precisão de cada uma. Fim de ano pesa mais entre si, e o tamanho da parcial conta: quem abre
   gigante gasta mais do total no começo (Doomsday sem isso ia a US$ 3,1 bi; com isso, US$ 2,2 bi). São 45 filmes de US$ 150 milhões ou mais.
 - Filme anterior ainda em cartaz entra pela bilheteria final projetada (Secret Wars usa a projeção de Doomsday).
-- Palpites do The Direct (`palpites.csv`) aparecem ao lado e não entram na conta: não há histórico para medir se ajudam.
+- Palpites do The Direct (`palpites.csv`): na primeira versão só apareciam ao lado; desde 23/12 entram na conta (abaixo).
 - Continuações e filmes sem série têm regressões separadas (melhora o caso típico das continuações). As visitas só entram a até 90 dias da
   estreia ou quando não há orçamento: fora disso o backtest não mostrou ganho. Artigo com menos de 300 visitas por dia na semana da
   estreia mudou de nome e tem as visitas descartadas.
 - Porteira: em cada antecedência (180, 60 e 7 dias) o erro tem de ser menor que o da conta simples (repetir o filme anterior da
   série, ou orçamento vezes o fator mediano) e a faixa de 80% tem de cobrir entre 70% e 92%.
+- 23/12, Zelda em US$ 86 mi (reclamação do Henrique): sem filme anterior e sem orçamento divulgado, o modelo o tratava como roteiro
+  original qualquer. Duas correções, medidas no backtest:
+  - Fama da obra de origem (campo `based_on` do artigo; visitas em `data/bilheteria/origens.csv`, nos 90 dias que terminam 180 dias
+    antes da estreia). Em lançamentos de estúdio grande tirados de obra famosa e sem orçamento, tira o viés (o real saía 60% acima do
+    previsto; agora 5%) e baixa o rmse de 1,25 para 1,14. Com orçamento conhecido não melhora nada, então só entra sem ele.
+  - Palpites do The Direct (`data/bilheteria/palpites.csv`, listas de dezembro de 2022 a 2026, à mão). Nos 37 filmes já encerrados, erro
+    típico ×1,44 contra ×1,75 do modelo. A mistura tem peso, viés e desvio por mínimos quadrados nos passados, com o palpite em no
+    máximo 80% (sem o teto ele levaria tudo e nada que acontece depois de dezembro mudaria a previsão). Testada deixando um ano de fora:
+    ×1,29 (rmse 0,585; sem o teto, 0,551). Ressalva: 37 filmes de quatro listas é pouco, e a lista é só dos maiores. Em dezembro, acrescentar a lista nova.

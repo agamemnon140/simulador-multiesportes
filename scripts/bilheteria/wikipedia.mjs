@@ -44,6 +44,22 @@ export async function artigos(titulos, { resumo = false, aviso = () => {} } = {}
   return saida;
 }
 
+// Map(título pedido → título final) dos que são redirecionamento. Só os nomes, sem o texto.
+export async function redirecionamentos(titulos) {
+  const saida = new Map();
+  for (let i = 0; i < titulos.length; i += 50) {
+    const grupo = titulos.slice(i, i + 50);
+    const j = await pedir({ action: 'query', redirects: 1, titles: grupo.join('|') });
+    const passo = new Map([...(j.query.normalized ?? []), ...(j.query.redirects ?? [])].map((n) => [n.from, n.to]));
+    for (const t of grupo) {
+      let x = t;
+      for (let k = 0; k < 3 && passo.has(x); k++) x = passo.get(x);
+      if (x !== t) saida.set(t, x);
+    }
+  }
+  return saida;
+}
+
 // Wikitexto de um artigo como estava no fim do dia `data` (AAAA-MM-DD), ou null.
 export async function versaoEm(titulo, data) {
   const j = await pedir({ action: 'query', prop: 'revisions', rvprop: 'content|timestamp', rvslots: 'main', rvsection: 0, rvlimit: 1, rvdir: 'older', rvstart: `${data}T23:59:59Z`, redirects: 1, titles: titulo });

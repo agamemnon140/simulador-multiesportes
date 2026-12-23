@@ -8,11 +8,11 @@
 // Ressalva: orçamento é o que o artigo diz hoje, nem sempre o que se sabia antes da estreia.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { lerCsv } from '../engine/csv.mjs';
-import { prepararBase, treinar, serveDeTreino, visitasEm, anterioresDe, curvaDeCartaz, comParcial, visitasAjudam } from '../engine/bilheteria/modelo.mjs';
+import { prepararBase, treinar, serveDeTreino, visitasEm, distribuidoraDe, anterioresDe, curvaDeCartaz, comParcial, visitasAjudam, palpitesPassados, pesarPalpites, comPalpite } from '../engine/bilheteria/modelo.mjs';
 
 const ler = (f) => lerCsv(readFileSync(new URL(`../data/bilheteria/${f}`, import.meta.url), 'utf8'));
 const linhas = ler('filmes.csv');
-const base = prepararBase(linhas, ler('visitas.csv'));
+const base = prepararBase(linhas, ler('visitas.csv'), ler('origens.csv'));
 const hoje = linhas.map((r) => r.revisado).filter(Boolean).sort().at(-1);
 const ANOS = [];
 for (let a = 2017; a <= +hoje.slice(0, 4); a++) ANOS.push(a);
@@ -57,6 +57,30 @@ export function emCartaz(opcoes) {
   return r;
 }
 
+// Sem orçamento divulgado, como acontece com filme distante: lançamentos de estúdio grande sem filme anterior,
+// 120 dias antes, dos que vêm de obra famosa.
+export function semOrcamento(dias = 120) {
+  const r = [];
+  for (const a of ANOS.slice(1)) {
+    const m = treinar(base, `${a}-01-01`, { dias, comOrcamento: false });
+    for (const f of base.values()) {
+      if (f.estreia?.startsWith(`${a}`) && serveDeTreino(f, hoje) && !['outra', 'indie'].includes(distribuidoraDe(f)) && !anterioresDe(f, base).length && visitasEm(f, dias) > 0 && f.fama > 1500) r.push({ f, y: Math.log(f.bilheteria), ...m.prever(f) });
+    }
+  }
+  return r;
+}
+
+// Palpites publicados em dezembro para o ano seguinte: o palpite sozinho, o modelo treinado até aquela data e a
+// mistura, com o viés e o peso medidos só nos outros anos.
+export function comOsPalpites() {
+  const passados = palpitesPassados(base, ler('palpites.csv'), hoje);
+  return {
+    modelo: passados,
+    palpite: passados.map((o) => ({ y: o.y, mu: o.palpite })),
+    mistura: passados.map((o) => ({ y: o.y, ...comPalpite(o, Math.exp(o.palpite), pesarPalpites(passados.filter((x) => x.data !== o.data))) }))
+  };
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   const r3 = (s) => Object.fromEntries(Object.entries(s).map(([k, v]) => [k, +v.toFixed(3)]));
   const linha = (nome, s) => console.log(`${nome.padEnd(34)} n ${String(s.n).padStart(4)}  erro típico ×${s.fator.toFixed(2)}  acima de ×3 ${Math.round(100 * s.grandes)}%  rmse ${s.rmse.toFixed(3)}  viés ${s.vies.toFixed(2)}  faixa de 80% cobre ${s.cobertura == null ? '—' : `${Math.round(100 * s.cobertura)}%`}`);
@@ -75,6 +99,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   linha('180 dias antes, sem orçamento', sem);
   linha('sem visitas', medir(antes({ dias: null }).modelo));
   for (const [k, l] of Object.entries(emCartaz())) { saida.cartaz[k] = r3(medir(l)); linha(`em cartaz, ${k}`, medir(l)); }
+  linha('obra famosa sem orçamento, 120 d', medir(semOrcamento()));
+  saida.palpites = {};
+  for (const [k, l] of Object.entries(comOsPalpites())) { saida.palpites[k] = r3(medir(l)); linha(`filmes com palpite: ${k}`, medir(l)); }
   if (process.argv.includes('--gravar')) writeFileSync(new URL('../data/bilheteria/backtest.json', import.meta.url), JSON.stringify(saida, null, 1) + '\n');
   if (process.argv.includes('--porteira')) {
     const falhas = [];
@@ -84,6 +111,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       if (m.cobertura < 0.7 || m.cobertura > 0.92) falhas.push(`${d} dias: a faixa de 80% cobre ${m.cobertura}`);
     }
     for (const [k, c] of Object.entries(saida.cartaz)) if (c.cobertura < 0.68 || c.rmse >= saida.antes[7].modelo.rmse) falhas.push(`em cartaz, ${k}: cobre ${c.cobertura}, rmse ${c.rmse}`);
+    const pal = saida.palpites;
+    if (pal.mistura.rmse >= pal.modelo.rmse || pal.mistura.cobertura < 0.65) falhas.push(`palpites: a mistura tem rmse ${pal.mistura.rmse} (modelo ${pal.modelo.rmse}) e cobre ${pal.mistura.cobertura}`);
     if (falhas.length) { console.error('Porteira da bilheteria não fechou:\n  ' + falhas.join('\n  ')); process.exit(1); }
     console.log('\nPorteira da bilheteria: ok');
   }
