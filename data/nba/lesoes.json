@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-23T13:43:22Z",
+ "atualizado": "2026-12-23T22:23:01Z",
  "lesoes": [
   {
    "time": "1",
@@ -26,7 +26,7 @@
    "status": "Out",
    "data": "2026-12-15",
    "nota": "The Hawks announced Tuesday that McCollum (calf) has progressed to basketball activities and will be re-evaluated in approximately 10-to-14 days.",
-   "volta": "2026-12-26"
+   "volta": "2026-12-29"
   },
   {
    "time": "1",
@@ -35,7 +35,7 @@
    "status": "Out",
    "data": "2026-12-14",
    "nota": "Johnson will be re-evaluated in approximately 10-14 days due to a sprained left ankle, Kevin Chouinard of the Hawks' official site reports.",
-   "volta": "2026-12-26"
+   "volta": "2026-12-29"
   },
   {
    "time": "1",
@@ -57,20 +57,20 @@
   },
   {
    "time": "2",
+   "atleta": "4702745",
+   "nome": "Amari Williams",
+   "status": "Out",
+   "data": "2026-12-23",
+   "nota": "Williams (teeth) will not play Wednesday against Portland following wisdom teeth extraction, John Karalis of Boston Sports Journal reports.",
+   "volta": "2026-12-25"
+  },
+  {
+   "time": "2",
    "atleta": "4397424",
    "nome": "Neemias Queta",
    "status": "Day-To-Day",
    "data": "2026-12-22",
    "nota": "Queta (right knee contusion) is listed as probable for Wednesday's game against Portland, per Taylor Snow of the Celtics' official site.",
-   "volta": "2026-12-23"
-  },
-  {
-   "time": "17",
-   "atleta": "4432194",
-   "nome": "Day'Ron Sharpe",
-   "status": "Day-To-Day",
-   "data": "2026-12-22",
-   "nota": "Sharpe (hip) is listed as questionable for Wednesday's game against the Spurs.",
    "volta": "2026-12-23"
   },
   {
@@ -102,11 +102,11 @@
   },
   {
    "time": "4",
-   "atleta": "5242496",
-   "nome": "Noa Essengue",
+   "atleta": "4431687",
+   "nome": "Patrick Williams",
    "status": "Day-To-Day",
-   "data": "2026-12-22",
-   "nota": "Essengue (hip) is questionable for Wednesday's game against Miami.",
+   "data": "2026-12-23",
+   "nota": "Williams (hamstring) has been downgraded to questionable for Wednesday's game at Miami.",
    "volta": "2026-12-23"
   },
   {
@@ -114,8 +114,17 @@
    "atleta": "5095151",
    "nome": "Caleb Wilson",
    "status": "Out",
-   "data": "2026-12-22",
-   "nota": "Wilson (right metacarpal fracture) is doubtful for Wednesday's game against the Heat.",
+   "data": "2026-12-23",
+   "nota": "Wilson (hand) has been ruled out for Wednesday's game against Miami.",
+   "volta": "2026-12-26"
+  },
+  {
+   "time": "4",
+   "atleta": "5242496",
+   "nome": "Noa Essengue",
+   "status": "Day-To-Day",
+   "data": "2026-12-23",
+   "nota": "Essengue (hip) has been downgraded to doubtful for Wednesday's game against the Heat.",
    "volta": "2026-12-23"
   },
   {
@@ -129,20 +138,20 @@
   },
   {
    "time": "5",
+   "atleta": "4683747",
+   "nome": "Jaylon Tyson",
+   "status": "Out",
+   "data": "2026-12-23",
+   "nota": "Tyson is expected to miss at least the next 7-10 days while continuing treatment and rehabilitation of his right ankle.",
+   "volta": "2026-12-31"
+  },
+  {
+   "time": "5",
    "atleta": "4576087",
    "nome": "Peyton Watson",
    "status": "Day-To-Day",
    "data": "2026-12-22",
    "nota": "Watson (back) is listed as questionable for Wednesday's game against the Wizards.",
-   "volta": "2026-12-23"
-  },
-  {
-   "time": "5",
-   "atleta": "4683747",
-   "nome": "Jaylon Tyson",
-   "status": "Day-To-Day",
-   "data": "2026-12-22",
-   "nota": "Tyson (ankle management) is questionable for Wednesday's game against the Wizards.",
    "volta": "2026-12-23"
   },
   {
@@ -159,8 +168,8 @@
    "atleta": "5148538",
    "nome": "Tarik Biberovic",
    "status": "Out",
-   "data": "2026-12-22",
-   "nota": "Biberovic (heel) is listed as out for Tuesday's game against the Warriors.",
+   "data": "2026-12-23",
+   "nota": "Biberovic (heel) is listed as questionable for Wednesday's game against the Kings.",
    "volta": "2026-12-23"
   },
   {
@@ -168,8 +177,17 @@
    "atleta": "5105806",
    "nome": "Jett Howard",
    "status": "Out",
-   "data": "2026-12-22",
-   "nota": "Howard (knee) will remain on the inactive list for Tuesday's game against the Warriors.",
+   "data": "2026-12-23",
+   "nota": "Howard (knee) has been ruled out for Wednesday's game against the Kings.",
+   "volta": "2026-12-29"
+  },
+  {
+   "time": "6",
+   "atleta": "4278594",
+   "nome": "Naji Marshall",
+   "status": "Day-To-Day",
+   "data": "2026-12-23",
+   "nota": "Marshall (right shoulder stinger) is questionable for Wednesday's game against the Kings.",
    "volta": "2026-12-23"
   },
   {
@@ -188,7 +206,7 @@
    "status": "Out",
    "data": "2026-12-21",
    "nota": "Lively (foot) has been cleared for full-contact practices and scrimmages.",
-   "volta": "2026-12-26"
+   "volta": "2026-12-29"
   },
   {
    "time": "6",
@@ -197,7 +215,7 @@
    "status": "Out",
    "data": "2026-12-16",
    "nota": "Washington (finger) will miss at least one week, Mike Curtis of The Dallas Morning News reports.",
-   "volta": "2026-12-26"
+   "volta": "2026-12-29"
   },
   {
    "time": "7",
@@ -213,9 +231,9 @@
    "atleta": "4433621",
    "nome": "Jalen Duren",
    "status": "Out",
-   "data": "2026-12-21",
-   "nota": "Duren (hamstring) has been ruled out for Tuesday's game against the Thunder.",
-   "volta": "2026-12-23"
+   "data": "2026-12-23",
+   "nota": "Duren (right hamstring injury management) is out for Wednesday's game against the Hawks.",
+   "volta": "2026-12-26"
   },
   {
    "time": "8",
@@ -237,38 +255,38 @@
   },
   {
    "time": "9",
-   "atleta": "4066436",
-   "nome": "De'Anthony Melton",
-   "status": "Out",
+   "atleta": "4397886",
+   "nome": "Charles Bassey",
+   "status": "Day-To-Day",
    "data": "2026-12-23",
-   "nota": "Melton (knee) has been ruled out for Tuesday's game against the Mavericks.",
+   "nota": "Bassey (illness) is probable for Wednesday's game against the Clippers.",
    "volta": "2026-12-23"
   },
   {
    "time": "9",
-   "atleta": "3213",
-   "nome": "Al Horford",
+   "atleta": "4066436",
+   "nome": "De'Anthony Melton",
    "status": "Out",
-   "data": "2026-12-22",
-   "nota": "Horford (back) is out for Tuesday's game against the Mavericks.",
-   "volta": "2026-12-23"
+   "data": "2026-12-23",
+   "nota": "Melton (left knee injury management) is out for Wednesday's game against the Clippers.",
+   "volta": "2026-12-25"
   },
   {
    "time": "9",
    "atleta": "6589",
    "nome": "Draymond Green",
    "status": "Out",
-   "data": "2026-12-22",
-   "nota": "Green (left abdominal injury management) is out for Tuesday's game against the Mavericks.",
+   "data": "2026-12-23",
+   "nota": "Green (left abdominal injury management) is questionable for Wednesday's game against the Clippers",
    "volta": "2026-12-23"
   },
   {
    "time": "9",
    "atleta": "3975",
    "nome": "Stephen Curry",
-   "status": "Out",
-   "data": "2026-12-22",
-   "nota": "Curry (elbow) is out for Tuesday's game against the Mavericks, per Brett Siegel of ClutchPoints.com.",
+   "status": "Day-To-Day",
+   "data": "2026-12-23",
+   "nota": "Curry (right elbow injury management) is questionable for Wednesday's game against the Clippers.",
    "volta": "2026-12-23"
   },
   {
@@ -324,6 +342,15 @@
    "data": "2026-12-22",
    "nota": "Smith (ankle) has been ruled out for Wednesday's game against the 76ers, Varun Shankar of the Houston Chronicle reports.",
    "volta": "2026-12-27"
+  },
+  {
+   "time": "11",
+   "atleta": "3133603",
+   "nome": "Kelly Oubre Jr.",
+   "status": "Day-To-Day",
+   "data": "2026-12-23",
+   "nota": "Oubre (illness) is questionable for Wednesday's game against the Suns.",
+   "volta": "2026-12-23"
   },
   {
    "time": "11",
@@ -438,8 +465,8 @@
    "atleta": "5112087",
    "nome": "Jaylen Wells",
    "status": "Day-To-Day",
-   "data": "2026-12-22",
-   "nota": "Wells (neck) is doubtful for Wednesday's game against the Raptors.",
+   "data": "2026-12-23",
+   "nota": "Wells (neck) is now questionable for Wednesday's game against Toronto.",
    "volta": "2026-12-23"
   },
   {
@@ -510,9 +537,9 @@
    "atleta": "4395725",
    "nome": "Tyler Herro",
    "status": "Out",
-   "data": "2026-12-22",
-   "nota": "Herro (back) is listed as questionable for Wednesday's game against the Timberwolves.",
-   "volta": "2026-12-23"
+   "data": "2026-12-23",
+   "nota": "Herro (lumbar spine spasm) is out for Wednesday's game against the Timberwolves.",
+   "volta": "2026-12-27"
   },
   {
    "time": "15",
@@ -554,10 +581,10 @@
    "time": "16",
    "atleta": "4432847",
    "nome": "Terrence Shannon Jr.",
-   "status": "Day-To-Day",
-   "data": "2026-12-22",
-   "nota": "Shannon (wrist) is listed as questionable for Wednesday's game against the Bucks.",
-   "volta": "2026-12-23"
+   "status": "Out",
+   "data": "2026-12-23",
+   "nota": "Shannon (wrist) has been ruled out for Wednesday's game against Milwaukee, according to the Timberwolves' official injury report.",
+   "volta": "2026-12-25"
   },
   {
    "time": "16",
@@ -593,16 +620,25 @@
    "status": "Out",
    "data": "2026-12-16",
    "nota": "Beringer has been diagnosed with a left knee posterior capsule sprain and will be re-evaluated in 7-10 days.",
-   "volta": "2026-12-25"
+   "volta": "2026-12-27"
+  },
+  {
+   "time": "3",
+   "atleta": "4395628",
+   "nome": "Zion Williamson",
+   "status": "Out",
+   "data": "2026-12-23",
+   "nota": "Williamson (personal) has been ruled out for Wednesday's game against Oklahoma City, according to the Pelicans.",
+   "volta": "2026-12-26"
   },
   {
    "time": "3",
    "atleta": "4997538",
    "nome": "Karlo Matkovic",
    "status": "Out",
-   "data": "2026-12-22",
-   "nota": "Matkovic (Achilles) is listed as questionable for Wednesday's game against the Thunder.",
-   "volta": "2026-12-23"
+   "data": "2026-12-23",
+   "nota": "Matkovic (Achilles) has been ruled out for Wednesday's game against the Thunder.",
+   "volta": "2026-12-26"
   },
   {
    "time": "3",
@@ -611,7 +647,7 @@
    "status": "Out",
    "data": "2026-12-19",
    "nota": "Mathurin (foot) won't play in Sunday's game versus San Antonio.",
-   "volta": "2026-12-26"
+   "volta": "2026-12-28"
   },
   {
    "time": "18",
@@ -647,7 +683,7 @@
    "status": "Out",
    "data": "2026-12-18",
    "nota": "Diawara (calf) will miss at least one week, Kristian Winfield of the New York Daily News reports.",
-   "volta": "2026-12-25"
+   "volta": "2026-12-27"
   },
   {
    "time": "18",
@@ -663,18 +699,18 @@
    "atleta": "4432823",
    "nome": "Jaylin Williams",
    "status": "Out",
-   "data": "2026-12-22",
-   "nota": "Williams (back) is out for Tuesday's game against the Pistons.",
-   "volta": "2026-12-23"
+   "data": "2026-12-23",
+   "nota": "Williams (illness) is out for Wednesday's game against the Pelicans, per Rylan Stiles of SI.com.",
+   "volta": "2026-12-25"
   },
   {
    "time": "25",
    "atleta": "2991350",
    "nome": "Alex Caruso",
    "status": "Out",
-   "data": "2026-12-21",
-   "nota": "Caruso (ankle) has been ruled out for Tuesday's game against Detroit.",
-   "volta": "2026-12-23"
+   "data": "2026-12-23",
+   "nota": "Caruso (ankle) is out for Wednesday's game against the Pelicans, per Clemente Almanza of USA Today.",
+   "volta": "2026-12-25"
   },
   {
    "time": "25",
@@ -723,20 +759,29 @@
   },
   {
    "time": "19",
-   "atleta": "4432573",
-   "nome": "Paolo Banchero",
+   "atleta": "5239561",
+   "nome": "Jase Richardson",
    "status": "Out",
-   "data": "2026-12-21",
-   "nota": "Banchero (ankle) has been ruled out for Monday's game against the Kings.",
-   "volta": "2026-12-29"
+   "data": "2026-12-23",
+   "nota": "Richardson (concussion) has been ruled out for Wednesday's game against Charlotte.",
+   "volta": "2026-12-26"
   },
   {
    "time": "19",
    "atleta": "4566434",
    "nome": "Franz Wagner",
    "status": "Out",
+   "data": "2026-12-23",
+   "nota": "Wagner (ankle) is progressing well in his recovery and is expected to be back on the court some time next week, Philip Rossman-Reich of OrlandoMagicDaily.com reports.",
+   "volta": "2026-12-29"
+  },
+  {
+   "time": "19",
+   "atleta": "4432573",
+   "nome": "Paolo Banchero",
+   "status": "Out",
    "data": "2026-12-21",
-   "nota": "Wagner (ankle) has been ruled out for Monday's game against Sacramento.",
+   "nota": "Banchero (ankle) has been ruled out for Monday's game against the Kings.",
    "volta": "2026-12-29"
   },
   {
@@ -777,21 +822,21 @@
   },
   {
    "time": "20",
+   "atleta": "5099752",
+   "nome": "Rayan Rupert",
+   "status": "Day-To-Day",
+   "data": "2026-12-23",
+   "nota": "Rupert (personal) has been upgraded to probable for Wednesday's game against Houston.",
+   "volta": "2026-12-23"
+  },
+  {
+   "time": "20",
    "atleta": "1966",
    "nome": "LeBron James",
    "status": "Out",
    "data": "2026-12-22",
    "nota": "James (back) won't play in Wednesday's game against the Rockets.",
    "volta": "2026-12-25"
-  },
-  {
-   "time": "20",
-   "atleta": "5099752",
-   "nome": "Rayan Rupert",
-   "status": "Day-To-Day",
-   "data": "2026-12-22",
-   "nota": "Rupert (personal) is doubtful to play Wednesday against the Rockets.",
-   "volta": "2026-12-23"
   },
   {
    "time": "20",
@@ -810,6 +855,15 @@
    "data": "2026-10-06",
    "nota": "Hukporti has sustained a season-ending ruptured right Achilles tendon, per Shams Charania of ESPN.",
    "volta": "2027-10-01"
+  },
+  {
+   "time": "21",
+   "atleta": "4066383",
+   "nome": "Miles Bridges",
+   "status": "Day-To-Day",
+   "data": "2026-12-23",
+   "nota": "Bridges (foot/ankle) is listed as questionable for Wednesday's game versus Indiana.",
+   "volta": "2026-12-23"
   },
   {
    "time": "21",
@@ -849,20 +903,20 @@
   },
   {
    "time": "22",
+   "atleta": "4279888",
+   "nome": "Ja Morant",
+   "status": "Out",
+   "data": "2026-12-23",
+   "nota": "Morant (nose) is out for Wednesday's game against the Celtics.",
+   "volta": "2026-12-26"
+  },
+  {
+   "time": "22",
    "atleta": "4066211",
    "nome": "Robert Williams III",
    "status": "Day-To-Day",
    "data": "2026-12-22",
    "nota": "Williams (knee) is questionable for Wednesday's game in Boston.",
-   "volta": "2026-12-23"
-  },
-  {
-   "time": "22",
-   "atleta": "4279888",
-   "nome": "Ja Morant",
-   "status": "Day-To-Day",
-   "data": "2026-12-22",
-   "nota": "Morant (nose) is doubtful for Wednesday's game against the Celtics.",
    "volta": "2026-12-23"
   },
   {
@@ -896,19 +950,10 @@
    "time": "23",
    "atleta": "4395650",
    "nome": "Leaky Black",
-   "status": "Day-To-Day",
+   "status": "Out",
    "data": "2026-12-23",
-   "nota": "Black (ankle) is listed as doubtful for Wednesday's game against Dallas.",
-   "volta": "2026-12-23"
-  },
-  {
-   "time": "23",
-   "atleta": "3155942",
-   "nome": "Domantas Sabonis",
-   "status": "Day-To-Day",
-   "data": "2026-12-23",
-   "nota": "Sabonis (thigh) is listed as questionable for Wednesday's game against Dallas.",
-   "volta": "2026-12-23"
+   "nota": "Black (ankle) is listed as out for Wednesday's game against Dallas.",
+   "volta": "2026-12-27"
   },
   {
    "time": "23",
@@ -918,15 +963,6 @@
    "data": "2026-12-23",
    "nota": "Murray (ankle) has been ruled out for Wednesday's game against the Mavericks.",
    "volta": "2026-12-27"
-  },
-  {
-   "time": "23",
-   "atleta": "4279318",
-   "nome": "Daeqwon Plowden",
-   "status": "Day-To-Day",
-   "data": "2026-12-23",
-   "nota": "Plowden is questionable to play Wednesday against the Mavs due to left shoulder soreness.",
-   "volta": "2026-12-23"
   },
   {
    "time": "23",
@@ -975,11 +1011,20 @@
   },
   {
    "time": "28",
+   "atleta": "4431893",
+   "nome": "Jamison Battle",
+   "status": "Day-To-Day",
+   "data": "2026-12-23",
+   "nota": "Battle (ankle) is questionable to play Wednesday against the Grizzlies, Vivek Jacob of the Raptors' official site reports.",
+   "volta": "2026-12-23"
+  },
+  {
+   "time": "28",
    "atleta": "3134908",
    "nome": "Jakob Poeltl",
-   "status": "Out",
-   "data": "2026-12-22",
-   "nota": "Poeltl (oblique) has been ruled out for Tuesday's game against the Wizards, Blake Murphy of Sportsnet.ca reports.",
+   "status": "Day-To-Day",
+   "data": "2026-12-23",
+   "nota": "Poeltl (oblique) is questionable for Wednesday's game versus the Grizzlies, per Vivek Jacob of the Raptors' official site.",
    "volta": "2026-12-23"
   },
   {
@@ -1016,7 +1061,7 @@
    "status": "Out",
    "data": "2026-12-22",
    "nota": "Green (ankle) was spotted participating in shooting drills during Tuesday's practice, per Shreyas Laddha of The Salt Lake Tribune.",
-   "volta": "2026-12-26"
+   "volta": "2026-12-30"
   },
   {
    "time": "26",
@@ -1025,7 +1070,16 @@
    "status": "Out",
    "data": "2026-12-15",
    "nota": "Peterson is expected to miss one to two weeks with a strained groin, Tim MacMahon of ESPN.com reports.",
-   "volta": "2026-12-26"
+   "volta": "2026-12-30"
+  },
+  {
+   "time": "27",
+   "atleta": "6583",
+   "nome": "Anthony Davis",
+   "status": "Day-To-Day",
+   "data": "2026-12-23",
+   "nota": "Davis (back) is listed as questionable for Wednesday's game against Cleveland.",
+   "volta": "2026-12-23"
   },
   {
    "time": "27",
