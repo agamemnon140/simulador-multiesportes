@@ -1,0 +1,80 @@
+// Ingestão da aba Bilheteria: orçamento, estreia, bilheteria mundial, gênero e filmes anteriores da
+// série, do quadro de informações de cada artigo na Wikipédia em inglês (que cita Box Office Mojo e
+// The Numbers). Texto CC BY-SA 4.0; só os fatos são extraídos.
+//
+//   node scripts/bilheteria/ingerir.mjs               lista deste ano e do próximo, e filmes em cartaz
+//   node scripts/bilheteria/ingerir.mjs --desde 2004  refaz a base inteira (uns 15 min: a API limita)
+//
+// Grava data/bilheteria/filmes.csv (uma linha por filme) e acrescenta em data/bilheteria/semanas.csv a
+// bilheteria de cada filme recente sempre que ela muda (pagina, data, bilheteria_mi).
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import { lerCsv, escreverCsv } from '../../engine/csv.mjs';
+import { lerFilme } from '../../engine/bilheteria/artigo.mjs';
+import { titulosDaLista } from '../../engine/bilheteria/lista.mjs';
+import { artigos } from './wikipedia.mjs';
+
+const DIR = new URL('../../data/bilheteria/', import.meta.url);
+mkdirSync(DIR, { recursive: true });
+export const COLUNAS = ['pagina', 'nome', 'estreia', 'distribuidora', 'estudio', 'orcamento_mi', 'bilheteria_mi', 'generos', 'refilmagem', 'anteriores', 'revisado'];
+const ler = (f) => (existsSync(new URL(f, DIR)) ? lerCsv(readFileSync(new URL(f, DIR), 'utf8')) : []);
+
+export const paraLinha = (f, revisado) => ({
+  ...f, orcamento_mi: f.orcamento ?? '', bilheteria_mi: f.bilheteria ?? '', generos: f.generos.join('|'), anteriores: f.anteriores.join('|'), revisado
+});
+
+async function principal() {
+  const hoje = new Date().toISOString().slice(0, 10);
+  const ano = +hoje.slice(0, 4);
+  const i = process.argv.indexOf('--desde');
+  const desde = i > 0 ? +process.argv[i + 1] : ano;
+  const base = new Map(ler('filmes.csv').map((r) => [r.pagina, r]));
+  const antes = base.size;
+
+  const anos = [];
+  for (let a = desde; a <= ano + 1; a++) anos.push(`List of American films of ${a}`);
+  const listas = await artigos(anos);
+  if (listas.size < anos.length) throw new Error('faltou uma lista anual de filmes na Wikipédia');
+  const pedir = new Set();
+  for (const [nome, l] of listas) {
+    const t = titulosDaLista(l.texto);
+    if (t.length < 40) throw new Error(`${nome}: só ${t.length} filmes; a página mudou de formato?`);
+    t.forEach((x) => pedir.add(x));
+  }
+  // Filme do fim do ano passado ainda em cartaz, mesmo fora das listas pedidas.
+  const corte = new Date(Date.parse(hoje) - 150 * 864e5).toISOString().slice(0, 10);
+  for (const r of base.values()) if (r.estreia >= corte) pedir.add(r.pagina);
+
+  // Artigos dos filmes; depois, os anteriores da série que a base ainda não tem (duas gerações).
+  const apelido = new Map();
+  let grupo = [...pedir];
+  for (let volta = 0; volta < 3 && grupo.length; volta++) {
+    const lidos = await artigos(grupo, { resumo: true, aviso: (a, b) => { if (a % 500 === 0 || a === b) console.log(`${a}/${b}`); } });
+    const novos = [];
+    for (const [t, a] of lidos) {
+      const f = lerFilme(a.titulo, a.texto);
+      if (t !== a.titulo) apelido.set(t, a.titulo);
+      if (!f) continue;
+      base.set(a.titulo, paraLinha(f, a.revisado));
+      novos.push(f);
+    }
+    grupo = [...new Set(novos.flatMap((f) => f.anteriores))].filter((x) => !base.has(x) && !apelido.has(x));
+  }
+  // Redirecionamentos (artigo renomeado) viram o título final.
+  for (const r of base.values()) r.anteriores = [...new Set(r.anteriores.split('|').filter(Boolean).map((x) => apelido.get(x) ?? x))].filter((x) => base.has(x) && x !== r.pagina).join('|');
+  for (const [de] of apelido) base.delete(de);
+  if (base.size < antes * 0.95) throw new Error(`a base encolheu de ${antes} para ${base.size}`);
+
+  const linhas = [...base.values()].sort((a, b) => (a.estreia || '9').localeCompare(b.estreia || '9') || a.pagina.localeCompare(b.pagina));
+  writeFileSync(new URL('filmes.csv', DIR), escreverCsv(linhas, COLUNAS));
+
+  const semanas = ler('semanas.csv');
+  const ultimo = new Map(semanas.map((s) => [s.pagina, s]));
+  for (const r of linhas) {
+    if (!r.bilheteria_mi || r.estreia < corte || r.estreia > hoje) continue;
+    if (+(ultimo.get(r.pagina)?.bilheteria_mi ?? 0) !== +r.bilheteria_mi) semanas.push({ pagina: r.pagina, data: hoje, bilheteria_mi: r.bilheteria_mi });
+  }
+  writeFileSync(new URL('semanas.csv', DIR), escreverCsv(semanas, ['pagina', 'data', 'bilheteria_mi']));
+  console.log(`data/bilheteria/filmes.csv: ${linhas.length} filmes, ${linhas.filter((r) => r.bilheteria_mi && r.orcamento_mi).length} com orçamento e bilheteria`);
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) await principal();

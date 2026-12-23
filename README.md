@@ -22,6 +22,7 @@ iPhone, Compartilhar → Adicionar à Tela de Início; no Android, Instalar app)
 | Xadrez | Com números. Modelo de empate por rating, cor e ritmo ajustado em 37 mil partidas transmitidas pela Lichess, ranking mundial projetado nos três ritmos, corrida ao Candidates 2028 (chance de vaga por caminho e de vencer) e torneios de elite com "e se" quando saem os emparelhamentos. Backtest na porteira |
 | AoE2 | Com números da ladder. Força das civs por tipo de mapa em 36 mil partidas 1v1 do topo da ladder, perfil de cada pro (mapas, civs preferidas), confronto com draft e placar parcial, e quem termina 2026 e 2027 em 1º da ladder. Torneios S-Tier e Elo de torneio esperam a coleta da Liquipedia (roda no computador, não na Action). Backtest na porteira |
 | Oscar | Com números. Indicados e vencedores do Oscar e de sete prêmios antecedentes (Globo de Ouro, Critics Choice, SAG, DGA, PGA, WGA, BAFTA) desde 1990, mais grupos de críticos, festivais, Metacritic e bilheteria, na Wikipédia. Chance de indicação e de vitória nas 8 categorias principais, refeita a cada prêmio que sai; tabela de quanto cada prêmio acerta o Oscar; "e se" de escolher vencedores dos prêmios que faltam. Backtest 2000–2025 na porteira |
+| Bilheteria | Com números. Bilheteria mundial de cada filme de estúdio que vai estrear ou está em cartaz (orçamento, série, gênero, estúdio, época e visitas à Wikipédia; em cartaz, a curva típica do que falta entrar), os maiores de cada ano e o draft do podcast The Town: placar de 2026 e montagem do de 2027. Backtest 2017–2026 na porteira |
 
 ## Rodar
 
@@ -69,6 +70,10 @@ node eval/aoe2_ladder.mjs --porteira     # modelo de partida de AoE2 contra o ra
 node scripts/oscar/ingerir.mjs           # Oscar, prêmios antecedentes, críticos e festivais (~80 páginas da Wikipédia)
 node scripts/oscar/filmes.mjs            # bilheteria e Metacritic de cada filme (API da Wikipédia)
 node eval/oscar_backtest.mjs --porteira  # backtest do Oscar contra a pontuação de Nate Silver (--gravar atualiza a aba)
+node scripts/bilheteria/ingerir.mjs      # bilheteria: filmes deste ano e do próximo (Wikipédia); --desde 2004 refaz a base
+node scripts/bilheteria/visitas.mjs      # bilheteria: visitas aos artigos (Wikimedia); --tudo refaz desde 2015
+node scripts/bilheteria/curva.mjs        # bilheteria: curva de cartaz, uma vez por ano (uns 40 min)
+node eval/bilheteria_backtest.mjs --porteira  # backtest da bilheteria contra a conta simples (--gravar atualiza a aba)
 python3 scripts/icone/gerar.py           # refaz o logo e os ícones (precisa de Pillow)
 ```
 

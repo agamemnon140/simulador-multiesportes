@@ -1,0 +1,40 @@
+/* Estilos só da aba Bilheteria (os comuns ficam em app/estilo.css). */
+.bil-chips { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 10px; scrollbar-width: none; }
+.bil-chips::-webkit-scrollbar { display: none; }
+.bil-chips button, .bil-acoes button { flex: none; border: 1px solid var(--linha); background: var(--cartao); color: inherit; border-radius: 999px; padding: 7px 12px; font-size: 13px; }
+.bil-chips button.ativo, .bil-acoes button.ativo { border-color: var(--acento); background: var(--acento); color: var(--sobre-acento); font-weight: 700; }
+.bil-acoes { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+.bil-destaques { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 4px 0 8px; }
+.bil-destaques > div, .bil-placar > div { border: 1px solid var(--linha); border-radius: 12px; padding: 10px; min-width: 0; }
+.bil-destaques .r, .bil-placar .r { font-size: 12px; color: var(--discreto); font-weight: 650; }
+.bil-destaques .v { font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bil-destaques .n { font-size: 13px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.bil-placar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.bil-placar .v { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.bil-placar .n { font-size: 13px; color: var(--discreto); }
+.bil-placar .n strong { color: var(--texto); }
+.bil-placar ol { margin: 8px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.3; }
+.bil-placar li { padding: 2px 0; }
+.bil-filme { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.25; text-align: left; background: none; border: 0; padding: 2px 0; color: inherit; font: inherit; width: 11em; max-width: 100%; }
+.bil-filme strong { white-space: normal; }
+.bil-faixa { white-space: nowrap; }
+.bil-pos { color: var(--pos); }
+.bil-neg { color: var(--neg); }
+.bil-botao { background: var(--acento); color: var(--sobre-acento); border: 0; border-radius: 12px; padding: 11px 16px; font-weight: 700; font-size: 14px; width: 100%; margin: 8px 0; }
+.bil-botao.fraco { background: var(--cartao); color: var(--texto); border: 1px solid var(--linha); }
+.bil-ficha { position: relative; }
+.bil-ficha h2 { padding-right: 40px; margin-bottom: 2px; }
+.bil-ficha > p.discreto { margin: 0 0 8px; }
+.bil-ficha .fechar { position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; border: 0; background: none; color: var(--discreto); font-size: 16px; }
+.bil-grande { font-size: 26px; font-weight: 800; margin: 6px 0 10px; font-variant-numeric: tabular-nums; }
+.bil-grande span { display: block; line-height: 1.35; font-size: 14px; font-weight: 500; color: var(--discreto); }
+.bil-ficha dl { margin: 0; }
+.bil-ficha dl > div { display: flex; justify-content: space-between; gap: 14px; padding: 7px 0; border-top: 1px solid var(--linha); font-size: 14px; }
+.bil-ficha dt { color: var(--discreto); }
+.bil-ficha dd { margin: 0; text-align: right; font-weight: 650; }
+@media (max-width: 640px) {
+  .bil-destaques { gap: 6px; }
+  .bil-destaques > div { padding: 8px; }
+  .bil-destaques .v { font-size: 14px; }
+  .bil-placar .v { font-size: 20px; }
+}

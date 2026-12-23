@@ -45,5 +45,7 @@ jobs:
         run: node eval/aoe2_ladder.mjs --porteira
       - name: Porteira do modelo do Oscar
         run: node eval/oscar_backtest.mjs --porteira
+      - name: Porteira do modelo de bilheteria
+        run: node eval/bilheteria_backtest.mjs --porteira
       - name: A interface compila
         run: npm run build
