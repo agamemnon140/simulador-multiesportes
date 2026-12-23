@@ -5770,7 +5770,7 @@ corrida,sessao,piloto,codigo,nome,equipe,equipe_nome,grid,posicao,pos_texto,volt
 2026_06,corrida,albon,ALB,Alexander Albon,williams,Williams,11,8,8,78,Finished,8644656,76393,4
 2026_06,corrida,ocon,OCO,Esteban Ocon,haas,Haas F1 Team,17,9,9,78,Finished,8648383,76914,2
 2026_06,corrida,alonso,ALO,Fernando Alonso,aston_martin,Aston Martin,21,10,10,78,Finished,8653142,77120,1
-2026_06,corrida,bortoleto,BOR,Gabriel Bortoleto,audi,Audi,16,11,11,78,Finished,8653991,76803,0
+2026_06,corrida,bortoleto,BOR,Gabriel Bortoleto,audi,Audi,23,11,11,78,Finished,8653991,76803,0
 2026_06,corrida,russell,RUS,George Russell,mercedes,Mercedes,6,12,12,78,Finished,8654596,75773,0
 2026_06,corrida,hulkenberg,HUL,Nico Hülkenberg,audi,Audi,13,13,13,78,Finished,8655345,76332,0
 2026_06,corrida,colapinto,COL,Franco Colapinto,alpine,Alpine F1 Team,14,14,14,78,Finished,8660207,76316,0
@@ -5843,7 +5843,7 @@ corrida,sessao,piloto,codigo,nome,equipe,equipe_nome,grid,posicao,pos_texto,volt
 2026_09,corrida,antonelli,ANT,Andrea Kimi Antonelli,mercedes,Mercedes,1,15,15,52,Finished,5239340,91777,0
 2026_09,corrida,bottas,BOT,Valtteri Bottas,cadillac,Cadillac F1 Team,18,16,16,52,Finished,5239497,95893,0
 2026_09,corrida,sainz,SAI,Carlos Sainz,williams,Williams,14,17,17,51,Lapped,5235726,92734,0
-2026_09,corrida,alonso,ALO,Fernando Alonso,aston_martin,Aston Martin,21,18,18,51,Lapped,5236315,95827,0
+2026_09,corrida,alonso,ALO,Fernando Alonso,aston_martin,Aston Martin,23,18,18,51,Lapped,5236315,95827,0
 2026_09,corrida,stroll,STR,Lance Stroll,aston_martin,Aston Martin,22,19,19,51,Lapped,5238085,97232,0
 2026_09,corrida,max_verstappen,VER,Max Verstappen,red_bull,Red Bull,7,20,20,46,Retired,4396703,92101,0
 2026_09,corrida,albon,ALB,Alexander Albon,williams,Williams,16,21,R,43,Retired,,93867,0
@@ -6169,7 +6169,7 @@ corrida,sessao,piloto,codigo,nome,equipe,equipe_nome,grid,posicao,pos_texto,volt
 2026_21,corrida,hulkenberg,HUL,Nico Hülkenberg,audi,Audi,12,11,11,50,Finished,5282344,97038,0
 2026_21,corrida,bortoleto,BOR,Gabriel Bortoleto,audi,Audi,13,12,12,50,Finished,5288226,97087,0
 2026_21,corrida,bearman,BEA,Oliver Bearman,haas,Haas F1 Team,22,13,13,50,Finished,5288467,97312,0
-2026_21,corrida,lawson,LAW,Liam Lawson,rb,RB F1 Team,7,14,14,50,Finished,5296212,95591,0
+2026_21,corrida,lawson,LAW,Liam Lawson,rb,RB F1 Team,23,14,14,50,Finished,5296212,95591,0
 2026_21,corrida,hadjar,HAD,Isack Hadjar,red_bull,Red Bull,4,15,15,50,Finished,5306112,95944,0
 2026_21,corrida,rafael_camara,CAM,Rafael Camara,haas,Haas F1 Team,15,16,16,50,Finished,5307438,97900,0
 2026_21,corrida,stroll,STR,Lance Stroll,aston_martin,Aston Martin,21,17,17,50,Finished,5327977,98805,0
