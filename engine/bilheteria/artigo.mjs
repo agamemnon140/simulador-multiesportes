@@ -125,10 +125,9 @@ export function lerFilme(titulo, wikitexto) {
   if (!fim) return null;
   const corpo = t.slice(fim);
   const lead = corpo.slice(0, Math.max(0, corpo.search(/\n==[^=]/)) || 4000);
-  const cats = [...t.matchAll(/\[\[Category:([^\]|]+)/gi)].map((m) => m[1]).join('; ');
   const primeira = lead.slice(0, 700);
   if (/^[^.]{0,200}\bis (?:a|the) [^.]{0,40}re-?release\b/i.test(lead.trim())) return null; // relançamento não é filme novo
-  const generos = Object.entries(GENEROS).filter(([, re]) => re.test(primeira.split(/\. /)[0]) || re.test(cats)).map(([g]) => g);
+  const generos = Object.entries(GENEROS).filter(([, re]) => re.test(primeira.split(/\. /)[0])).map(([g]) => g);
   // Filmes citados no resumo em frase que fala de continuação, série ou refilmagem.
   const anteriores = [];
   // O ponto dentro de um link ("The Super Mario Bros. Movie") não termina a frase.
@@ -148,7 +147,6 @@ export function lerFilme(titulo, wikitexto) {
     nome: nomeDe(titulo),
     estreia: lerEstreia(campos.released),
     distribuidora: semLinks(campos.distributor).slice(0, 120),
-    estudio: semLinks(campos.studio ?? campos.production_companies ?? campos['production companies']).slice(0, 160),
     orcamento: lerValor(campos.budget),
     bilheteria: lerValor(campos.gross),
     generos,

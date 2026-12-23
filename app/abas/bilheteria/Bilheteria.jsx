@@ -14,7 +14,7 @@ const redondo = (x) => (x >= 1000 ? Math.round(x / 10) * 10 : x >= 100 ? Math.ro
 const mi = (x) => num(redondo(x));
 const dolar = (x) => {
   const a = Math.abs(x), s = x < 0 ? '−' : '';
-  return a >= 1000 ? `${s}US$ ${num(a / 1000, 2)} bi` : `${s}US$ ${num(a)} mi`;
+  return a >= 1000 ? `${s}US$\u00a0${num(a / 1000, 2)}\u00a0bi` : `${s}US$\u00a0${num(a)}\u00a0mi`;
 };
 const saldo = (x) => (x < 0 ? '−' : '+') + num(Math.abs(x));
 const mesAno = (iso) => `${dataCurta(iso)} ${iso.slice(0, 4)}`;

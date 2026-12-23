@@ -15,7 +15,7 @@ import { artigos } from './wikipedia.mjs';
 
 const DIR = new URL('../../data/bilheteria/', import.meta.url);
 mkdirSync(DIR, { recursive: true });
-export const COLUNAS = ['pagina', 'nome', 'estreia', 'distribuidora', 'estudio', 'orcamento_mi', 'bilheteria_mi', 'generos', 'refilmagem', 'anteriores', 'revisado'];
+export const COLUNAS = ['pagina', 'nome', 'estreia', 'distribuidora', 'orcamento_mi', 'bilheteria_mi', 'generos', 'refilmagem', 'anteriores', 'revisado'];
 const ler = (f) => (existsSync(new URL(f, DIR)) ? lerCsv(readFileSync(new URL(f, DIR), 'utf8')) : []);
 
 export const paraLinha = (f, revisado) => ({
@@ -40,8 +40,10 @@ async function principal() {
     if (t.length < 40) throw new Error(`${nome}: só ${t.length} filmes; a página mudou de formato?`);
     t.forEach((x) => pedir.add(x));
   }
-  // Filme do fim do ano passado ainda em cartaz, mesmo fora das listas pedidas.
+  // Na rodada normal, filme que estreou há mais de 150 dias não muda mais: fica como está na base. E entra o do
+  // fim do ano passado ainda em cartaz, que não está nas listas pedidas.
   const corte = new Date(Date.parse(hoje) - 150 * 864e5).toISOString().slice(0, 10);
+  if (i < 0) for (const x of pedir) if (base.get(x)?.estreia && base.get(x).estreia < corte) pedir.delete(x);
   for (const r of base.values()) if (r.estreia >= corte) pedir.add(r.pagina);
 
   // Artigos dos filmes; depois, os anteriores da série que a base ainda não tem (duas gerações).
@@ -54,8 +56,8 @@ async function principal() {
       const f = lerFilme(a.titulo, a.texto);
       if (t !== a.titulo) apelido.set(t, a.titulo);
       if (!f) continue;
+      if (i > 0 || !base.has(a.titulo)) novos.push(f); // os anteriores de quem já estava na base já foram buscados
       base.set(a.titulo, paraLinha(f, a.revisado));
-      novos.push(f);
     }
     grupo = [...new Set(novos.flatMap((f) => f.anteriores))].filter((x) => !base.has(x) && !apelido.has(x));
   }
