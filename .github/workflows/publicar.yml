@@ -93,6 +93,12 @@ jobs:
         continue-on-error: true
         run: node scripts/oscar/ingerir.mjs && node scripts/oscar/filmes.mjs
 
+      - name: Ingestão bilheteria (Wikipédia e visitas aos artigos)
+        id: coleta_bilheteria
+        continue-on-error: true
+        timeout-minutes: 12
+        run: node scripts/bilheteria/ingerir.mjs && node scripts/bilheteria/visitas.mjs
+
       - name: Projeções
         run: node scripts/projetar.mjs --gravar
       - run: npm test

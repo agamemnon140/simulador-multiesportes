@@ -459,3 +459,32 @@ criar uma previsão.
   título; Copa passar de fase ou ganhar o grupo.
 - Os dois times do jogo aparecem se a variação passar de 2 erros de Monte Carlo; até dois outros times, se
   passar de 3 pontos e de 3 erros. Só na projeção publicada (a Action); o "e se" no aparelho não recalcula.
+
+## Bilheteria
+
+Pedido do Henrique (23/12/2026): uma aba de box office com a competição do podcast The Town e as melhores estimativas por
+filme que vai estrear ou dos maiores do ano.
+
+- Competição: o draft anual de Matt Belloni e Lucas Shaw. Sete filmes para cada um, em escolhas alternadas, e uma bomba (orçamento
+  de US$ 100 milhões ou mais) que cada um empurra para o outro; vence a soma de bilheteria mundial menos orçamento de
+  produção. Escolhas em `data/bilheteria/draft.csv`, à mão, tiradas do resumo do episódio de 19/1/2026. O podcast não diz se a
+  conta para em 31/12: aqui vale a bilheteria final. O draft de 2027 é ao vivo em 5/1/2027; quando sair, basta acrescentar as
+  16 linhas com `ano` 2027 e a tela troca "Montar o 2027" pelo placar oficial.
+- Fonte dos números: o quadro de informações do artigo de cada filme na Wikipédia em inglês (orçamento, bilheteria mundial, estreia,
+  distribuidora) e o resumo (gênero e filmes anteriores da série). A seleção vem de "List of American films of AAAA", só
+  distribuidoras de circuito amplo. Quando o resumo não cita o filme anterior, a ligação é pelo título ("Toy Story 5" → "Toy Story 4").
+- Interesse: visitas ao artigo antes da estreia (API pública da Wikimedia, desde 2015), medidas com a mesma antecedência nos
+  filmes do passado. O histórico roda na Action `bilheteria-historico.yml`.
+- Modelo: ridge no logaritmo da bilheteria, com peso que cai pela metade a cada 10 anos, sem os filmes da pandemia (15/2/2020 a
+  31/7/2021), de streaming e documentários. Um ajuste por antecedência e por haver ou não orçamento. O tamanho do erro é
+  outra regressão (filme de série erra menos que original).
+- Em cartaz: a parcial vezes a curva típica do dia, medida nas versões antigas dos artigos (`scripts/bilheteria/curva.mjs`), juntada
+  com a previsão de antes da estreia pela precisão de cada uma. Fim de ano pesa mais entre si, e o tamanho da parcial conta: quem abre
+  gigante gasta mais do total no começo (Doomsday sem isso ia a US$ 3,1 bi; com isso, US$ 2,2 bi). São 45 filmes de US$ 150 milhões ou mais.
+- Filme anterior ainda em cartaz entra pela bilheteria final projetada (Secret Wars usa a projeção de Doomsday).
+- Palpites do The Direct (`palpites.csv`) aparecem ao lado e não entram na conta: não há histórico para medir se ajudam.
+- Continuações e filmes sem série têm regressões separadas (melhora o caso típico das continuações). As visitas só entram a até 90 dias da
+  estreia ou quando não há orçamento: fora disso o backtest não mostrou ganho. Artigo com menos de 300 visitas por dia na semana da
+  estreia mudou de nome e tem as visitas descartadas.
+- Porteira: em cada antecedência (180, 60 e 7 dias) o erro tem de ser menor que o da conta simples (repetir o filme anterior da
+  série, ou orçamento vezes o fator mediano) e a faixa de 80% tem de cobrir entre 70% e 92%.

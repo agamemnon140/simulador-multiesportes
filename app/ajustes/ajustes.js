@@ -9,7 +9,7 @@ const CHAVE = 'ajustes-v1';
 // abas terem mais ou menos a mesma largura.
 export const CURTOS = { 'copa-feminina': 'Copa', futebol: 'Futebol' };
 
-export const ICONES = { nfl: '🏈', nba: '🏀', atp: '🎾', f1: '🏎️', f2: '🏁', 'copa-feminina': '🏆', futebol: '⚽', xadrez: '♟️', aoe2: '🏰', oscar: '🎬' };
+export const ICONES = { nfl: '🏈', nba: '🏀', atp: '🎾', f1: '🏎️', f2: '🏁', 'copa-feminina': '🏆', futebol: '⚽', xadrez: '♟️', aoe2: '🏰', oscar: '🎬', bilheteria: '🍿' };
 
 // Esquemas de cores (as variáveis de cada um estão no topo de app/estilo.css). As amostras
 // são a estrutura, a marca e as pontas da escala de chance, para a tela de Ajustes.
