@@ -5,7 +5,7 @@ name: Publicar
 # GitHub pula parte das rodadas agendadas quando está carregado; de hora em hora sobra margem).
 # A ingestão de cada esporte é um passo próprio que pode falhar sem derrubar os outros: a
 # projeção daquele esporte fica com os dados da véspera. Cada passo tem limite de tempo: em
-# 23/12/2026 a ingestão do xadrez passou de 1h40 e segurou a fila de publicação.
+# 23/12/2026 a ingestão do xadrez levou 3h19 e segurou a fila de publicação.
 
 on:
   push:
@@ -28,7 +28,11 @@ jobs:
   compilar:
     runs-on: ubuntu-latest
     steps:
+      # a ponta de main, não o commit que disparou: quem esperou na fila partiria de dados velhos e
+      # bateria em conflito ao guardar os novos
       - uses: actions/checkout@v5
+        with:
+          ref: main
       - uses: actions/setup-node@v5
         with:
           node-version: '24'
