@@ -4,6 +4,7 @@
 //
 //   node scripts/bilheteria/ingerir.mjs               lista deste ano e do próximo, e filmes em cartaz
 //   node scripts/bilheteria/ingerir.mjs --desde 2004  refaz a base inteira (uns 15 min: a API limita)
+//   node scripts/bilheteria/ingerir.mjs --origens     relê também os filmes de 2015 para cá (obra de origem)
 //
 // Grava data/bilheteria/filmes.csv (uma linha por filme) e acrescenta em data/bilheteria/semanas.csv a
 // bilheteria de cada filme recente sempre que ela muda (pagina, data, bilheteria_mi).
@@ -11,15 +12,15 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { lerCsv, escreverCsv } from '../../engine/csv.mjs';
 import { lerFilme } from '../../engine/bilheteria/artigo.mjs';
 import { titulosDaLista } from '../../engine/bilheteria/lista.mjs';
-import { artigos } from './wikipedia.mjs';
+import { artigos, redirecionamentos } from './wikipedia.mjs';
 
 const DIR = new URL('../../data/bilheteria/', import.meta.url);
 mkdirSync(DIR, { recursive: true });
-export const COLUNAS = ['pagina', 'nome', 'estreia', 'distribuidora', 'orcamento_mi', 'bilheteria_mi', 'generos', 'refilmagem', 'anteriores', 'revisado'];
+export const COLUNAS = ['pagina', 'nome', 'estreia', 'distribuidora', 'orcamento_mi', 'bilheteria_mi', 'generos', 'refilmagem', 'anteriores', 'origem', 'revisado'];
 const ler = (f) => (existsSync(new URL(f, DIR)) ? lerCsv(readFileSync(new URL(f, DIR), 'utf8')) : []);
 
 export const paraLinha = (f, revisado) => ({
-  ...f, orcamento_mi: f.orcamento ?? '', bilheteria_mi: f.bilheteria ?? '', generos: f.generos.join('|'), anteriores: f.anteriores.join('|'), revisado
+  ...f, orcamento_mi: f.orcamento ?? '', bilheteria_mi: f.bilheteria ?? '', generos: f.generos.join('|'), anteriores: f.anteriores.join('|'), origem: f.origem.join('|'), revisado
 });
 
 async function principal() {
@@ -44,7 +45,8 @@ async function principal() {
   // fim do ano passado ainda em cartaz, que não está nas listas pedidas.
   const corte = new Date(Date.parse(hoje) - 150 * 864e5).toISOString().slice(0, 10);
   if (i < 0) for (const x of pedir) if (base.get(x)?.estreia && base.get(x).estreia < corte) pedir.delete(x);
-  for (const r of base.values()) if (r.estreia >= corte) pedir.add(r.pagina);
+  const relerDesde = process.argv.includes('--origens') ? '2015-07-01' : corte;
+  for (const r of base.values()) if (r.estreia >= relerDesde) pedir.add(r.pagina);
 
   // Artigos dos filmes; depois, os anteriores da série que a base ainda não tem (duas gerações).
   const apelido = new Map();
@@ -64,6 +66,10 @@ async function principal() {
   // Redirecionamentos (artigo renomeado) viram o título final.
   for (const r of base.values()) r.anteriores = [...new Set(r.anteriores.split('|').filter(Boolean).map((x) => apelido.get(x) ?? x))].filter((x) => base.has(x) && x !== r.pagina).join('|');
   for (const [de] of apelido) base.delete(de);
+  // Obra de origem pelo título final do artigo: as visitas são contadas por título.
+  const obras = (r) => (r.origem ?? '').split('|').filter(Boolean);
+  const finalDe = await redirecionamentos([...new Set([...base.values()].filter((r) => r.estreia >= relerDesde).flatMap(obras))]);
+  for (const r of base.values()) r.origem = [...new Set(obras(r).map((x) => finalDe.get(x) ?? x))].join('|');
   if (base.size < antes * 0.95) throw new Error(`a base encolheu de ${antes} para ${base.size}`);
 
   const linhas = [...base.values()].sort((a, b) => (a.estreia || '9').localeCompare(b.estreia || '9') || a.pagina.localeCompare(b.pagina));
