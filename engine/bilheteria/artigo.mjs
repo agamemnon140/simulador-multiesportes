@@ -27,7 +27,7 @@ const numero = (s) => parseFloat(s.replace(/,/g, ''));
 // Valor em US$ milhões. Faixa ("$150–200 million") vira a média. Só dólar.
 export function lerValor(s) {
   const t = (s ?? '')
-    .replace(/\{\{\s*US\$\s*\|\s*/gi, '$')
+    .replace(/\{\{\s*USD?\$?\s*(?:\|\s*|\}\}\s*)/gi, '$')
     .replace(/\{\{\s*(?:increase|decrease|steady|gain|loss)\s*\}\}/gi, '')
     .replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1');
   const m = t.match(/(?:US)?\$\s*([\d.,]*\d)\s*(million|billion)?\s*(?:(?:[-–—]|to)\s*(?:US)?\$?\s*([\d.,]*\d)\s*)?(million|billion)?/i);
@@ -127,10 +127,13 @@ export function lerFilme(titulo, wikitexto) {
   const lead = corpo.slice(0, Math.max(0, corpo.search(/\n==[^=]/)) || 4000);
   const cats = [...t.matchAll(/\[\[Category:([^\]|]+)/gi)].map((m) => m[1]).join('; ');
   const primeira = lead.slice(0, 700);
+  if (/^[^.]{0,200}\bis (?:a|the) [^.]{0,40}re-?release\b/i.test(lead.trim())) return null; // relançamento não é filme novo
   const generos = Object.entries(GENEROS).filter(([, re]) => re.test(primeira.split(/\. /)[0]) || re.test(cats)).map(([g]) => g);
   // Filmes citados no resumo em frase que fala de continuação, série ou refilmagem.
   const anteriores = [];
-  for (const frase of lead.split(/(?<=[a-z\])'"])\.\s|\n\n/)) {
+  // O ponto dentro de um link ("The Super Mario Bros. Movie") não termina a frase.
+  const frases = lead.replace(/\[\[[^\]]*\]\]/g, (l) => l.replace(/\./g, '\u0001')).split(/(?<=[a-z\])'"])\.\s|\n\n/).map((x) => x.replace(/\u0001/g, '.'));
+  for (const frase of frases) {
     if (!SERIE.test(frase)) continue;
     // Em itálico, ou o nome do artigo diz que é filme ("[[Moana (2016 film)|animação de 2016]]").
     for (const m of frase.matchAll(/(''+\s*)?\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|[^\]]*)?\]\]/g)) {

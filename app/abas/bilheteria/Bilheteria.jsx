@@ -332,6 +332,8 @@ function Modelo() {
       <td className="fixa"><strong>{nome}</strong></td>
       <td className="num">×{num(s.fator, 2)}</td>
       <td className="num">{simples ? `×${num(simples.fator, 2)}` : '–'}</td>
+      <td className="num">{pct(s.grandes)}</td>
+      <td className="num">{simples ? pct(simples.grandes) : '–'}</td>
       <td className="num">{pct(s.cobertura)}</td>
       <td className="num">{s.n}</td>
     </tr>
@@ -342,8 +344,9 @@ function Modelo() {
         <h2>Como a previsão é feita</h2>
         <p>
           Antes da estreia, o modelo compara o filme com os lançamentos de estúdio desde 2005 e pesa o orçamento, quanto fez o filme
-          anterior da série e há quanto tempo, o gênero, o estúdio, a época do ano e o interesse, medido pelas visitas ao artigo do filme
-          na Wikipédia. As visitas são comparadas com as de outros filmes à mesma distância da estreia.
+          anterior da série e há quanto tempo, o gênero, o estúdio e a época do ano. Entra também o interesse: as visitas ao artigo do filme na
+          Wikipédia, comparadas com as de outros filmes à mesma distância da estreia. No teste, elas só ajudam nos últimos 90 dias ou quando
+          não há orçamento divulgado.
         </p>
         <p>
           Quando o filme estreia, entra o que ele já faturou e a parte do total que filmes parecidos costumam fazer até aquele dia. Lançamentos
@@ -359,7 +362,7 @@ function Modelo() {
           <h2>Quanto ele erra</h2>
           <div className="rolagem">
             <table className="tabela" data-sem-ordem>
-              <thead><tr><th className="fixa">Quando</th><th className="num">Erro típico</th><th className="num">Conta simples</th><th className="num">Dentro da faixa</th><th className="num">Filmes</th></tr></thead>
+              <thead><tr><th className="fixa">Quando</th><th className="num">Erro típico</th><th className="num">Conta simples</th><th className="num">Erro acima de 3×</th><th className="num">Conta simples</th><th className="num">Dentro da faixa</th><th className="num">Filmes</th></tr></thead>
               <tbody>
                 {[['180', '6 meses antes'], ['60', '2 meses antes'], ['7', '1 semana antes']].map(([d, n]) => linha(n, b.antes[d].modelo, b.antes[d].simples))}
                 {Object.entries(b.cartaz).map(([k, s]) => linha(`${k} em cartaz`, s))}
@@ -369,7 +372,8 @@ function Modelo() {
           <p className="nota">
             Filmes de {b.anos[0]} a {b.anos[1]} com orçamento de US$ 30 milhões ou mais, cada ano previsto só com os anteriores. Erro típico
             ×1,50 quer dizer que, na metade dos casos, o resultado ficou entre a previsão dividida por 1,50 e multiplicada por 1,50. Conta
-            simples: repetir o filme anterior ou multiplicar o orçamento pelo fator mediano. Dentro da faixa: o ideal é 80%.
+            simples: repetir o filme anterior ou multiplicar o orçamento pelo fator mediano. No caso típico ela empata com o modelo de longe da
+            estreia; o ganho está em errar feio menos vezes e em saber o tamanho da dúvida. Dentro da faixa: o ideal é 80%.
           </p>
         </section>
       )}

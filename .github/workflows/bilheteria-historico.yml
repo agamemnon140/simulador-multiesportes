@@ -1,0 +1,30 @@
+name: Bilheteria (histórico)
+
+# As duas bases da aba Bilheteria que mudam pouco: a curva de cartaz (versões antigas dos artigos da
+# Wikipédia, data/bilheteria/curva.csv) e as visitas aos artigos desde 2015 (visitas.csv). À mão, uma vez por
+# ano, ou quando este arquivo muda num branch; no dia a dia a Action Publicar pede só os filmes novos.
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+    paths: [.github/workflows/bilheteria-historico.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  historico:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - run: node scripts/bilheteria/curva.mjs
+      - run: node scripts/bilheteria/visitas.mjs
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/bilheteria/curva.csv data/bilheteria/visitas.csv
+          git diff --cached --quiet || (git commit -m "Bilheteria: curva de cartaz e visitas" && git pull --rebase && git push)

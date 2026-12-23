@@ -1,14 +1,14 @@
 // Backtest da aba Bilheteria. Para cada ano, treina só com os filmes estreados até a véspera e prevê a
 // bilheteria mundial dos filmes daquele ano, como se faltassem 180, 60 e 7 dias para a estreia; depois, a
-// previsão com o filme em cartaz (sem o próprio filme na curva). A base de comparação é a conta de
-// guardanapo: repetir o filme anterior da série ou, sem série, multiplicar o orçamento pelo fator mediano.
+// previsão com o filme em cartaz (sem o próprio filme na curva). A base de comparação é a conta
+// simples: repetir o filme anterior da série ou, sem série, multiplicar o orçamento pelo fator mediano.
 //
 //   node eval/bilheteria_backtest.mjs [--gravar] [--porteira]
 //
 // Ressalva: orçamento é o que o artigo diz hoje, nem sempre o que se sabia antes da estreia.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { lerCsv } from '../engine/csv.mjs';
-import { prepararBase, treinar, serveDeTreino, visitasEm, anterioresDe, curvaDeCartaz, comParcial, deFestas } from '../engine/bilheteria/modelo.mjs';
+import { prepararBase, treinar, serveDeTreino, visitasEm, anterioresDe, curvaDeCartaz, comParcial, visitasAjudam } from '../engine/bilheteria/modelo.mjs';
 
 const ler = (f) => lerCsv(readFileSync(new URL(`../data/bilheteria/${f}`, import.meta.url), 'utf8'));
 const linhas = ler('filmes.csv');
@@ -21,6 +21,7 @@ const mediana = (l) => [...l].sort((a, b) => a - b)[l.length >> 1];
 function medir(r) {
   const e = r.map((o) => Math.abs(o.y - o.mu));
   const s = { n: r.length, fator: Math.exp(mediana(e)), rmse: Math.sqrt(e.reduce((a, b) => a + b * b, 0) / r.length), vies: r.reduce((a, o) => a + o.y - o.mu, 0) / r.length };
+  s.grandes = e.filter((x) => x > Math.log(3)).length / r.length;
   if (r[0].sd != null) s.cobertura = r.filter((o) => Math.abs(o.y - o.mu) <= 1.2816 * o.sd).length / r.length;
   return s;
 }
@@ -29,14 +30,14 @@ export function antes({ dias, comOrcamento = true, params, orcMin = 30 } = {}) {
   const modelo = [], simples = [];
   for (const a of ANOS) {
     const ate = `${a}-01-01`;
-    const m = treinar(base, ate, { dias, comOrcamento, params });
+    const m = treinar(base, ate, { dias: dias != null && visitasAjudam(dias, comOrcamento) ? dias : null, comOrcamento, params });
     const passado = [...base.values()].filter((f) => serveDeTreino(f, ate) && f.orcamento >= orcMin);
     const mult = Math.log(mediana(passado.map((f) => f.bilheteria / f.orcamento)));
     for (const f of base.values()) {
       if (!f.estreia?.startsWith(`${a}`) || !serveDeTreino(f, hoje) || !(f.orcamento >= orcMin) || (dias != null && visitasEm(f, dias) == null)) continue;
       const y = Math.log(f.bilheteria), ant = anterioresDe(f, base)[0];
-      modelo.push({ f, y, ...m.prever(f) });
-      simples.push({ f, y, mu: ant ? Math.log(ant.bilheteria) : Math.log(f.orcamento) + mult });
+      modelo.push({ f, y, serie: !!ant, ...m.prever(f) });
+      simples.push({ f, y, serie: !!ant, mu: ant ? Math.log(ant.bilheteria) : Math.log(f.orcamento) + mult });
     }
   }
   return { modelo, simples };
@@ -50,7 +51,7 @@ export function emCartaz() {
   for (const [nome, de, ate] of [['1ª semana', 3, 9], ['3ª semana', 15, 24], ['2º mês', 32, 60]]) {
     r[nome] = pontos.filter((p) => +p.dia >= de && +p.dia <= ate && base.get(p.pagina)?.orcamento).map((p) => {
       const f = base.get(p.pagina);
-      return { f, y: Math.log(+p.final_mi), ...comParcial(m.prever(f), +p.bilheteria_mi, curva(+p.dia, p.estreia, p.pagina)), festas: deFestas(p.estreia) };
+      return { f, y: Math.log(+p.final_mi), ...comParcial(m.prever(f), +p.bilheteria_mi, curva(+p.dia, p.estreia, p.pagina)) };
     });
   }
   return r;
@@ -58,13 +59,15 @@ export function emCartaz() {
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const r3 = (s) => Object.fromEntries(Object.entries(s).map(([k, v]) => [k, +v.toFixed(3)]));
-  const linha = (nome, s) => console.log(`${nome.padEnd(34)} n ${String(s.n).padStart(4)}  erro típico ×${s.fator.toFixed(2)}  rmse ${s.rmse.toFixed(3)}  viés ${s.vies.toFixed(2)}  faixa de 80% cobre ${s.cobertura == null ? '—' : `${Math.round(100 * s.cobertura)}%`}`);
+  const linha = (nome, s) => console.log(`${nome.padEnd(34)} n ${String(s.n).padStart(4)}  erro típico ×${s.fator.toFixed(2)}  acima de ×3 ${Math.round(100 * s.grandes)}%  rmse ${s.rmse.toFixed(3)}  viés ${s.vies.toFixed(2)}  faixa de 80% cobre ${s.cobertura == null ? '—' : `${Math.round(100 * s.cobertura)}%`}`);
   const saida = { anos: [ANOS[0], ANOS.at(-1)], antes: {}, cartaz: {} };
   for (const dias of [180, 60, 7]) {
     const { modelo, simples } = antes({ dias });
     saida.antes[dias] = { modelo: r3(medir(modelo)), simples: r3(medir(simples)) };
     linha(`${dias} dias antes`, medir(modelo));
-    linha('  conta de guardanapo', medir(simples));
+    linha('  conta simples', medir(simples));
+    linha('  só continuações', medir(modelo.filter((o) => o.serie)));
+    linha('  só continuações, conta simples', medir(simples.filter((o) => o.serie)));
     linha('  orçamento ≥ 100', medir(modelo.filter((o) => o.f.orcamento >= 100)));
   }
   const sem = medir(antes({ dias: 180, comOrcamento: false }).modelo);
@@ -77,7 +80,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const falhas = [];
     for (const d of [180, 60, 7]) {
       const { modelo: m, simples: s } = saida.antes[d];
-      if (m.rmse >= s.rmse) falhas.push(`${d} dias: rmse ${m.rmse} não bate a conta de guardanapo (${s.rmse})`);
+      if (m.rmse >= s.rmse) falhas.push(`${d} dias: rmse ${m.rmse} não bate a conta simples (${s.rmse})`);
       if (m.cobertura < 0.7 || m.cobertura > 0.92) falhas.push(`${d} dias: a faixa de 80% cobre ${m.cobertura}`);
     }
     if (falhas.length) { console.error('Porteira da bilheteria não fechou:\n  ' + falhas.join('\n  ')); process.exit(1); }

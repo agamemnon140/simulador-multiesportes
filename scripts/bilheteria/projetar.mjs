@@ -4,7 +4,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { lerCsv } from '../../engine/csv.mjs';
 import { mulberry32, normal } from '../../engine/rng.mjs';
 import {
-  prepararBase, treinar, visitasEm, anterioresDe, soStreaming, distribuidoraDe, diasEntre, curvaDeCartaz, comParcial
+  prepararBase, treinar, visitasEm, anterioresDe, soStreaming, distribuidoraDe, diasEntre, curvaDeCartaz, comParcial, visitasAjudam
 } from '../../engine/bilheteria/modelo.mjs';
 import { simularDraft, lucroEsperado } from '../../engine/bilheteria/draft.mjs';
 
@@ -48,11 +48,11 @@ export function projetar({ n = 20000 } = {}) {
     const falta = diasEntre(hoje, f.estreia);
     const dias = faixaDias(Math.max(1, falta));
     const vis = falta > 0 ? f.visitas?.hoje : visitasEm(f, 7);
-    const comVis = vis != null && vis > 0;
+    const comVis = vis != null && vis > 0 && visitasAjudam(dias, !!f.orcamento);
     const op = { finais, visitas: comVis ? vis : null };
     const p = modelo(comVis ? dias : null, !!f.orcamento).prever(f, op);
     let orc = f.orcamento, sdOrc = 0;
-    if (!orc) { const o = modelo(comVis ? dias : null, false, 'orcamento').prever(f, op); orc = Math.exp(o.mu); sdOrc = o.sd; }
+    if (!orc) { const o = modelo(vis > 0 ? dias : null, false, 'orcamento').prever(f, { finais, visitas: vis > 0 ? vis : null }); orc = Math.exp(o.mu); sdOrc = o.sd; }
     let { mu, sd } = p, piso = 0;
     const cartaz = -falta;
     if (cartaz >= 0 && f.bilheteria) {
@@ -60,7 +60,7 @@ export function projetar({ n = 20000 } = {}) {
       if (cartaz > EM_CARTAZ) { mu = Math.log(piso); sd = 0; }
       else ({ mu, sd } = comParcial(p, piso, curva(diasEntre(f.estreia, revisado.get(f.pagina)), f.estreia)));
     }
-    return { mu, sd, piso, orc, sdOrc, antes: p.mu, vis: comVis ? vis : null };
+    return { mu, sd, piso, orc, sdOrc, antes: p.mu, vis: falta > 0 && vis > 0 ? vis : null };
   };
 
   const interessam = [...base.values()]
@@ -129,7 +129,8 @@ export function projetar({ n = 20000 } = {}) {
   return {
     esporte: 'bilheteria', temporada: `${ano}-${ano + 1}`, atualizado: hoje, n, ano,
     filmes: visiveis, drafts, backtest,
-    previsoes: visiveis.filter((f) => f.estado !== 'fim').map((f) => ({ jogo: f.pagina, data_jogo: f.estreia, mediana: f.mediana, baixo: f.baixo, alto: f.alto, parcial: f.parcial })),
+    // Guarda o que interessa para medir depois: os 90 dias antes da estreia e o tempo em cartaz.
+    previsoes: visiveis.filter((f) => f.estado !== 'fim' && f.mediana >= 50 && diasEntre(hoje, f.estreia) <= 90).map((f) => ({ jogo: f.pagina, data_jogo: f.estreia, mediana: f.mediana, baixo: f.baixo, alto: f.alto, parcial: f.parcial })),
     evolucao: Object.fromEntries(visiveis.filter((f) => f.estado !== 'fim' && f.mediana >= 100).map((f) => [f.pagina, { mediana: f.mediana }]))
   };
 }

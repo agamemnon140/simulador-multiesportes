@@ -1,8 +1,8 @@
 // Quanto da bilheteria mundial final já entrou em cada dia de cartaz: lê o artigo de filmes que já saíram
-// de cartaz como ele estava 4, 8, 15, 22, 36, 57 e 85 dias depois da estreia (o histórico de versões da
-// Wikipédia). Base da projeção dos filmes em cartaz. Roda à mão, uma vez por ano (uns 40 min: a API limita).
+// de cartaz como ele estava 4, 8, 15, 22, 36 e 57 dias depois da estreia (o histórico de versões da
+// Wikipédia). Base da projeção dos filmes em cartaz. Roda à mão, uma vez por ano (uns 30 min: a API limita).
 //
-//   node scripts/bilheteria/curva.mjs [--filmes 70]
+//   node scripts/bilheteria/curva.mjs [--filmes 45]
 //
 // Grava data/bilheteria/curva.csv: pagina, estreia, dia (da versão), bilheteria_mi, final_mi.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
@@ -12,9 +12,9 @@ import { diasEntre } from '../../engine/bilheteria/modelo.mjs';
 import { versaoEm } from './wikipedia.mjs';
 
 const arq = (f) => new URL(`../../data/bilheteria/${f}`, import.meta.url);
-const DIAS = [4, 8, 15, 22, 36, 57, 85];
+const DIAS = [4, 8, 15, 22, 36, 57];
 const k = process.argv.indexOf('--filmes');
-const N = k > 0 ? +process.argv[k + 1] : 70;
+const N = k > 0 ? +process.argv[k + 1] : 45;
 const dia = (iso, n) => new Date(Date.parse(iso) + n * 864e5).toISOString().slice(0, 10);
 const recente = dia(new Date().toISOString().slice(0, 10), -200);
 

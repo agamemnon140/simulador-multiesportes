@@ -24,6 +24,14 @@ const STREAMING = /Netflix|Hulu|Prime Video|Disney\+|Paramount\+|Peacock|Apple T
 export const distribuidoraDe = (f) => DISTRIBUIDORAS.find(([, re]) => re.test(f.distribuidora))?.[0] ?? 'outra';
 export const soStreaming = (f) => STREAMING.test(f.distribuidora) && !DISTRIBUIDORAS.slice(0, 6).some(([, re]) => re.test(f.distribuidora.replace(/Disney\+|Paramount\+/g, '')));
 
+// "Toy Story 5" → "toy story"; "Star Wars: Starfighter" → "star wars". `marca`: o título traz número ou
+// subtítulo, sinal de que é parte de uma série.
+export function raizDoTitulo(nome) {
+  const semArtigo = nome.replace(/\s*\([^)]*\)$/, '').replace(/^The /, '');
+  const raiz = semArtigo.split(/:| [–-] /)[0].replace(/\s+(?:\d{1,2}|[IVX]+|Part \w+|Vol\. ?\d+)$/, '').trim();
+  return { raiz: raiz.toLowerCase(), marca: raiz !== semArtigo };
+}
+
 // Tabelas → base: filmes com números e a ligação com os anteriores e as visitas.
 export function prepararBase(filmes, visitas = []) {
   const porPagina = new Map();
@@ -35,8 +43,29 @@ export function prepararBase(filmes, visitas = []) {
       anteriores: (r.anteriores ?? '').split('|').filter(Boolean), visitas: null
     });
   }
+  // O resumo do filme antigo costuma anunciar a continuação: vale como ligação no outro sentido.
+  for (const f of porPagina.values()) {
+    for (const p of f.anteriores) {
+      const depois = porPagina.get(p);
+      if (depois && f.estreia && depois.estreia > f.estreia && !depois.anteriores.includes(f.pagina)) depois.anteriores.push(f.pagina);
+    }
+  }
+  // Continuação cujo resumo não cita o filme anterior ("Toy Story 5"): liga pelo título.
+  const grupos = new Map();
+  for (const f of porPagina.values()) {
+    if (!f.estreia || !f.nome) continue;
+    Object.assign(f, raizDoTitulo(f.nome));
+    if (f.raiz.length >= 4) grupos.set(f.raiz, [...(grupos.get(f.raiz) ?? []), f]);
+  }
+  for (const f of porPagina.values()) {
+    if (!f.marca || f.anteriores.some((p) => porPagina.get(p)?.bilheteria && porPagina.get(p).estreia < f.estreia)) continue;
+    const ant = (grupos.get(f.raiz) ?? []).filter((g) => g.estreia < f.estreia && g.bilheteria && diasEntre(g.estreia, f.estreia) < 9500).sort((a, b) => b.estreia.localeCompare(a.estreia))[0];
+    if (ant) f.anteriores = [...f.anteriores, ant.pagina];
+  }
   for (const v of visitas) {
     const f = porPagina.get(v.pagina);
+    // Quase ninguém na semana da estreia: o artigo mudou de nome e as visitas ficaram no título antigo.
+    if (v.d7 !== '' && v.d7 != null && +v.d7 < 300) continue;
     if (f) f.visitas = Object.fromEntries([...ANTECEDENCIAS.map((a) => [a, v[`d${a}`]]), ['hoje', v.hoje]].map(([k, x]) => [k, x === '' || x == null ? null : +x]));
   }
   return porPagina;
@@ -47,17 +76,17 @@ export function prepararBase(filmes, visitas = []) {
 export function anterioresDe(f, base, finais = new Map()) {
   const vistos = new Set([f.pagina]);
   const saida = [];
-  let fila = f.anteriores;
+  // Sempre para trás: um filme só puxa os que saíram antes dele.
+  let fila = f.anteriores.map((p) => [p, f.estreia]);
   for (let g = 0; g < 6 && fila.length; g++) {
     const prox = [];
-    for (const p of fila) {
-      if (vistos.has(p)) continue;
-      vistos.add(p);
+    for (const [p, limite] of fila) {
       const a = base.get(p);
-      if (!a || !(a.estreia < f.estreia)) continue;
+      if (vistos.has(p) || !a?.estreia || !(a.estreia < limite)) continue;
+      vistos.add(p);
       const bil = finais.get(p) ?? a.bilheteria;
       if (bil) saida.push({ pagina: p, nome: a.nome, estreia: a.estreia, bilheteria: bil, orcamento: a.orcamento });
-      prox.push(...a.anteriores);
+      prox.push(...a.anteriores.map((x) => [x, a.estreia]));
     }
     fila = prox;
   }
@@ -81,8 +110,8 @@ export function visitasEm(f, dias) {
 const PANDEMIA = ['2020-02-15', '2021-07-31'];
 export const naPandemia = (f) => f.estreia >= PANDEMIA[0] && f.estreia <= PANDEMIA[1];
 
-// Vetor de características. `visitas`: média diária na antecedência em uso (null se não há).
-export function caracteristicas(f, base, { finais, visitas = null, comOrcamento = true } = {}) {
+// Vetor de características do que se sabe para qualquer filme.
+export function caracteristicas(f, base, { finais, comOrcamento = true } = {}) {
   const x = { um: 1 };
   if (comOrcamento) {
     x.orc = ln(f.orcamento / 60);
@@ -111,11 +140,6 @@ export function caracteristicas(f, base, { finais, visitas = null, comOrcamento 
   if (mes === 1 || mes === 8 || mes === 9) x.baixa = 1;
   if (ano >= 2021) x.pos2021 = 1;
   x.tempo = (Math.min(ano, 2027) - 2015) / 10;
-  if (visitas != null) {
-    x.vis = ln(1 + visitas) - 6;
-    if (comOrcamento) x.visOrc = x.vis * x.orc;
-    if (x.serie) x.visSerie = x.vis;
-  }
   return x;
 }
 
@@ -164,36 +188,64 @@ export function ridge(X, y, w, lambda) {
 
 // ---------- treino e previsão ----------
 
-export const PARAMS = { lambda: 10, meiaVida: 10, desde: '2005-01-01' };
+// O backtest só aprova as visitas perto da estreia; de longe, só quando não há orçamento para dar o porte.
+export const visitasAjudam = (dias, comOrcamento) => dias <= 90 || !comOrcamento;
+
+export const PARAMS = { lambda: 10, outroGrupo: 0.1, lambdaVisitas: 5, meiaVida: 10, folga: 1.2, desde: '2005-01-01' };
 
 // Filmes que ensinam: circuito comercial, já fora de cartaz, sem os meses de cinema fechado.
 export const serveDeTreino = (f, ate) =>
   f.bilheteria >= 1 && f.estreia >= PARAMS.desde && f.estreia && diasEntre(f.estreia, ate) > 100 && !naPandemia(f) && !soStreaming(f) && !f.generos.has('documentario');
 
-const quantil = (o, q) => o[Math.min(o.length - 1, Math.max(0, Math.round(q * (o.length - 1))))];
-
-// Ajusta um modelo com os filmes estreados até `ate`. `dias`: antecedência (define as visitas usadas);
-// null = sem visitas. `comOrcamento`: se o orçamento é conhecido. `alvo`: 'bilheteria' ou 'orcamento'.
+// Ajusta um modelo com os filmes estreados até `ate`. Dois passos: a regressão com o que existe para todos os
+// filmes e, se `dias` (antecedência) foi dado, uma correção pelo interesse, treinada só nos filmes com visitas
+// medidas (2015 em diante) sobre o que a primeira errou. `comOrcamento`: se o orçamento é conhecido.
+// `alvo`: 'bilheteria' ou 'orcamento'.
 export function treinar(base, ate, { dias = null, comOrcamento = true, alvo = 'bilheteria', params = {} } = {}) {
   const p = { ...PARAMS, ...params };
-  const filmes = [...base.values()].filter((f) => serveDeTreino(f, ate) && (f.orcamento || (alvo !== 'orcamento' && !comOrcamento)) && (dias == null || visitasEm(f, dias) != null));
-  const carac = (f, op = {}) => caracteristicas(f, base, { comOrcamento, visitas: dias == null ? null : op.visitas ?? visitasEm(f, dias), finais: op.finais });
-  const X = filmes.map((f) => carac(f));
+  const filmes = [...base.values()].filter((f) => serveDeTreino(f, ate) && (f.orcamento || (alvo !== 'orcamento' && !comOrcamento)));
+  const peso = (f) => 2 ** (-diasEntre(f.estreia, ate) / 365 / p.meiaVida) * ((f.orcamento ?? 0) >= 40 || f.bilheteria >= 100 ? 1 : 0.4);
+  const X = filmes.map((f) => caracteristicas(f, base, { comOrcamento }));
   const y = filmes.map((f) => ln(f[alvo]));
-  const w = filmes.map((f) => 2 ** (-diasEntre(f.estreia, ate) / 365 / p.meiaVida) * ((f.orcamento ?? 0) >= 40 || f.bilheteria >= 100 ? 1 : 0.4));
-  const m = ridge(X, y, w, p.lambda);
-  // Tamanho do erro: muda com o orçamento/porte previsto e com ser continuação. Regressão do |erro|.
-  const Z = X.map((x) => desvioX(x, m.prever(x)));
-  const e = X.map((x, i) => y[i] - m.prever(x));
-  const ms = ridge(Z, e.map((v) => ln(Math.max(0.05, Math.abs(v)))), w, 5);
-  const bruto = (x) => Math.exp(ms.prever(desvioX(x, m.prever(x))));
-  const escala = Math.sqrt(e.reduce((s, v, i) => s + w[i] * (v / bruto(X[i])) ** 2, 0) / w.reduce((a, b) => a + b, 0));
-  return { n: filmes.length, beta: m.beta, zero: m.zero, prever: (f, op) => { const x = carac(f, op); return { mu: m.prever(x), sd: Math.min(1.6, Math.max(0.2, bruto(x) * escala * 1.05)), x }; } };
+  const w = filmes.map(peso);
+  // Continuações e filmes sem série têm regressões próprias; o outro grupo entra com peso pequeno.
+  const ajustar = (serie) => ridge(X, y, w.map((v, i) => v * (!!X[i].serie === serie ? 1 : p.outroGrupo)), p.lambda);
+  const daSerie = ajustar(true), semSerie = ajustar(false);
+  const m = { prever: (x) => (x.serie ? daSerie : semSerie).prever(x) };
+  let prever = (x) => m.prever(x), usados = X.map((x, i) => i), nVisitas = 0;
+  if (dias != null) {
+    const com = filmes.map((f, i) => [i, visitasEm(f, dias)]).filter(([, v]) => v != null && v > 0);
+    nVisitas = com.length;
+    if (nVisitas >= 60) {
+      const V = com.map(([i, v]) => interesseX(X[i], v, m.prever(X[i])));
+      const c = ridge(V, com.map(([i]) => y[i] - m.prever(X[i])), com.map(([i]) => w[i]), p.lambdaVisitas);
+      prever = (x, v) => m.prever(x) + (v > 0 ? c.prever(interesseX(x, v, m.prever(x))) : 0);
+      usados = com.map(([i]) => i);
+    }
+  }
+  // Tamanho do erro: muda com o porte previsto e com ser continuação. Regressão do |erro|.
+  const visDe = (i) => (dias == null ? null : visitasEm(filmes[i], dias));
+  const mus = usados.map((i) => prever(X[i], visDe(i)));
+  const e = usados.map((i, j) => y[i] - mus[j]), we = usados.map((i) => w[i]);
+  const ms = ridge(usados.map((i, j) => desvioX(X[i], mus[j])), e.map((v) => ln(Math.max(0.05, Math.abs(v)))), we, 5);
+  const bruto = (x, mu) => Math.exp(ms.prever(desvioX(x, mu)));
+  const escala = Math.sqrt(e.reduce((s, v, j) => s + we[j] * (v / bruto(X[usados[j]], mus[j])) ** 2, 0) / we.reduce((s, v) => s + v, 0));
+  return {
+    n: filmes.length, nVisitas,
+    prever: (f, { finais, visitas = dias == null ? null : visitasEm(f, dias) } = {}) => {
+      const x = caracteristicas(f, base, { comOrcamento, finais });
+      const mu = prever(x, visitas);
+      return { mu, sd: Math.min(1.6, Math.max(0.25, bruto(x, mu) * escala * p.folga)) };
+    }
+  };
 }
 
-const desvioX = (x, mu) => ({ um: 1, serie: x.serie ?? 0, porte: Math.max(-2, Math.min(3, mu - 4.5)), terror: x.g_terror ?? 0, anos: x.serie ? x.anos : 0, vis: x.vis ?? 0 });
+const interesseX = (x, v, mu) => {
+  const z = Math.max(-3, Math.min(4, ln(1 + v) - 7));
+  return { um: 1, vis: z, porte: mu - 4.5, serie: x.serie ?? 0, visSerie: x.serie ? z : 0, animacao: x.g_animacao ?? 0, terror: x.g_terror ?? 0 };
+};
 
-export { quantil };
+const desvioX = (x, mu) => ({ um: 1, serie: x.serie ?? 0, porte: Math.max(-2, Math.min(3, mu - 4.5)), terror: x.g_terror ?? 0, anos: x.serie ? x.anos : 0 });
 
 // ---------- filme em cartaz ----------
 

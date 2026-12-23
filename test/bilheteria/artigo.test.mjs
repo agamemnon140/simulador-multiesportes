@@ -7,6 +7,7 @@ test('valores em dólar, com faixa, bilhão e por extenso', () => {
   assert.equal(lerValor('$150–200 million'), 175);
   assert.equal(lerValor('{{US$|85 million|long=no}}'), 85);
   assert.equal(lerValor('$2,540,458,670'), 2540.459);
+  assert.equal(lerValor('{{USD|715.2 million|long=no}}'), 715.2);
   assert.equal(lerValor('₹200 crore'), null);
 });
 
@@ -29,4 +30,13 @@ test('artigo com nota dentro do quadro e continuação no resumo', () => {
   assert.equal(f.orcamento, 150);
   assert.deepEqual(f.anteriores, ['Shrek Forever After']);
   assert.deepEqual(f.generos, ['animacao', 'comedia']);
+});
+
+test('ponto dentro do nome do filme anterior não corta a frase', () => {
+  const f = lerFilme('The Super Mario Galaxy Movie', `{{Infobox film
+| gross = $1.013 billion
+}}
+'''''X''''' is a 2026 animated film. Written by Fogel, it is the sequel to ''[[The Super Mario Bros. Movie]]'' (2023). [[Chris Pratt]] stars.`);
+  assert.deepEqual(f.anteriores, ['The Super Mario Bros. Movie']);
+  assert.equal(f.bilheteria, 1013);
 });
