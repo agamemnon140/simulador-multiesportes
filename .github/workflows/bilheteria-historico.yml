@@ -1,8 +1,9 @@
 name: Bilheteria (histórico)
 
-# As duas bases da aba Bilheteria que mudam pouco: a curva de cartaz (versões antigas dos artigos da
-# Wikipédia, data/bilheteria/curva.csv) e as visitas aos artigos desde 2015 (visitas.csv). À mão, uma vez por
-# ano, ou quando este arquivo muda num branch; no dia a dia a Action Publicar pede só os filmes novos.
+# As bases da aba Bilheteria que mudam pouco: a obra de origem dos filmes de 2015 para cá e as visitas a ela
+# (origens.csv), as visitas ao artigo de cada filme (visitas.csv) e a curva de cartaz (curva.csv, de versões
+# antigas dos artigos da Wikipédia). À mão, uma vez por ano, ou quando este arquivo muda num branch; no dia a
+# dia a Action Publicar pede só os filmes novos.
 on:
   workflow_dispatch:
   push:
@@ -21,10 +22,13 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: '24'
-      - run: node scripts/bilheteria/curva.mjs
+      - run: node scripts/bilheteria/ingerir.mjs --origens
+      # leva mais de meia hora: só à mão
+      - if: github.event_name == 'workflow_dispatch'
+        run: node scripts/bilheteria/curva.mjs
       - run: node scripts/bilheteria/visitas.mjs
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/bilheteria/curva.csv data/bilheteria/visitas.csv
-          git diff --cached --quiet || (git commit -m "Bilheteria: curva de cartaz e visitas" && git pull --rebase && git push)
+          git add data/bilheteria
+          git diff --cached --quiet || (git commit -m "Bilheteria: bases históricas" && git pull --rebase && git push)

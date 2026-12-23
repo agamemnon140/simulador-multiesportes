@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { lerValor, lerEstreia, lerFilme } from '../../engine/bilheteria/artigo.mjs';
+import { lerValor, lerEstreia, lerFilme, lerOrigem } from '../../engine/bilheteria/artigo.mjs';
 
 test('valores em dólar, com faixa, bilhão e por extenso', () => {
   assert.equal(lerValor('$1.08 billion'), 1080);
@@ -39,4 +39,13 @@ test('ponto dentro do nome do filme anterior não corta a frase', () => {
 '''''X''''' is a 2026 animated film. Written by Fogel, it is the sequel to ''[[The Super Mario Bros. Movie]]'' (2023). [[Chris Pratt]] stars.`);
   assert.deepEqual(f.anteriores, ['The Super Mario Bros. Movie']);
   assert.equal(f.bilheteria, 1013);
+});
+
+test('obra de origem, sem confundir com autor ou empresa', () => {
+  assert.deepEqual(lerOrigem("{{Based on|''[[Mario (franchise)|Mario]]''|[[Nintendo]]}}"), ['Mario (franchise)']);
+  assert.deepEqual(lerOrigem("{{Based on|[[Barbie]]|[[Mattel]]|[[Ruth Handler]]}}"), ['Barbie']);
+  assert.deepEqual(lerOrigem("{{idp|\n* {{based on|[[Walt Disney Animation Studios|Disney]]'s ''[[Dumbo]]''|[[Joe Grant]]}}\n}}"), ['Dumbo']);
+  assert.deepEqual(lerOrigem("[[Homer]]'s ''[[Odyssey]]''"), ['Odyssey']);
+  assert.deepEqual(lerOrigem('[[Lists of DC Comics characters|Characters]] from [[DC Comics|DC]]'), []);
+  assert.deepEqual(lerOrigem(undefined), []);
 });

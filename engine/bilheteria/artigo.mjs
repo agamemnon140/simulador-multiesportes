@@ -1,5 +1,5 @@
 // Lê do wikitexto do artigo de um filme o que o modelo de bilheteria usa: estreia nos EUA,
-// orçamento, bilheteria mundial, estúdio, gênero e os filmes anteriores da série.
+// orçamento, bilheteria mundial, estúdio, gênero, obra de origem e os filmes anteriores da série.
 
 // Tira as notas de rodapé {{efn|…}}, que podem ter outros modelos dentro.
 function semNotas(t) {
@@ -105,6 +105,28 @@ export function lerEstreia(s) {
   return (datas.find((x) => /United States|North America|\bU\.?S\.?A?\b/i.test(x.lugar)) ?? datas.at(-1)).data;
 }
 
+// Artigos da obra de origem (jogo, livro, brinquedo) no campo based_on: {{Based on|obra|autor}}, em que só o
+// primeiro parâmetro é a obra; sem o modelo, os links em itálico.
+export function lerOrigem(s) {
+  const t = s ?? '';
+  const links = (x, re) => [...x.matchAll(re)].map((m) => m[1].trim()).filter((l) => !/^(?:File|Category|:)/i.test(l));
+  const TODOS = /\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|[^\]]*)?\]\]/g;
+  const saida = [];
+  for (const m of t.matchAll(/\{\{\s*based ?on\s*\|/gi)) {
+    let nivel = 0, i = m.index + m[0].length;
+    const ini = i;
+    for (; i < t.length; i++) {
+      const par = t.slice(i, i + 2);
+      if (par === '{{' || par === '[[') { nivel++; i++; } else if (par === '}}' || par === ']]') { if (!nivel) break; nivel--; i++; } else if (t[i] === '|' && !nivel) break;
+    }
+    const obra = t.slice(ini, i);
+    const italico = links(obra, new RegExp(`''+\\s*${TODOS.source}`, 'g'));
+    saida.push(...(italico.length ? italico : links(obra, TODOS)));
+  }
+  if (!/\{\{\s*based ?on\s*\|/i.test(t)) saida.push(...links(t, new RegExp(`''+\\s*${TODOS.source}`, 'g')));
+  return [...new Set(saida)].slice(0, 4);
+}
+
 const GENEROS = {
   animacao: /animated/i,
   heroi: /superhero|Marvel Cinematic|DC Extended|DC Universe|based on (?:Marvel|DC) Comics/i,
@@ -151,6 +173,7 @@ export function lerFilme(titulo, wikitexto) {
     bilheteria: lerValor(campos.gross),
     generos,
     refilmagem,
-    anteriores
+    anteriores,
+    origem: lerOrigem(campos.based_on ?? campos['based on']).filter((x) => x !== titulo)
   };
 }
