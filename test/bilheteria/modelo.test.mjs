@@ -29,7 +29,7 @@ test('ridge recupera uma reta', () => {
 
 test('em cartaz: a projeção nunca fica abaixo do que já entrou e estreita com a parcial', () => {
   const pontos = Array.from({ length: 20 }, (_, i) => ({ pagina: `F${i}`, estreia: '2019-06-01', dia: 8, bilheteria_mi: 50 + (i % 3), final_mi: 100 }));
-  const c = curvaDeCartaz(pontos)(8, '2025-06-01');
+  const c = curvaDeCartaz(pontos)(8, '2025-06-01', 51);
   assert.ok(Math.abs(Math.exp(c.c) - 1.96) < 0.05);
   const p = comParcial({ mu: Math.log(50), sd: 0.6 }, 300, c);
   assert.ok(Math.exp(p.mu) >= 299.999 && p.sd < 0.6);

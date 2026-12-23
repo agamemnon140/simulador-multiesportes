@@ -479,7 +479,8 @@ filme que vai estrear ou dos maiores do ano.
   31/7/2021), de streaming e documentários. Um ajuste por antecedência e por haver ou não orçamento. O tamanho do erro é
   outra regressão (filme de série erra menos que original).
 - Em cartaz: a parcial vezes a curva típica do dia, medida nas versões antigas dos artigos (`scripts/bilheteria/curva.mjs`), juntada
-  com a previsão de antes da estreia pela precisão de cada uma. Fim de ano tem curva própria.
+  com a previsão de antes da estreia pela precisão de cada uma. Fim de ano pesa mais entre si, e o tamanho da parcial conta: quem abre
+  gigante gasta mais do total no começo (Doomsday sem isso ia a US$ 3,1 bi; com isso, US$ 2,2 bi). São 45 filmes de US$ 150 milhões ou mais.
 - Filme anterior ainda em cartaz entra pela bilheteria final projetada (Secret Wars usa a projeção de Doomsday).
 - Palpites do The Direct (`palpites.csv`) aparecem ao lado e não entram na conta: não há histórico para medir se ajudam.
 - Continuações e filmes sem série têm regressões separadas (melhora o caso típico das continuações). As visitas só entram a até 90 dias da

@@ -58,7 +58,7 @@ export function projetar({ n = 20000 } = {}) {
     if (cartaz >= 0 && f.bilheteria) {
       piso = f.bilheteria;
       if (cartaz > EM_CARTAZ) { mu = Math.log(piso); sd = 0; }
-      else ({ mu, sd } = comParcial(p, piso, curva(diasEntre(f.estreia, revisado.get(f.pagina)), f.estreia)));
+      else ({ mu, sd } = comParcial(p, piso, curva(diasEntre(f.estreia, revisado.get(f.pagina)), f.estreia, piso)));
     }
     return { mu, sd, piso, orc, sdOrc, antes: p.mu, vis: falta > 0 && vis > 0 ? vis : null };
   };

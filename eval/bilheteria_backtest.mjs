@@ -43,15 +43,15 @@ export function antes({ dias, comOrcamento = true, params, orcMin = 30 } = {}) {
   return { modelo, simples };
 }
 
-export function emCartaz() {
+export function emCartaz(opcoes) {
   const pontos = ler('curva.csv');
-  const curva = curvaDeCartaz(pontos);
+  const curva = curvaDeCartaz(pontos, opcoes);
   const m = treinar(base, '2017-01-01', { dias: null });
   const r = {};
   for (const [nome, de, ate] of [['1ª semana', 3, 9], ['3ª semana', 15, 24], ['2º mês', 32, 60]]) {
     r[nome] = pontos.filter((p) => +p.dia >= de && +p.dia <= ate && base.get(p.pagina)?.orcamento).map((p) => {
       const f = base.get(p.pagina);
-      return { f, y: Math.log(+p.final_mi), ...comParcial(m.prever(f), +p.bilheteria_mi, curva(+p.dia, p.estreia, p.pagina)) };
+      return { f, y: Math.log(+p.final_mi), ...comParcial(m.prever(f), +p.bilheteria_mi, curva(+p.dia, p.estreia, +p.bilheteria_mi, p.pagina)) };
     });
   }
   return r;
@@ -83,6 +83,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       if (m.rmse >= s.rmse) falhas.push(`${d} dias: rmse ${m.rmse} não bate a conta simples (${s.rmse})`);
       if (m.cobertura < 0.7 || m.cobertura > 0.92) falhas.push(`${d} dias: a faixa de 80% cobre ${m.cobertura}`);
     }
+    for (const [k, c] of Object.entries(saida.cartaz)) if (c.cobertura < 0.68 || c.rmse >= saida.antes[7].modelo.rmse) falhas.push(`em cartaz, ${k}: cobre ${c.cobertura}, rmse ${c.rmse}`);
     if (falhas.length) { console.error('Porteira da bilheteria não fechou:\n  ' + falhas.join('\n  ')); process.exit(1); }
     console.log('\nPorteira da bilheteria: ok');
   }

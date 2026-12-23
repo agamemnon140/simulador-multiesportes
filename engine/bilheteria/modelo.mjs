@@ -251,28 +251,30 @@ const desvioX = (x, mu) => ({ um: 1, serie: x.serie ?? 0, porte: Math.max(-2, Ma
 
 export const deFestas = (estreia) => /-(?:11-2[5-9]|11-30|12-)/.test(estreia);
 
-// Curva de cartaz: dado o dia, quanto o logaritmo da bilheteria final costuma passar do que já entrou
-// (média e desvio), pelos filmes de data/bilheteria/curva.csv em dias parecidos (núcleo no log do dia).
-// Estreia de fim de novembro e dezembro pesa mais nas outras da mesma época (férias seguram o filme).
-export function curvaDeCartaz(pontos) {
-  const obs = pontos.map((p) => ({ pagina: p.pagina, festas: deFestas(p.estreia), l: ln(1 + +p.dia), r: ln(Math.max(1, +p.final_mi / +p.bilheteria_mi)) })).filter((o) => o.r < 3);
-  return (dia, estreia, sem = null) => {
+// Curva de cartaz: dado o dia e o que já entrou, quanto o logaritmo da bilheteria final costuma passar da
+// parcial (média e desvio), pelos filmes de data/bilheteria/curva.csv em dias parecidos (núcleo no log do dia).
+// Estreia de fim de novembro e dezembro pesa mais nas outras da mesma época (férias seguram o filme), e uma
+// reta no tamanho da parcial cobre os que abrem gigantes, que gastam mais do total no começo.
+export function curvaDeCartaz(pontos, { banda = 0.18, outraEpoca = 0.25, encolher = 0.3, folga = 1.15 } = {}) {
+  const obs = pontos.map((p) => ({ pagina: p.pagina, festas: deFestas(p.estreia), l: ln(1 + +p.dia), s: ln(+p.bilheteria_mi), r: ln(Math.max(1, +p.final_mi / +p.bilheteria_mi)) })).filter((o) => o.r < 3);
+  return (dia, estreia, parcial, sem = null) => {
     const l0 = ln(1 + Math.max(1, dia)), fe = deFestas(estreia);
-    let sw = 0, sm = 0, s2 = 0;
-    for (const o of obs) {
-      if (o.pagina === sem) continue;
-      const w = Math.exp(-0.5 * ((o.l - l0) / 0.18) ** 2) * (o.festas === fe ? 1 : 0.25);
-      sw += w; sm += w * o.r; s2 += w * o.r * o.r;
-    }
+    const perto = obs.filter((o) => o.pagina !== sem).map((o) => ({ ...o, w: Math.exp(-0.5 * ((o.l - l0) / banda) ** 2) * (o.festas === fe ? 1 : outraEpoca) }));
+    const soma = (f) => perto.reduce((t, o) => t + o.w * f(o), 0);
+    const sw = soma(() => 1);
     if (sw < 1) return { c: dia > 100 ? 0 : 0.03, sd: 0.03 }; // já saiu de cartaz
-    const c = sm / sw;
-    return { c, sd: Math.max(0.02, Math.sqrt(Math.max(0, s2 / sw - c * c))) };
+    const sm = soma((o) => o.s) / sw, rm = soma((o) => o.r) / sw;
+    const b = soma((o) => (o.s - sm) * (o.r - rm)) / (soma((o) => (o.s - sm) ** 2) + encolher * sw);
+    const reta = (s) => Math.max(0.01, rm + b * (s - sm));
+    return { c: reta(ln(parcial)), sd: Math.max(0.02, folga * Math.sqrt(soma((o) => (o.r - reta(o.s)) ** 2) / sw)) };
   };
 }
 
-// Junta a previsão de antes da estreia com a parcial: média ponderada pela precisão de cada uma.
+// Junta a previsão de antes da estreia com a parcial: média ponderada pela precisão de cada uma. As duas erram
+// em parte pelo mesmo motivo, então a dúvida final é 25% maior do que seria com fontes independentes (medido
+// no backtest).
 export function comParcial({ mu, sd }, parcial, { c, sd: sc }) {
   const m = ln(parcial) + c;
   const pa = 1 / (sd * sd), pb = 1 / (sc * sc);
-  return { mu: Math.max(ln(parcial), (mu * pa + m * pb) / (pa + pb)), sd: Math.sqrt(1 / (pa + pb)) };
+  return { mu: Math.max(ln(parcial), (mu * pa + m * pb) / (pa + pb)), sd: 1.25 * Math.sqrt(1 / (pa + pb)) };
 }

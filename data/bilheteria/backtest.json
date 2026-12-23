@@ -1,0 +1,93 @@
+{
+ "anos": [
+  2017,
+  2026
+ ],
+ "antes": {
+  "7": {
+   "modelo": {
+    "n": 484,
+    "fator": 1.638,
+    "rmse": 0.851,
+    "vies": -0.12,
+    "grandes": 0.186,
+    "cobertura": 0.808
+   },
+   "simples": {
+    "n": 484,
+    "fator": 1.747,
+    "rmse": 1.22,
+    "vies": -0.345,
+    "grandes": 0.264
+   }
+  },
+  "60": {
+   "modelo": {
+    "n": 484,
+    "fator": 1.656,
+    "rmse": 0.894,
+    "vies": -0.072,
+    "grandes": 0.198,
+    "cobertura": 0.802
+   },
+   "simples": {
+    "n": 484,
+    "fator": 1.747,
+    "rmse": 1.22,
+    "vies": -0.345,
+    "grandes": 0.264
+   }
+  },
+  "180": {
+   "modelo": {
+    "n": 484,
+    "fator": 1.755,
+    "rmse": 0.937,
+    "vies": -0.131,
+    "grandes": 0.211,
+    "cobertura": 0.775
+   },
+   "simples": {
+    "n": 484,
+    "fator": 1.747,
+    "rmse": 1.22,
+    "vies": -0.345,
+    "grandes": 0.264
+   }
+  },
+  "sem_orcamento_180": {
+   "n": 484,
+   "fator": 1.827,
+   "rmse": 1.01,
+   "vies": 0.063,
+   "grandes": 0.248,
+   "cobertura": 0.864
+  }
+ },
+ "cartaz": {
+  "1ª semana": {
+   "n": 90,
+   "fator": 1.309,
+   "rmse": 0.45,
+   "vies": 0.104,
+   "grandes": 0.022,
+   "cobertura": 0.811
+  },
+  "3ª semana": {
+   "n": 90,
+   "fator": 1.228,
+   "rmse": 0.341,
+   "vies": 0.059,
+   "grandes": 0.022,
+   "cobertura": 0.856
+  },
+  "2º mês": {
+   "n": 90,
+   "fator": 1.093,
+   "rmse": 0.186,
+   "vies": 0.012,
+   "grandes": 0,
+   "cobertura": 0.889
+  }
+ }
+}
