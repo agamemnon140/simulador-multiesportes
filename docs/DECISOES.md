@@ -515,3 +515,13 @@ filme que vai estrear ou dos maiores do ano.
     típico ×1,44 contra ×1,75 do modelo. A mistura tem peso, viés e desvio por mínimos quadrados nos passados, com o palpite em no
     máximo 80% (sem o teto ele levaria tudo e nada que acontece depois de dezembro mudaria a previsão). Testada deixando um ano de fora:
     ×1,29 (rmse 0,585; sem o teto, 0,551). Ressalva: 37 filmes de quatro listas é pouco, e a lista é só dos maiores. Em dezembro, acrescentar a lista nova.
+- 24/12, revisão dos filmes de 2027 um a um (pergunta do Henrique depois do Zelda). O que saiu dela:
+  - `data/bilheteria/manual.csv`, revisão à mão: filmes que a lista anual da Wikipédia não traz ou que não têm artigo, datas que faltam no
+    artigo e o filme anterior quando o resumo não o liga. `sem_data` marca filme sem estreia oficial (entra em 31/12 do ano provável).
+  - Artigo renomeado perdia palpite e visitas (Sonic 4, Simpsons). A ingestão agora leva o nome novo aos outros arquivos e guarda o antigo em
+    `renomeados.csv`, porque a Wikimedia conta as visitas por título.
+  - Gênero: ponto no título ("vs.", "Mr.") cortava a frase lida, e o filme ficava sem gênero.
+  - Estúdio de animação (Pixar, Disney, Illumination, DreamWorks): sem orçamento, os originais deles saíam 51% acima do previsto; com o
+    campo `casa`, passam a sair 19% abaixo e o rmse cai de 0,91 para 0,85 (32 filmes, 2012–2026). Com orçamento piora, então só entra sem ele.
+  - Continuações conferidas contra 2012–2026: sem viés, ficam como o modelo diz.
+  - Vandalismo: filme que já estreou e tem bilheteria não volta a ter estreia futura (Dolittle, de 2020, apareceu em 2027).

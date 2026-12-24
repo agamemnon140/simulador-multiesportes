@@ -18,7 +18,8 @@ const dolar = (x) => {
 };
 const saldo = (x) => (x < 0 ? '−' : '+') + num(Math.abs(x));
 const mesAno = (iso) => `${dataCurta(iso)} ${iso.slice(0, 4)}`;
-const NOME_DIST = { disney: 'Disney', universal: 'Universal', warner: 'Warner', sony: 'Sony', paramount: 'Paramount', lionsgate: 'Lionsgate', indie: 'independente', outra: 'outra' };
+const quando = (f) => (f.sem_data ? `${f.estreia.slice(0, 4)}, sem data` : mesAno(f.estreia));
+const NOME_DIST = { disney: 'Disney', universal: 'Universal', warner: 'Warner', sony: 'Sony', paramount: 'Paramount', lionsgate: 'Lionsgate', amazon: 'Amazon MGM', indie: 'independente', outra: 'outra' };
 
 export default function Bilheteria() {
   const [vista, setVista] = useState('filmes');
@@ -103,7 +104,7 @@ function Filmes() {
                   <td className="num discreto">{i + 1}</td>
                   <td className="fixa">
                     <button className="bil-filme" onClick={() => { setAberto(f.pagina); scrollTo({ top: 0, behavior: 'smooth' }); }}>
-                      <strong>{f.nome}</strong><span className="discreto">{mesAno(f.estreia)}</span>
+                      <strong>{f.nome}</strong><span className="discreto">{quando(f)}</span>
                     </button>
                   </td>
                   {comParcial && <td className="num">{f.parcial ? num(f.parcial) : '–'}</td>}
@@ -146,7 +147,7 @@ function Ficha({ f, fechar }) {
     <section className="cartao bil-ficha" aria-live="polite">
       <button className="fechar" onClick={fechar} aria-label="Fechar ficha">✕</button>
       <h2>{f.nome}</h2>
-      <p className="discreto">{mesAno(f.estreia)} · {NOME_DIST[f.distribuidora]}</p>
+      <p className="discreto">{quando(f)} · {NOME_DIST[f.distribuidora]}</p>
       <p className="bil-grande">{dolar(f.sd ? redondo(f.mediana) : f.mediana)}{f.sd ? <span> de {mi(f.baixo)} a {mi(f.alto)} mi em 80% dos casos</span> : <span> bilheteria final</span>}</p>
       <dl>{itens.map(([r, v]) => <div key={r}><dt>{r}</dt><dd>{v}</dd></div>)}</dl>
     </section>
@@ -307,7 +308,7 @@ function Montar() {
                 {livres.slice(0, 30).map((f, i) => (
                   <tr key={f.pagina}>
                     <td className="num discreto">{i + 1}</td>
-                    <td className="fixa"><button className="bil-filme" onClick={() => escolher(f.pagina)} aria-label={`Escolher ${f.nome}`}><strong>+ {f.nome}</strong><span className="discreto">{dataCurta(f.estreia)}</span></button></td>
+                    <td className="fixa"><button className="bil-filme" onClick={() => escolher(f.pagina)} aria-label={`Escolher ${f.nome}`}><strong>+ {f.nome}</strong><span className="discreto">{f.sem_data ? 'sem data' : dataCurta(f.estreia)}</span></button></td>
                     <td className={`num ${f.lucro < 0 ? 'bil-neg' : 'bil-pos'}`}><strong>{saldo(redondo(Math.abs(f.lucro)) * Math.sign(f.lucro))}</strong></td>
                     <td className="num">{mi(f.mediana)}</td>
                     <td className="num bil-faixa">{mi(f.baixo)} a {mi(f.alto)}</td>

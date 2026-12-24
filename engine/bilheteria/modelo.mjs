@@ -157,6 +157,8 @@ export function caracteristicas(f, base, { finais, comOrcamento = true } = {}) {
     if (!comOrcamento && u.orcamento) x.orcUlt = ln(u.orcamento / 60);
   }
   if (f.refilmagem) x.refilmagem = 1;
+  // Pixar, Disney, Illumination ou DreamWorks: com orçamento, o porte já diz o mesmo.
+  if (f.casa && !comOrcamento) x.casa = 1;
   for (const g of ['animacao', 'heroi', 'terror', 'comedia', 'acao', 'drama']) if (f.generos.has(g)) x[`g_${g}`] = 1;
   const d = distribuidoraDe(f);
   if (d !== 'outra') x[`d_${d}`] = 1;

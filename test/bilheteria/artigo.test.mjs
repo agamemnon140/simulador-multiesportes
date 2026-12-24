@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { titulosDaLista } from '../../engine/bilheteria/lista.mjs';
 import { lerValor, lerEstreia, lerFilme, lerOrigem, lerCasa } from '../../engine/bilheteria/artigo.mjs';
+import { estreiaImpossivel } from '../../scripts/bilheteria/ingerir.mjs';
 
 test('valores em dólar, com faixa, bilhão e por extenso', () => {
   assert.equal(lerValor('$1.08 billion'), 1080);
@@ -71,4 +72,11 @@ test('lista anual: título provisório sem itálico entra; ligação para seçã
 |-
 | ''[[Shrek 5]]'' || [[Universal Pictures]]`;
   assert.deepEqual(titulosDaLista(t), ["Untitled Ocean's Eleven prequel", 'Shrek 5']);
+});
+
+test('artigo vandalizado não devolve ao futuro um filme que já estreou', () => {
+  const antiga = { estreia: '2020-01-17', bilheteria_mi: '251' };
+  assert.equal(estreiaImpossivel(antiga, { estreia: '2027-01-17' }, '2026-12-24'), true);
+  assert.equal(estreiaImpossivel({ estreia: '2026-12-18', bilheteria_mi: '' }, { estreia: '2027-02-05' }, '2026-12-24'), false);
+  assert.equal(estreiaImpossivel(undefined, { estreia: '2027-02-05' }, '2026-12-24'), false);
 });

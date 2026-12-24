@@ -23,6 +23,9 @@ export const paraLinha = (f, revisado) => ({
   ...f, orcamento_mi: f.orcamento ?? '', bilheteria_mi: f.bilheteria ?? '', generos: f.generos.join('|'), anteriores: f.anteriores.join('|'), origem: f.origem.join('|'), revisado
 });
 
+// Vandalismo: filme que já estreou e tem bilheteria não volta a ter estreia no futuro. Vale a linha que estava na base.
+export const estreiaImpossivel = (antiga, nova, hoje) => !!antiga?.bilheteria_mi && !!antiga.estreia && antiga.estreia <= hoje && nova.estreia > hoje;
+
 async function principal() {
   const hoje = new Date().toISOString().slice(0, 10);
   const ano = +hoje.slice(0, 4);
@@ -45,7 +48,8 @@ async function principal() {
   // fim do ano passado ainda em cartaz, que não está nas listas pedidas.
   const corte = new Date(Date.parse(hoje) - 150 * 864e5).toISOString().slice(0, 10);
   if (i < 0) for (const x of pedir) if (base.get(x)?.estreia && base.get(x).estreia < corte) pedir.delete(x);
-  for (const r of ler('manual.csv')) pedir.add(r.pagina); // os que a lista anual não traz
+  // Os que a lista anual não traz, e os filmes anteriores que só a revisão à mão liga.
+  for (const r of ler('manual.csv')) for (const x of [r.pagina, ...r.anteriores.split('|')]) if (x && (x === r.pagina || !base.has(x))) pedir.add(x);
   const k = process.argv.indexOf('--reler');
   const relerDesde = k > 0 ? process.argv[k + 1] : corte;
   for (const r of base.values()) if (r.estreia >= relerDesde) pedir.add(r.pagina);
@@ -61,7 +65,9 @@ async function principal() {
       if (t !== a.titulo) apelido.set(t, a.titulo);
       if (!f) continue;
       if (i > 0 || !base.has(a.titulo)) novos.push(f); // os anteriores de quem já estava na base já foram buscados
-      base.set(a.titulo, paraLinha(f, a.revisado));
+      const linha = paraLinha(f, a.revisado);
+      if (estreiaImpossivel(base.get(a.titulo), linha, hoje)) { console.log(`${a.titulo}: estreia ${linha.estreia} ignorada (vandalismo?)`); continue; }
+      base.set(a.titulo, linha);
     }
     grupo = [...new Set(novos.flatMap((f) => f.anteriores))].filter((x) => !base.has(x) && !apelido.has(x));
   }
