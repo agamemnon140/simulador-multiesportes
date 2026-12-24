@@ -4,7 +4,7 @@
 //
 //   node scripts/bilheteria/ingerir.mjs               lista deste ano e do próximo, e filmes em cartaz
 //   node scripts/bilheteria/ingerir.mjs --desde 2004  refaz a base inteira (uns 15 min: a API limita)
-//   node scripts/bilheteria/ingerir.mjs --origens     relê também os filmes de 2015 para cá (obra de origem)
+//   node scripts/bilheteria/ingerir.mjs --reler 2004-01-01  relê os artigos de quem estreou desde a data (campo novo)
 //
 // Grava data/bilheteria/filmes.csv (uma linha por filme) e acrescenta em data/bilheteria/semanas.csv a
 // bilheteria de cada filme recente sempre que ela muda (pagina, data, bilheteria_mi).
@@ -16,7 +16,7 @@ import { artigos, redirecionamentos } from './wikipedia.mjs';
 
 const DIR = new URL('../../data/bilheteria/', import.meta.url);
 mkdirSync(DIR, { recursive: true });
-export const COLUNAS = ['pagina', 'nome', 'estreia', 'distribuidora', 'orcamento_mi', 'bilheteria_mi', 'generos', 'refilmagem', 'anteriores', 'origem', 'revisado'];
+export const COLUNAS = ['pagina', 'nome', 'estreia', 'distribuidora', 'orcamento_mi', 'bilheteria_mi', 'generos', 'refilmagem', 'anteriores', 'origem', 'casa', 'revisado'];
 const ler = (f) => (existsSync(new URL(f, DIR)) ? lerCsv(readFileSync(new URL(f, DIR), 'utf8')) : []);
 
 export const paraLinha = (f, revisado) => ({
@@ -45,7 +45,9 @@ async function principal() {
   // fim do ano passado ainda em cartaz, que não está nas listas pedidas.
   const corte = new Date(Date.parse(hoje) - 150 * 864e5).toISOString().slice(0, 10);
   if (i < 0) for (const x of pedir) if (base.get(x)?.estreia && base.get(x).estreia < corte) pedir.delete(x);
-  const relerDesde = process.argv.includes('--origens') ? '2015-07-01' : corte;
+  for (const r of ler('manual.csv')) pedir.add(r.pagina); // os que a lista anual não traz
+  const k = process.argv.indexOf('--reler');
+  const relerDesde = k > 0 ? process.argv[k + 1] : corte;
   for (const r of base.values()) if (r.estreia >= relerDesde) pedir.add(r.pagina);
 
   // Artigos dos filmes; depois, os anteriores da série que a base ainda não tem (duas gerações).
@@ -65,6 +67,20 @@ async function principal() {
   }
   // Redirecionamentos (artigo renomeado) viram o título final.
   for (const r of base.values()) r.anteriores = [...new Set(r.anteriores.split('|').filter(Boolean).map((x) => apelido.get(x) ?? x))].filter((x) => base.has(x) && x !== r.pagina).join('|');
+  // Artigo que mudou de nome: os outros arquivos seguem o nome novo. visitas.csv guarda o antigo em renomeados.csv.
+  const mudou = [...apelido].filter(([de]) => base.has(de));
+  if (mudou.length) {
+    const para = new Map(mudou);
+    for (const f of ['palpites.csv', 'draft.csv', 'manual.csv', 'curva.csv', 'semanas.csv', 'origens.csv', 'visitas.csv']) {
+      const l = ler(f);
+      if (!l.some((r) => para.has(r.pagina))) continue;
+      const novos = new Set(l.map((r) => r.pagina));
+      const sem = f === 'visitas.csv' ? l.filter((r) => !(para.has(r.pagina) && novos.has(para.get(r.pagina)))) : l;
+      writeFileSync(new URL(f, DIR), escreverCsv(sem.map((r) => ({ ...r, pagina: para.get(r.pagina) ?? r.pagina })), Object.keys(l[0])));
+    }
+    writeFileSync(new URL('renomeados.csv', DIR), escreverCsv([...ler('renomeados.csv'), ...mudou.map(([de, p]) => ({ de, para: p }))], ['de', 'para']));
+    console.log(`mudaram de nome: ${mudou.map(([a, b]) => `${a} → ${b}`).join('; ')}`);
+  }
   for (const [de] of apelido) base.delete(de);
   // Obra de origem pelo título final do artigo: as visitas são contadas por título.
   const obras = (r) => (r.origem ?? '').split('|').filter(Boolean);

@@ -10,7 +10,7 @@
 // Grava data/bilheteria/visitas.csv. Filme que já estreou não é pedido de novo; --tudo refaz.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { lerCsv, escreverCsv } from '../../engine/csv.mjs';
-import { ANTECEDENCIAS } from '../../engine/bilheteria/modelo.mjs';
+import { ANTECEDENCIAS, aplicarManual } from '../../engine/bilheteria/modelo.mjs';
 
 const arq = (f) => new URL(`../../data/bilheteria/${f}`, import.meta.url);
 const CABECALHO = { 'User-Agent': 'simulador-multiesportes (+https://github.com/agamemnon140/simulador-multiesportes)' };
@@ -22,7 +22,13 @@ const ontem = dia(hoje, -1);
 const tudo = process.argv.includes('--tudo');
 
 const antigas = new Map((existsSync(arq('visitas.csv')) ? lerCsv(readFileSync(arq('visitas.csv'), 'utf8')) : []).map((r) => [r.pagina, r]));
-const filmes = lerCsv(readFileSync(arq('filmes.csv'), 'utf8')).filter((f) =>
+const tabela = (f) => (existsSync(arq(f)) ? lerCsv(readFileSync(arq(f), 'utf8')) : []);
+const todos = aplicarManual(tabela('filmes.csv'), tabela('manual.csv'));
+// Nomes antigos do artigo: as visitas de antes da mudança ficaram neles.
+const antigos = new Map();
+for (const a of tabela('renomeados.csv')) antigos.set(a.para, [...(antigos.get(a.para) ?? []), a.de]);
+// `revisado` vazio é filme sem artigo (manual.csv): não há visitas a pedir.
+const filmes = todos.filter((f) => f.revisado &&
   f.estreia > '2015-09-01' && (f.bilheteria_mi || f.estreia > dia(hoje, -30)) && (tudo || !antigas.has(f.pagina) || f.estreia >= dia(hoje, -3) || antigas.get(f.pagina).hoje !== ''));
 
 async function diarias(pagina, de, ate) {
@@ -41,7 +47,8 @@ async function um(f) {
   const de = [dia(f.estreia, -390), INICIO].sort()[1];
   const ate = [f.estreia, ontem].sort()[0];
   const linha = { pagina: f.pagina };
-  const v = de < ate ? await diarias(f.pagina, de, ate) : new Map();
+  const v = new Map();
+  if (de < ate) for (const p of [f.pagina, ...(antigos.get(f.pagina) ?? [])]) for (const [d, n] of await diarias(p, de, ate)) v.set(d, (v.get(d) ?? 0) + n);
   const media = (fim) => {
     let s = 0;
     for (let i = 0; i < 28; i++) s += v.get(dia(fim, -i)) ?? 0;
@@ -66,7 +73,7 @@ console.log(`data/bilheteria/visitas.csv: ${linhas.length} filmes, ${feitos} ped
 const COL_ORIGENS = ['pagina', 'origem', 'fim', 'visitas'];
 const chave = (r) => `${r.pagina}|${r.origem}`;
 const medidas = new Map((existsSync(arq('origens.csv')) ? lerCsv(readFileSync(arq('origens.csv'), 'utf8')) : []).map((r) => [chave(r), r]));
-const pares = lerCsv(readFileSync(arq('filmes.csv'), 'utf8')).filter((f) => f.estreia && (f.bilheteria_mi || f.estreia > dia(hoje, -30)))
+const pares = todos.filter((f) => f.estreia && (f.bilheteria_mi || f.estreia > dia(hoje, -30)))
   .flatMap((f) => (f.origem ?? '').split('|').filter(Boolean).map((origem) => ({ pagina: f.pagina, origem, fim: [dia(f.estreia, -180), ontem].sort()[0] })))
   .filter((p) => dia(p.fim, -89) >= INICIO);
 const validos = new Set(pares.map(chave));

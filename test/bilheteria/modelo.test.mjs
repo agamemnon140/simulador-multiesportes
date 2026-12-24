@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { prepararBase, anterioresDe, visitasEm, ridge, curvaDeCartaz, comParcial, soStreaming, pesarPalpites, comPalpite } from '../../engine/bilheteria/modelo.mjs';
+import { aplicarManual, prepararBase, anterioresDe, visitasEm, ridge, curvaDeCartaz, comParcial, soStreaming, pesarPalpites, comPalpite } from '../../engine/bilheteria/modelo.mjs';
 import { simularDraft } from '../../engine/bilheteria/draft.mjs';
 import { mulberry32 } from '../../engine/rng.mjs';
 
@@ -64,4 +64,11 @@ test('palpite que sempre acerta leva o peso máximo; com poucos passados, fica s
   assert.ok(Math.abs(comPalpite({ mu: 4, sd: 1 }, Math.exp(6), h).mu - (5.6 + h.vies)) < 1e-9);
   assert.equal(pesarPalpites(passados.slice(0, 10)), null);
   assert.deepEqual(comPalpite({ mu: 4, sd: 1 }, 700, null), { mu: 4, sd: 1 });
+});
+
+test('manual.csv completa o que falta e não duplica o filme que ganhou artigo', () => {
+  const base = [{ pagina: 'A', nome: 'A', estreia: '2027-01-01', distribuidora: 'Sony', anteriores: 'X', origem: '', generos: '' }];
+  const m = (o) => ({ pagina: '', nome: '', estreia: '', distribuidora: '', generos: '', anteriores: '', origem: '', casa: '', sem_data: '', ...o });
+  const r = aplicarManual(base, [m({ pagina: 'A', estreia: '2028-01-01', anteriores: 'Y' }), m({ pagina: 'A (film)', nome: 'A', estreia: '2027-06-01', distribuidora: 'Sony' }), m({ pagina: 'B', nome: 'B', estreia: '2027-06-01', distribuidora: 'Sony' }), m({ pagina: 'C' })]);
+  assert.deepEqual(r.map((f) => [f.pagina, f.estreia, f.anteriores]), [['A', '2027-01-01', 'Y|X'], ['B', '2027-06-01', '']]);
 });

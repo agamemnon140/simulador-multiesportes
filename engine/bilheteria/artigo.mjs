@@ -107,6 +107,10 @@ export function lerEstreia(s) {
 
 // Artigos da obra de origem (jogo, livro, brinquedo) no campo based_on: {{Based on|obra|autor}}, em que só o
 // primeiro parâmetro é a obra; sem o modelo, os links em itálico.
+// Estúdio de animação que faz o filme, para os que têm público próprio.
+const CASAS = [['pixar', /Pixar/i], ['disney', /Walt Disney Animation|Walt Disney Feature Animation/i], ['illumination', /Illumination/i], ['dreamworks', /DreamWorks Animation/i]];
+export const lerCasa = (s) => CASAS.find(([, re]) => re.test(s ?? ''))?.[0] ?? '';
+
 const NAO_E_OBRA = /^(?:(?:File|Category|:).*|(?:Marvel|DC|Image|Dark Horse) Comics|DC Entertainment|(?:The )?Walt Disney.*)$/i;
 export function lerOrigem(s) {
   const t = s ?? '';
@@ -148,7 +152,8 @@ export function lerFilme(titulo, wikitexto) {
   if (!fim) return null;
   const corpo = t.slice(fim);
   const lead = corpo.slice(0, Math.max(0, corpo.search(/\n==[^=]/)) || 4000);
-  const primeira = lead.slice(0, 700);
+  // O título sai antes: um ponto nele ("The Super Mario Bros. Movie") cortaria a primeira frase.
+  const primeira = lead.trim().replace(/^'''''[\s\S]*?'''''|^''+[\s\S]*?'''+/, '').slice(0, 700);
   if (/^[^.]{0,200}\bis (?:a|the) [^.]{0,40}re-?release\b/i.test(lead.trim())) return null; // relançamento não é filme novo
   const generos = Object.entries(GENEROS).filter(([, re]) => re.test(primeira.split(/\. /)[0])).map(([g]) => g);
   // Filmes citados no resumo em frase que fala de continuação, série ou refilmagem.
@@ -175,6 +180,7 @@ export function lerFilme(titulo, wikitexto) {
     generos,
     refilmagem,
     anteriores,
+    casa: lerCasa(campos.production_companies ?? campos['production companies'] ?? campos.studio ?? campos.production_company),
     origem: lerOrigem(campos.based_on ?? campos['based on']).filter((x) => x !== titulo)
   };
 }

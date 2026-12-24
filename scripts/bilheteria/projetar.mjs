@@ -4,7 +4,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { lerCsv } from '../../engine/csv.mjs';
 import { mulberry32, normal } from '../../engine/rng.mjs';
 import {
-  prepararBase, treinar, visitasEm, anterioresDe, soStreaming, distribuidoraDe, diasEntre, curvaDeCartaz, comParcial, visitasAjudam, palpitesPassados, pesarPalpites, comPalpite
+  aplicarManual, prepararBase, treinar, visitasEm, anterioresDe, soStreaming, distribuidoraDe, diasEntre, curvaDeCartaz, comParcial, visitasAjudam, palpitesPassados, pesarPalpites, comPalpite
 } from '../../engine/bilheteria/modelo.mjs';
 import { simularDraft, lucroEsperado } from '../../engine/bilheteria/draft.mjs';
 
@@ -22,9 +22,10 @@ const cauda = (mu, sd, v) => {
 };
 
 export function projetar({ n = 20000 } = {}) {
-  const linhas = ler('filmes.csv');
+  const linhas = aplicarManual(ler('filmes.csv'), ler('manual.csv'));
   const base = prepararBase(linhas, ler('visitas.csv'), ler('origens.csv'));
   const revisado = new Map(linhas.map((r) => [r.pagina, r.revisado]));
+  const semData = new Set(linhas.filter((r) => r.sem_data).map((r) => r.pagina));
   const semanas = ler('semanas.csv');
   // "Hoje" sai dos dados, para a mesma base dar sempre o mesmo arquivo.
   const hoje = [...revisado.values(), ...semanas.map((s) => s.data)].filter(Boolean).sort().at(-1);
@@ -78,7 +79,7 @@ export function projetar({ n = 20000 } = {}) {
     const ant = anterioresDe(f, base, finais);
     const pal = palpites.get(f.pagina);
     filmes.push({
-      pagina: f.pagina, nome: f.nome, estreia: f.estreia, estado, distribuidora: distribuidoraDe(f),
+      pagina: f.pagina, nome: f.nome, estreia: f.estreia, ...(semData.has(f.pagina) ? { sem_data: 1 } : {}), estado, distribuidora: distribuidoraDe(f),
       parcial: p.piso || null, mediana: r1(Math.exp(p.mu)), baixo: r1(Math.max(p.piso, Math.exp(p.mu - Z80 * p.sd))), alto: r1(Math.exp(p.mu + Z80 * p.sd)),
       p500: r4(cauda(p.mu, p.sd, 500)), p1000: r4(cauda(p.mu, p.sd, 1000)),
       mu: r4(p.mu), sd: r4(p.sd), piso: p.piso, orc: r1(p.orc), sdOrc: r3(p.sdOrc), lucro: r1(lucroEsperado(p)),
