@@ -17,6 +17,7 @@ const DISTRIBUIDORAS = [
   ['sony', /Sony|Columbia|TriStar|Screen Gems/i],
   ['paramount', /Paramount/i],
   ['lionsgate', /Lionsgate|Summit/i],
+  ['amazon', /Amazon MGM|Metro-Goldwyn|\bMGM\b|United Artists|Orion/i],
   ['indie', /A24|Neon|Focus|Miramax|Weinstein|Roadside|Bleecker|Classics|IFC|Vertical|Magenta|Quiver|Cineverse/i]
 ];
 const STREAMING = /Netflix|Hulu|Prime Video|Disney\+|Paramount\+|Peacock|Apple TV|HBO Max|Tubi|Shudder/i;
@@ -32,6 +33,26 @@ export function raizDoTitulo(nome) {
   return { raiz: raiz.toLowerCase(), marca: raiz !== semArtigo };
 }
 
+// Completa filmes.csv com data/bilheteria/manual.csv, o que a revisão à mão achou: filme sem artigo na Wikipédia,
+// data que falta, filme anterior que o resumo não cita. Campo vazio não muda nada, e o que já está na base vale
+// mais, menos `nome`; anteriores e origem somam.
+export function aplicarManual(filmes, manual) {
+  const saida = new Map(filmes.map((r) => [r.pagina, r]));
+  const juntar = (a, b) => [...new Set([...(b ?? '').split('|'), ...(a ?? '').split('|')].filter(Boolean))].join('|');
+  for (const m of manual) {
+    const r = saida.get(m.pagina);
+    // Sem artigo nem dados aqui, ou o filme ganhou artigo com outro título de página: não duplica.
+    if (!r && (!m.estreia || !m.distribuidora || filmes.some((f) => f.nome === m.nome && Math.abs(diasEntre(f.estreia || m.estreia, m.estreia)) < 800))) continue;
+    const b = r ?? { orcamento_mi: '', bilheteria_mi: '', refilmagem: '0', revisado: '' };
+    saida.set(m.pagina, {
+      ...b, pagina: m.pagina, nome: m.nome || b.nome, estreia: b.estreia || m.estreia, distribuidora: b.distribuidora || m.distribuidora,
+      generos: b.generos || m.generos, anteriores: juntar(b.anteriores, m.anteriores), origem: juntar(b.origem, m.origem),
+      casa: b.casa || m.casa, sem_data: r?.estreia ? '' : m.sem_data
+    });
+  }
+  return [...saida.values()];
+}
+
 // Tabelas → base: filmes com números e a ligação com os anteriores e as visitas.
 export function prepararBase(filmes, visitas = [], origens = []) {
   const porPagina = new Map();
@@ -40,7 +61,7 @@ export function prepararBase(filmes, visitas = [], origens = []) {
       pagina: r.pagina, nome: r.nome, estreia: r.estreia, distribuidora: r.distribuidora ?? '',
       orcamento: +r.orcamento_mi || null, bilheteria: +r.bilheteria_mi || null,
       generos: new Set((r.generos ?? '').split('|').filter(Boolean)), refilmagem: r.refilmagem === '1' || r.refilmagem === 1,
-      anteriores: (r.anteriores ?? '').split('|').filter(Boolean), visitas: null, fama: r.origem ? null : 0
+      anteriores: (r.anteriores ?? '').split('|').filter(Boolean), casa: r.casa ?? '', visitas: null, fama: r.origem ? null : 0
     });
   }
   // O resumo do filme antigo costuma anunciar a continuação: vale como ligação no outro sentido.
@@ -136,6 +157,8 @@ export function caracteristicas(f, base, { finais, comOrcamento = true } = {}) {
     if (!comOrcamento && u.orcamento) x.orcUlt = ln(u.orcamento / 60);
   }
   if (f.refilmagem) x.refilmagem = 1;
+  // Pixar, Disney, Illumination ou DreamWorks: com orçamento, o porte já diz o mesmo.
+  if (f.casa && !comOrcamento) x.casa = 1;
   for (const g of ['animacao', 'heroi', 'terror', 'comedia', 'acao', 'drama']) if (f.generos.has(g)) x[`g_${g}`] = 1;
   const d = distribuidoraDe(f);
   if (d !== 'outra') x[`d_${d}`] = 1;

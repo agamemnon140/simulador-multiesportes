@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { lerValor, lerEstreia, lerFilme, lerOrigem } from '../../engine/bilheteria/artigo.mjs';
+import { titulosDaLista } from '../../engine/bilheteria/lista.mjs';
+import { lerValor, lerEstreia, lerFilme, lerOrigem, lerCasa } from '../../engine/bilheteria/artigo.mjs';
+import { estreiaImpossivel } from '../../scripts/bilheteria/ingerir.mjs';
 
 test('valores em dólar, com faixa, bilhão e por extenso', () => {
   assert.equal(lerValor('$1.08 billion'), 1080);
@@ -48,4 +50,33 @@ test('obra de origem, sem confundir com autor ou empresa', () => {
   assert.deepEqual(lerOrigem("[[Homer]]'s ''[[Odyssey]]''"), ['Odyssey']);
   assert.deepEqual(lerOrigem('[[Lists of DC Comics characters|Characters]] from [[DC Comics|DC]]'), []);
   assert.deepEqual(lerOrigem(undefined), []);
+});
+
+test('ponto no título não corta a frase do gênero, e o estúdio de animação é lido', () => {
+  const f = lerFilme('The Super Mario Bros. Movie', `{{Infobox film
+| production_companies = {{Plainlist|\n* [[Illumination (company)|Illumination]]\n* [[Nintendo]]\n}}
+| gross = $1.361 billion
+}}
+'''''The Super Mario Bros. Movie''''' is a 2023 American [[animated film|animated]] adventure comedy film.`);
+  assert.deepEqual(f.generos, ['animacao', 'comedia', 'acao']);
+  assert.equal(f.casa, 'illumination');
+  assert.equal(lerCasa('[[Warner Bros. Pictures Animation]]'), '');
+});
+
+test('lista anual: título provisório sem itálico entra; ligação para seção de outro artigo, não', () => {
+  const t = `x
+|-
+| [[Untitled Ocean's Eleven prequel|Untitled ''Ocean's Eleven'' prequel]] || [[Warner Bros. Pictures]]
+|-
+| ''[[22 Jump Street#Future|24 Jump Street]]'' || [[Columbia Pictures]]
+|-
+| ''[[Shrek 5]]'' || [[Universal Pictures]]`;
+  assert.deepEqual(titulosDaLista(t), ["Untitled Ocean's Eleven prequel", 'Shrek 5']);
+});
+
+test('artigo vandalizado não devolve ao futuro um filme que já estreou', () => {
+  const antiga = { estreia: '2020-01-17', bilheteria_mi: '251' };
+  assert.equal(estreiaImpossivel(antiga, { estreia: '2027-01-17' }, '2026-12-24'), true);
+  assert.equal(estreiaImpossivel({ estreia: '2026-12-18', bilheteria_mi: '' }, { estreia: '2027-02-05' }, '2026-12-24'), false);
+  assert.equal(estreiaImpossivel(undefined, { estreia: '2027-02-05' }, '2026-12-24'), false);
 });

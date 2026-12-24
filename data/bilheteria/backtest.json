@@ -6,29 +6,29 @@
  "antes": {
   "7": {
    "modelo": {
-    "n": 484,
+    "n": 483,
     "fator": 1.638,
-    "rmse": 0.852,
+    "rmse": 0.85,
     "vies": -0.12,
-    "grandes": 0.184,
-    "cobertura": 0.808
+    "grandes": 0.182,
+    "cobertura": 0.81
    },
    "simples": {
-    "n": 484,
+    "n": 483,
     "fator": 1.747,
-    "rmse": 1.22,
-    "vies": -0.344,
-    "grandes": 0.264
+    "rmse": 1.221,
+    "vies": -0.345,
+    "grandes": 0.265
    }
   },
   "60": {
    "modelo": {
     "n": 484,
-    "fator": 1.658,
-    "rmse": 0.894,
-    "vies": -0.072,
-    "grandes": 0.202,
-    "cobertura": 0.802
+    "fator": 1.643,
+    "rmse": 0.895,
+    "vies": -0.071,
+    "grandes": 0.196,
+    "cobertura": 0.808
    },
    "simples": {
     "n": 484,
@@ -41,11 +41,11 @@
   "180": {
    "modelo": {
     "n": 484,
-    "fator": 1.761,
+    "fator": 1.765,
     "rmse": 0.938,
     "vies": -0.131,
-    "grandes": 0.211,
-    "cobertura": 0.773
+    "grandes": 0.209,
+    "cobertura": 0.771
    },
    "simples": {
     "n": 484,
@@ -57,17 +57,17 @@
   },
   "sem_orcamento_180": {
    "n": 484,
-   "fator": 1.82,
-   "rmse": 1.018,
-   "vies": 0.085,
-   "grandes": 0.252,
-   "cobertura": 0.86
+   "fator": 1.807,
+   "rmse": 1.003,
+   "vies": 0.088,
+   "grandes": 0.236,
+   "cobertura": 0.845
   }
  },
  "cartaz": {
   "1ª semana": {
    "n": 90,
-   "fator": 1.309,
+   "fator": 1.31,
    "rmse": 0.45,
    "vies": 0.104,
    "grandes": 0.022,
@@ -75,7 +75,7 @@
   },
   "3ª semana": {
    "n": 90,
-   "fator": 1.228,
+   "fator": 1.229,
    "rmse": 0.341,
    "vies": 0.06,
    "grandes": 0.022,
@@ -87,17 +87,17 @@
    "rmse": 0.186,
    "vies": 0.012,
    "grandes": 0,
-   "cobertura": 0.889
+   "cobertura": 0.9
   }
  },
  "palpites": {
   "modelo": {
    "n": 37,
-   "fator": 1.748,
-   "rmse": 0.858,
-   "vies": 0.33,
+   "fator": 1.668,
+   "rmse": 0.863,
+   "vies": 0.332,
    "grandes": 0.189,
-   "cobertura": 0.595
+   "cobertura": 0.622
   },
   "palpite": {
    "n": 37,
@@ -108,9 +108,9 @@
   },
   "mistura": {
    "n": 37,
-   "fator": 1.292,
-   "rmse": 0.585,
-   "vies": -0.006,
+   "fator": 1.29,
+   "rmse": 0.586,
+   "vies": -0.005,
    "grandes": 0.054,
    "cobertura": 0.703
   }

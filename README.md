@@ -70,7 +70,7 @@ node eval/aoe2_ladder.mjs --porteira     # modelo de partida de AoE2 contra o ra
 node scripts/oscar/ingerir.mjs           # Oscar, Emmy, prêmios antecedentes, sindicatos, críticos e festivais (~180 páginas da Wikipédia)
 node scripts/oscar/filmes.mjs            # bilheteria e Metacritic de cada filme (API da Wikipédia)
 node eval/oscar_backtest.mjs --porteira  # backtest do Oscar contra a pontuação de Nate Silver (--gravar atualiza a aba; --tecnicas, --emmy)
-node scripts/bilheteria/ingerir.mjs      # bilheteria: filmes deste ano e do próximo (Wikipédia); --desde 2004 refaz a base
+node scripts/bilheteria/ingerir.mjs      # bilheteria: filmes deste ano e do próximo (Wikipédia); --desde 2004 refaz a base; --reler AAAA-MM-DD relê os artigos desde a data
 node scripts/bilheteria/visitas.mjs      # bilheteria: visitas aos artigos (Wikimedia); --tudo refaz desde 2015
 node scripts/bilheteria/curva.mjs        # bilheteria: curva de cartaz, uma vez por ano (uns 30 min)
 node eval/bilheteria_backtest.mjs --porteira  # backtest da bilheteria contra a conta simples (--gravar atualiza a aba)

@@ -8,10 +8,10 @@
 // Ressalva: orçamento é o que o artigo diz hoje, nem sempre o que se sabia antes da estreia.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { lerCsv } from '../engine/csv.mjs';
-import { prepararBase, treinar, serveDeTreino, visitasEm, distribuidoraDe, anterioresDe, curvaDeCartaz, comParcial, visitasAjudam, palpitesPassados, pesarPalpites, comPalpite } from '../engine/bilheteria/modelo.mjs';
+import { aplicarManual, prepararBase, treinar, serveDeTreino, visitasEm, distribuidoraDe, anterioresDe, curvaDeCartaz, comParcial, visitasAjudam, palpitesPassados, pesarPalpites, comPalpite } from '../engine/bilheteria/modelo.mjs';
 
 const ler = (f) => lerCsv(readFileSync(new URL(`../data/bilheteria/${f}`, import.meta.url), 'utf8'));
-const linhas = ler('filmes.csv');
+const linhas = aplicarManual(ler('filmes.csv'), ler('manual.csv'));
 const base = prepararBase(linhas, ler('visitas.csv'), ler('origens.csv'));
 const hoje = linhas.map((r) => r.revisado).filter(Boolean).sort().at(-1);
 const ANOS = [];

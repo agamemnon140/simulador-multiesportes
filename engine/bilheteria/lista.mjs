@@ -5,7 +5,8 @@ const ESTUDIOS = /Universal|Walt Disney|Pixar|Marvel|Lucasfilm|20th Century|Fox|
 export function titulosDaLista(wikitexto) {
   const saida = new Set();
   for (const linha of (wikitexto ?? '').split(/\n\|-/)) {
-    const m = linha.match(/''\s*\[\[([^\]|#]+)(?:\|[^\]]*)?\]\]/);
+    // Título em itálico, ou sem ele quando é provisório: "[[Untitled X sequel|Untitled ''X'' sequel]]".
+    const m = linha.match(/(?:''\s*|\|\s*(?=\[\[Untitled ))\[\[([^\]|#]+)(?:\|[^\]]*)?\]\]/);
     if (m && ESTUDIOS.test(linha.split(/<ref/)[0].slice(0, 900))) saida.add(m[1].trim());
   }
   return [...saida];

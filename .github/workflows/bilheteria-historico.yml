@@ -1,7 +1,7 @@
 name: Bilheteria (histórico)
 
-# As bases da aba Bilheteria que mudam pouco: a obra de origem dos filmes de 2015 para cá e as visitas a ela
-# (origens.csv), as visitas ao artigo de cada filme (visitas.csv) e a curva de cartaz (curva.csv, de versões
+# As bases da aba Bilheteria que mudam pouco: os artigos relidos de 2004 para cá (filmes.csv), as visitas à
+# obra de origem (origens.csv), as visitas ao artigo de cada filme (visitas.csv) e a curva de cartaz (curva.csv, de versões
 # antigas dos artigos da Wikipédia). À mão, uma vez por ano, ou quando este arquivo muda num branch; no dia a
 # dia a Action Publicar pede só os filmes novos.
 on:
@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: '24'
-      - run: node scripts/bilheteria/ingerir.mjs --origens
+      - run: node scripts/bilheteria/ingerir.mjs --reler 2004-01-01
       # leva mais de meia hora: só à mão
       - if: github.event_name == 'workflow_dispatch'
         run: node scripts/bilheteria/curva.mjs
