@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-24T21:17:04Z",
+ "atualizado": "2026-12-24T22:58:51Z",
  "lesoes": [
   {
    "time": "1",
@@ -555,17 +555,26 @@
    "atleta": "4431823",
    "nome": "Miles McBride",
    "status": "Out",
-   "data": "2026-12-22",
-   "nota": "McBride (groin) won't play in Wednesday's game against the Jazz.",
-   "volta": "2026-12-25"
+   "data": "2026-12-24",
+   "nota": "McBride (groin) won't play in Friday's game against the Spurs.",
+   "volta": "2026-12-27"
   },
   {
    "time": "18",
    "atleta": "3914044",
    "nome": "Landry Shamet",
    "status": "Out",
-   "data": "2026-12-22",
-   "nota": "Shamet (calf) has been ruled out for Wednesday's game against the Jazz.",
+   "data": "2026-12-24",
+   "nota": "Shamet (calf) won't play Friday against the Spurs.",
+   "volta": "2026-12-27"
+  },
+  {
+   "time": "18",
+   "atleta": "2528426",
+   "nome": "Jordan Clarkson",
+   "status": "Out",
+   "data": "2026-12-24",
+   "nota": "Clarkson (right plantar fasciitis) is questionable for Friday's game against the Spurs.",
    "volta": "2026-12-25"
   },
   {
@@ -578,30 +587,12 @@
    "volta": "2026-12-27"
   },
   {
-   "time": "18",
-   "atleta": "2528426",
-   "nome": "Jordan Clarkson",
-   "status": "Out",
-   "data": "2026-12-16",
-   "nota": "Clarkson (foot) will be re-evaluated in one week, Stefan Bondy of The New York Post reports.",
-   "volta": "2026-12-27"
-  },
-  {
    "time": "25",
    "atleta": "4432823",
    "nome": "Jaylin Williams",
    "status": "Out",
-   "data": "2026-12-23",
-   "nota": "Williams (illness) is out for Wednesday's game against the Pelicans, per Rylan Stiles of SI.com.",
-   "volta": "2026-12-25"
-  },
-  {
-   "time": "25",
-   "atleta": "2991350",
-   "nome": "Alex Caruso",
-   "status": "Out",
-   "data": "2026-12-23",
-   "nota": "Caruso (ankle) is out for Wednesday's game against the Pelicans, per Clemente Almanza of USA Today.",
+   "data": "2026-12-24",
+   "nota": "Williams (illness) is out for Friday's game against the Timberwolves, per Clemente Almanza of USA Today.",
    "volta": "2026-12-27"
   },
   {
