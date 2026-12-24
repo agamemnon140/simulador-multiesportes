@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-24T00:19:10Z",
+ "atualizado": "2026-12-24T07:25:25Z",
  "lesoes": [
   {
    "time": "1",
@@ -75,6 +75,24 @@
   },
   {
    "time": "30",
+   "atleta": "4395651",
+   "nome": "Coby White",
+   "status": "Day-To-Day",
+   "data": "2026-12-24",
+   "nota": "White won't return to Wednesday's game against the Magic due to a left groin injury.",
+   "volta": "2026-12-26"
+  },
+  {
+   "time": "30",
+   "atleta": "3135045",
+   "nome": "Grayson Allen",
+   "status": "Day-To-Day",
+   "data": "2026-12-24",
+   "nota": "Allen won't return to Wednesday's game against the Magic due to a right knee injury. He'll finish with zero points (0-4 FG, 0-1 3Pt), one rebound, one assist and one steal in eight minutes.",
+   "volta": "2026-12-26"
+  },
+  {
+   "time": "30",
    "atleta": "4433249",
    "nome": "Moussa Diabate",
    "status": "Out",
@@ -147,6 +165,24 @@
   },
   {
    "time": "6",
+   "atleta": "5148538",
+   "nome": "Tarik Biberovic",
+   "status": "Out",
+   "data": "2026-12-24",
+   "nota": "Biberovic (heel) has been ruled out for Wednesday's game against the Kings.",
+   "volta": "2026-12-26"
+  },
+  {
+   "time": "6",
+   "atleta": "4278594",
+   "nome": "Naji Marshall",
+   "status": "Out",
+   "data": "2026-12-24",
+   "nota": "Marshall (shoulder) has been ruled out for Wednesday's game against the Kings.",
+   "volta": "2026-12-26"
+  },
+  {
+   "time": "6",
    "atleta": "5106040",
    "nome": "Tobi Lawal",
    "status": "Out",
@@ -156,30 +192,12 @@
   },
   {
    "time": "6",
-   "atleta": "5148538",
-   "nome": "Tarik Biberovic",
-   "status": "Out",
-   "data": "2026-12-23",
-   "nota": "Biberovic (heel) is listed as questionable for Wednesday's game against the Kings.",
-   "volta": "2026-12-23"
-  },
-  {
-   "time": "6",
    "atleta": "5105806",
    "nome": "Jett Howard",
    "status": "Out",
    "data": "2026-12-23",
    "nota": "Howard (knee) has been ruled out for Wednesday's game against the Kings.",
    "volta": "2026-12-29"
-  },
-  {
-   "time": "6",
-   "atleta": "4278594",
-   "nome": "Naji Marshall",
-   "status": "Day-To-Day",
-   "data": "2026-12-23",
-   "nota": "Marshall (right shoulder stinger) is questionable for Wednesday's game against the Kings.",
-   "volta": "2026-12-23"
   },
   {
    "time": "6",
@@ -246,39 +264,12 @@
   },
   {
    "time": "9",
-   "atleta": "4397886",
-   "nome": "Charles Bassey",
-   "status": "Day-To-Day",
-   "data": "2026-12-23",
-   "nota": "Bassey (illness) is probable for Wednesday's game against the Clippers.",
-   "volta": "2026-12-23"
-  },
-  {
-   "time": "9",
    "atleta": "4066436",
    "nome": "De'Anthony Melton",
    "status": "Out",
    "data": "2026-12-23",
    "nota": "Melton (left knee injury management) is out for Wednesday's game against the Clippers.",
    "volta": "2026-12-25"
-  },
-  {
-   "time": "9",
-   "atleta": "6589",
-   "nome": "Draymond Green",
-   "status": "Out",
-   "data": "2026-12-23",
-   "nota": "Green (left abdominal injury management) is questionable for Wednesday's game against the Clippers",
-   "volta": "2026-12-23"
-  },
-  {
-   "time": "9",
-   "atleta": "3975",
-   "nome": "Stephen Curry",
-   "status": "Day-To-Day",
-   "data": "2026-12-23",
-   "nota": "Curry (right elbow injury management) is questionable for Wednesday's game against the Clippers.",
-   "volta": "2026-12-23"
   },
   {
    "time": "9",
@@ -318,48 +309,12 @@
   },
   {
    "time": "11",
-   "atleta": "3133603",
-   "nome": "Kelly Oubre Jr.",
-   "status": "Day-To-Day",
-   "data": "2026-12-23",
-   "nota": "Oubre (illness) is questionable for Wednesday's game against the Suns.",
-   "volta": "2026-12-23"
-  },
-  {
-   "time": "11",
-   "atleta": "2530530",
-   "nome": "T.J. McConnell",
-   "status": "Day-To-Day",
-   "data": "2026-12-23",
-   "nota": "McConnell (hamstring) is listed as questionable for Wednesday's game in Phoenix.",
-   "volta": "2026-12-23"
-  },
-  {
-   "time": "11",
-   "atleta": "5157066",
-   "nome": "Johnny Furphy",
-   "status": "Day-To-Day",
-   "data": "2026-12-23",
-   "nota": "Furphy (knee) is listed as questionable for Wednesday's game against the Suns.",
-   "volta": "2026-12-23"
-  },
-  {
-   "time": "11",
    "atleta": "5105854",
    "nome": "Braden Smith",
-   "status": "Day-To-Day",
-   "data": "2026-12-23",
+   "status": "Out",
+   "data": "2026-12-24",
    "nota": "Smith (illness) is listed as questionable for Wednesday's game against the Suns.",
-   "volta": "2026-12-23"
-  },
-  {
-   "time": "11",
-   "atleta": "4017837",
-   "nome": "Ivica Zubac",
-   "status": "Day-To-Day",
-   "data": "2026-12-23",
-   "nota": "Zubac is questionable to face the Suns on Wednesday due to left ankle soreness.",
-   "volta": "2026-12-23"
+   "volta": "2026-12-26"
   },
   {
    "time": "11",
@@ -390,20 +345,20 @@
   },
   {
    "time": "12",
+   "atleta": "5254165",
+   "nome": "Keaton Wagler",
+   "status": "Out",
+   "data": "2026-12-24",
+   "nota": "Head coach Tyronn Lue said that Wagler is day-to-day due to groin soreness, Tomer Azarly of ClutchPoints.com reports.",
+   "volta": "2026-12-26"
+  },
+  {
+   "time": "12",
    "atleta": "4432170",
    "nome": "Isaiah Jackson",
    "status": "Out",
    "data": "2026-12-23",
    "nota": "Jackson (illness) has been ruled out for Wednesday's game against the Warriors, NBA writer Justin Russo reports.",
-   "volta": "2026-12-26"
-  },
-  {
-   "time": "12",
-   "atleta": "5254165",
-   "nome": "Keaton Wagler",
-   "status": "Out",
-   "data": "2026-12-23",
-   "nota": "Wagler (groin) has been ruled out for Wednesday's game against the Warriors, NBA writer Justin Russo reports.",
    "volta": "2026-12-26"
   },
   {
@@ -426,20 +381,11 @@
   },
   {
    "time": "13",
-   "atleta": "5060631",
-   "nome": "Adou Thiero",
+   "atleta": "3945274",
+   "nome": "Luka Doncic",
    "status": "Day-To-Day",
-   "data": "2026-12-23",
-   "nota": "Thiero (face) is questionable for Wednesday's game versus the Nuggets.",
-   "volta": "2026-12-23"
-  },
-  {
-   "time": "29",
-   "atleta": "5112087",
-   "nome": "Jaylen Wells",
-   "status": "Day-To-Day",
-   "data": "2026-12-23",
-   "nota": "Wells (neck) is now questionable for Wednesday's game against Toronto.",
+   "data": "2026-12-24",
+   "nota": "Dave McMenamin of ESPN.com reports that no medical imaging is expected to be necessary for Doncic after he left Wednesday's game with a right quad contusion, per a source familiar with the injury.",
    "volta": "2026-12-23"
   },
   {
@@ -450,14 +396,6 @@
    "data": "2026-12-22",
    "nota": "Post (ankle) has been ruled out for Wednesday's game against the Raptors.",
    "volta": "2026-12-26"
-  },
-  {
-   "time": "29",
-   "atleta": "4903027",
-   "nome": "Cedric Coward",
-   "status": "Day-To-Day",
-   "data": "2026-12-22",
-   "nota": "Coward (neck) is questionable for Wednesday's game against the Raptors."
   },
   {
    "time": "29",
@@ -803,39 +741,30 @@
   },
   {
    "time": "21",
-   "atleta": "4066383",
-   "nome": "Miles Bridges",
-   "status": "Day-To-Day",
-   "data": "2026-12-23",
-   "nota": "Bridges (foot/ankle) is listed as questionable for Wednesday's game versus Indiana.",
-   "volta": "2026-12-23"
-  },
-  {
-   "time": "21",
    "atleta": "3155526",
    "nome": "Dillon Brooks",
    "status": "Out",
-   "data": "2026-12-23",
-   "nota": "Brooks (knee) has been ruled out for Wednesday's game against the Pacers.",
-   "volta": "2026-12-26"
+   "data": "2026-12-24",
+   "nota": "Brooks remains week-to-week in his recovery from a left knee strain, Hayden Cilley of ClutchPoints.com reports.",
+   "volta": "2026-12-30"
   },
   {
    "time": "21",
    "atleta": "5041953",
    "nome": "Koa Peat",
    "status": "Out",
-   "data": "2026-12-23",
-   "nota": "Peat (ankle) has been ruled out for Wednesday's game against Pacers.",
-   "volta": "2026-12-26"
+   "data": "2026-12-24",
+   "nota": "Peat (ankle) remains week-to-week in his recover from a left ankle boney edema, Hayden Cilley of ClutchPoints.com reports.",
+   "volta": "2026-12-30"
   },
   {
    "time": "21",
    "atleta": "4278585",
    "nome": "Collin Gillespie",
    "status": "Out",
-   "data": "2026-12-23",
-   "nota": "Gillespie (ankle) is questionable for Wednesday's game against the Pacers.",
-   "volta": "2026-12-23"
+   "data": "2026-12-24",
+   "nota": "Gillespie (ankle) won't suit up for Wednesday's game versus the Pacers, Dustin Dopirak of The Indianapolis Star reports.",
+   "volta": "2026-12-26"
   },
   {
    "time": "21",
@@ -884,20 +813,20 @@
   },
   {
    "time": "23",
+   "atleta": "4594327",
+   "nome": "Keegan Murray",
+   "status": "Out",
+   "data": "2026-12-24",
+   "nota": "Murray will miss at least one more week as he continues to recover from a left ankle injury, Sean Cunningham of Fox 40 Sacramento reports.",
+   "volta": "2026-12-31"
+  },
+  {
+   "time": "23",
    "atleta": "4395650",
    "nome": "Leaky Black",
    "status": "Out",
    "data": "2026-12-23",
    "nota": "Black (ankle) is listed as out for Wednesday's game against Dallas.",
-   "volta": "2026-12-27"
-  },
-  {
-   "time": "23",
-   "atleta": "4594327",
-   "nome": "Keegan Murray",
-   "status": "Out",
-   "data": "2026-12-23",
-   "nota": "Murray (ankle) has been ruled out for Wednesday's game against the Mavericks.",
    "volta": "2026-12-27"
   },
   {
