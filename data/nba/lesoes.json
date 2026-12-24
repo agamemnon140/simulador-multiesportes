@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-24T15:41:27Z",
+ "atualizado": "2026-12-24T21:17:04Z",
  "lesoes": [
   {
    "time": "1",
@@ -60,9 +60,9 @@
    "atleta": "4702745",
    "nome": "Amari Williams",
    "status": "Out",
-   "data": "2026-12-23",
-   "nota": "Williams (teeth) will not play Wednesday against Portland following wisdom teeth extraction, John Karalis of Boston Sports Journal reports.",
-   "volta": "2026-12-25"
+   "data": "2026-12-24",
+   "nota": "Williams (teeth) is out for Friday's game against the Heat, Bobby Krivitsky of Forbes.com reports.",
+   "volta": "2026-12-28"
   },
   {
    "time": "17",
@@ -345,6 +345,15 @@
   },
   {
    "time": "12",
+   "atleta": "4396907",
+   "nome": "Darius Garland",
+   "status": "Day-To-Day",
+   "data": "2026-12-24",
+   "nota": "Garland (ankle) appeared to tweak his ankle during Wednesday's 114-109 win over the Warriors, Farbod Esnaashari of SI.com reports.",
+   "volta": "2026-12-26"
+  },
+  {
+   "time": "12",
    "atleta": "5254165",
    "nome": "Keaton Wagler",
    "status": "Out",
@@ -489,30 +498,21 @@
   },
   {
    "time": "16",
-   "atleta": "4432847",
-   "nome": "Terrence Shannon Jr.",
-   "status": "Out",
-   "data": "2026-12-23",
-   "nota": "Shannon (wrist) has been ruled out for Wednesday's game against Milwaukee, according to the Timberwolves' official injury report.",
-   "volta": "2026-12-25"
-  },
-  {
-   "time": "16",
    "atleta": "4594268",
    "nome": "Anthony Edwards",
    "status": "Out",
-   "data": "2026-12-20",
-   "nota": "Edwards (knee) has been ruled out for Monday's game against the Suns.",
-   "volta": "2026-12-28"
+   "data": "2026-12-24",
+   "nota": "Edwards (knee) is aiming for a mid-to-late January return, Shams Charania of ESPN reports.",
+   "volta": "2027-01-18"
   },
   {
    "time": "16",
-   "atleta": "3934673",
-   "nome": "Donte DiVincenzo",
-   "status": "Out",
-   "data": "2026-12-20",
-   "nota": "Head coach Chris Finch said DiVincenzo (Achilles) was a full participant in Sunday's practice, Jack Azoulay-Haron of ClutchPoints.com reports.",
-   "volta": "2027-01-03"
+   "atleta": "4432847",
+   "nome": "Terrence Shannon Jr.",
+   "status": "Day-To-Day",
+   "data": "2026-12-24",
+   "nota": "Shannon (wrist) has been ruled out for Wednesday's game against Milwaukee, according to the Timberwolves' official injury report.",
+   "volta": "2026-12-25"
   },
   {
    "time": "16",
@@ -584,7 +584,7 @@
    "status": "Out",
    "data": "2026-12-16",
    "nota": "Clarkson (foot) will be re-evaluated in one week, Stefan Bondy of The New York Post reports.",
-   "volta": "2026-12-25"
+   "volta": "2026-12-27"
   },
   {
    "time": "25",
@@ -602,7 +602,7 @@
    "status": "Out",
    "data": "2026-12-23",
    "nota": "Caruso (ankle) is out for Wednesday's game against the Pelicans, per Clemente Almanza of USA Today.",
-   "volta": "2026-12-25"
+   "volta": "2026-12-27"
   },
   {
    "time": "25",
@@ -716,8 +716,8 @@
    "time": "20",
    "atleta": "1966",
    "nome": "LeBron James",
-   "status": "Out",
-   "data": "2026-12-22",
+   "status": "Day-To-Day",
+   "data": "2026-12-24",
    "nota": "James (back) won't play in Wednesday's game against the Rockets.",
    "volta": "2026-12-25"
   },
