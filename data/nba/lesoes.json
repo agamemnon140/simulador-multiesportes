@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-25T16:33:38Z",
+ "atualizado": "2026-12-25T21:57:08Z",
  "lesoes": [
   {
    "time": "1",
@@ -225,6 +225,15 @@
    "data": "2026-12-16",
    "nota": "Washington (finger) will miss at least one week, Mike Curtis of The Dallas Morning News reports.",
    "volta": "2026-12-29"
+  },
+  {
+   "time": "7",
+   "atleta": "4066648",
+   "nome": "Rui Hachimura",
+   "status": "Out",
+   "data": "2026-12-25",
+   "nota": "Hachimura (illness) has been ruled out for Friday's game against the Warriors.",
+   "volta": "2026-12-27"
   },
   {
    "time": "7",
@@ -534,6 +543,15 @@
   },
   {
    "time": "16",
+   "atleta": "4433247",
+   "nome": "Jonathan Kuminga",
+   "status": "Out",
+   "data": "2026-12-25",
+   "nota": "Kuminga (foot/heel) has been ruled out for Friday's game against the Thunder.",
+   "volta": "2026-12-27"
+  },
+  {
+   "time": "16",
    "atleta": "3934673",
    "nome": "Donte DiVincenzo",
    "status": "Out",
@@ -567,15 +585,6 @@
    "data": "2026-12-24",
    "nota": "Beringer (knee) has been ruled out for Friday's game against Oklahoma City.",
    "volta": "2026-12-27"
-  },
-  {
-   "time": "16",
-   "atleta": "4433247",
-   "nome": "Jonathan Kuminga",
-   "status": "Day-To-Day",
-   "data": "2026-12-24",
-   "nota": "Kuminga (right foot / heel injury management) is questionable for Friday's game against the Thunder.",
-   "volta": "2026-12-25"
   },
   {
    "time": "16",
@@ -765,24 +774,6 @@
    "data": "2026-12-25",
    "nota": "Embiid (ankle) has been ruled out for Friday's game against the Lakers, per the official NBA injury report.",
    "volta": "2026-12-29"
-  },
-  {
-   "time": "20",
-   "atleta": "5105637",
-   "nome": "Adem Bona",
-   "status": "Day-To-Day",
-   "data": "2026-12-25",
-   "nota": "Bona (hamstring) is probable for Friday's game against the Lakers.",
-   "volta": "2026-12-25"
-  },
-  {
-   "time": "20",
-   "atleta": "1966",
-   "nome": "LeBron James",
-   "status": "Day-To-Day",
-   "data": "2026-12-25",
-   "nota": "James (back) is probable for Friday's game against the Lakers.",
-   "volta": "2026-12-25"
   },
   {
    "time": "20",
@@ -990,6 +981,15 @@
    "data": "2026-12-15",
    "nota": "Peterson is expected to miss one to two weeks with a strained groin, Tim MacMahon of ESPN.com reports.",
    "volta": "2026-12-30"
+  },
+  {
+   "time": "27",
+   "atleta": "5174563",
+   "nome": "Kyshawn George",
+   "status": "Day-To-Day",
+   "data": "2026-12-25",
+   "nota": "George compiled 26 points (11-18 FG, 3-6 3Pt, 1-4 FT), two rebounds, five assists and one steal across 35 minutes during Wednesday's 125-112 loss to the Cavaliers.",
+   "volta": "2026-12-26"
   },
   {
    "time": "27",
