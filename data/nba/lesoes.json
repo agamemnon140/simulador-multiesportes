@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-25T08:58:41Z",
+ "atualizado": "2026-12-25T16:33:38Z",
  "lesoes": [
   {
    "time": "1",
@@ -75,6 +75,15 @@
   },
   {
    "time": "30",
+   "atleta": "4433249",
+   "nome": "Moussa Diabate",
+   "status": "Day-To-Day",
+   "data": "2026-12-25",
+   "nota": "Diabate (concussion) is out for Wednesday's game against the Magic.",
+   "volta": "2026-12-26"
+  },
+  {
+   "time": "30",
    "atleta": "4395651",
    "nome": "Coby White",
    "status": "Day-To-Day",
@@ -93,15 +102,6 @@
   },
   {
    "time": "30",
-   "atleta": "4433249",
-   "nome": "Moussa Diabate",
-   "status": "Out",
-   "data": "2026-12-22",
-   "nota": "Diabate (concussion) is out for Wednesday's game against the Magic.",
-   "volta": "2026-12-26"
-  },
-  {
-   "time": "30",
    "atleta": "5061575",
    "nome": "Kon Knueppel",
    "status": "Out",
@@ -111,20 +111,20 @@
   },
   {
    "time": "4",
-   "atleta": "4431687",
-   "nome": "Patrick Williams",
-   "status": "Out",
-   "data": "2026-12-23",
-   "nota": "Williams (hamstring) has been ruled out for Wednesday's game at Miami.",
+   "atleta": "5242496",
+   "nome": "Noa Essengue",
+   "status": "Day-To-Day",
+   "data": "2026-12-25",
+   "nota": "Essengue (hip) has been ruled out for Wednesday's game at Miami.",
    "volta": "2026-12-26"
   },
   {
    "time": "4",
-   "atleta": "5242496",
-   "nome": "Noa Essengue",
-   "status": "Out",
-   "data": "2026-12-23",
-   "nota": "Essengue (hip) has been ruled out for Wednesday's game at Miami.",
+   "atleta": "4431687",
+   "nome": "Patrick Williams",
+   "status": "Day-To-Day",
+   "data": "2026-12-25",
+   "nota": "Williams (hamstring) has been ruled out for Wednesday's game at Miami.",
    "volta": "2026-12-26"
   },
   {
@@ -165,29 +165,29 @@
   },
   {
    "time": "6",
-   "atleta": "5148538",
-   "nome": "Tarik Biberovic",
-   "status": "Out",
-   "data": "2026-12-24",
-   "nota": "Biberovic (heel) has been ruled out for Wednesday's game against the Kings.",
+   "atleta": "5106040",
+   "nome": "Tobi Lawal",
+   "status": "Day-To-Day",
+   "data": "2026-12-25",
+   "nota": "Lawal (ankle) has been ruled out for Wednesday's game against the Kings.",
    "volta": "2026-12-26"
   },
   {
    "time": "6",
    "atleta": "4278594",
    "nome": "Naji Marshall",
-   "status": "Out",
-   "data": "2026-12-24",
+   "status": "Day-To-Day",
+   "data": "2026-12-25",
    "nota": "Marshall (shoulder) has been ruled out for Wednesday's game against the Kings.",
    "volta": "2026-12-26"
   },
   {
    "time": "6",
-   "atleta": "5106040",
-   "nome": "Tobi Lawal",
+   "atleta": "5148538",
+   "nome": "Tarik Biberovic",
    "status": "Out",
-   "data": "2026-12-23",
-   "nota": "Lawal (ankle) has been ruled out for Wednesday's game against the Kings.",
+   "data": "2026-12-24",
+   "nota": "Biberovic (heel) has been ruled out for Wednesday's game against the Kings.",
    "volta": "2026-12-26"
   },
   {
@@ -347,8 +347,8 @@
    "time": "11",
    "atleta": "5105854",
    "nome": "Braden Smith",
-   "status": "Out",
-   "data": "2026-12-24",
+   "status": "Day-To-Day",
+   "data": "2026-12-25",
    "nota": "Smith (illness) is listed as questionable for Wednesday's game against the Suns.",
    "volta": "2026-12-26"
   },
@@ -381,29 +381,29 @@
   },
   {
    "time": "12",
-   "atleta": "4396907",
-   "nome": "Darius Garland",
+   "atleta": "4432170",
+   "nome": "Isaiah Jackson",
    "status": "Day-To-Day",
-   "data": "2026-12-24",
-   "nota": "Garland (ankle) appeared to tweak his ankle during Wednesday's 114-109 win over the Warriors, Farbod Esnaashari of SI.com reports.",
+   "data": "2026-12-25",
+   "nota": "Jackson (illness) has been ruled out for Wednesday's game against the Warriors, NBA writer Justin Russo reports.",
    "volta": "2026-12-26"
   },
   {
    "time": "12",
    "atleta": "5254165",
    "nome": "Keaton Wagler",
-   "status": "Out",
-   "data": "2026-12-24",
+   "status": "Day-To-Day",
+   "data": "2026-12-25",
    "nota": "Head coach Tyronn Lue said that Wagler is day-to-day due to groin soreness, Tomer Azarly of ClutchPoints.com reports.",
    "volta": "2026-12-26"
   },
   {
    "time": "12",
-   "atleta": "4432170",
-   "nome": "Isaiah Jackson",
-   "status": "Out",
-   "data": "2026-12-23",
-   "nota": "Jackson (illness) has been ruled out for Wednesday's game against the Warriors, NBA writer Justin Russo reports.",
+   "atleta": "4396907",
+   "nome": "Darius Garland",
+   "status": "Day-To-Day",
+   "data": "2026-12-24",
+   "nota": "Garland (ankle) appeared to tweak his ankle during Wednesday's 114-109 win over the Warriors, Farbod Esnaashari of SI.com reports.",
    "volta": "2026-12-26"
   },
   {
@@ -590,8 +590,8 @@
    "time": "3",
    "atleta": "4395628",
    "nome": "Zion Williamson",
-   "status": "Out",
-   "data": "2026-12-23",
+   "status": "Day-To-Day",
+   "data": "2026-12-25",
    "nota": "Williamson (personal) has been ruled out for Wednesday's game against Oklahoma City, according to the Pelicans.",
    "volta": "2026-12-26"
   },
@@ -630,15 +630,6 @@
    "data": "2026-12-24",
    "nota": "Shamet (calf) won't play Friday against the Spurs.",
    "volta": "2026-12-27"
-  },
-  {
-   "time": "18",
-   "atleta": "2528426",
-   "nome": "Jordan Clarkson",
-   "status": "Out",
-   "data": "2026-12-24",
-   "nota": "Clarkson (right plantar fasciitis) is questionable for Friday's game against the Spurs.",
-   "volta": "2026-12-25"
   },
   {
    "time": "18",
@@ -707,8 +698,8 @@
    "time": "19",
    "atleta": "5239561",
    "nome": "Jase Richardson",
-   "status": "Out",
-   "data": "2026-12-23",
+   "status": "Day-To-Day",
+   "data": "2026-12-25",
    "nota": "Richardson (concussion) has been ruled out for Wednesday's game against Charlotte.",
    "volta": "2026-12-26"
   },
@@ -768,6 +759,15 @@
   },
   {
    "time": "20",
+   "atleta": "3059318",
+   "nome": "Joel Embiid",
+   "status": "Out",
+   "data": "2026-12-25",
+   "nota": "Embiid (ankle) has been ruled out for Friday's game against the Lakers, per the official NBA injury report.",
+   "volta": "2026-12-29"
+  },
+  {
+   "time": "20",
    "atleta": "5105637",
    "nome": "Adem Bona",
    "status": "Day-To-Day",
@@ -783,15 +783,6 @@
    "data": "2026-12-25",
    "nota": "James (back) is probable for Friday's game against the Lakers.",
    "volta": "2026-12-25"
-  },
-  {
-   "time": "20",
-   "atleta": "3059318",
-   "nome": "Joel Embiid",
-   "status": "Out",
-   "data": "2026-12-20",
-   "nota": "Embiid will be re-evaluated in one week due to a left ankle sprain/bone bruise, Kris Rhim of ESPN reports.",
-   "volta": "2026-12-29"
   },
   {
    "time": "20",
@@ -842,8 +833,8 @@
    "time": "22",
    "atleta": "4279888",
    "nome": "Ja Morant",
-   "status": "Out",
-   "data": "2026-12-23",
+   "status": "Day-To-Day",
+   "data": "2026-12-25",
    "nota": "Morant (nose) is out for Wednesday's game against the Celtics.",
    "volta": "2026-12-26"
   },
@@ -941,8 +932,8 @@
    "time": "28",
    "atleta": "4431893",
    "nome": "Jamison Battle",
-   "status": "Out",
-   "data": "2026-12-23",
+   "status": "Day-To-Day",
+   "data": "2026-12-25",
    "nota": "Battle (ankle) is out for Wednesday's game in Memphis, Vivek Jacob of the Raptors' official site reports.",
    "volta": "2026-12-26"
   },
@@ -1004,8 +995,8 @@
    "time": "27",
    "atleta": "6583",
    "nome": "Anthony Davis",
-   "status": "Out",
-   "data": "2026-12-23",
+   "status": "Day-To-Day",
+   "data": "2026-12-25",
    "nota": "Davis (back) has been ruled out for Wednesday's game against Cleveland.",
    "volta": "2026-12-26"
   },
