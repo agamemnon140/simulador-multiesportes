@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-24T22:58:51Z",
+ "atualizado": "2026-12-25T01:24:34Z",
  "lesoes": [
   {
    "time": "1",
@@ -228,12 +228,30 @@
   },
   {
    "time": "7",
+   "atleta": "4592427",
+   "nome": "Spencer Jones",
+   "status": "Out",
+   "data": "2026-12-25",
+   "nota": "Jones (thumb) has been ruled out for Friday's game against Golden State.",
+   "volta": "2026-12-27"
+  },
+  {
+   "time": "7",
    "atleta": "4698719",
    "nome": "Trevon Brazile",
    "status": "Out",
-   "data": "2026-12-23",
-   "nota": "Brazile (thumb) will remain on the inactive list for Wednesday's game against the Lakers.",
-   "volta": "2026-12-25"
+   "data": "2026-12-25",
+   "nota": "Brazile (thumb) has been ruled out for Friday's game against Golden State.",
+   "volta": "2026-12-27"
+  },
+  {
+   "time": "7",
+   "atleta": "3978",
+   "nome": "DeMar DeRozan",
+   "status": "Out",
+   "data": "2026-12-24",
+   "nota": "DeRozan will be away from the Nuggets while both sides work through a potential separation, Shams Charania of ESPN reports.",
+   "volta": "2027-01-02"
   },
   {
    "time": "8",
@@ -267,8 +285,26 @@
    "atleta": "4066436",
    "nome": "De'Anthony Melton",
    "status": "Out",
-   "data": "2026-12-23",
-   "nota": "Melton (left knee injury management) is out for Wednesday's game against the Clippers.",
+   "data": "2026-12-25",
+   "nota": "Melton (knee) has been ruled out for Friday's game against Denver.",
+   "volta": "2026-12-27"
+  },
+  {
+   "time": "9",
+   "atleta": "6589",
+   "nome": "Draymond Green",
+   "status": "Out",
+   "data": "2026-12-25",
+   "nota": "Green (abdomen) is probable for Friday's game against the Nuggets.",
+   "volta": "2026-12-25"
+  },
+  {
+   "time": "9",
+   "atleta": "3975",
+   "nome": "Stephen Curry",
+   "status": "Day-To-Day",
+   "data": "2026-12-25",
+   "nota": "Curry (elbow) is questionable for Friday's game against Denver.",
    "volta": "2026-12-25"
   },
   {
@@ -392,10 +428,10 @@
    "time": "13",
    "atleta": "3945274",
    "nome": "Luka Doncic",
-   "status": "Day-To-Day",
-   "data": "2026-12-24",
+   "status": "Out",
+   "data": "2026-12-25",
    "nota": "Dave McMenamin of ESPN.com reports that no medical imaging is expected to be necessary for Doncic after he left Wednesday's game with a right quad contusion, per a source familiar with the injury.",
-   "volta": "2026-12-25"
+   "volta": "2026-12-27"
   },
   {
    "time": "29",
@@ -498,30 +534,57 @@
   },
   {
    "time": "16",
-   "atleta": "4594268",
-   "nome": "Anthony Edwards",
+   "atleta": "3934673",
+   "nome": "Donte DiVincenzo",
    "status": "Out",
    "data": "2026-12-24",
-   "nota": "Edwards (knee) is aiming for a mid-to-late January return, Shams Charania of ESPN reports.",
-   "volta": "2027-01-18"
+   "nota": "DiVincenzo (Achilles) is listed as questionable for Friday's game against Oklahoma City.",
+   "volta": "2026-12-25"
   },
   {
    "time": "16",
    "atleta": "4432847",
    "nome": "Terrence Shannon Jr.",
-   "status": "Day-To-Day",
+   "status": "Out",
    "data": "2026-12-24",
-   "nota": "Shannon (wrist) has been ruled out for Wednesday's game against Milwaukee, according to the Timberwolves' official injury report.",
-   "volta": "2026-12-25"
+   "nota": "Shannon (wrist) has been ruled out for Friday's game against Oklahoma City.",
+   "volta": "2026-12-27"
+  },
+  {
+   "time": "16",
+   "atleta": "4592492",
+   "nome": "Bones Hyland",
+   "status": "Out",
+   "data": "2026-12-24",
+   "nota": "Hyland (right ankle sprain) is out for Friday's game against the Thunder.",
+   "volta": "2026-12-27"
   },
   {
    "time": "16",
    "atleta": "5279133",
    "nome": "Joan Beringer",
    "status": "Out",
-   "data": "2026-12-16",
-   "nota": "Beringer has been diagnosed with a left knee posterior capsule sprain and will be re-evaluated in 7-10 days.",
+   "data": "2026-12-24",
+   "nota": "Beringer (knee) has been ruled out for Friday's game against Oklahoma City.",
    "volta": "2026-12-27"
+  },
+  {
+   "time": "16",
+   "atleta": "4433247",
+   "nome": "Jonathan Kuminga",
+   "status": "Day-To-Day",
+   "data": "2026-12-24",
+   "nota": "Kuminga (right foot / heel injury management) is questionable for Friday's game against the Thunder.",
+   "volta": "2026-12-25"
+  },
+  {
+   "time": "16",
+   "atleta": "4594268",
+   "nome": "Anthony Edwards",
+   "status": "Out",
+   "data": "2026-12-24",
+   "nota": "Edwards (knee) is aiming for a mid-to-late January return, Shams Charania of ESPN reports.",
+   "volta": "2027-01-18"
   },
   {
    "time": "3",
@@ -705,11 +768,20 @@
   },
   {
    "time": "20",
+   "atleta": "5105637",
+   "nome": "Adem Bona",
+   "status": "Day-To-Day",
+   "data": "2026-12-25",
+   "nota": "Bona will start Monday's game against the Hornets, Kris Rhim of ESPN reports.",
+   "volta": "2026-12-25"
+  },
+  {
+   "time": "20",
    "atleta": "1966",
    "nome": "LeBron James",
    "status": "Day-To-Day",
-   "data": "2026-12-24",
-   "nota": "James (back) won't play in Wednesday's game against the Rockets.",
+   "data": "2026-12-25",
+   "nota": "James (back) is probable for Friday's game against the Lakers.",
    "volta": "2026-12-25"
   },
   {
