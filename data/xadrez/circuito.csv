@@ -4,7 +4,7 @@ data,posicao,nome,federacao,eventos,pontos
 2026-12-22,3,Fabiano Caruana,USA,10,85.01
 2026-12-22,4,Nodirbek Abdusattorov,UZB,9,82.24
 2026-12-22,5,R Praggnanandhaa,IND,8,64.65
-2026-12-22,6,Alireza Firouzja,FR,5,58.34
+2026-12-22,6,Alireza Firouzja,FR,6,58.34
 2026-12-22,7,Vincent Keymer,GER,8,49.55
 2026-12-22,8,Haik M. Martirosyan,Armenia,8,43.95
 2026-12-22,9,Anish Giri,NED,8,42.98
@@ -12,7 +12,7 @@ data,posicao,nome,federacao,eventos,pontos
 2026-12-22,11,Arjun Erigaisi,IND,5,36.34
 2026-12-22,12,Ian Nepomniachtchi,FIDE,5,32.48
 2026-12-22,13,Nihal Sarin,IND,5,31.5
-2026-12-22,14,Andrew Hong,USA,10,31.47
+2026-12-22,14,Andrew Hong,USA,11,31.47
 2026-12-22,15,Frederik Svane,Germany,3,31.4
 2026-12-22,16,Magnus Carlsen,NOR,4,29.42
 2026-12-22,17,Andrey Esipenko,FIDE,6,28.36

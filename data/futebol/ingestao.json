@@ -4,7 +4,7 @@
   "premier": {
    "slug": "eng.1",
    "eventos": 380,
-   "encerrados": 161,
+   "encerrados": 166,
    "sem_placar": [],
    "travado": false,
    "erro": null,
@@ -76,7 +76,7 @@
   "belgica": {
    "slug": "bel.1",
    "eventos": 306,
-   "encerrados": 136,
+   "encerrados": 138,
    "sem_placar": [],
    "travado": false,
    "erro": null,
@@ -96,7 +96,7 @@
   "escocia": {
    "slug": "sco.1",
    "eventos": 198,
-   "encerrados": 111,
+   "encerrados": 116,
    "sem_placar": [],
    "travado": false,
    "erro": null,
@@ -116,7 +116,7 @@
   "eng2": {
    "slug": "eng.2",
    "eventos": 552,
-   "encerrados": 266,
+   "encerrados": 276,
    "sem_placar": [],
    "travado": false,
    "erro": null
@@ -132,7 +132,7 @@
   "ita2": {
    "slug": "ita.2",
    "eventos": 380,
-   "encerrados": 180,
+   "encerrados": 181,
    "sem_placar": [],
    "travado": false,
    "erro": null
