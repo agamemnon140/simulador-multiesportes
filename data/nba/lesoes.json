@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-26T02:19:37Z",
+ "atualizado": "2026-12-26T09:53:31Z",
  "lesoes": [
   {
    "time": "1",
@@ -300,24 +300,6 @@
   },
   {
    "time": "9",
-   "atleta": "6589",
-   "nome": "Draymond Green",
-   "status": "Out",
-   "data": "2026-12-25",
-   "nota": "Green (abdomen) is probable for Friday's game against the Nuggets.",
-   "volta": "2026-12-25"
-  },
-  {
-   "time": "9",
-   "atleta": "3975",
-   "nome": "Stephen Curry",
-   "status": "Day-To-Day",
-   "data": "2026-12-25",
-   "nota": "Curry (elbow) is questionable for Friday's game against Denver.",
-   "volta": "2026-12-25"
-  },
-  {
-   "time": "9",
    "atleta": "4432171",
    "nome": "Moses Moody",
    "status": "Out",
@@ -351,15 +333,6 @@
    "data": "2026-12-22",
    "nota": "Smith (ankle) has been ruled out for Wednesday's game against the 76ers, Varun Shankar of the Houston Chronicle reports.",
    "volta": "2026-12-27"
-  },
-  {
-   "time": "11",
-   "atleta": "5105854",
-   "nome": "Braden Smith",
-   "status": "Day-To-Day",
-   "data": "2026-12-25",
-   "nota": "Smith (illness) is listed as questionable for Wednesday's game against the Suns.",
-   "volta": "2026-12-26"
   },
   {
    "time": "11",
@@ -536,17 +509,26 @@
    "time": "16",
    "atleta": "4433247",
    "nome": "Jonathan Kuminga",
-   "status": "Out",
-   "data": "2026-12-25",
+   "status": "Day-To-Day",
+   "data": "2026-12-26",
    "nota": "Kuminga (foot/heel) has been ruled out for Friday's game against the Thunder.",
+   "volta": "2026-12-27"
+  },
+  {
+   "time": "16",
+   "atleta": "4432247",
+   "nome": "Jaylen Clark",
+   "status": "Day-To-Day",
+   "data": "2026-12-26",
+   "nota": "Clark (hamstring) won't return to Friday's game versus the Thunder. He finished with three points (1-6 FG, 1-5 3Pt), two rebounds, two assists and one steal over 16 minutes.",
    "volta": "2026-12-27"
   },
   {
    "time": "16",
    "atleta": "4432847",
    "nome": "Terrence Shannon Jr.",
-   "status": "Out",
-   "data": "2026-12-24",
+   "status": "Day-To-Day",
+   "data": "2026-12-26",
    "nota": "Shannon (wrist) has been ruled out for Friday's game against Oklahoma City.",
    "volta": "2026-12-27"
   },
@@ -554,8 +536,8 @@
    "time": "16",
    "atleta": "4592492",
    "nome": "Bones Hyland",
-   "status": "Out",
-   "data": "2026-12-24",
+   "status": "Day-To-Day",
+   "data": "2026-12-26",
    "nota": "Hyland (right ankle sprain) is out for Friday's game against the Thunder.",
    "volta": "2026-12-27"
   },
