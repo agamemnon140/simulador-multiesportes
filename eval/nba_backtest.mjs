@@ -9,6 +9,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { prepararJogos, prepararLinhas } from '../engine/nba/dados.mjs';
 import { replay } from '../engine/nba/replay.mjs';
+import { confDaSigla } from '../engine/nba/times.mjs';
 import { PADRAO } from '../engine/nba/modelo.mjs';
 
 const DIR = new URL('../data/nba/', import.meta.url);
@@ -16,6 +17,8 @@ const jogos = prepararJogos(readFileSync(new URL('jogos.csv', DIR), 'utf8'));
 const linhas = prepararLinhas(readdirSync(new URL('jogadores/', DIR)).filter((f) => f.endsWith('.csv'))
   .map((f) => readFileSync(new URL(`jogadores/${f}`, DIR), 'utf8')));
 const coef = JSON.parse(readFileSync(new URL('coeficientes.json', DIR), 'utf8'));
+const conf = Object.fromEntries(Object.entries(JSON.parse(readFileSync(new URL('times.json', DIR), 'utf8')))
+  .map(([t, x]) => [t, confDaSigla(x.sigla)]).filter(([, c]) => c));
 const DE = 2022, ATE = 2026;
 
 function medir(prevs, campo) {
@@ -34,14 +37,14 @@ const janela = (prevs) => prevs.filter((p) => p.temporada >= DE && p.temporada <
 const linha = (nome, m) => console.log(nome.padEnd(30), String(m.n).padStart(6), m.brier.toFixed(4), m.log.toFixed(4), (m.acerto * 100).toFixed(1) + '%');
 console.log(`NBA ${DE}–${ATE}`);
 console.log('modelo'.padEnd(30), ' jogos', ' brier ', ' log  ', 'acerto');
-const base = janela(replay(jogos, linhas, coef).previsoes);
+const base = janela(replay(jogos, linhas, coef, { conf }).previsoes);
 const elo = medir(base, 'prob_elo');
 linha('Elo puro (538)', elo);
 const publicado = medir(base, 'prob');
 linha(`Elo + jogadores (publicado)`, publicado);
 if (!process.argv.includes('--porteira')) {
   for (const [pesoElo, eloPorForca] of [[1, 0], [0.5, 40], [0.5, 100], [0, 70]]) {
-    const m = medir(janela(replay(jogos, linhas, coef, { p: { ...PADRAO, pesoElo, eloPorForca } }).previsoes), 'prob');
+    const m = medir(janela(replay(jogos, linhas, coef, { conf, p: { ...PADRAO, pesoElo, eloPorForca } }).previsoes), 'prob');
     linha(`  Elo×${pesoElo} + força×${eloPorForca}`, m);
   }
 }

@@ -158,6 +158,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .jogo .venceu { font-weight: 700; }
 .barra-jogo { height: 8px; border-radius: 999px; background: var(--texto); overflow: hidden; }
 .barra-jogo span { display: block; height: 100%; background: var(--bom-hi); }
+/* Quem pode poupar titulares (app/comum/Poupa.jsx) */
+.poupa { grid-column: 1 / -1; order: 15; font-size: 12px; color: var(--discreto); }
 /* O que cada resultado muda (app/comum/Impacto.jsx): ocupa a largura toda da ficha. */
 .impacto { grid-column: 1 / -1; order: 20; overflow-x: auto; margin: 2px 0 4px; padding: 6px 8px; border-radius: 9px; background: color-mix(in srgb, var(--texto) 4%, transparent); }
 .impacto table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }

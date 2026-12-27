@@ -7,6 +7,8 @@ import { diferenca, probElo, atualizarElo } from './modelo.mjs';
 import { montarTabela, semear } from './desempate.mjs';
 import { SIGLAS, conf, divisao, DIVISOES } from './times.mjs';
 import { criarImpacto } from '../impacto.mjs';
+import { campanhaDe, copiarCampanha, encerrar, seedsTravados } from './travado.mjs';
+import { travadosPorJogo } from './replay.mjs';
 
 const PROB_EMPATE = 0.003;
 
@@ -27,9 +29,9 @@ function copiaElo(e) {
 }
 
 // Um jogo simulado: devolve a margem do mandante e atualiza o Elo da simulação.
-function jogar(e, j, rnd, escolhas, qbs, podeEmpatar) {
+function jogar(e, j, rnd, escolhas, qbs, podeEmpatar, desconto = null) {
   const fixo = escolhas?.[j.id];
-  const diff = diferenca(e, j, { casa: qbs?.[j.casa], fora: qbs?.[j.fora] });
+  const diff = diferenca(e, j, { casa: qbs?.[j.casa], fora: qbs?.[j.fora] }, desconto);
   let m;
   if (fixo === 'casa') m = Math.max(1, Math.abs(sortearMargem(e, Math.abs(diff), rnd, false)));
   else if (fixo === 'fora') m = -Math.max(1, Math.abs(sortearMargem(e, Math.abs(diff), rnd, false)));
@@ -90,11 +92,18 @@ export function simularTemporada(estado, jogos, { n = 10000, semente = 2027, esc
   // QB titular dos jogos sem QB anunciado (todos depois do próximo, e os playoffs): o último
   // titular conhecido do time, como na tela. Sem isso o jogo usava a média de QB do time, e um
   // reserva que assumiu de vez (ou um titular que voltou) não contava.
-  const ultimo = {};
+  // Quem jogou só porque o time já tinha o seed travado não vira titular: nos playoffs volta o de
+  // sempre.
+  const ultimo = {}, qbDoJogo = {};
+  const travadosAntes = travadosPorJogo(jogos);
   for (const j of [...jogos].sort((a, b) => (a.data < b.data ? -1 : a.data > b.data ? 1 : 0))) {
-    if (j.qb_casa_id) ultimo[j.casa] = j.qb_casa_id;
-    if (j.qb_fora_id) ultimo[j.fora] = j.qb_fora_id;
+    for (const [t, qb] of [[j.casa, j.qb_casa_id], [j.fora, j.qb_fora_id]]) {
+      if (!qb) continue;
+      if (travadosAntes[j.id]?.has(t) && ultimo[t] && qb !== ultimo[t]) { (qbDoJogo[j.id] ??= {})[t] = qb; continue; }
+      ultimo[t] = qb;
+    }
   }
+  const trocados = qbs;
   qbs = { ...ultimo, ...qbs };
   const reg = jogos.filter((j) => j.tipo === 'REG');
   const feitos = reg.filter((j) => j.placar_casa !== null).map((j) => ({ casa: j.casa, fora: j.fora, pc: j.placar_casa, pf: j.placar_fora }));
@@ -103,6 +112,19 @@ export function simularTemporada(estado, jogos, { n = 10000, semente = 2027, esc
   for (const t of SIGLAS) {
     res[t] = { vitorias: 0, divisao: 0, playoffs: 0, bye: 0, seeds: Array(7).fill(0), divisional: 0, final_conf: 0, super_bowl: 0, titulo: 0, posDiv: Array(4).fill(0) };
   }
+  const campanha = campanhaDe(reg);
+  const pTravado = Object.fromEntries(faltam.map((j) => [j.id, [0, 0]]));
+  // QBs e desconto de um jogo com um time travado: reserva já anunciado tem o próprio valor e o
+  // desconto menor; sem anúncio, conta o titular com o desconto cheio.
+  const doTravado = (j, trav) => {
+    const r = qbDoJogo[j.id], q = { ...qbs };
+    const lado = (t) => {
+      if (!trav.has(t)) return 0;
+      if (r?.[t] && !trocados[t]) { q[t] = r[t]; return estado.p.travadoQb ?? 0; }
+      return estado.p.travado ?? 0;
+    };
+    return { desconto: { casa: lado(j.casa), fora: lado(j.fora) }, qbs: q };
+  };
   const jogosProb = Object.fromEntries(faltam.map((j) => [j.id, 0]));
   let rastro = null;
   const imp = querImpacto ? criarImpacto(faltam.map((j) => j.id), SIGLAS, ['playoffs', 'divisao', 'bye'], 2) : null;
@@ -111,8 +133,18 @@ export function simularTemporada(estado, jogos, { n = 10000, semente = 2027, esc
     const e = copiaElo(estado);
     const resultados = [...feitos];
     const sorteados = querRastro ? [] : null;
+    const camp = copiarCampanha(campanha);
+    let semana = null, trav = null;
     for (const j of faltam) {
-      const m = jogar(e, j, rnd, escolhas, qbs, true);
+      if (j.semana !== semana) { semana = j.semana; trav = seedsTravados(camp); }
+      let desconto = null, qbsJogo = qbs;
+      if (trav.has(j.casa) || trav.has(j.fora)) {
+        if (trav.has(j.casa)) pTravado[j.id][0]++;
+        if (trav.has(j.fora)) pTravado[j.id][1]++;
+        ({ desconto, qbs: qbsJogo } = doTravado(j, trav));
+      }
+      const m = jogar(e, j, rnd, escolhas, qbsJogo, true, desconto);
+      encerrar(camp, j.casa, j.fora, m);
       if (m > 0) jogosProb[j.id]++; else if (m === 0) jogosProb[j.id] += 0.5;
       if (imp && m !== 0) imp.resultado(j.id, m > 0 ? 0 : 1);
       resultados.push({ casa: j.casa, fora: j.fora, pc: Math.max(m, 0), pf: Math.max(-m, 0) });
@@ -157,7 +189,7 @@ export function simularTemporada(estado, jogos, { n = 10000, semente = 2027, esc
       divisional: r.divisional / n, final_conf: r.final_conf / n, super_bowl: r.super_bowl / n, titulo: r.titulo / n
     };
   });
-  const proximos = faltam.map((j) => ({ id: j.id, prob_casa: jogosProb[j.id] / n }));
+  const proximos = faltam.map((j) => ({ id: j.id, prob_casa: jogosProb[j.id] / n, travado: pTravado[j.id].map((x) => x / n) }));
   const impacto = imp ? imp.resumir({ participantes: Object.fromEntries(faltam.map((j) => [j.id, [j.casa, j.fora]])) }) : null;
   return { n, times, proximos, rastro, impacto };
 }

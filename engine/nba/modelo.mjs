@@ -22,6 +22,10 @@ export const PADRAO = {
   mandoPlayoff: null,    // mando nos playoffs (null = o mesmo da temporada)
   multPlayoff: 1,        // multiplica a diferença inteira nos playoffs
   kResiduo: 5,         // ajuste por time aprendido com o erro do modelo com jogadores
+  // Posição travada (engine/nba/travado.mjs): o time poupa titulares. Medido em 2017–2026 com a
+  // rotação projetada (na simulação) e com quem de fato jogou (no replay), eval/sem_objetivo.mjs.
+  travado: 140,
+  travadoJogou: 120,
   manterResiduo: 0.5   // quanto do ajuste passa de uma temporada para a outra
   // (os três escolhidos em 2022–2024 e conferidos em 2025–2026 e 2027, backtest de 16/12/2026)
 };
@@ -46,13 +50,15 @@ export function virarTemporadaElo(e, temporada) {
 }
 
 // Diferença do ponto de vista do mandante. `forca` = saldo esperado por 48 min de cada lado
-// (dos jogadores); sem ela, só o Elo.
-export function diferenca(e, j, forca) {
+// (dos jogadores); sem ela, só o Elo. desconto = pontos de Elo que cada lado perde por já ter a
+// posição travada.
+export function diferenca(e, j, forca, desconto = null) {
   const p = e.p;
   let d = eloDe(e, j.casa) - eloDe(e, j.fora);
   if (forca) d = p.pesoElo * d + p.eloPorForca * (forca.casa - forca.fora) + (e.res?.[j.casa] ?? 0) - (e.res?.[j.fora] ?? 0);
   if (!j.neutro) d += j.tipo === 'PO' && p.mandoPlayoff !== null ? p.mandoPlayoff : p.mando;
   if (j.tipo === 'PO' && forca) d *= p.multPlayoff;
+  if (desconto) d -= desconto.casa - desconto.fora;
   return d;
 }
 
@@ -69,10 +75,10 @@ export function atualizarResiduo(e, j, margemCasa, dCompleta) {
   e.res[j.fora] = (e.res[j.fora] ?? 0) - delta;
 }
 
-export function atualizarElo(e, j, margemCasa) {
+export function atualizarElo(e, j, margemCasa, desconto = null) {
   const p = e.p;
   // A atualização usa só o Elo (com mando), como no 538.
-  const d = eloDe(e, j.casa) - eloDe(e, j.fora) + (j.neutro ? 0 : p.mando);
+  const d = eloDe(e, j.casa) - eloDe(e, j.fora) + (j.neutro ? 0 : p.mando) - (desconto ? desconto.casa - desconto.fora : 0);
   const prob = probElo(d);
   const res = margemCasa > 0 ? 1 : 0;
   const dv = margemCasa > 0 ? d : -d;

@@ -66,13 +66,16 @@ export function projetar({ n = 20000, ate = null } = {}) {
   const classificacao = montarClassificacao(disputados.filter((j) => j.tipo === 'REG'));
 
   const porId = Object.fromEntries(sim.proximos.map((p) => [p.id, p.prob_casa]));
+  const travado = Object.fromEntries(sim.proximos.map((p) => [p.id, p.travado]));
   const proximos = daTemporada.filter((j) => j.placar_casa === null).map((j) => {
-    const diff = diferenca(estado, j);
+    // quem deve chegar ao jogo com o seed travado perde o desconto na proporção dessa chance
+    const [tc, tf] = travado[j.id] ?? [0, 0];
+    const diff = diferenca(estado, j, {}, { casa: tc * estado.p.travado, fora: tf * estado.p.travado });
     return {
       id: j.id, tipo: j.tipo, semana: j.semana, data: j.data, casa: j.casa, fora: j.fora,
       qb_casa: j.qb_casa, qb_fora: j.qb_fora, qb_casa_id: j.qb_casa_id, qb_fora_id: j.qb_fora_id,
       prob_elo: probElo(diff), linha_elo: Math.round(diff / estado.p.pontosPorElo * 2) / 2,
-      prob_sim: porId[j.id] ?? null, linha_vegas: j.linha_vegas,
+      prob_sim: porId[j.id] ?? null, travado: [tc, tf], linha_vegas: j.linha_vegas,
       impacto: sim.impacto?.[j.id] ?? null
     };
   });

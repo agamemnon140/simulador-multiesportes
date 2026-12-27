@@ -7,6 +7,7 @@ import Evolucao from '../../comum/Evolucao.jsx';
 import { simularPlayoffs, probPlayoff } from '../../../engine/nfl/temporada.mjs';
 import Escudo, { logoNFL } from '../../comum/Escudo.jsx';
 import Impacto from '../../comum/Impacto.jsx';
+import Poupa from '../../comum/Poupa.jsx';
 
 const METRICAS = { playoffs: 'playoffs', divisao: 'título da divisão', bye: 'bye (seed 1)' };
 
@@ -461,6 +462,7 @@ function Jogos({ escolhas, setEscolhas }) {
                   {fav} {sinal(-Math.abs(j.linha_elo), 1)}
                   {j.linha_vegas != null && <span className="discreto"> · LV {sinal(-Math.abs(j.linha_vegas), 1)}</span>}
                 </span>
+                <Poupa travado={j.travado} casa={j.casa} fora={j.fora} posicao="o seed garantido" />
                 <Impacto impacto={j.impacto} colunas={[[1, `${j.fora} vence`], [0, `${j.casa} vence`]]} metricas={METRICAS} />
               </div>
             );
@@ -540,8 +542,16 @@ function Modelo() {
         A temporada é simulada {projecao.n.toLocaleString('pt-BR')} vezes. O Elo anda dentro de cada simulação, os desempates
         seguem as regras da NFL e os playoffs têm 7 times por conferência, com reclassificação na rodada divisional.
       </p>
+      {p.travado > 0 && (
+        <p>
+          Quem chega a uma semana com o seed já garantido costuma poupar titulares: de 2002 a 2025, rendeu cerca de{' '}
+          {Math.round(p.travado / p.pontosPorElo)} pontos a menos que o previsto, e a linha de Las Vegas desconta quase o mesmo. O modelo
+          tira {p.travado} pontos de Elo desse time ({p.travadoQb} se o reserva já foi anunciado) em cada simulação em que isso
+          acontece. Time eliminado não perde nada, porque no histórico ele quase não cai.
+        </p>
+      )}
       <p>
-        No backtest de 2005 a 2025 (5.698 jogos), o Elo com QB acerta 64,7% dos vencedores, contra 64,4% do Elo puro e 66,6% da linha
+        No backtest de 2005 a 2025 (5.698 jogos), o Elo com QB acerta 64,9% dos vencedores, contra 64,5% do Elo puro e 66,6% da linha
         de Las Vegas. Os dados vêm do <a href="https://github.com/nflverse/nflverse-data">nflverse</a>.
       </p>
     </section>

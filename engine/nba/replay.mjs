@@ -7,18 +7,41 @@
 import { novoEstadoElo, virarTemporadaElo, diferenca, probElo, atualizarElo, atualizarResiduo, PADRAO } from './modelo.mjs';
 import { novoEstadoJog, virarTemporadaJog, registrarLinha, registrarAusencias, forcaTime, notaDoBox, PADRAO_JOG } from './jogadores.mjs';
 import { ajustarRapm } from './rapm.mjs';
+import { novaCampanha, agendar, encerrar, posicaoTravada } from './travado.mjs';
 
 // Só a final da Copa da NBA fica fora da classificação; quartas e semifinais contam como jogos
 // normais da temporada regular. "\bfinal" não pega "Quarterfinals" nem "Semifinals".
 export const ehFinalDaCopa = (j) => /cup/i.test(j.nota ?? '') && /(championship|\bfinals?\b)/i.test(j.nota ?? '');
 
+// Quem entrou em cada jogo com a posição travada: { id do jogo: [casa, fora] }, só os jogos com
+// alguém travado. conf: { time: 'Leste' | 'Oeste' }. 2020 fica de fora (a bolha só chamou 22 times).
+export function travadosPorJogo(jogos, conf) {
+  const porTemporada = {}, out = {};
+  for (const j of jogos) if (j.tipo === 'REG' && j.temporada !== 2020 && !ehFinalDaCopa(j) && conf[j.casa] && conf[j.fora]) (porTemporada[j.temporada] ??= []).push(j);
+  for (const [t, reg] of Object.entries(porTemporada)) {
+    const c = novaCampanha(conf), vagas = +t >= 2021 ? 10 : 8;
+    for (const j of reg) agendar(c, j.casa, j.fora);
+    for (let i = 0; i < reg.length;) {
+      let k = i;
+      for (; k < reg.length && reg[k].data === reg[i].data; k++) {
+        const s = [posicaoTravada(c, reg[k].casa, vagas), posicaoTravada(c, reg[k].fora, vagas)];
+        if (s[0] || s[1]) out[reg[k].id] = s;
+      }
+      for (; i < k; i++) if (reg[i].placar_casa !== null) encerrar(c, reg[i].casa, reg[i].fora, reg[i].placar_casa - reg[i].placar_fora);
+    }
+  }
+  return out;
+}
+
+// conf (opcional): conferência de cada time; com ela o replay desconta quem já travou a posição.
 // rapm (opcional): { trechos: { temporada: [trecho com jogo] }, lambda, pesoAnterior, dias }.
 // A cada `dias` dias as notas viram o RAPM dos trechos já disputados da temporada e da anterior
 // (com peso `pesoAnterior`), puxado para a nota do box score.
-export function replay(jogos, linhasPorJogo, coef, { p = PADRAO, pj = PADRAO_JOG, ate, rapm = null } = {}) {
+export function replay(jogos, linhasPorJogo, coef, { p = PADRAO, pj = PADRAO_JOG, ate, rapm = null, conf = null } = {}) {
   const elo = novoEstadoElo(p);
   const jog = novoEstadoJog(coef, pj);
   const previsoes = [];
+  const travados = conf ? travadosPorJogo(jogos, conf) : {};
   const feitosPorTemporada = {};
   let proximoRapm = null;
   const refazerRapm = (temporada) => {
@@ -51,15 +74,17 @@ export function replay(jogos, linhasPorJogo, coef, { p = PADRAO, pj = PADRAO_JOG
       const po = !!(p.minutosPlayoff && j.tipo === 'PO');
       forca = { casa: forcaTime(jog, j.casa, { so: so(j.casa), playoff: po }), fora: forcaTime(jog, j.fora, { so: so(j.fora), playoff: po }) };
     }
-    const dElo = diferenca(elo, j, null);
-    const dJog = forca ? diferenca(elo, j, forca) : dElo;
+    const tr = travados[j.id];
+    const desconto = tr ? { casa: tr[0] ? p.travadoJogou : 0, fora: tr[1] ? p.travadoJogou : 0 } : null;
+    const dElo = diferenca(elo, j, null, desconto);
+    const dJog = forca ? diferenca(elo, j, forca, desconto) : dElo;
     previsoes.push({
       id: j.id, temporada: j.temporada, tipo: j.tipo, data: j.data,
       prob_elo: probElo(dElo), prob: probElo(dJog), com_jogadores: !!forca,
       res: j.placar_casa > j.placar_fora ? 1 : 0, margem: j.placar_casa - j.placar_fora
     });
     if (forca) atualizarResiduo(elo, j, j.placar_casa - j.placar_fora, dJog);
-    atualizarElo(elo, j, j.placar_casa - j.placar_fora);
+    atualizarElo(elo, j, j.placar_casa - j.placar_fora, desconto);
     (feitosPorTemporada[j.temporada] ??= new Set()).add(j.id);
     if (linhas) {
       for (const l of linhas) registrarLinha(jog, l);
