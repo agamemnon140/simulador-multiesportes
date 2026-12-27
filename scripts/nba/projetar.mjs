@@ -38,7 +38,8 @@ export function projetar({ n = 10000, ate = null } = {}) {
 
   const temporada = Math.max(...jogos.map((j) => j.temporada));
   const daTemporada = jogos.filter((j) => j.temporada === temporada);
-  const { elo, jog } = replay(jogos, linhas, coef);
+  const confTodos = Object.fromEntries(Object.entries(timesInfo).map(([t, x]) => [t, confDaSigla(x.sigla)]).filter(([, c]) => c));
+  const { elo, jog } = replay(jogos, linhas, coef, { conf: confTodos });
   // Garante a virada para a temporada corrente mesmo antes do primeiro jogo dela.
   if (elo.temporada !== temporada) {
     for (const t of Object.keys(elo.elo)) elo.elo[t] = elo.elo[t] * elo.p.manter + elo.p.media * (1 - elo.p.manter);
@@ -97,10 +98,13 @@ export function projetar({ n = 10000, ate = null } = {}) {
   }));
 
   const porId = Object.fromEntries(sim.proximos.map((p) => [p.id, p.prob_casa]));
+  const travado = Object.fromEntries(sim.proximos.map((p) => [p.id, p.travado]));
   const forcaPorTime = Object.fromEntries(sim.times.map((t) => [t.time, t.forca]));
   const proximos = daTemporada.filter((j) => j.placar_casa === null).slice(0, 120).map((j) => {
-    const d = diferenca(elo, j, { casa: forcaPorTime[j.casa], fora: forcaPorTime[j.fora] });
-    return { id: j.id, data: j.data, casa: j.casa, fora: j.fora, nota: j.nota, prob: probElo(d), linha: Math.round(d / elo.p.eloPorPonto * 2) / 2, prob_sim: porId[j.id] ?? null, impacto: sim.impacto?.[j.id] ?? null };
+    // quem deve chegar ao jogo com a posição travada perde o desconto na proporção dessa chance
+    const [tc, tf] = travado[j.id] ?? [0, 0];
+    const d = diferenca(elo, j, { casa: forcaPorTime[j.casa], fora: forcaPorTime[j.fora] }, { casa: tc * elo.p.travado, fora: tf * elo.p.travado });
+    return { id: j.id, data: j.data, casa: j.casa, fora: j.fora, nota: j.nota, prob: probElo(d), linha: Math.round(d / elo.p.eloPorPonto * 2) / 2, prob_sim: porId[j.id] ?? null, travado: [tc, tf], impacto: sim.impacto?.[j.id] ?? null };
   });
   const resultados = disputados.slice(-40).map(({ id, data, casa, fora, placar_casa, placar_fora, nota: nt }) => ({ id, data, casa, fora, placar_casa, placar_fora, nota: nt }));
 

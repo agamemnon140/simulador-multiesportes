@@ -35,6 +35,13 @@ Tiradas numa sessão de perguntas em 16/12/2026. Documento de trabalho com o mes
 - Desempates oficiais, com duas simplificações: os critérios de pontos viram o saldo em todos
   os jogos, e o último é sorteio.
 
+- Seed travado (27/12/2026, `eval/sem_objetivo.mjs`): quem não pode mais mudar de seed poupa
+  titulares. Em 2002–2025 rendeu 9,3 ± 1,6 pontos abaixo do previsto com o QB de sempre (Las
+  Vegas desconta 8,8) e 6,7 ± 1,6 já sabendo quem é o QB (Las Vegas: 6,1). O modelo tira 230 e 160
+  de Elo. A regra (`engine/nfl/travado.mjs`) roda dentro de cada simulação, por contas dois a
+  dois: acha 60 dos 76 casos do sorteio exaustivo e nenhum a mais. Reserva que joga só por isso
+  não vira titular nos playoffs. Eliminado não é descontado: 28,4% previsto, 29,2% ocorrido.
+
 ## NBA
 
 - Fontes: a NBA recusa servidores de nuvem (sonda de 16/12/2026: CDN e PDF de lesões com 403,
@@ -81,6 +88,11 @@ Tiradas numa sessão de perguntas em 16/12/2026. Documento de trabalho com o mes
   (log 0,75); com lambda 100–150 empata com o box score (0,6084–0,6087 contra 0,6082 em
   2022–2026) e piora a temporada atual (0,621–0,624 contra 0,617). O ajuste por time já capta
   boa parte do que a formação traria. Ligar com `replay(..., { rapm: { trechos, lambda } })`.
+- Posição travada (27/12/2026, `eval/sem_objetivo.mjs`): quem não pode mais mudar de posição (1º
+  a 10º) perde 140 de Elo na simulação e 120 no replay, onde já se sabe quem jogou. Medido em
+  2017–2026: −147 ± 32 e −120 ± 32. Ajustado até 2021, reduz a perda nos 88 jogos afetados de
+  2022 em diante em 0,072 ± 0,037. Eliminado não é descontado: cai 3 pontos, mas quem está por
+  um fio cai o mesmo, então a causa não é a falta de objetivo.
 - Estudo: calibrar o desvio de força da temporada.
 
 ## Futebol europeu
@@ -110,6 +122,9 @@ Tiradas numa sessão de perguntas em 16/12/2026. Documento de trabalho com o mes
   League e Conference (fase de liga de 36 e mata-mata com a árvore do regulamento), ranking
   europeu, "e se" de resultados de liga. Escócia com a divisão depois da 33ª rodada; Bélgica e
   Grécia só na fase de liga (os playoffs ainda não são simulados).
+- Clube sem objetivo na Champions (27/12/2026): 25 jogos de eliminados e 25 de classificados com a
+  faixa definida nas duas últimas rodadas de 2021 a 2025, pouco para concluir; sem desconto. Nas
+  ligas, o campeão já definido rende 0,5 gol a menos (estudo, fora do modelo).
 - Falta: copas nacionais jogo a jogo e a cascata de vagas europeias de 2027-28.
 - Vaga extra na Champions (European Performance Spots): o coeficiente de cada país na temporada
   é somado dentro de cada simulação das três copas da UEFA (vitória 2, empate 1, prévias pela

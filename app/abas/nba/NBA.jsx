@@ -6,6 +6,7 @@ import { pct, dataCurta, sinal } from '../../comum/formatos.js';
 import Evolucao from '../../comum/Evolucao.jsx';
 import Escudo, { logoNBA } from '../../comum/Escudo.jsx';
 import Impacto from '../../comum/Impacto.jsx';
+import Poupa from '../../comum/Poupa.jsx';
 
 const METRICAS = { playoffs: 'playoffs', top6: 'top 6 (sem play-in)' };
 import { simularChave, probSerie, probJogo, idSerie } from '../../../engine/nba/chave.mjs';
@@ -270,6 +271,7 @@ function Jogos({ escolhas, setEscolhas }) {
                   <span className="p">{pct(j.prob)}</span><Escudo src={logoNBA(sigla[j.casa])} /><strong>{sigla[j.casa]}</strong>
                 </button>
                 <span className="linha">{j.linha > 0 ? sigla[j.casa] : sigla[j.fora]} {sinal(-Math.abs(j.linha))}</span>
+                <Poupa travado={j.travado} casa={sigla[j.casa]} fora={sigla[j.fora]} posicao="a posição garantida" />
                 <Impacto impacto={j.impacto} colunas={[[1, `${sigla[j.fora]} vence`], [0, `${sigla[j.casa]} vence`]]} metricas={METRICAS} nome={(t) => sigla[t] ?? t} />
               </div>
             );
@@ -384,6 +386,12 @@ function Modelo() {
         Por fim, um ajuste por time aprende o que os resultados mostram além do Elo e dos jogadores, como uma defesa que o box score não
         vê: ele anda com o erro da previsão completa (K = {p.kResiduo}) e {p.manterResiduo * 100}% dele passa para a temporada seguinte.
       </p>
+      {p.travado > 0 && (
+        <p>
+          Na reta final, quem já não pode mudar de posição na conferência costuma poupar titulares: rendeu de 6 a 7 pontos a menos que o
+          previsto. O modelo tira {p.travado} pontos de Elo desse time em cada simulação em que isso acontece.
+        </p>
+      )}
       <p>
         A temporada é simulada {projecao.n.toLocaleString('pt-BR')} vezes, com o Elo andando dentro de cada simulação, o play-in do 7º ao
         10º e playoffs em melhor de sete. Os dados vêm da API pública da ESPN, porque os servidores da NBA recusam acesso de nuvem.

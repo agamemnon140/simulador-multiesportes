@@ -21,7 +21,11 @@ export const PADRAO = {
   regressaoTimeQb: 0.25,
   novato: -25,       // QB sem histórico parte 25 abaixo da média da liga (backtest de 16/12/2026)
   pontosPorElo: 25,  // 25 pontos de Elo ≈ 1 ponto de linha
-  dpMargem: 13.5
+  dpMargem: 13.5,
+  // Seed travado (engine/nfl/travado.mjs): o time poupa titulares. Medido em eval/sem_objetivo.mjs
+  // (27/12/2026, 2002–2025): −9 pontos contando com o QB de sempre, −6 já sabendo quem é o QB.
+  travado: 230,
+  travadoQb: 160
 };
 
 export function valorDeJogo(s) {
@@ -48,12 +52,14 @@ export function ajusteQb(e, time, qbId) {
   return e.p.kQb * (valorQb(e, qbId) - base);
 }
 
-// Diferença de Elo do ponto de vista do mandante, com mando, QB e playoffs.
-export function diferenca(e, j, qbs = {}) {
+// Diferença de Elo do ponto de vista do mandante, com mando, QB e playoffs. desconto = pontos
+// que cada lado perde por já ter o seed travado.
+export function diferenca(e, j, qbs = {}, desconto = null) {
   const p = e.p;
   let d = eloDe(e, j.casa) - eloDe(e, j.fora);
   if (!j.neutro) d += p.mando;
   d += ajusteQb(e, j.casa, qbs.casa ?? j.qb_casa_id) - ajusteQb(e, j.fora, qbs.fora ?? j.qb_fora_id);
+  if (desconto) d -= desconto.casa - desconto.fora;
   if (j.tipo && j.tipo !== 'REG') d *= p.playoffs;
   return d;
 }
@@ -98,9 +104,9 @@ export function atualizarQb(e, time, adv, linha) {
 }
 
 // Passa um jogo disputado pelo modelo e devolve a probabilidade de antes do jogo.
-export function processarJogo(e, j, linhasQb) {
+export function processarJogo(e, j, linhasQb, desconto = null) {
   virarTemporada(e, +j.temporada);
-  const diff = diferenca(e, j);
+  const diff = diferenca(e, j, {}, desconto);
   const prob = probElo(diff);
   const margem = j.placar_casa - j.placar_fora;
   atualizarElo(e, j, margem, diff);

@@ -104,6 +104,18 @@ function controle(jogos, elos, prev, modelo, corte, rotulo) {
     res: j.placar_casa > j.placar_fora ? 1 : j.placar_casa < j.placar_fora ? 0 : 0.5 })), ['fraco', 'forte'], [modelo], rotulo);
 }
 
+// A regra que o motor usa dentro de cada simulação (engine/*/travado.mjs): quanto ela concorda com
+// o sorteio exaustivo e o efeito medido nos times que ela marca.
+function regraDoMotor(obs, modelos, rotulo) {
+  let ambos = 0, so = 0, falta = 0;
+  for (const o of obs) for (const i of [0, 1]) {
+    const r = o.regra[i] === 'travado', s = o.sit[i] === 'garantido';
+    if (r && s) ambos++; else if (r) so++; else if (s) falta++;
+  }
+  console.log(`\n${rotulo}: regra e sorteio concordam em ${ambos}, só a regra ${so}, só o sorteio ${falta}`);
+  relatorio(obs.map((o) => ({ ...o, sit: o.regra })), ['travado'], modelos, `${rotulo}, pela regra do motor`);
+}
+
 function classificar(n, viva, min, max) {
   if (viva === 0) return 'eliminado';
   if (min === max) return 'garantido';
@@ -117,6 +129,7 @@ async function nfl() {
   const { estadoInicial, processarJogo, diferenca, virarTemporada } = await import('../engine/nfl/modelo.mjs');
   const { montarTabela, semear } = await import('../engine/nfl/desempate.mjs');
   const { SIGLAS } = await import('../engine/nfl/times.mjs');
+  const R = await import('../engine/nfl/travado.mjs');
   const jogos = prepararJogos(ler('nfl/jogos.csv')), qbs = prepararQbs(ler('nfl/qbs.csv'));
   const e = estadoInicial(), rnd = mulberry32(1), ultimo = {}, prev = {}, elos = {};
   for (const j of jogos) {
@@ -133,6 +146,9 @@ async function nfl() {
   for (let t = 2002; t <= 2025; t++) {
     const reg = jogos.filter((j) => j.temporada === t && j.tipo === 'REG' && j.placar_casa !== null);
     const vagas = t >= 2020 ? 7 : 6, fim = Math.max(...reg.map((j) => j.semana));
+    const camp = R.novaCampanha();
+    for (const j of reg) R.agendar(camp, j.casa, j.fora);
+    for (const j of reg) if (j.semana < fim - 5) R.encerrar(camp, j.casa, j.fora, j.placar_casa - j.placar_fora);
     for (let s = fim - 5; s <= fim; s++) {
       const feitos = reg.filter((j) => j.semana < s).map((j) => ({ casa: j.casa, fora: j.fora, pc: j.placar_casa, pf: j.placar_fora }));
       const faltam = reg.filter((j) => j.semana >= s);
@@ -144,13 +160,21 @@ async function nfl() {
         for (const c of ['AFC', 'NFC']) seeds[c].forEach((k, p) => { if (p < vagas) viva[k]++; min[k] = Math.min(min[k], p); max[k] = Math.max(max[k], p); });
       }
       const sit = (k) => classificar(N, viva[k], min[k], max[k]);
+      const trav = R.seedsTravados(camp, vagas), regra = (k) => (trav.has(k) ? 'travado' : 'joga');
       for (const j of faltam.filter((x) => x.semana === s)) {
         const m = j.placar_casa - j.placar_fora;
-        obs.push({ temporada: t, ultima: s === fim, sit: [sit(j.casa), sit(j.fora)], diff: prev[j.id], res: m > 0 ? 1 : m < 0 ? 0 : 0.5, margem: m, vegas: j.linha_vegas });
+        R.encerrar(camp, j.casa, j.fora, m);
+        obs.push({ regra: [regra(j.casa), regra(j.fora)], mesmoQb: prev[j.id]['QB que jogou'] === prev[j.id]['último QB'], temporada: t, ultima: s === fim, sit: [sit(j.casa), sit(j.fora)], diff: prev[j.id], res: m > 0 ? 1 : m < 0 ? 0 : 0.5, margem: m, vegas: j.linha_vegas });
       }
     }
   }
   const cl = ['eliminado', 'garantido', 'por_um_fio'], ms = ['QB que jogou', 'último QB'];
+  regraDoMotor(obs, ms, 'NFL, seed travado');
+  const xv = obs.filter((o) => o.vegas !== null && o.regra.includes('travado'));
+  for (const [r, l] of [['mesmo QB', xv.filter((o) => o.mesmoQb)], ['trocou o QB', xv.filter((o) => !o.mesmoQb)]]) for (const m of ms) {
+    const x = l.map((o) => [+(o.regra[0] === 'travado') - +(o.regra[1] === 'travado')]).map((v, i) => [v, l[i]]).filter(([v]) => v[0]);
+    console.log(`  ${r}, ${x.length} jogos [${m}]: Las Vegas menos o modelo ${f(ols(x.map((a) => a[0]), x.map(([, o]) => o.vegas - o.diff[m] / 25))[0])} ; resultado menos o modelo ${f(ols(x.map((a) => a[0]), x.map(([, o]) => o.margem - o.diff[m] / 25))[0])} pontos`);
+  }
   relatorio(obs, cl, ms, 'NFL 2002–2025, seis últimas semanas');
   relatorio(obs.filter((o) => o.ultima), cl.slice(0, 2), ms, 'NFL, só a última semana');
   controle(jogos.filter((j) => j.tipo === 'REG' && j.placar_casa !== null && j.temporada >= 2002 && j.temporada <= 2025 && j.semana >= 6 && j.semana <= 11), elos, prev, 'último QB', 90, 'NFL, controle: semanas 6 a 11');
@@ -168,6 +192,7 @@ async function nba() {
   const M = await import('../engine/nba/modelo.mjs'), J = await import('../engine/nba/jogadores.mjs');
   const { ehFinalDaCopa } = await import('../engine/nba/replay.mjs');
   const { confDaSigla } = await import('../engine/nba/times.mjs');
+  const R = await import('../engine/nba/travado.mjs');
   const jogos = prepararJogos(ler('nba/jogos.csv')), info = JSON.parse(ler('nba/times.json'));
   const linhas = prepararLinhas(readdirSync(new URL('../data/nba/jogadores/', import.meta.url)).filter((x) => x.endsWith('.csv')).map((x) => ler(`nba/jogadores/${x}`)));
   const elo = M.novoEstadoElo(), jog = J.novoEstadoJog(JSON.parse(ler('nba/coeficientes.json'))), prev = {}, elos = {};
@@ -200,10 +225,12 @@ async function nba() {
     const conf = ids.map((k) => confDaSigla(info[k]?.sigla));
     const grupos = ['Leste', 'Oeste'].map((c) => ids.map((_, i) => i).filter((i) => conf[i] === c));
     const vagas = t >= 2021 ? 10 : 8;
+    const camp = R.novaCampanha(Object.fromEntries(ids.map((k, i) => [k, conf[i]])));
+    for (const j of reg) R.agendar(camp, j.casa, j.fora);
     const dias = [...new Set(reg.map((j) => j.data))].slice(-35);
     const v0 = new Int32Array(T), h0 = new Int32Array(T * T), c0 = new Int32Array(T);
     const reg1 = (v, h, c, a, b) => { v[a]++; h[a * T + b]++; if (conf[a] === conf[b]) c[a]++; };
-    const aplicar = (j) => { const a = ix[j.casa], b = ix[j.fora]; if (j.placar_casa > j.placar_fora) reg1(v0, h0, c0, a, b); else reg1(v0, h0, c0, b, a); };
+    const aplicar = (j) => { const a = ix[j.casa], b = ix[j.fora]; R.encerrar(camp, j.casa, j.fora, j.placar_casa - j.placar_fora); if (j.placar_casa > j.placar_fora) reg1(v0, h0, c0, a, b); else reg1(v0, h0, c0, b, a); };
     for (const j of reg) if (j.data < dias[0]) aplicar(j);
     dias.forEach((dia, nd) => {
       const faltam = reg.filter((j) => j.data >= dia).map((j) => [ix[j.casa], ix[j.fora]]);
@@ -219,14 +246,16 @@ async function nba() {
         }
       }
       const sit = (k) => classificar(N, viva[ix[k]], min[ix[k]], max[ix[k]]);
+      const regras = Object.fromEntries(ids.map((k) => [k, R.posicaoTravada(camp, k, vagas) ? 'travado' : 'joga']));
       for (const j of reg.filter((x) => x.data === dia)) {
         const m = j.placar_casa - j.placar_fora;
-        obs.push({ temporada: t, restam: dias.length - nd, sit: [sit(j.casa), sit(j.fora)], diff: prev[j.id], res: +(m > 0), margem: m });
+        obs.push({ regra: [regras[j.casa], regras[j.fora]], temporada: t, restam: dias.length - nd, sit: [sit(j.casa), sit(j.fora)], diff: prev[j.id], res: +(m > 0), margem: m });
         aplicar(j);
       }
     });
   }
   const cl = ['eliminado', 'garantido', 'por_um_fio'], ms = ['Elo', 'rotação projetada', 'quem jogou'];
+  regraDoMotor(obs, ms, 'NBA, posição travada');
   relatorio(obs, cl, ms, 'NBA 2005–2026 (sem 2020), últimos 35 dias de jogos');
   relatorio(obs.filter((o) => o.temporada >= 2017), cl, ['Elo'], 'NBA, só Elo, 2017–2026');
   relatorio(obs.filter((o) => o.temporada >= 2021), cl, ms, 'NBA na era do play-in (2021–2026)');
