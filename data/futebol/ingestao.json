@@ -76,7 +76,7 @@
   "belgica": {
    "slug": "bel.1",
    "eventos": 306,
-   "encerrados": 140,
+   "encerrados": 141,
    "sem_placar": [],
    "travado": false,
    "erro": null,
@@ -96,7 +96,7 @@
   "escocia": {
    "slug": "sco.1",
    "eventos": 198,
-   "encerrados": 116,
+   "encerrados": 117,
    "sem_placar": [],
    "travado": false,
    "erro": null,
@@ -132,7 +132,7 @@
   "ita2": {
    "slug": "ita.2",
    "eventos": 380,
-   "encerrados": 181,
+   "encerrados": 182,
    "sem_placar": [],
    "travado": false,
    "erro": null
