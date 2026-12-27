@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-27T14:31:45Z",
+ "atualizado": "2026-12-27T17:19:38Z",
  "lesoes": [
   {
    "time": "1",
@@ -75,6 +75,15 @@
   },
   {
    "time": "30",
+   "atleta": "4395651",
+   "nome": "Coby White",
+   "status": "Out",
+   "data": "2026-12-27",
+   "nota": "White (groin) will be re-evaluated after Sunday's game at Miami, Owen Watterson of Buzz City Breakdown reports.",
+   "volta": "2026-12-29"
+  },
+  {
+   "time": "30",
    "atleta": "4433249",
    "nome": "Moussa Diabate",
    "status": "Day-To-Day",
@@ -90,15 +99,6 @@
    "data": "2026-12-26",
    "nota": "Allen (knee) has been ruled out for Saturday's game at Atlanta.",
    "volta": "2026-12-27"
-  },
-  {
-   "time": "30",
-   "atleta": "4395651",
-   "nome": "Coby White",
-   "status": "Day-To-Day",
-   "data": "2026-12-26",
-   "nota": "White (groin) will be re-evaluated after Sunday's game at Miami, Owen Watterson of Buzz City Breakdown reports.",
-   "volta": "2026-12-29"
   },
   {
    "time": "30",
@@ -192,6 +192,15 @@
   },
   {
    "time": "7",
+   "atleta": "4592427",
+   "nome": "Spencer Jones",
+   "status": "Out",
+   "data": "2026-12-27",
+   "nota": "Jones (thumb) has been ruled out for Sunday's game against Indiana.",
+   "volta": "2026-12-28"
+  },
+  {
+   "time": "7",
    "atleta": "4698719",
    "nome": "Trevon Brazile",
    "status": "Out",
@@ -206,15 +215,6 @@
    "status": "Day-To-Day",
    "data": "2026-12-27",
    "nota": "Hachimura (illness) is listed as doubtful for Sunday's game against the Pacers.",
-   "volta": "2026-12-27"
-  },
-  {
-   "time": "7",
-   "atleta": "4592427",
-   "nome": "Spencer Jones",
-   "status": "Out",
-   "data": "2026-12-25",
-   "nota": "Jones (thumb) has been ruled out for Friday's game against Golden State.",
    "volta": "2026-12-27"
   },
   {
@@ -462,30 +462,12 @@
   },
   {
    "time": "15",
-   "atleta": "2991043",
-   "nome": "Caris LeVert",
-   "status": "Out",
-   "data": "2026-12-26",
-   "nota": "LeVert (knee) is probable for Sunday's game against Orlando.",
-   "volta": "2026-12-27"
-  },
-  {
-   "time": "15",
    "atleta": "4997526",
    "nome": "Ousmane Dieng",
    "status": "Out",
    "data": "2026-12-26",
    "nota": "Dieng (finger) won't play in Sunday's game against the Magic.",
    "volta": "2026-12-29"
-  },
-  {
-   "time": "15",
-   "atleta": "5105623",
-   "nome": "Kel'el Ware",
-   "status": "Day-To-Day",
-   "data": "2026-12-26",
-   "nota": "Ware (hamstring) is listed as questionable for Sunday's game against the Magic.",
-   "volta": "2026-12-27"
   },
   {
    "time": "15",
@@ -680,10 +662,10 @@
    "time": "19",
    "atleta": "5239561",
    "nome": "Jase Richardson",
-   "status": "Day-To-Day",
+   "status": "Out",
    "data": "2026-12-27",
-   "nota": "Richardson (concussion) has been ruled out for Saturday's game against Toronto.",
-   "volta": "2026-12-27"
+   "nota": "Richardson (concussion) has been ruled out for Sunday's game against the Bucks.",
+   "volta": "2026-12-29"
   },
   {
    "time": "19",
@@ -691,7 +673,7 @@
    "nome": "Kevin Porter Jr.",
    "status": "Day-To-Day",
    "data": "2026-12-27",
-   "nota": "Porter (hip) won't return to Saturday's game against Toronto.",
+   "nota": "Porter (hip) is listed as questionable for Sunday's game against the Bucks.",
    "volta": "2026-12-27"
   },
   {
@@ -932,8 +914,8 @@
    "time": "26",
    "atleta": "3102530",
    "nome": "Jusuf Nurkic",
-   "status": "Out",
-   "data": "2026-12-26",
+   "status": "Day-To-Day",
+   "data": "2026-12-27",
    "nota": "Nurkic (foot) has been ruled out for Saturday's game against the Pacers.",
    "volta": "2026-12-27"
   },
