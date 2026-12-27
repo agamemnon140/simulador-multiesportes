@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-27T00:43:44Z",
+ "atualizado": "2026-12-27T07:10:28Z",
  "lesoes": [
   {
    "time": "1",
@@ -111,21 +111,21 @@
   },
   {
    "time": "4",
+   "atleta": "4431687",
+   "nome": "Patrick Williams",
+   "status": "Day-To-Day",
+   "data": "2026-12-27",
+   "nota": "Williams (hamstring) has been ruled out for Saturday's game against Detroit.",
+   "volta": "2026-12-29"
+  },
+  {
+   "time": "4",
    "atleta": "4397189",
    "nome": "Jalen Smith",
    "status": "Out",
    "data": "2026-12-27",
    "nota": "Smith (calf) will be re-evaluated in one week, K.C. Johnson of Chicago Sports Network reports.",
    "volta": "2027-01-04"
-  },
-  {
-   "time": "4",
-   "atleta": "4431687",
-   "nome": "Patrick Williams",
-   "status": "Out",
-   "data": "2026-12-26",
-   "nota": "Williams (hamstring) has been ruled out for Saturday's game against Detroit.",
-   "volta": "2026-12-29"
   },
   {
    "time": "5",
@@ -149,7 +149,7 @@
    "time": "6",
    "atleta": "5106040",
    "nome": "Tobi Lawal",
-   "status": "Out",
+   "status": "Day-To-Day",
    "data": "2026-12-27",
    "nota": "Lawal (ankle) is out for Saturday's game against the Suns.",
    "volta": "2026-12-29"
@@ -228,6 +228,15 @@
   },
   {
    "time": "8",
+   "atleta": "3908845",
+   "nome": "John Collins",
+   "status": "Day-To-Day",
+   "data": "2026-12-27",
+   "nota": "Collins (ankle) won't return to Saturday's game versus the Bulls, Hunter Patterson of The Athletic reports.",
+   "volta": "2026-12-27"
+  },
+  {
+   "time": "8",
    "atleta": "4432166",
    "nome": "Cade Cunningham",
    "status": "Out",
@@ -258,8 +267,17 @@
    "atleta": "4066436",
    "nome": "De'Anthony Melton",
    "status": "Out",
-   "data": "2026-12-25",
-   "nota": "Melton (knee) has been ruled out for Friday's game against Denver.",
+   "data": "2026-12-27",
+   "nota": "Melton (knee) has been ruled out for Sunday's game against the Timberwolves.",
+   "volta": "2026-12-28"
+  },
+  {
+   "time": "9",
+   "atleta": "3975",
+   "nome": "Stephen Curry",
+   "status": "Day-To-Day",
+   "data": "2026-12-27",
+   "nota": "Curry is probable for Sunday's game against the Timberwolves due to right elbow injury management.",
    "volta": "2026-12-27"
   },
   {
@@ -329,8 +347,8 @@
    "time": "12",
    "atleta": "4396907",
    "nome": "Darius Garland",
-   "status": "Out",
-   "data": "2026-12-26",
+   "status": "Day-To-Day",
+   "data": "2026-12-27",
    "nota": "Garland (ankle) is listed as out for Saturday's game versus Memphis.",
    "volta": "2026-12-27"
   },
@@ -363,11 +381,20 @@
   },
   {
    "time": "13",
+   "atleta": "5113969",
+   "nome": "Cameron Carr",
+   "status": "Day-To-Day",
+   "data": "2026-12-27",
+   "nota": "Carr (hip) is listed as questionable for Sunday's game against the Grizzlies.",
+   "volta": "2026-12-27"
+  },
+  {
+   "time": "13",
    "atleta": "3945274",
    "nome": "Luka Doncic",
    "status": "Day-To-Day",
-   "data": "2026-12-26",
-   "nota": "Doncic (quadriceps) has been ruled out for Friday's game against the 76ers.",
+   "data": "2026-12-27",
+   "nota": "Doncic (quadriceps) is listed as doubtful for Sunday's game against Memphis.",
    "volta": "2026-12-27"
   },
   {
@@ -480,48 +507,57 @@
   },
   {
    "time": "16",
+   "atleta": "4432847",
+   "nome": "Terrence Shannon Jr.",
+   "status": "Out",
+   "data": "2026-12-27",
+   "nota": "Shannon (wrist) is listed as out for Sunday's game against the Warriors.",
+   "volta": "2026-12-28"
+  },
+  {
+   "time": "16",
+   "atleta": "4592492",
+   "nome": "Bones Hyland",
+   "status": "Out",
+   "data": "2026-12-27",
+   "nota": "Hyland (ankle) is listed as out for Sunday's game versus Golden State.",
+   "volta": "2026-12-28"
+  },
+  {
+   "time": "16",
+   "atleta": "3934673",
+   "nome": "Donte DiVincenzo",
+   "status": "Out",
+   "data": "2026-12-27",
+   "nota": "DiVincenzo (Achilles) has been ruled out for Sunday's game against the Warriors.",
+   "volta": "2026-12-28"
+  },
+  {
+   "time": "16",
    "atleta": "4433247",
    "nome": "Jonathan Kuminga",
    "status": "Day-To-Day",
-   "data": "2026-12-26",
-   "nota": "Kuminga (foot/heel) has been ruled out for Friday's game against the Thunder.",
+   "data": "2026-12-27",
+   "nota": "Kuminga (foot) is questionable for Sunday's game against Golden State.",
    "volta": "2026-12-27"
   },
   {
    "time": "16",
    "atleta": "4432247",
    "nome": "Jaylen Clark",
-   "status": "Day-To-Day",
-   "data": "2026-12-26",
-   "nota": "Clark (hamstring) won't return to Friday's game versus the Thunder. He finished with three points (1-6 FG, 1-5 3Pt), two rebounds, two assists and one steal over 16 minutes.",
-   "volta": "2026-12-27"
-  },
-  {
-   "time": "16",
-   "atleta": "4432847",
-   "nome": "Terrence Shannon Jr.",
-   "status": "Day-To-Day",
-   "data": "2026-12-26",
-   "nota": "Shannon (wrist) has been ruled out for Friday's game against Oklahoma City.",
-   "volta": "2026-12-27"
-  },
-  {
-   "time": "16",
-   "atleta": "4592492",
-   "nome": "Bones Hyland",
-   "status": "Day-To-Day",
-   "data": "2026-12-26",
-   "nota": "Hyland (right ankle sprain) is out for Friday's game against the Thunder.",
-   "volta": "2026-12-27"
+   "status": "Out",
+   "data": "2026-12-27",
+   "nota": "Clark (hamstring) has been ruled out for Sunday's game against the Warriors.",
+   "volta": "2026-12-28"
   },
   {
    "time": "16",
    "atleta": "5279133",
    "nome": "Joan Beringer",
    "status": "Out",
-   "data": "2026-12-24",
-   "nota": "Beringer (knee) has been ruled out for Friday's game against Oklahoma City.",
-   "volta": "2026-12-27"
+   "data": "2026-12-27",
+   "nota": "Beringer (knee) has been ruled out for Sunday's game against the Warriors.",
+   "volta": "2026-12-28"
   },
   {
    "time": "16",
@@ -644,9 +680,18 @@
    "time": "19",
    "atleta": "5239561",
    "nome": "Jase Richardson",
-   "status": "Out",
-   "data": "2026-12-26",
+   "status": "Day-To-Day",
+   "data": "2026-12-27",
    "nota": "Richardson (concussion) has been ruled out for Saturday's game against Toronto.",
+   "volta": "2026-12-27"
+  },
+  {
+   "time": "19",
+   "atleta": "4397140",
+   "nome": "Kevin Porter Jr.",
+   "status": "Day-To-Day",
+   "data": "2026-12-27",
+   "nota": "Porter (hip) won't return to Saturday's game against Toronto.",
    "volta": "2026-12-27"
   },
   {
@@ -708,8 +753,8 @@
    "atleta": "3059318",
    "nome": "Joel Embiid",
    "status": "Out",
-   "data": "2026-12-25",
-   "nota": "Embiid (ankle) has been ruled out for Friday's game against the Lakers, per the official NBA injury report.",
+   "data": "2026-12-27",
+   "nota": "Embiid (ankle) is listed as questionable for Sunday's game versus the Clippers.",
    "volta": "2026-12-29"
   },
   {
@@ -851,8 +896,8 @@
    "time": "28",
    "atleta": "4431893",
    "nome": "Jamison Battle",
-   "status": "Out",
-   "data": "2026-12-26",
+   "status": "Day-To-Day",
+   "data": "2026-12-27",
    "nota": "Battle (ankle) has been ruled out for Saturday's game against Orlando, Vivek Jacob of the Raptors' official site reports.",
    "volta": "2026-12-28"
   },
