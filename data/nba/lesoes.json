@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-27T23:49:33Z",
+ "atualizado": "2026-12-28T06:20:46Z",
  "lesoes": [
   {
    "time": "1",
@@ -273,21 +273,39 @@
   },
   {
    "time": "9",
+   "atleta": "6589",
+   "nome": "Draymond Green",
+   "status": "Out",
+   "data": "2026-12-28",
+   "nota": "Green will not play in Monday's game against the Suns, Danny Emerman of SFStandard.com reports.",
+   "volta": "2026-12-30"
+  },
+  {
+   "time": "9",
    "atleta": "4066436",
    "nome": "De'Anthony Melton",
    "status": "Out",
-   "data": "2026-12-27",
-   "nota": "Melton (knee) has been ruled out for Sunday's game against the Timberwolves.",
-   "volta": "2026-12-28"
+   "data": "2026-12-28",
+   "nota": "Head coach Steve Kerr stated postgame Sunday that Melton (knee) is out for Monday's game against the Suns, Nick Friedell of The Athletic reports.",
+   "volta": "2026-12-30"
+  },
+  {
+   "time": "9",
+   "atleta": "3213",
+   "nome": "Al Horford",
+   "status": "Out",
+   "data": "2026-12-28",
+   "nota": "Horford will not play in Monday's game against the Suns for rest purposes, Nick Friedell of The Athletic reports.",
+   "volta": "2026-12-30"
   },
   {
    "time": "9",
    "atleta": "3975",
    "nome": "Stephen Curry",
-   "status": "Day-To-Day",
-   "data": "2026-12-27",
-   "nota": "Curry is probable for Sunday's game against the Timberwolves due to right elbow injury management.",
-   "volta": "2026-12-27"
+   "status": "Out",
+   "data": "2026-12-28",
+   "nota": "Curry hyperextended his right knee during Sunday's game against the Timberwolves and is out for Monday's game against the Suns, Anthony Slater of ESPN.com reports.",
+   "volta": "2026-12-30"
   },
   {
    "time": "9",
@@ -318,21 +336,12 @@
   },
   {
    "time": "11",
-   "atleta": "2530530",
-   "nome": "T.J. McConnell",
-   "status": "Day-To-Day",
-   "data": "2026-12-27",
-   "nota": "McConnell (hamstring) is listed as questionable for Sunday's game against the Nuggets.",
-   "volta": "2026-12-27"
-  },
-  {
-   "time": "11",
    "atleta": "5157066",
    "nome": "Johnny Furphy",
-   "status": "Day-To-Day",
+   "status": "Out",
    "data": "2026-12-27",
-   "nota": "Furphy (knee) is listed as questionable for Sunday's game against the Nuggets.",
-   "volta": "2026-12-27"
+   "nota": "Furphy (knee) is out for Sunday's game against the Nuggets, Jeremiah Johnson of FanDuel Sports Network Indiana reports.",
+   "volta": "2026-12-29"
   },
   {
    "time": "11",
@@ -383,10 +392,10 @@
    "time": "12",
    "atleta": "5075626",
    "nome": "Baba Miller",
-   "status": "Day-To-Day",
-   "data": "2026-12-27",
-   "nota": "Miller (foot) is listed as questionable for Sunday's game against Philadelphia, NBA writer Justin Russo reports.",
-   "volta": "2026-12-27"
+   "status": "Out",
+   "data": "2026-12-28",
+   "nota": "Miller (foot) has been ruled out for Sunday's game against the 76ers, Tomer Azarly of ClutchPoints.com reports.",
+   "volta": "2026-12-29"
   },
   {
    "time": "12",
@@ -437,28 +446,28 @@
    "time": "13",
    "atleta": "5113969",
    "nome": "Cameron Carr",
-   "status": "Day-To-Day",
-   "data": "2026-12-27",
-   "nota": "Carr (hip) is listed as questionable for Sunday's game against the Grizzlies.",
-   "volta": "2026-12-27"
+   "status": "Out",
+   "data": "2026-12-28",
+   "nota": "Carr (hip) is out for Sunday's game against the Grizzlies, Thuc Nhi Nguyen of the Los Angeles Times reports.",
+   "volta": "2026-12-29"
   },
   {
    "time": "13",
    "atleta": "3945274",
    "nome": "Luka Doncic",
-   "status": "Day-To-Day",
-   "data": "2026-12-27",
-   "nota": "Doncic (quadriceps) is listed as doubtful for Sunday's game against Memphis.",
-   "volta": "2026-12-27"
+   "status": "Out",
+   "data": "2026-12-28",
+   "nota": "Doncic (quadriceps) has been ruled out for Sunday's game against the Grizzlies, Thuc Nhi Nguyen of the Los Angeles Times reports.",
+   "volta": "2026-12-29"
   },
   {
    "time": "29",
-   "atleta": "4431785",
-   "nome": "Scotty Pippen Jr.",
-   "status": "Day-To-Day",
-   "data": "2026-12-27",
-   "nota": "Pippen (back) is listed as questionable for Sunday's game against the Lakers.",
-   "volta": "2026-12-27"
+   "atleta": "4594326",
+   "nome": "Kris Murray",
+   "status": "Out",
+   "data": "2026-12-28",
+   "nota": "Murray (back) is out for Sunday's game against the Lakers.",
+   "volta": "2026-12-29"
   },
   {
    "time": "29",
@@ -468,15 +477,6 @@
    "data": "2026-12-27",
    "nota": "Post (ankle) has been ruled out for Sunday's game against the Lakers.",
    "volta": "2026-12-29"
-  },
-  {
-   "time": "29",
-   "atleta": "4594326",
-   "nome": "Kris Murray",
-   "status": "Day-To-Day",
-   "data": "2026-12-27",
-   "nota": "Murray (back) is listed as questionable for Sunday's game against the Lakers.",
-   "volta": "2026-12-27"
   },
   {
    "time": "29",
@@ -561,6 +561,15 @@
   },
   {
    "time": "16",
+   "atleta": "4433247",
+   "nome": "Jonathan Kuminga",
+   "status": "Day-To-Day",
+   "data": "2026-12-28",
+   "nota": "Kuminga will not return to Sunday's game against the Warriors due to a right shoulder injury.",
+   "volta": "2026-12-28"
+  },
+  {
+   "time": "16",
    "atleta": "4432847",
    "nome": "Terrence Shannon Jr.",
    "status": "Out",
@@ -585,15 +594,6 @@
    "data": "2026-12-27",
    "nota": "DiVincenzo (Achilles) has been ruled out for Sunday's game against the Warriors.",
    "volta": "2026-12-28"
-  },
-  {
-   "time": "16",
-   "atleta": "4433247",
-   "nome": "Jonathan Kuminga",
-   "status": "Day-To-Day",
-   "data": "2026-12-27",
-   "nota": "Kuminga (foot) is questionable for Sunday's game against Golden State.",
-   "volta": "2026-12-27"
   },
   {
    "time": "16",
@@ -795,15 +795,6 @@
   },
   {
    "time": "20",
-   "atleta": "3059318",
-   "nome": "Joel Embiid",
-   "status": "Out",
-   "data": "2026-12-27",
-   "nota": "Embiid (ankle) is listed as questionable for Sunday's game versus the Clippers.",
-   "volta": "2026-12-27"
-  },
-  {
-   "time": "20",
    "atleta": "4871141",
    "nome": "Ariel Hukporti",
    "status": "Out",
@@ -837,6 +828,15 @@
    "data": "2026-09-11",
    "nota": "Williams underwent surgery Thursday to repair a torn labrum in his left shoulder and will miss an extended period of time, Shams Charania of ESPN reports.",
    "volta": "2027-02-03"
+  },
+  {
+   "time": "22",
+   "atleta": "5105565",
+   "nome": "Donovan Clingan",
+   "status": "Day-To-Day",
+   "data": "2026-12-28",
+   "nota": "Clingan will not return to Sunday's game against the Pistons due to a right ankle injury.",
+   "volta": "2026-12-29"
   },
   {
    "time": "22",
@@ -926,7 +926,7 @@
    "status": "Day-To-Day",
    "data": "2026-12-22",
    "nota": "Brown (back) scored eight points (3-3 FG, 2-2 3Pt) and added a rebound across 10 minutes off the bench in Saturday's 102-98 preseason loss to the Suns.",
-   "volta": "2026-12-27"
+   "volta": "2026-12-29"
   },
   {
    "time": "24",
@@ -993,6 +993,15 @@
   },
   {
    "time": "26",
+   "atleta": "4065663",
+   "nome": "Josh Okogie",
+   "status": "Day-To-Day",
+   "data": "2026-12-28",
+   "nota": "Okogie will not return to Sunday's game against the Kings due to a back injury.",
+   "volta": "2026-12-30"
+  },
+  {
+   "time": "26",
    "atleta": "3102530",
    "nome": "Jusuf Nurkic",
    "status": "Out",
@@ -1017,6 +1026,15 @@
    "data": "2026-12-26",
    "nota": "Peterson (adductor) will be re-evaluated in one week.",
    "volta": "2027-01-04"
+  },
+  {
+   "time": "27",
+   "atleta": "5144126",
+   "nome": "Will Riley",
+   "status": "Day-To-Day",
+   "data": "2026-12-28",
+   "nota": "Riley will not return to Sunday's game against the Cavaliers due to a migraine, Josh Robbins of The Athletic reports.",
+   "volta": "2026-12-30"
   },
   {
    "time": "27",
