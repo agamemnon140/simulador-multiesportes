@@ -1,14 +1,32 @@
 {
- "atualizado": "2026-12-28T06:20:46Z",
+ "atualizado": "2026-12-28T17:44:59Z",
  "lesoes": [
+  {
+   "time": "1",
+   "atleta": "2490149",
+   "nome": "CJ McCollum",
+   "status": "Out",
+   "data": "2026-12-28",
+   "nota": "Atlanta recalled McCollum (calf) from the G League's College Park Skyhawks on Sunday.",
+   "volta": "2026-12-29"
+  },
   {
    "time": "1",
    "atleta": "4280151",
    "nome": "Corey Kispert",
-   "status": "Out",
-   "data": "2026-12-27",
+   "status": "Day-To-Day",
+   "data": "2026-12-28",
    "nota": "Kispert (personal) has been ruled out for Sunday's game against the Spurs.",
    "volta": "2026-12-29"
+  },
+  {
+   "time": "1",
+   "atleta": "4712863",
+   "nome": "Mouhamed Gueye",
+   "status": "Out",
+   "data": "2026-12-28",
+   "nota": "Atlanta recalled Gueye (foot) from the G League's College Park Skyhawks on Sunday.",
+   "volta": "2027-01-07"
   },
   {
    "time": "1",
@@ -18,24 +36,6 @@
    "data": "2026-12-19",
    "nota": "Wiggins has been diagnosed with left Achilles tendinitis and will be re-evaluated in 10-14 days, Brad Rowland of the Locked On Podcast Network reports.",
    "volta": "2027-01-10"
-  },
-  {
-   "time": "1",
-   "atleta": "4712863",
-   "nome": "Mouhamed Gueye",
-   "status": "Out",
-   "data": "2026-12-16",
-   "nota": "Atlanta recalled Gueye (foot) from the G League's College Park Skyhawks on Tuesday.",
-   "volta": "2027-01-07"
-  },
-  {
-   "time": "1",
-   "atleta": "2490149",
-   "nome": "CJ McCollum",
-   "status": "Out",
-   "data": "2026-12-15",
-   "nota": "The Hawks announced Tuesday that McCollum (calf) has progressed to basketball activities and will be re-evaluated in approximately 10-to-14 days.",
-   "volta": "2026-12-29"
   },
   {
    "time": "1",
@@ -75,10 +75,19 @@
   },
   {
    "time": "30",
+   "atleta": "4395651",
+   "nome": "Coby White",
+   "status": "Day-To-Day",
+   "data": "2026-12-28",
+   "nota": "White (groin) will be re-evaluated after Sunday's game at Miami, Owen Watterson of Buzz City Breakdown reports.",
+   "volta": "2026-12-29"
+  },
+  {
+   "time": "30",
    "atleta": "4396971",
    "nome": "Naz Reid",
-   "status": "Out",
-   "data": "2026-12-27",
+   "status": "Day-To-Day",
+   "data": "2026-12-28",
    "nota": "Reid (knee) has been ruled out for Sunday's game against the Heat.",
    "volta": "2026-12-29"
   },
@@ -89,15 +98,6 @@
    "status": "Out",
    "data": "2026-12-27",
    "nota": "Diabate (concussion-like symptoms) has been ruled out for Sunday's game against Miami.",
-   "volta": "2026-12-29"
-  },
-  {
-   "time": "30",
-   "atleta": "4395651",
-   "nome": "Coby White",
-   "status": "Out",
-   "data": "2026-12-27",
-   "nota": "White (groin) will be re-evaluated after Sunday's game at Miami, Owen Watterson of Buzz City Breakdown reports.",
    "volta": "2026-12-29"
   },
   {
@@ -150,8 +150,8 @@
    "atleta": "4683688",
    "nome": "Dereck Lively II",
    "status": "Out",
-   "data": "2026-12-27",
-   "nota": "Lively (foot) was assigned to the G League's Texas Legends on Sunday.",
+   "data": "2026-12-28",
+   "nota": "Dallas recalled Lively (foot) from the G League's Texas Legends on Sunday.",
    "volta": "2026-12-29"
   },
   {
@@ -194,8 +194,8 @@
    "time": "7",
    "atleta": "4066648",
    "nome": "Rui Hachimura",
-   "status": "Out",
-   "data": "2026-12-27",
+   "status": "Day-To-Day",
+   "data": "2026-12-28",
    "nota": "Hachimura (illness) is out for Sunday's game against the Pacers, Vic Lombardi of Altitude Sports reports.",
    "volta": "2026-12-28"
   },
@@ -230,9 +230,18 @@
    "time": "8",
    "atleta": "4397882",
    "nome": "Tolu Smith",
-   "status": "Out",
-   "data": "2026-12-27",
+   "status": "Day-To-Day",
+   "data": "2026-12-28",
    "nota": "Smith (knee) has been ruled out for Sunday's game against Portland.",
+   "volta": "2026-12-30"
+  },
+  {
+   "time": "8",
+   "atleta": "3908845",
+   "nome": "John Collins",
+   "status": "Day-To-Day",
+   "data": "2026-12-28",
+   "nota": "Collins (ankle) has been ruled out for Sunday's game against the Trail Blazers.",
    "volta": "2026-12-30"
   },
   {
@@ -243,15 +252,6 @@
    "data": "2026-12-27",
    "nota": "Prince (knee) has been ruled out for Sunday's game against the Trail Blazers.",
    "volta": "2027-01-05"
-  },
-  {
-   "time": "8",
-   "atleta": "3908845",
-   "nome": "John Collins",
-   "status": "Out",
-   "data": "2026-12-27",
-   "nota": "Collins (ankle) has been ruled out for Sunday's game against the Trail Blazers.",
-   "volta": "2026-12-30"
   },
   {
    "time": "8",
@@ -332,33 +332,33 @@
    "status": "Out",
    "data": "2026-11-06",
    "nota": "Porzingis announced on his social media that he's stepping away from basketball.",
-   "volta": "2027-01-02"
+   "volta": "2027-01-06"
   },
   {
    "time": "11",
-   "atleta": "5157066",
-   "nome": "Johnny Furphy",
-   "status": "Out",
-   "data": "2026-12-27",
-   "nota": "Furphy (knee) is out for Sunday's game against the Nuggets, Jeremiah Johnson of FanDuel Sports Network Indiana reports.",
+   "atleta": "3149673",
+   "nome": "Pascal Siakam",
+   "status": "Day-To-Day",
+   "data": "2026-12-28",
+   "nota": "Siakam (personal) has been ruled out for Sunday's game at Denver.",
    "volta": "2026-12-29"
   },
   {
    "time": "11",
    "atleta": "4396909",
    "nome": "Aaron Nesmith",
-   "status": "Out",
-   "data": "2026-12-27",
+   "status": "Day-To-Day",
+   "data": "2026-12-28",
    "nota": "Nesmith (ankle) has been ruled out for Sunday's game against the Nuggets.",
    "volta": "2026-12-29"
   },
   {
    "time": "11",
-   "atleta": "3149673",
-   "nome": "Pascal Siakam",
-   "status": "Out",
-   "data": "2026-12-27",
-   "nota": "Siakam (personal) has been ruled out for Sunday's game at Denver.",
+   "atleta": "5157066",
+   "nome": "Johnny Furphy",
+   "status": "Day-To-Day",
+   "data": "2026-12-28",
+   "nota": "Furphy (knee) is out for Sunday's game against the Nuggets, Jeremiah Johnson of FanDuel Sports Network Indiana reports.",
    "volta": "2026-12-29"
   },
   {
@@ -386,15 +386,33 @@
    "status": "Out",
    "data": "2026-10-28",
    "nota": "Head coach Rick Carlise confirmed Sheppard will miss \"months\" after undergoing surgery to repair a torn meniscus in his left knee, Tony East of Forbes.com reports.",
-   "volta": "2027-01-02"
+   "volta": "2027-01-04"
   },
   {
    "time": "12",
    "atleta": "5075626",
    "nome": "Baba Miller",
-   "status": "Out",
+   "status": "Day-To-Day",
    "data": "2026-12-28",
    "nota": "Miller (foot) has been ruled out for Sunday's game against the 76ers, Tomer Azarly of ClutchPoints.com reports.",
+   "volta": "2026-12-29"
+  },
+  {
+   "time": "12",
+   "atleta": "3913176",
+   "nome": "Brandon Ingram",
+   "status": "Day-To-Day",
+   "data": "2026-12-28",
+   "nota": "Ingram (heel injury management) has been ruled out for Sunday's game against the 76ers.",
+   "volta": "2026-12-29"
+  },
+  {
+   "time": "12",
+   "atleta": "4396907",
+   "nome": "Darius Garland",
+   "status": "Day-To-Day",
+   "data": "2026-12-28",
+   "nota": "Garland (ankle) has been ruled out for Sunday's game against Philadelphia.",
    "volta": "2026-12-29"
   },
   {
@@ -404,24 +422,6 @@
    "status": "Out",
    "data": "2026-12-27",
    "nota": "Jackson (illness) has been ruled out for Sunday's game against Philadelphia.",
-   "volta": "2026-12-29"
-  },
-  {
-   "time": "12",
-   "atleta": "3913176",
-   "nome": "Brandon Ingram",
-   "status": "Out",
-   "data": "2026-12-27",
-   "nota": "Ingram (heel injury management) has been ruled out for Sunday's game against the 76ers.",
-   "volta": "2026-12-29"
-  },
-  {
-   "time": "12",
-   "atleta": "4396907",
-   "nome": "Darius Garland",
-   "status": "Out",
-   "data": "2026-12-27",
-   "nota": "Garland (ankle) has been ruled out for Sunday's game against Philadelphia.",
    "volta": "2026-12-29"
   },
   {
@@ -446,7 +446,7 @@
    "time": "13",
    "atleta": "5113969",
    "nome": "Cameron Carr",
-   "status": "Out",
+   "status": "Day-To-Day",
    "data": "2026-12-28",
    "nota": "Carr (hip) is out for Sunday's game against the Grizzlies, Thuc Nhi Nguyen of the Los Angeles Times reports.",
    "volta": "2026-12-29"
@@ -455,7 +455,7 @@
    "time": "13",
    "atleta": "3945274",
    "nome": "Luka Doncic",
-   "status": "Out",
+   "status": "Day-To-Day",
    "data": "2026-12-28",
    "nota": "Doncic (quadriceps) has been ruled out for Sunday's game against the Grizzlies, Thuc Nhi Nguyen of the Los Angeles Times reports.",
    "volta": "2026-12-29"
@@ -464,7 +464,7 @@
    "time": "29",
    "atleta": "4594326",
    "nome": "Kris Murray",
-   "status": "Out",
+   "status": "Day-To-Day",
    "data": "2026-12-28",
    "nota": "Murray (back) is out for Sunday's game against the Lakers.",
    "volta": "2026-12-29"
@@ -494,7 +494,7 @@
    "status": "Day-To-Day",
    "data": "2026-12-15",
    "nota": "Lovering will come off the bench in Tuesday's tilt with the 76ers.",
-   "volta": "2026-12-27"
+   "volta": "2026-12-28"
   },
   {
    "time": "29",
@@ -525,20 +525,20 @@
   },
   {
    "time": "15",
+   "atleta": "4997526",
+   "nome": "Ousmane Dieng",
+   "status": "Day-To-Day",
+   "data": "2026-12-28",
+   "nota": "Dieng (finger) won't play in Sunday's game against the Magic.",
+   "volta": "2026-12-29"
+  },
+  {
+   "time": "15",
    "atleta": "3134907",
    "nome": "Kyle Kuzma",
    "status": "Out",
    "data": "2026-12-26",
    "nota": "Kuzma (abdomen) has been ruled out for Sunday's game against the Magic.",
-   "volta": "2026-12-29"
-  },
-  {
-   "time": "15",
-   "atleta": "4997526",
-   "nome": "Ousmane Dieng",
-   "status": "Out",
-   "data": "2026-12-26",
-   "nota": "Dieng (finger) won't play in Sunday's game against the Magic.",
    "volta": "2026-12-29"
   },
   {
@@ -561,6 +561,33 @@
   },
   {
    "time": "16",
+   "atleta": "3934673",
+   "nome": "Donte DiVincenzo",
+   "status": "Day-To-Day",
+   "data": "2026-12-28",
+   "nota": "DiVincenzo (Achilles) has been ruled out for Sunday's game against the Warriors.",
+   "volta": "2026-12-28"
+  },
+  {
+   "time": "16",
+   "atleta": "4592492",
+   "nome": "Bones Hyland",
+   "status": "Day-To-Day",
+   "data": "2026-12-28",
+   "nota": "Hyland (ankle) is listed as out for Sunday's game versus Golden State.",
+   "volta": "2026-12-28"
+  },
+  {
+   "time": "16",
+   "atleta": "4432247",
+   "nome": "Jaylen Clark",
+   "status": "Day-To-Day",
+   "data": "2026-12-28",
+   "nota": "Clark (hamstring) has been ruled out for Sunday's game against the Warriors.",
+   "volta": "2026-12-28"
+  },
+  {
+   "time": "16",
    "atleta": "4433247",
    "nome": "Jonathan Kuminga",
    "status": "Day-To-Day",
@@ -575,33 +602,6 @@
    "status": "Out",
    "data": "2026-12-27",
    "nota": "Shannon (wrist) is listed as out for Sunday's game against the Warriors.",
-   "volta": "2026-12-28"
-  },
-  {
-   "time": "16",
-   "atleta": "4592492",
-   "nome": "Bones Hyland",
-   "status": "Out",
-   "data": "2026-12-27",
-   "nota": "Hyland (ankle) is listed as out for Sunday's game versus Golden State.",
-   "volta": "2026-12-28"
-  },
-  {
-   "time": "16",
-   "atleta": "3934673",
-   "nome": "Donte DiVincenzo",
-   "status": "Out",
-   "data": "2026-12-27",
-   "nota": "DiVincenzo (Achilles) has been ruled out for Sunday's game against the Warriors.",
-   "volta": "2026-12-28"
-  },
-  {
-   "time": "16",
-   "atleta": "4432247",
-   "nome": "Jaylen Clark",
-   "status": "Out",
-   "data": "2026-12-27",
-   "nota": "Clark (hamstring) has been ruled out for Sunday's game against the Warriors.",
    "volta": "2026-12-28"
   },
   {
@@ -621,6 +621,15 @@
    "data": "2026-12-24",
    "nota": "Edwards (knee) is aiming for a mid-to-late January return, Shams Charania of ESPN reports.",
    "volta": "2027-01-18"
+  },
+  {
+   "time": "18",
+   "atleta": "4838721",
+   "nome": "Tyler Nickel",
+   "status": "Day-To-Day",
+   "data": "2026-12-28",
+   "nota": "Nickel recorded 11 points (3-11 FG, 1-9 3Pt, 4-5 FT), two rebounds and two steals in 21 minutes during Tuesday's 148-98 preseason loss to the Raptors.",
+   "volta": "2026-12-29"
   },
   {
    "time": "18",
@@ -764,7 +773,7 @@
    "status": "Out",
    "data": "2026-12-15",
    "nota": "Penda (hamstring) has been ruled out for Wednesday's game against Cleveland.",
-   "volta": "2027-01-06"
+   "volta": "2027-01-12"
   },
   {
    "time": "19",
@@ -788,8 +797,8 @@
    "time": "20",
    "atleta": "1966",
    "nome": "LeBron James",
-   "status": "Out",
-   "data": "2026-12-27",
+   "status": "Day-To-Day",
+   "data": "2026-12-28",
    "nota": "James (back) has been ruled out for Sunday's game against the Clippers.",
    "volta": "2026-12-29"
   },
@@ -831,20 +840,20 @@
   },
   {
    "time": "22",
+   "atleta": "4066211",
+   "nome": "Robert Williams III",
+   "status": "Day-To-Day",
+   "data": "2026-12-28",
+   "nota": "Williams (rest) has been ruled out for Sunday's game against Detroit.",
+   "volta": "2026-12-29"
+  },
+  {
+   "time": "22",
    "atleta": "5105565",
    "nome": "Donovan Clingan",
    "status": "Day-To-Day",
    "data": "2026-12-28",
    "nota": "Clingan will not return to Sunday's game against the Pistons due to a right ankle injury.",
-   "volta": "2026-12-29"
-  },
-  {
-   "time": "22",
-   "atleta": "4066211",
-   "nome": "Robert Williams III",
-   "status": "Out",
-   "data": "2026-12-27",
-   "nota": "Williams (rest) has been ruled out for Sunday's game against Detroit.",
    "volta": "2026-12-29"
   },
   {
@@ -878,8 +887,8 @@
    "time": "23",
    "atleta": "4395650",
    "nome": "Leaky Black",
-   "status": "Out",
-   "data": "2026-12-26",
+   "status": "Day-To-Day",
+   "data": "2026-12-28",
    "nota": "Black (ankle) won't play in Sunday's game against the Jazz.",
    "volta": "2026-12-29"
   },
@@ -903,20 +912,20 @@
   },
   {
    "time": "24",
-   "atleta": "3134916",
-   "nome": "Jordan McLaughlin",
-   "status": "Out",
-   "data": "2026-12-27",
-   "nota": "McLaughlin (illness) has been ruled out for Sunday's game against Atlanta.",
+   "atleta": "5104157",
+   "nome": "Victor Wembanyama",
+   "status": "Day-To-Day",
+   "data": "2026-12-28",
+   "nota": "Wembanyama (ankle) has been ruled out for Sunday's game against the Hawks, Matt Guzman of SI.com reports.",
    "volta": "2026-12-29"
   },
   {
    "time": "24",
-   "atleta": "5104157",
-   "nome": "Victor Wembanyama",
-   "status": "Out",
-   "data": "2026-12-27",
-   "nota": "Wembanyama (ankle) has been ruled out for Sunday's game against the Hawks, Matt Guzman of SI.com reports.",
+   "atleta": "3134916",
+   "nome": "Jordan McLaughlin",
+   "status": "Day-To-Day",
+   "data": "2026-12-28",
+   "nota": "McLaughlin (illness) has been ruled out for Sunday's game against Atlanta.",
    "volta": "2026-12-29"
   },
   {
@@ -957,6 +966,15 @@
   },
   {
    "time": "28",
+   "atleta": "4432586",
+   "nome": "Nate Bittle",
+   "status": "Day-To-Day",
+   "data": "2026-12-28",
+   "nota": "Bittle (shin) has been downgraded to probable for Monday's game against New Orleans.",
+   "volta": "2026-12-28"
+  },
+  {
+   "time": "28",
    "atleta": "4431893",
    "nome": "Jamison Battle",
    "status": "Day-To-Day",
@@ -993,20 +1011,20 @@
   },
   {
    "time": "26",
+   "atleta": "3102530",
+   "nome": "Jusuf Nurkic",
+   "status": "Day-To-Day",
+   "data": "2026-12-28",
+   "nota": "Nurkic (foot) has been ruled out for Sunday's game against the Kings.",
+   "volta": "2026-12-30"
+  },
+  {
+   "time": "26",
    "atleta": "4065663",
    "nome": "Josh Okogie",
    "status": "Day-To-Day",
    "data": "2026-12-28",
    "nota": "Okogie will not return to Sunday's game against the Kings due to a back injury.",
-   "volta": "2026-12-30"
-  },
-  {
-   "time": "26",
-   "atleta": "3102530",
-   "nome": "Jusuf Nurkic",
-   "status": "Out",
-   "data": "2026-12-27",
-   "nota": "Nurkic (foot) has been ruled out for Sunday's game against the Kings.",
    "volta": "2026-12-30"
   },
   {
@@ -1029,6 +1047,15 @@
   },
   {
    "time": "27",
+   "atleta": "5174563",
+   "nome": "Kyshawn George",
+   "status": "Day-To-Day",
+   "data": "2026-12-28",
+   "nota": "George (groin) has been ruled out for Sunday's game at Cleveland.",
+   "volta": "2026-12-30"
+  },
+  {
+   "time": "27",
    "atleta": "5144126",
    "nome": "Will Riley",
    "status": "Day-To-Day",
@@ -1044,15 +1071,6 @@
    "data": "2026-12-27",
    "nota": "Vukcevic (hip) has been ruled out for Sunday's game at Cleveland.",
    "volta": "2027-01-05"
-  },
-  {
-   "time": "27",
-   "atleta": "5174563",
-   "nome": "Kyshawn George",
-   "status": "Out",
-   "data": "2026-12-27",
-   "nota": "George (groin) has been ruled out for Sunday's game at Cleveland.",
-   "volta": "2026-12-30"
   },
   {
    "time": "27",
