@@ -4,7 +4,7 @@
   "premier": {
    "slug": "eng.1",
    "eventos": 380,
-   "encerrados": 169,
+   "encerrados": 170,
    "sem_placar": [],
    "travado": false,
    "erro": null,
@@ -76,7 +76,7 @@
   "belgica": {
    "slug": "bel.1",
    "eventos": 306,
-   "encerrados": 143,
+   "encerrados": 144,
    "sem_placar": [],
    "travado": false,
    "erro": null,
@@ -132,7 +132,7 @@
   "ita2": {
    "slug": "ita.2",
    "eventos": 380,
-   "encerrados": 189,
+   "encerrados": 190,
    "sem_placar": [],
    "travado": false,
    "erro": null
