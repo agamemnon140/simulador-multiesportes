@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-29T01:51:11Z",
+ "atualizado": "2026-12-29T09:29:59Z",
  "lesoes": [
   {
    "time": "1",
@@ -192,6 +192,24 @@
   },
   {
    "time": "7",
+   "atleta": "3936099",
+   "nome": "Derrick Jones Jr.",
+   "status": "Day-To-Day",
+   "data": "2026-12-29",
+   "nota": "Jones is questionable to return to Monday's game against the Timberwolves due to a right adductor strain, Brendan Vogt of TheDNVR.com reports.",
+   "volta": "2026-12-31"
+  },
+  {
+   "time": "7",
+   "atleta": "4066648",
+   "nome": "Rui Hachimura",
+   "status": "Out",
+   "data": "2026-12-29",
+   "nota": "Hachimura (illness) is out for Monday's matchup with Minnesota.",
+   "volta": "2026-12-31"
+  },
+  {
+   "time": "7",
    "atleta": "4698719",
    "nome": "Trevon Brazile",
    "status": "Out",
@@ -207,15 +225,6 @@
    "data": "2026-12-28",
    "nota": "Jones (thumb) has been ruled out for Monday's game against the Timberwolves.",
    "volta": "2027-01-05"
-  },
-  {
-   "time": "7",
-   "atleta": "4066648",
-   "nome": "Rui Hachimura",
-   "status": "Day-To-Day",
-   "data": "2026-12-28",
-   "nota": "Hachimura (illness) is doubtful for Monday's game against Minnesota, per Vinny Benedetto of The Denver Gazette.",
-   "volta": "2026-12-28"
   },
   {
    "time": "8",
@@ -261,6 +270,15 @@
    "data": "2026-12-26",
    "nota": "Cunningham (knee) has progressed to on-court basketball activity, and his status will be updated in two weeks.",
    "volta": "2027-01-10"
+  },
+  {
+   "time": "9",
+   "atleta": "4897262",
+   "nome": "Will Richard",
+   "status": "Out",
+   "data": "2026-12-29",
+   "nota": "Richard won't return to Monday's game against the Suns due to lower back soreness.",
+   "volta": "2026-12-30"
   },
   {
    "time": "9",
@@ -467,7 +485,7 @@
    "status": "Day-To-Day",
    "data": "2026-12-15",
    "nota": "Lovering will come off the bench in Tuesday's tilt with the 76ers.",
-   "volta": "2026-12-28"
+   "volta": "2026-12-30"
   },
   {
    "time": "29",
