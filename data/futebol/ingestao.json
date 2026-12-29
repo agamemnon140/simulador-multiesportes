@@ -8,7 +8,7 @@
    "sem_placar": [],
    "travado": false,
    "erro": null,
-   "football_data": 160,
+   "football_data": 170,
    "conferencia": []
   },
   "laliga": {
@@ -56,11 +56,11 @@
   "portugal": {
    "slug": "por.1",
    "eventos": 306,
-   "encerrados": 135,
+   "encerrados": 138,
    "sem_placar": [],
    "travado": false,
    "erro": null,
-   "football_data": 134,
+   "football_data": 138,
    "conferencia": []
   },
   "holanda": {
@@ -80,7 +80,7 @@
    "sem_placar": [],
    "travado": false,
    "erro": null,
-   "football_data": 135,
+   "football_data": 144,
    "conferencia": []
   },
   "turquia": {
@@ -100,7 +100,7 @@
    "sem_placar": [],
    "travado": false,
    "erro": null,
-   "football_data": 111,
+   "football_data": 117,
    "conferencia": []
   },
   "grecia": {
