@@ -1,6 +1,15 @@
 {
- "atualizado": "2026-12-29T09:29:59Z",
+ "atualizado": "2026-12-29T17:57:41Z",
  "lesoes": [
+  {
+   "time": "1",
+   "atleta": "2490149",
+   "nome": "CJ McCollum",
+   "status": "Out",
+   "data": "2026-12-29",
+   "nota": "McCollum (calf) has been upgraded to probable for Tuesday's game against the Bulls, Kevin Chouinard of the Hawks' official site reports.",
+   "volta": "2026-12-29"
+  },
   {
    "time": "1",
    "atleta": "4712863",
@@ -35,15 +44,6 @@
    "status": "Day-To-Day",
    "data": "2026-12-28",
    "nota": "Kispert (personal) is listed as questionable for Tuesday's game against Chicago.",
-   "volta": "2026-12-29"
-  },
-  {
-   "time": "1",
-   "atleta": "2490149",
-   "nome": "CJ McCollum",
-   "status": "Out",
-   "data": "2026-12-28",
-   "nota": "McCollum (calf) is listed as questionable for Tuesday's game against the Bulls.",
    "volta": "2026-12-29"
   },
   {
@@ -111,11 +111,20 @@
   },
   {
    "time": "4",
+   "atleta": "4066650",
+   "nome": "Zach Collins",
+   "status": "Day-To-Day",
+   "data": "2026-12-29",
+   "nota": "Collins (illness) has been downgraded to questionable for Tuesday's game at Atlanta.",
+   "volta": "2026-12-29"
+  },
+  {
+   "time": "4",
    "atleta": "4278067",
    "nome": "Nic Claxton",
    "status": "Day-To-Day",
-   "data": "2026-12-28",
-   "nota": "Claxton (left midfoot sprain) is questionable for Tuesday's game against the Hawks.",
+   "data": "2026-12-29",
+   "nota": "Claxton (foot) has been upgraded to probable for Tuesday's game at Atlanta.",
    "volta": "2026-12-29"
   },
   {
@@ -196,7 +205,7 @@
    "nome": "Derrick Jones Jr.",
    "status": "Day-To-Day",
    "data": "2026-12-29",
-   "nota": "Jones is questionable to return to Monday's game against the Timberwolves due to a right adductor strain, Brendan Vogt of TheDNVR.com reports.",
+   "nota": "Jones (groin) exited Monday's 113-101 loss to Minnesota and did not return, finishing with three points (1-1 FG, 1-2 FT) and three rebounds in six minutes.",
    "volta": "2026-12-31"
   },
   {
@@ -273,29 +282,38 @@
   },
   {
    "time": "9",
-   "atleta": "4897262",
-   "nome": "Will Richard",
-   "status": "Out",
+   "atleta": "6589",
+   "nome": "Draymond Green",
+   "status": "Day-To-Day",
    "data": "2026-12-29",
-   "nota": "Richard won't return to Monday's game against the Suns due to lower back soreness.",
+   "nota": "Green will not play in Monday's game against the Suns, Danny Emerman of SFStandard.com reports.",
+   "volta": "2026-12-30"
+  },
+  {
+   "time": "9",
+   "atleta": "3213",
+   "nome": "Al Horford",
+   "status": "Day-To-Day",
+   "data": "2026-12-29",
+   "nota": "Horford will not play in Monday's game against the Suns for rest purposes, Nick Friedell of The Athletic reports.",
    "volta": "2026-12-30"
   },
   {
    "time": "9",
    "atleta": "3975",
    "nome": "Stephen Curry",
-   "status": "Out",
+   "status": "Day-To-Day",
    "data": "2026-12-29",
    "nota": "The Warriors announced Monday that Curry has been diagnosed with a right knee bone bruise and is considered day-to-day.",
    "volta": "2026-12-30"
   },
   {
    "time": "9",
-   "atleta": "6589",
-   "nome": "Draymond Green",
-   "status": "Out",
-   "data": "2026-12-28",
-   "nota": "Green will not play in Monday's game against the Suns, Danny Emerman of SFStandard.com reports.",
+   "atleta": "4897262",
+   "nome": "Will Richard",
+   "status": "Day-To-Day",
+   "data": "2026-12-29",
+   "nota": "Richard won't return to Monday's game against the Suns due to lower back soreness.",
    "volta": "2026-12-30"
   },
   {
@@ -305,15 +323,6 @@
    "status": "Out",
    "data": "2026-12-28",
    "nota": "Head coach Steve Kerr stated postgame Sunday that Melton (knee) is out for Monday's game against the Suns, Nick Friedell of The Athletic reports.",
-   "volta": "2026-12-30"
-  },
-  {
-   "time": "9",
-   "atleta": "3213",
-   "nome": "Al Horford",
-   "status": "Out",
-   "data": "2026-12-28",
-   "nota": "Horford will not play in Monday's game against the Suns for rest purposes, Nick Friedell of The Athletic reports.",
    "volta": "2026-12-30"
   },
   {
@@ -413,7 +422,7 @@
    "status": "Day-To-Day",
    "data": "2026-12-28",
    "nota": "Garland (ankle) is questionable for Tuesday's game against Indiana, per Tomer Azarly of ClutchPoints.com.",
-   "volta": "2026-12-29"
+   "volta": "2026-12-31"
   },
   {
    "time": "12",
@@ -458,7 +467,7 @@
    "status": "Out",
    "data": "2026-12-28",
    "nota": "Post (ankle) has been ruled out for Tuesday's game against the Spurs.",
-   "volta": "2027-01-03"
+   "volta": "2027-01-05"
   },
   {
    "time": "29",
@@ -476,7 +485,7 @@
    "status": "Out",
    "data": "2026-12-21",
    "nota": "Lopez (hamstring) has been ruled out for Monday's game at New Orleans.",
-   "volta": "2027-01-02"
+   "volta": "2027-01-05"
   },
   {
    "time": "29",
@@ -543,6 +552,15 @@
   },
   {
    "time": "16",
+   "atleta": "4432247",
+   "nome": "Jaylen Clark",
+   "status": "Day-To-Day",
+   "data": "2026-12-29",
+   "nota": "Clark (hamstring) has been ruled out for Monday's game at Denver.",
+   "volta": "2026-12-31"
+  },
+  {
+   "time": "16",
    "atleta": "4433247",
    "nome": "Jonathan Kuminga",
    "status": "Out",
@@ -558,15 +576,6 @@
    "data": "2026-12-28",
    "nota": "Beringer (knee) has been ruled out for Monday's game at Denver.",
    "volta": "2027-01-05"
-  },
-  {
-   "time": "16",
-   "atleta": "4432247",
-   "nome": "Jaylen Clark",
-   "status": "Out",
-   "data": "2026-12-28",
-   "nota": "Clark (hamstring) has been ruled out for Monday's game at Denver.",
-   "volta": "2026-12-31"
   },
   {
    "time": "16",
@@ -926,7 +935,7 @@
    "status": "Out",
    "data": "2026-12-27",
    "nota": "Jackson-Davis (ankle) has been ruled out for Monday's game against New Orleans, Vivek Jacob of the Raptors' official site reports.",
-   "volta": "2026-12-30"
+   "volta": "2027-01-05"
   },
   {
    "time": "28",
