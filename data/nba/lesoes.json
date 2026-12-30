@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-30T06:16:34Z",
+ "atualizado": "2026-12-30T14:26:56Z",
  "lesoes": [
   {
    "time": "1",
@@ -284,7 +284,7 @@
    "time": "10",
    "atleta": "4433192",
    "nome": "Tari Eason",
-   "status": "Out",
+   "status": "Day-To-Day",
    "data": "2026-12-30",
    "nota": "Eason (thigh) has been ruled out for Tuesday's game against the Lakers, Benjamin Royer of The Orange County Register reports.",
    "volta": "2026-12-30"
@@ -347,8 +347,8 @@
    "time": "13",
    "atleta": "5113969",
    "nome": "Cameron Carr",
-   "status": "Out",
-   "data": "2026-12-29",
+   "status": "Day-To-Day",
+   "data": "2026-12-30",
    "nota": "Carr (hip) is out for Tuesday's game against the Rockets.",
    "volta": "2026-12-31"
   },
