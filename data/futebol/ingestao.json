@@ -4,7 +4,7 @@
   "premier": {
    "slug": "eng.1",
    "eventos": 380,
-   "encerrados": 170,
+   "encerrados": 173,
    "sem_placar": [],
    "travado": false,
    "erro": null,
@@ -56,7 +56,7 @@
   "portugal": {
    "slug": "por.1",
    "eventos": 306,
-   "encerrados": 138,
+   "encerrados": 140,
    "sem_placar": [],
    "travado": false,
    "erro": null,
@@ -116,7 +116,7 @@
   "eng2": {
    "slug": "eng.2",
    "eventos": 552,
-   "encerrados": 276,
+   "encerrados": 288,
    "sem_placar": [],
    "travado": false,
    "erro": null
