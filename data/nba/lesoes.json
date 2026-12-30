@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-30T14:26:56Z",
+ "atualizado": "2026-12-30T21:19:49Z",
  "lesoes": [
   {
    "time": "1",
@@ -50,10 +50,10 @@
    "time": "2",
    "atleta": "4433188",
    "nome": "Devin Carter",
-   "status": "Day-To-Day",
-   "data": "2026-12-29",
-   "nota": "Carter (right wrist sprain) is questionable for Wednesday's game against Chicago, per Taylor Snow of the Celtics' official site.",
-   "volta": "2026-12-30"
+   "status": "Out",
+   "data": "2026-12-30",
+   "nota": "Carter (right wrist sprain) is out for Wednesday's game against Chicago, Taylor Snow of the Celtics' official site reports.",
+   "volta": "2027-01-01"
   },
   {
    "time": "17",
@@ -84,6 +84,24 @@
   },
   {
    "time": "4",
+   "atleta": "4066650",
+   "nome": "Zach Collins",
+   "status": "Day-To-Day",
+   "data": "2026-12-30",
+   "nota": "Collins (illness) is probable for Wednesday's game against the Celtics.",
+   "volta": "2026-12-30"
+  },
+  {
+   "time": "4",
+   "atleta": "4278067",
+   "nome": "Nic Claxton",
+   "status": "Day-To-Day",
+   "data": "2026-12-30",
+   "nota": "Claxton (left midfoot sprain) is probable for Wednesday's game against the Celtics.",
+   "volta": "2026-12-30"
+  },
+  {
+   "time": "4",
    "atleta": "4397189",
    "nome": "Jalen Smith",
    "status": "Out",
@@ -108,6 +126,24 @@
    "data": "2026-12-14",
    "nota": "Tomlin (back) has been ruled out for Tuesday's game against the Spurs.",
    "volta": "2027-01-06"
+  },
+  {
+   "time": "6",
+   "atleta": "4683688",
+   "nome": "Dereck Lively II",
+   "status": "Out",
+   "data": "2026-12-30",
+   "nota": "Lively (foot) was assigned to the G League's Texas Legends on Wednesday.",
+   "volta": "2027-01-01"
+  },
+  {
+   "time": "6",
+   "atleta": "5041939",
+   "nome": "Cooper Flagg",
+   "status": "Day-To-Day",
+   "data": "2026-12-30",
+   "nota": "Flagg racked up 39 points (13-29 FG, 5-8 3Pt, 8-8 FT), 11 rebounds, 10 assists, three steals and three blocks across 37 minutes during Tuesday's 115-99 win over Miami.",
+   "volta": "2027-01-01"
   },
   {
    "time": "6",
@@ -138,39 +174,30 @@
   },
   {
    "time": "6",
-   "atleta": "4683688",
-   "nome": "Dereck Lively II",
-   "status": "Out",
-   "data": "2026-12-28",
-   "nota": "Dallas recalled Lively (foot) from the G League's Texas Legends on Sunday.",
-   "volta": "2027-01-01"
-  },
-  {
-   "time": "6",
    "atleta": "5105806",
    "nome": "Jett Howard",
    "status": "Out",
    "data": "2026-12-23",
    "nota": "Howard (knee) has been ruled out for Wednesday's game against the Kings.",
-   "volta": "2027-01-01"
-  },
-  {
-   "time": "7",
-   "atleta": "3936099",
-   "nome": "Derrick Jones Jr.",
-   "status": "Day-To-Day",
-   "data": "2026-12-29",
-   "nota": "Jones (groin) exited Monday's 113-101 loss to Minnesota and did not return, finishing with three points (1-1 FG, 1-2 FT) and three rebounds in six minutes.",
-   "volta": "2026-12-31"
+   "volta": "2027-01-04"
   },
   {
    "time": "7",
    "atleta": "4066648",
    "nome": "Rui Hachimura",
    "status": "Out",
-   "data": "2026-12-29",
-   "nota": "Hachimura (illness) is out for Monday's matchup with Minnesota.",
-   "volta": "2026-12-31"
+   "data": "2026-12-30",
+   "nota": "Hachimura (illness) is out for Thursday's game against Minnesota, per Harrison Wind of TheDNVR.com.",
+   "volta": "2027-01-02"
+  },
+  {
+   "time": "7",
+   "atleta": "3936099",
+   "nome": "Derrick Jones Jr.",
+   "status": "Out",
+   "data": "2026-12-30",
+   "nota": "Jones (right adductor strain) is out for Thursday's game against Minnesota, per Brendan Vogt of TheDNVR.com.",
+   "volta": "2027-01-02"
   },
   {
    "time": "7",
@@ -189,6 +216,15 @@
    "data": "2026-12-28",
    "nota": "Jones (thumb) has been ruled out for Monday's game against the Timberwolves.",
    "volta": "2027-01-05"
+  },
+  {
+   "time": "8",
+   "atleta": "5037878",
+   "nome": "Ugonna Onyenso",
+   "status": "Day-To-Day",
+   "data": "2026-12-30",
+   "nota": "Onyenso agreed to a two-way contract with the Pistons on Thursday.",
+   "volta": "2026-12-31"
   },
   {
    "time": "8",
@@ -237,6 +273,15 @@
   },
   {
    "time": "9",
+   "atleta": "3134903",
+   "nome": "Gary Payton II",
+   "status": "Day-To-Day",
+   "data": "2026-12-30",
+   "nota": "Payton (knee) is questionable for Wednesday's game against Houston.",
+   "volta": "2026-12-30"
+  },
+  {
+   "time": "9",
    "atleta": "4897262",
    "nome": "Will Richard",
    "status": "Day-To-Day",
@@ -279,6 +324,15 @@
    "data": "2026-12-11",
    "nota": "Butler (knee) has been gradually increasing the intensity of his on-court workouts and could be cleared for certain periods of team practice within the next few weeks.",
    "volta": "2027-01-15"
+  },
+  {
+   "time": "10",
+   "atleta": "5105553",
+   "nome": "Julian Phillips",
+   "status": "Day-To-Day",
+   "data": "2026-12-30",
+   "nota": "Phillips was recalled from the G League's Rio Grande Valley Vipers on Wednesday, Varun Shankar of the Houston Chronicle reports.",
+   "volta": "2027-01-02"
   },
   {
    "time": "10",
@@ -332,7 +386,7 @@
    "status": "Out",
    "data": "2026-10-15",
    "nota": "Beal (knee) will not be ready for the start of the regular season, NBA writer Justin Russo reports.",
-   "volta": "2026-12-31"
+   "volta": "2027-01-05"
   },
   {
    "time": "12",
@@ -356,7 +410,7 @@
    "time": "29",
    "atleta": "4594326",
    "nome": "Kris Murray",
-   "status": "Out",
+   "status": "Day-To-Day",
    "data": "2026-12-30",
    "nota": "Murray (back) has been ruled out for Tuesday's game against the Spurs.",
    "volta": "2027-01-03"
@@ -509,18 +563,18 @@
    "time": "3",
    "atleta": "4397136",
    "nome": "Saddiq Bey",
-   "status": "Day-To-Day",
-   "data": "2026-12-29",
-   "nota": "Bey (illness) is questionable for Wednesday's game against the Pistons.",
-   "volta": "2026-12-30"
+   "status": "Out",
+   "data": "2026-12-30",
+   "nota": "Bey (illness) has been ruled out for Wednesday's game against Detroit.",
+   "volta": "2026-12-31"
   },
   {
-   "time": "18",
-   "atleta": "3914044",
-   "nome": "Landry Shamet",
+   "time": "3",
+   "atleta": "4278104",
+   "nome": "Michael Porter Jr.",
    "status": "Day-To-Day",
-   "data": "2026-12-29",
-   "nota": "Shamet (calf) is listed as probable for Wednesday's game against the Jazz.",
+   "data": "2026-12-30",
+   "nota": "Porter (illness) has been downgraded to questionable for Wednesday's game against Detroit.",
    "volta": "2026-12-30"
   },
   {
@@ -539,7 +593,7 @@
    "status": "Day-To-Day",
    "data": "2026-12-28",
    "nota": "Nickel recorded 11 points (3-11 FG, 1-9 3Pt, 4-5 FT), two rebounds and two steals in 21 minutes during Tuesday's 148-98 preseason loss to the Raptors.",
-   "volta": "2026-12-29"
+   "volta": "2027-01-01"
   },
   {
    "time": "18",
@@ -606,6 +660,15 @@
   },
   {
    "time": "19",
+   "atleta": "5214637",
+   "nome": "Noah Penda",
+   "status": "Out",
+   "data": "2026-12-30",
+   "nota": "Orlando recalled Penda (hamstring) from the G League's Osceola Magic on Tuesday.",
+   "volta": "2027-01-12"
+  },
+  {
+   "time": "19",
    "atleta": "4065654",
    "nome": "Jonathan Isaac",
    "status": "Out",
@@ -629,7 +692,7 @@
    "status": "Out",
    "data": "2026-12-23",
    "nota": "Wagner (ankle) is progressing well in his recovery and is expected to be back on the court some time next week, Philip Rossman-Reich of OrlandoMagicDaily.com reports.",
-   "volta": "2026-12-31"
+   "volta": "2027-01-01"
   },
   {
    "time": "19",
@@ -642,30 +705,30 @@
   },
   {
    "time": "19",
-   "atleta": "5214637",
-   "nome": "Noah Penda",
-   "status": "Out",
-   "data": "2026-12-15",
-   "nota": "Penda (hamstring) has been ruled out for Wednesday's game against Cleveland.",
-   "volta": "2027-01-12"
-  },
-  {
-   "time": "19",
    "atleta": "5107251",
    "nome": "Izaiyah Nelson",
    "status": "Out",
    "data": "2026-12-11",
    "nota": "Nelson recently underwent a second surgery on his left ankle and is without a timetable for a return, Jason Beede of the Orlando Sentinel reports.",
+   "volta": "2027-01-05"
+  },
+  {
+   "time": "20",
+   "atleta": "3059318",
+   "nome": "Joel Embiid",
+   "status": "Out",
+   "data": "2026-12-30",
+   "nota": "Embiid (ankle) is out for Wednesday's game against Phoenix, Kris Rhim of ESPN.com reports.",
    "volta": "2027-01-01"
   },
   {
    "time": "20",
-   "atleta": "3917376",
-   "nome": "Jaylen Brown",
-   "status": "Day-To-Day",
+   "atleta": "1966",
+   "nome": "LeBron James",
+   "status": "Out",
    "data": "2026-12-30",
-   "nota": "Brown (left hamstring) is out for Tuesday's game against Sacramento, per Kris Rhim of ESPN.com.",
-   "volta": "2026-12-30"
+   "nota": "James (back) is out for Wednesday's game against the Suns, Noah Levick of NBC Sports Philadelphia reports.",
+   "volta": "2027-01-01"
   },
   {
    "time": "20",
@@ -702,6 +765,15 @@
    "data": "2026-09-11",
    "nota": "Williams underwent surgery Thursday to repair a torn labrum in his left shoulder and will miss an extended period of time, Shams Charania of ESPN reports.",
    "volta": "2027-02-03"
+  },
+  {
+   "time": "22",
+   "atleta": "4706557",
+   "nome": "Chris Youngblood",
+   "status": "Day-To-Day",
+   "data": "2026-12-30",
+   "nota": "Youngblood (heel) contributed zero points (0-2 FG, 0-2 3Pt) and two rebounds over eight minutes during Thursday's 118-109 victory over the Jazz.",
+   "volta": "2026-12-31"
   },
   {
    "time": "22",
@@ -764,7 +836,7 @@
    "status": "Day-To-Day",
    "data": "2026-12-22",
    "nota": "Brown (back) scored eight points (3-3 FG, 2-2 3Pt) and added a rebound across 10 minutes off the bench in Saturday's 102-98 preseason loss to the Suns.",
-   "volta": "2026-12-29"
+   "volta": "2026-12-31"
   },
   {
    "time": "24",
@@ -773,7 +845,7 @@
    "status": "Out",
    "data": "2026-12-14",
    "nota": "Quaintance (knee) has been ruled out for Tuesday's game against the Cavaliers, Matt Guzman of SI.com reports.",
-   "volta": "2027-01-01"
+   "volta": "2027-01-03"
   },
   {
    "time": "24",
@@ -791,7 +863,7 @@
    "status": "Out",
    "data": "2026-12-10",
    "nota": "Johnson will miss at least a few weeks due to a right hamstring strain, Shams Charania of ESPN reports.",
-   "volta": "2027-01-01"
+   "volta": "2027-01-03"
   },
   {
    "time": "28",
@@ -840,6 +912,15 @@
   },
   {
    "time": "26",
+   "atleta": "4397077",
+   "nome": "Jaxson Hayes",
+   "status": "Day-To-Day",
+   "data": "2026-12-30",
+   "nota": "Hayes (left knee tendinitis) is questionable for Wednesday's game against the Knicks.",
+   "volta": "2026-12-30"
+  },
+  {
+   "time": "26",
    "atleta": "3102530",
    "nome": "Jusuf Nurkic",
    "status": "Out",
@@ -854,7 +935,7 @@
    "status": "Out",
    "data": "2026-12-26",
    "nota": "Green (ankle) was cleared to return to practice Saturday.",
-   "volta": "2027-01-01"
+   "volta": "2027-01-04"
   },
   {
    "time": "26",
@@ -867,20 +948,38 @@
   },
   {
    "time": "27",
-   "atleta": "5174563",
-   "nome": "Kyshawn George",
-   "status": "Day-To-Day",
-   "data": "2026-12-29",
-   "nota": "George (groin) is questionable for Wednesday's game against Toronto.",
-   "volta": "2026-12-30"
+   "atleta": "6589",
+   "nome": "Draymond Green",
+   "status": "Out",
+   "data": "2026-12-30",
+   "nota": "Green was traded to the Wizards on Tuesday as part of a deal that sends Anthony Davis to the Warriors, per Shams Charania of ESPN.",
+   "volta": "2027-01-05"
   },
   {
    "time": "27",
    "atleta": "5144126",
    "nome": "Will Riley",
+   "status": "Out",
+   "data": "2026-12-30",
+   "nota": "Riley (migraine) has been ruled out for Wednesday's game at Toronto.",
+   "volta": "2027-01-01"
+  },
+  {
+   "time": "27",
+   "atleta": "5174563",
+   "nome": "Kyshawn George",
+   "status": "Out",
+   "data": "2026-12-30",
+   "nota": "George (groin) has been ruled out for Wednesday's game against Toronto.",
+   "volta": "2027-01-01"
+  },
+  {
+   "time": "27",
+   "atleta": "5105841",
+   "nome": "Felix Okpara",
    "status": "Day-To-Day",
-   "data": "2026-12-29",
-   "nota": "Riley (migraine) is listed as questionable for Wednesday's game at Toronto.",
+   "data": "2026-12-30",
+   "nota": "Okpara (illness) is available for Friday's game against Toronto.",
    "volta": "2026-12-30"
   },
   {
@@ -900,15 +999,6 @@
    "data": "2026-12-29",
    "nota": "Moody was traded by the Warriors to Washington as part of the deal for Anthony Davis, per Brett Siegel of ClutchPoints.com.",
    "volta": "2027-01-15"
-  },
-  {
-   "time": "27",
-   "atleta": "6589",
-   "nome": "Draymond Green",
-   "status": "Day-To-Day",
-   "data": "2026-12-29",
-   "nota": "Green was traded to the Wizards on Tuesday as part of a deal that sends Anthony Davis to the Warriors, per Shams Charania of ESPN.",
-   "volta": "2026-12-30"
   },
   {
    "time": "27",
