@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-29T23:34:03Z",
+ "atualizado": "2026-12-30T06:16:34Z",
  "lesoes": [
   {
    "time": "1",
@@ -237,38 +237,11 @@
   },
   {
    "time": "9",
-   "atleta": "6583",
-   "nome": "Anthony Davis",
-   "status": "Out",
-   "data": "2026-12-29",
-   "nota": "Davis (trade pending) will not play in Wednesday's game against the Rockets, Anthony Slater of ESPN.com reports.",
-   "volta": "2027-01-02"
-  },
-  {
-   "time": "9",
-   "atleta": "3213",
-   "nome": "Al Horford",
-   "status": "Day-To-Day",
-   "data": "2026-12-29",
-   "nota": "Horford will not play in Monday's game against the Suns for rest purposes, Nick Friedell of The Athletic reports.",
-   "volta": "2026-12-30"
-  },
-  {
-   "time": "9",
-   "atleta": "3975",
-   "nome": "Stephen Curry",
-   "status": "Day-To-Day",
-   "data": "2026-12-29",
-   "nota": "The Warriors announced Monday that Curry has been diagnosed with a right knee bone bruise and is considered day-to-day.",
-   "volta": "2026-12-30"
-  },
-  {
-   "time": "9",
    "atleta": "4897262",
    "nome": "Will Richard",
    "status": "Day-To-Day",
-   "data": "2026-12-29",
-   "nota": "Richard won't return to Monday's game against the Suns due to lower back soreness.",
+   "data": "2026-12-30",
+   "nota": "Richard (back) is listed as questionable for Wednesday's game against the Rockets.",
    "volta": "2026-12-30"
   },
   {
@@ -276,9 +249,27 @@
    "atleta": "4066436",
    "nome": "De'Anthony Melton",
    "status": "Out",
-   "data": "2026-12-28",
-   "nota": "Head coach Steve Kerr stated postgame Sunday that Melton (knee) is out for Monday's game against the Suns, Nick Friedell of The Athletic reports.",
-   "volta": "2026-12-30"
+   "data": "2026-12-30",
+   "nota": "Melton (knee) has been ruled out for Wednesday's game against the Rockets.",
+   "volta": "2027-01-02"
+  },
+  {
+   "time": "9",
+   "atleta": "3975",
+   "nome": "Stephen Curry",
+   "status": "Out",
+   "data": "2026-12-30",
+   "nota": "Curry (knee) has been ruled out for Wednesday's game against Houston.",
+   "volta": "2027-01-02"
+  },
+  {
+   "time": "9",
+   "atleta": "6583",
+   "nome": "Anthony Davis",
+   "status": "Out",
+   "data": "2026-12-29",
+   "nota": "Davis (trade pending) will not play in Wednesday's game against the Rockets, Anthony Slater of ESPN.com reports.",
+   "volta": "2027-01-02"
   },
   {
    "time": "9",
@@ -293,10 +284,10 @@
    "time": "10",
    "atleta": "4433192",
    "nome": "Tari Eason",
-   "status": "Day-To-Day",
-   "data": "2026-12-29",
-   "nota": "Eason (thigh) is questionable for Tuesday's game against the Lakers.",
-   "volta": "2026-12-29"
+   "status": "Out",
+   "data": "2026-12-30",
+   "nota": "Eason (thigh) has been ruled out for Tuesday's game against the Lakers, Benjamin Royer of The Orange County Register reports.",
+   "volta": "2026-12-30"
   },
   {
    "time": "11",
@@ -354,15 +345,6 @@
   },
   {
    "time": "13",
-   "atleta": "3945274",
-   "nome": "Luka Doncic",
-   "status": "Day-To-Day",
-   "data": "2026-12-29",
-   "nota": "Doncic (quadriceps) is listed as questionable for Tuesday's game against the Rockets.",
-   "volta": "2026-12-29"
-  },
-  {
-   "time": "13",
    "atleta": "5113969",
    "nome": "Cameron Carr",
    "status": "Out",
@@ -372,21 +354,21 @@
   },
   {
    "time": "29",
+   "atleta": "4594326",
+   "nome": "Kris Murray",
+   "status": "Out",
+   "data": "2026-12-30",
+   "nota": "Murray (back) has been ruled out for Tuesday's game against the Spurs.",
+   "volta": "2027-01-03"
+  },
+  {
+   "time": "29",
    "atleta": "4593016",
    "nome": "Quinten Post",
    "status": "Out",
    "data": "2026-12-28",
    "nota": "Post (ankle) has been ruled out for Tuesday's game against the Spurs.",
    "volta": "2027-01-05"
-  },
-  {
-   "time": "29",
-   "atleta": "4594326",
-   "nome": "Kris Murray",
-   "status": "Day-To-Day",
-   "data": "2026-12-28",
-   "nota": "Murray (back) is questionable for Tuesday's game versus the Spurs.",
-   "volta": "2026-12-29"
   },
   {
    "time": "29",
@@ -437,9 +419,18 @@
    "time": "15",
    "atleta": "4591725",
    "nome": "Ryan Rollins",
-   "status": "Out",
-   "data": "2026-12-29",
+   "status": "Day-To-Day",
+   "data": "2026-12-30",
    "nota": "Rollins (lumbar spine spasm) is out for Tuesday's game against the Thunder.",
+   "volta": "2026-12-31"
+  },
+  {
+   "time": "15",
+   "atleta": "3134907",
+   "nome": "Kyle Kuzma",
+   "status": "Day-To-Day",
+   "data": "2026-12-30",
+   "nota": "Kuzma (right external oblique muscle strain) is out for Tuesday's game against the Thunder.",
    "volta": "2026-12-31"
   },
   {
@@ -450,15 +441,6 @@
    "data": "2026-12-28",
    "nota": "Jaquez (ankle) has been ruled out for Tuesday's game against the Thunder.",
    "volta": "2027-01-05"
-  },
-  {
-   "time": "15",
-   "atleta": "3134907",
-   "nome": "Kyle Kuzma",
-   "status": "Out",
-   "data": "2026-12-28",
-   "nota": "Kuzma (right external oblique muscle strain) is out for Tuesday's game against the Thunder.",
-   "volta": "2026-12-31"
   },
   {
    "time": "15",
@@ -680,28 +662,10 @@
    "time": "20",
    "atleta": "3917376",
    "nome": "Jaylen Brown",
-   "status": "Out",
-   "data": "2026-12-29",
+   "status": "Day-To-Day",
+   "data": "2026-12-30",
    "nota": "Brown (left hamstring) is out for Tuesday's game against Sacramento, per Kris Rhim of ESPN.com.",
    "volta": "2026-12-30"
-  },
-  {
-   "time": "20",
-   "atleta": "3059318",
-   "nome": "Joel Embiid",
-   "status": "Day-To-Day",
-   "data": "2026-12-29",
-   "nota": "Embiid (ankle) is listed as questionable for Tuesday's game against the Kings.",
-   "volta": "2026-12-29"
-  },
-  {
-   "time": "20",
-   "atleta": "1966",
-   "nome": "LeBron James",
-   "status": "Day-To-Day",
-   "data": "2026-12-29",
-   "nota": "James (back) is listed as questionable for Tuesday's game against the Kings.",
-   "volta": "2026-12-29"
   },
   {
    "time": "20",
@@ -741,15 +705,6 @@
   },
   {
    "time": "22",
-   "atleta": "5105565",
-   "nome": "Donovan Clingan",
-   "status": "Day-To-Day",
-   "data": "2026-12-29",
-   "nota": "Clingan (ankle) is listed as questionable for Tuesday's game against the Nets.",
-   "volta": "2026-12-29"
-  },
-  {
-   "time": "22",
    "atleta": "4578893",
    "nome": "Vit Krejci",
    "status": "Out",
@@ -765,6 +720,15 @@
    "data": "2026-08-24",
    "nota": "Sharpe suffered a torn meniscus in his knee and is expected to miss six months, per Shams Charania of ESPN.",
    "volta": "2027-03-02"
+  },
+  {
+   "time": "23",
+   "atleta": "3137259",
+   "nome": "Gabe Vincent",
+   "status": "Day-To-Day",
+   "data": "2026-12-30",
+   "nota": "Vincent (knee) won't return to Tuesday's game against the Sixers after injuring his right knee, Sean Cunningham of Fox 40 Sacramento reports.",
+   "volta": "2026-12-31"
   },
   {
    "time": "23",
@@ -792,24 +756,6 @@
    "data": "2026-10-21",
    "nota": "Simmons underwent successful surgery Tuesday to repair a torn right Achilles tendon, James Ham of ESPN 1320 Sacramento reports.",
    "volta": "2027-10-01"
-  },
-  {
-   "time": "24",
-   "atleta": "3134916",
-   "nome": "Jordan McLaughlin",
-   "status": "Day-To-Day",
-   "data": "2026-12-28",
-   "nota": "McLaughlin (illness) is questionable for Tuesday's game against the Grizzlies.",
-   "volta": "2026-12-29"
-  },
-  {
-   "time": "24",
-   "atleta": "5104157",
-   "nome": "Victor Wembanyama",
-   "status": "Day-To-Day",
-   "data": "2026-12-28",
-   "nota": "Wembanyama (left ankle sprain) is questionable for Tuesday's game against the Grizzlies.",
-   "volta": "2026-12-29"
   },
   {
    "time": "24",
@@ -896,19 +842,10 @@
    "time": "26",
    "atleta": "3102530",
    "nome": "Jusuf Nurkic",
-   "status": "Day-To-Day",
-   "data": "2026-12-28",
-   "nota": "Nurkic (foot) has been ruled out for Sunday's game against the Kings.",
-   "volta": "2026-12-30"
-  },
-  {
-   "time": "26",
-   "atleta": "4065663",
-   "nome": "Josh Okogie",
-   "status": "Day-To-Day",
-   "data": "2026-12-28",
-   "nota": "Okogie will not return to Sunday's game against the Kings due to a back injury.",
-   "volta": "2026-12-30"
+   "status": "Out",
+   "data": "2026-12-30",
+   "nota": "Nurkic (foot) has been ruled out for Wednesday's game against the Knicks.",
+   "volta": "2027-01-01"
   },
   {
    "time": "26",
