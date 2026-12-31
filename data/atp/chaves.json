@@ -2,9 +2,9 @@
  {
   "id": "970-2027",
   "nome": "Brisbane International presented by ANZ",
-  "inicio": "2027-01-03",
+  "inicio": "2026-12-31",
   "fim": "2027-01-11",
-  "local": "Brisbane, New Zealand",
+  "local": "Brisbane, Australia",
   "major": false,
   "jogos": [
    {
@@ -561,7 +561,7 @@
     "id": "187794",
     "data": "2027-01-08T05:00Z",
     "rodada": "Quarterfinal",
-    "estado": "STATUS_CANCELED",
+    "estado": "STATUS_SCHEDULED",
     "lados": [
      {
       "ordem": 2,
@@ -583,7 +583,7 @@
     "id": "187795",
     "data": "2027-01-08T05:00Z",
     "rodada": "Quarterfinal",
-    "estado": "STATUS_CANCELED",
+    "estado": "STATUS_SCHEDULED",
     "lados": [
      {
       "ordem": 2,
@@ -605,7 +605,7 @@
     "id": "187796",
     "data": "2027-01-08T05:00Z",
     "rodada": "Quarterfinal",
-    "estado": "STATUS_CANCELED",
+    "estado": "STATUS_SCHEDULED",
     "lados": [
      {
       "ordem": 2,
@@ -627,7 +627,7 @@
     "id": "187797",
     "data": "2027-01-09T05:00Z",
     "rodada": "Semifinal",
-    "estado": "STATUS_CANCELED",
+    "estado": "STATUS_SCHEDULED",
     "lados": [
      {
       "ordem": 2,
@@ -649,7 +649,7 @@
     "id": "187798",
     "data": "2027-01-09T05:00Z",
     "rodada": "Semifinal",
-    "estado": "STATUS_CANCELED",
+    "estado": "STATUS_SCHEDULED",
     "lados": [
      {
       "ordem": 2,
@@ -671,7 +671,7 @@
     "id": "187799",
     "data": "2027-01-10T05:00Z",
     "rodada": "Final",
-    "estado": "STATUS_CANCELED",
+    "estado": "STATUS_SCHEDULED",
     "lados": [
      {
       "ordem": 2,

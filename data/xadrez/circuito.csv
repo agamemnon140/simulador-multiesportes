@@ -7,11 +7,11 @@ data,posicao,nome,federacao,eventos,pontos
 2026-12-30,6,Magnus Carlsen,NOR,6,58.97
 2026-12-30,7,Alireza Firouzja,FR,6,58.34
 2026-12-30,8,Anish Giri,NED,9,51.35
-2026-12-30,9,Vincent Keymer,GER,9,49.55
+2026-12-30,9,Vincent Keymer,GER,10,49.55
 2026-12-30,10,Hans Niemann,USA,10,47.53
 2026-12-30,11,Haik M. Martirosyan,Armenia,10,43.95
 2026-12-30,12,Arjun Erigaisi,IND,7,41.88
-2026-12-30,13,Ian Nepomniachtchi,FIDE,6,32.97
+2026-12-30,13,Ian Nepomniachtchi,FIDE,7,32.97
 2026-12-30,14,Nihal Sarin,IND,7,31.5
 2026-12-30,15,Andrew Hong,USA,12,31.47
 2026-12-30,16,Frederik Svane,Germany,5,31.4
@@ -36,11 +36,11 @@ data,posicao,nome,federacao,eventos,pontos
 2026-12-30,35,Levon Aronian,USA,8,19.59
 2026-12-30,36,David Paravyan,FIDE,6,18.51
 2026-12-30,37,Awonder Liang,USA,5,17.73
-2026-12-30,38,Dmitry Andreikin,FIDE,1,17.55
+2026-12-30,38,Dmitry Andreikin,FIDE,2,17.55
 2026-12-30,39,Daniel Dardha,BEL,8,17.09
 2026-12-30,40,Amin Tabatabaei,IRI,4,17.06
 2026-12-30,41,Samuel Sevian,USA,5,17.03
-2026-12-30,42,Jeffery Xiong,USA,3,12.15
+2026-12-30,42,Jeffery Xiong,USA,3,16.95
 2026-12-30,43,Hikaru Nakamura,USA,2,16.68
 2026-12-30,44,Shant Sargsyan,Armenia,9,16.41
 2026-12-30,45,Ediz Gurel,TUR,3,15.95
