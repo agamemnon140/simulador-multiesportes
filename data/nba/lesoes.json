@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-31T10:48:29Z",
+ "atualizado": "2026-12-31T18:42:45Z",
  "lesoes": [
   {
    "time": "1",
@@ -66,6 +66,15 @@
   },
   {
    "time": "30",
+   "atleta": "4066218",
+   "nome": "Grant Williams",
+   "status": "Out",
+   "data": "2026-12-31",
+   "nota": "Williams (personal) has been ruled out for Thursday's game against the Spurs.",
+   "volta": "2027-01-02"
+  },
+  {
+   "time": "30",
    "atleta": "5061575",
    "nome": "Kon Knueppel",
    "status": "Out",
@@ -81,6 +90,15 @@
    "data": "2026-12-29",
    "nota": "White (groin strain) will be re-evaluated in two weeks, per Nick Carboni of WCNC Charlotte.",
    "volta": "2027-01-07"
+  },
+  {
+   "time": "4",
+   "atleta": "5105555",
+   "nome": "Tobe Awaka",
+   "status": "Day-To-Day",
+   "data": "2026-12-31",
+   "nota": "Awaka did not see the floor in Saturday's 115-106 loss to the Pistons.",
+   "volta": "2027-01-01"
   },
   {
    "time": "4",
@@ -111,20 +129,29 @@
   },
   {
    "time": "6",
-   "atleta": "4683688",
-   "nome": "Dereck Lively II",
+   "atleta": "6442",
+   "nome": "Kyrie Irving",
    "status": "Out",
-   "data": "2026-12-30",
-   "nota": "Lively (foot) was assigned to the G League's Texas Legends on Wednesday.",
-   "volta": "2027-01-01"
+   "data": "2026-12-31",
+   "nota": "Irving (knee) has been ruled out for Friday's game at Houston, Mike Curtis of The Dallas Morning News reports.",
+   "volta": "2027-01-02"
   },
   {
    "time": "6",
    "atleta": "5041939",
    "nome": "Cooper Flagg",
    "status": "Day-To-Day",
-   "data": "2026-12-30",
-   "nota": "Flagg racked up 39 points (13-29 FG, 5-8 3Pt, 8-8 FT), 11 rebounds, 10 assists, three steals and three blocks across 37 minutes during Tuesday's 115-99 win over Miami.",
+   "data": "2026-12-31",
+   "nota": "Flagg is expected to \"miss the start of 2027\" due to a muscle strain/deep bruise in his right arm, per NBA reporter Marc Stein.",
+   "volta": "2027-01-01"
+  },
+  {
+   "time": "6",
+   "atleta": "4683688",
+   "nome": "Dereck Lively II",
+   "status": "Out",
+   "data": "2026-12-31",
+   "nota": "Dallas recalled Lively (foot) from the G League's Texas Legends on Wednesday.",
    "volta": "2027-01-01"
   },
   {
@@ -144,15 +171,6 @@
    "data": "2026-12-28",
    "nota": "Washington (finger) will remain on the inactive list for Tuesday's game against the Heat.",
    "volta": "2027-01-04"
-  },
-  {
-   "time": "6",
-   "atleta": "6442",
-   "nome": "Kyrie Irving",
-   "status": "Out",
-   "data": "2026-12-28",
-   "nota": "Irving (left knee injury management) is out for Tuesday's game against the Heat.",
-   "volta": "2027-01-01"
   },
   {
    "time": "6",
@@ -327,6 +345,15 @@
   },
   {
    "time": "11",
+   "atleta": "2530530",
+   "nome": "T.J. McConnell",
+   "status": "Day-To-Day",
+   "data": "2026-12-31",
+   "nota": "McConnell (hamstring injury management) is listed as questionable for Thursday's game against the Magic.",
+   "volta": "2026-12-31"
+  },
+  {
+   "time": "11",
    "atleta": "4396993",
    "nome": "Tyrese Haliburton",
    "status": "Out",
@@ -341,7 +368,7 @@
    "status": "Out",
    "data": "2026-12-04",
    "nota": "Jackson (foot) is expected to miss 10-to-12 weeks, per Dustin Dopirak of The Indianapolis Star.",
-   "volta": "2027-03-02"
+   "volta": "2027-03-22"
   },
   {
    "time": "11",
@@ -356,10 +383,10 @@
    "time": "12",
    "atleta": "5075626",
    "nome": "Baba Miller",
-   "status": "Day-To-Day",
-   "data": "2026-12-30",
+   "status": "Out",
+   "data": "2026-12-31",
    "nota": "Miller (right foot injury management) is questionable for Thursday's game against the Cavaliers.",
-   "volta": "2026-12-31"
+   "volta": "2027-01-01"
   },
   {
    "time": "12",
@@ -396,6 +423,15 @@
    "data": "2026-08-26",
    "nota": "Miller underwent surgery Wednesday to repair a torn left rotator cuff and will be re-evaluated in six months, per Law Murray of The Athletic.",
    "volta": "2027-03-02"
+  },
+  {
+   "time": "13",
+   "atleta": "4702972",
+   "nome": "Chris Manon",
+   "status": "Day-To-Day",
+   "data": "2026-12-31",
+   "nota": "Manon recorded 12 points (2-3 FG, 8-10 FT), five rebounds, one assist, one steal and one block in 12 minutes during Monday's 127-103 preseason win over Sacramento.",
+   "volta": "2027-01-03"
   },
   {
    "time": "13",
@@ -468,6 +504,15 @@
    "data": "2026-11-07",
    "nota": "Saunders signed a two-way contract with the Grizzlies on Saturday, Shams Charania of ESPN reports.",
    "volta": "2027-01-18"
+  },
+  {
+   "time": "14",
+   "atleta": "2528210",
+   "nome": "Tim Hardaway Jr.",
+   "status": "Day-To-Day",
+   "data": "2026-12-31",
+   "nota": "Hardaway (illness) has been downgraded to questionable for Thursday's game at Oklahoma City.",
+   "volta": "2026-12-31"
   },
   {
    "time": "15",
@@ -795,6 +840,15 @@
   },
   {
    "time": "23",
+   "atleta": "4065732",
+   "nome": "De'Andre Hunter",
+   "status": "Out",
+   "data": "2026-12-31",
+   "nota": "Hunter (right hip soreness) is out for Thursday's game against the Nets.",
+   "volta": "2027-01-02"
+  },
+  {
+   "time": "23",
    "atleta": "4395650",
    "nome": "Leaky Black",
    "status": "Out",
@@ -810,24 +864,6 @@
    "data": "2026-12-31",
    "nota": "Vincent (knee) is on the inactive list for Thursday's game against the Nets.",
    "volta": "2027-01-15"
-  },
-  {
-   "time": "23",
-   "atleta": "4065732",
-   "nome": "De'Andre Hunter",
-   "status": "Day-To-Day",
-   "data": "2026-12-31",
-   "nota": "Hunter is questionable for Thursday's game against the Nets due to right hip soreness.",
-   "volta": "2026-12-31"
-  },
-  {
-   "time": "23",
-   "atleta": "4594327",
-   "nome": "Keegan Murray",
-   "status": "Out",
-   "data": "2026-12-31",
-   "nota": "Murray (ankle) is listed as questionable for Thursday's game against the Nets.",
-   "volta": "2026-12-31"
   },
   {
    "time": "23",
@@ -880,7 +916,7 @@
    "nome": "Immanuel Quickley",
    "status": "Day-To-Day",
    "data": "2026-12-31",
-   "nota": "Quickley (finger) is out for Wednesday's game against the Wizards, Josh Lewenberg of TSN.ca reports.",
+   "nota": "Quickley (finger) is questionable for Friday's game against the Clippers, Michael Grange of Sportsnet.ca reports.",
    "volta": "2027-01-01"
   },
   {
@@ -909,6 +945,24 @@
    "data": "2026-12-17",
    "nota": "Leonard (knee) will be sidelined until at least the All-Star break after undergoing arthroscopic surgery to address swelling, NBA reporter Marc Stein reports.",
    "volta": "2027-02-26"
+  },
+  {
+   "time": "26",
+   "atleta": "4590360",
+   "nome": "Chucky Hepburn",
+   "status": "Day-To-Day",
+   "data": "2026-12-31",
+   "nota": "The Raptors waived Hepburn (hamstring) on Monday, per Ryan Wolstat of the Toronto Sun.",
+   "volta": "2027-01-02"
+  },
+  {
+   "time": "26",
+   "atleta": "4433618",
+   "nome": "Harrison Ingram",
+   "status": "Day-To-Day",
+   "data": "2026-12-31",
+   "nota": "Ingram was converted to a two-way contract by the Jazz on Saturday, Keith Smith of Spotrac.com reports.",
+   "volta": "2027-01-02"
   },
   {
    "time": "26",
@@ -972,15 +1026,6 @@
    "data": "2026-12-30",
    "nota": "George (groin) has been ruled out for Wednesday's game against Toronto.",
    "volta": "2027-01-01"
-  },
-  {
-   "time": "27",
-   "atleta": "5105841",
-   "nome": "Felix Okpara",
-   "status": "Day-To-Day",
-   "data": "2026-12-30",
-   "nota": "Okpara (illness) is available for Friday's game against Toronto.",
-   "volta": "2026-12-30"
   },
   {
    "time": "27",

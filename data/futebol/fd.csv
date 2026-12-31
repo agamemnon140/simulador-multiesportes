@@ -549,6 +549,16 @@ E0,premier,2026,2026-12-26,Newcastle,Man City,361,382,1,2,3.72,3.94,1.84
 E0,premier,2026,2026-12-27,Coventry,Chelsea,388,363,1,3,4.62,4.27,1.63
 E0,premier,2026,2026-12-27,Man United,Nott'm Forest,360,393,2,0,2,3.68,3.38
 E0,premier,2026,2026-12-27,Crystal Palace,Arsenal,384,359,1,1,6.69,4.76,1.41
+E0,premier,2026,2026-12-29,Hull,Leeds,306,357,0,5,4.56,3.54,1.79
+E0,premier,2026,2026-12-29,Tottenham,Brighton,367,331,1,1,3.14,3.41,2.23
+E0,premier,2026,2026-12-29,Everton,Man City,368,382,0,0,5.04,4.24,1.59
+E0,premier,2026,2026-12-30,Coventry,Brentford,388,337,1,3,4.19,3.93,1.75
+E0,premier,2026,2026-12-30,Crystal Palace,Bournemouth,384,349,0,2,3.46,3.69,1.98
+E0,premier,2026,2026-12-30,Fulham,Arsenal,370,359,1,2,6.32,4.36,1.47
+E0,premier,2026,2026-12-30,Man United,Sunderland,360,366,2,0,1.55,4.29,5.36
+E0,premier,2026,2026-12-30,Newcastle,Nott'm Forest,361,393,2,2,2.07,3.49,3.38
+E0,premier,2026,2026-12-30,Aston Villa,Liverpool,362,364,2,5,2.52,3.79,2.47
+E0,premier,2026,2026-12-30,Ipswich,Chelsea,373,363,0,4,4.96,4.18,1.61
 SP1,laliga,2025,2025-08-15,Girona,Vallecano,,101,1,3,2.24,3.26,3.26
 SP1,laliga,2025,2025-08-15,Villarreal,Oviedo,102,,2,0,1.38,4.74,8.11
 SP1,laliga,2025,2025-08-16,Mallorca,Barcelona,,83,0,3,6.75,4.74,1.43
@@ -2949,6 +2959,9 @@ P1,portugal,2026,2026-12-27,Santa Clara,Estrela,12215,21610,4,0,1.97,3.37,3.65
 P1,portugal,2026,2026-12-28,Maritimo,Sp Braga,552,2994,0,2,4.95,3.72,1.64
 P1,portugal,2026,2026-12-28,Gil Vicente,Arouca,3699,15784,1,1,2.04,3.28,3.52
 P1,portugal,2026,2026-12-28,Porto,Nacional,437,3472,3,1,1.09,9.53,20.22
+P1,portugal,2026,2026-12-29,Casa Pia,Famalicao,21581,12698,2,2,2.78,3.2,2.49
+P1,portugal,2026,2026-12-29,Benfica,Sp Lisbon,1929,2250,3,1,1.68,3.89,4.48
+P1,portugal,2026,2026-12-30,Estoril,Alverca,12216,21613,1,1,2.5,3.32,2.65
 N1,holanda,2025,2025-08-08,For Sittard,Go Ahead Eagles,143,3706,2,2,2.66,3.44,2.5
 N1,holanda,2025,2025-08-09,Nijmegen,Excelsior,147,2566,5,0,1.75,3.73,4.39
 N1,holanda,2025,2025-08-09,Feyenoord,NAC Breda,142,,2,0,1.16,7.56,13.94
@@ -4656,6 +4669,12 @@ SC0,escocia,2026,2026-12-26,Falkirk,Dundee United,254,264,0,1,2.56,3.61,2.44
 SC0,escocia,2026,2026-12-26,St Johnstone,Aberdeen,267,263,2,3,2.34,3.47,2.76
 SC0,escocia,2026,2026-12-26,Kilmarnock,Rangers,260,257,1,4,8.11,5.64,1.29
 SC0,escocia,2026,2026-12-27,Hearts,Hibernian,262,258,1,0,1.56,4.19,5.14
+SC0,escocia,2026,2026-12-30,Aberdeen,Motherwell,263,266,1,1,2.17,3.54,2.99
+SC0,escocia,2026,2026-12-30,Dundee United,Celtic,264,256,1,2,5.26,4.68,1.5
+SC0,escocia,2026,2026-12-30,Hibernian,St Mirren,258,250,1,0,1.67,3.92,4.49
+SC0,escocia,2026,2026-12-30,Kilmarnock,Falkirk,260,254,2,1,2.1,3.6,3.1
+SC0,escocia,2026,2026-12-30,Rangers,Dundee,257,261,3,0,1.13,8.34,14.75
+SC0,escocia,2026,2026-12-30,St Johnstone,Hearts,267,262,0,0,4.89,4.3,1.57
 G1,grecia,2025,2025-08-23,Aris,Volos NFC,11553,20043,2,0,1.67,3.66,4.55
 G1,grecia,2025,2025-08-23,Olympiakos,Asteras Tripolis,435,8354,2,0,1.19,5.8,12.75
 G1,grecia,2025,2025-08-23,Panetolikos,Atromitos,11431,6790,0,2,2.87,2.97,2.45
