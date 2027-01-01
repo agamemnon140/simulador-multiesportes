@@ -1,5 +1,5 @@
 {
- "atualizado": "2027-01-01T00:30:23Z",
+ "atualizado": "2027-01-01T08:13:56Z",
  "lesoes": [
   {
    "time": "1",
@@ -228,20 +228,20 @@
   },
   {
    "time": "7",
+   "atleta": "3936099",
+   "nome": "Derrick Jones Jr.",
+   "status": "Day-To-Day",
+   "data": "2027-01-01",
+   "nota": "Jones (right adductor strain) is out for Thursday's game against Minnesota, per Brendan Vogt of TheDNVR.com.",
+   "volta": "2027-01-02"
+  },
+  {
+   "time": "7",
    "atleta": "4066648",
    "nome": "Rui Hachimura",
    "status": "Out",
    "data": "2026-12-30",
    "nota": "Hachimura (illness) is out for Thursday's game against Minnesota, per Harrison Wind of TheDNVR.com.",
-   "volta": "2027-01-02"
-  },
-  {
-   "time": "7",
-   "atleta": "3936099",
-   "nome": "Derrick Jones Jr.",
-   "status": "Out",
-   "data": "2026-12-30",
-   "nota": "Jones (right adductor strain) is out for Thursday's game against Minnesota, per Brendan Vogt of TheDNVR.com.",
    "volta": "2027-01-02"
   },
   {
@@ -509,8 +509,8 @@
    "time": "14",
    "atleta": "2528210",
    "nome": "Tim Hardaway Jr.",
-   "status": "Out",
-   "data": "2026-12-31",
+   "status": "Day-To-Day",
+   "data": "2027-01-01",
    "nota": "Hardaway (illness) is listed as out for Thursday's game versus the Thunder.",
    "volta": "2027-01-02"
   },
@@ -606,56 +606,56 @@
   },
   {
    "time": "3",
-   "atleta": "4277813",
-   "nome": "Herbert Jones",
-   "status": "Out",
+   "atleta": "4395628",
+   "nome": "Zion Williamson",
+   "status": "Day-To-Day",
    "data": "2027-01-01",
-   "nota": "Jones (ankle) is listed as questionable for Thursday's game against the Lakers.",
+   "nota": "Williamson (lower back pain) is out for Thursday's game against the Lakers.",
    "volta": "2027-01-02"
   },
   {
    "time": "3",
    "atleta": "4278104",
    "nome": "Michael Porter Jr.",
-   "status": "Out",
-   "data": "2027-01-01",
-   "nota": "Porter (illness) is questionable for Thursday's game against the Lakers.",
-   "volta": "2027-01-02"
-  },
-  {
-   "time": "3",
-   "atleta": "4395628",
-   "nome": "Zion Williamson",
-   "status": "Out",
-   "data": "2026-12-31",
-   "nota": "Williamson (lower back pain) is out for Thursday's game against the Lakers.",
-   "volta": "2027-01-02"
-  },
-  {
-   "time": "3",
-   "atleta": "4397136",
-   "nome": "Saddiq Bey",
    "status": "Day-To-Day",
-   "data": "2026-12-31",
-   "nota": "Bey (illness) is questionable for Thursday's game against the Lakers.",
-   "volta": "2026-12-31"
+   "data": "2027-01-01",
+   "nota": "Porter (illness) has been ruled out for Thursday's game against the Lakers.",
+   "volta": "2027-01-02"
   },
   {
-   "time": "18",
-   "atleta": "3914044",
-   "nome": "Landry Shamet",
-   "status": "Out",
-   "data": "2026-12-31",
-   "nota": "Shamet (calf) has been ruled out for Thursday's game at Phoenix.",
+   "time": "3",
+   "atleta": "4277813",
+   "nome": "Herbert Jones",
+   "status": "Day-To-Day",
+   "data": "2027-01-01",
+   "nota": "Jones (ankle) has been ruled out for Thursday's game against the Lakers.",
    "volta": "2027-01-02"
   },
   {
    "time": "18",
    "atleta": "3934719",
    "nome": "OG Anunoby",
-   "status": "Out",
-   "data": "2026-12-31",
+   "status": "Day-To-Day",
+   "data": "2027-01-01",
    "nota": "Anunoby (left toe sprain) is out for Thursday's game against the Suns.",
+   "volta": "2027-01-02"
+  },
+  {
+   "time": "18",
+   "atleta": "3914044",
+   "nome": "Landry Shamet",
+   "status": "Day-To-Day",
+   "data": "2027-01-01",
+   "nota": "Shamet (calf) has been ruled out for Thursday's game at Phoenix.",
+   "volta": "2027-01-02"
+  },
+  {
+   "time": "18",
+   "atleta": "2528426",
+   "nome": "Jordan Clarkson",
+   "status": "Day-To-Day",
+   "data": "2027-01-01",
+   "nota": "Clarkson (foot) won't return to Thursday's game against Phoenix. He finished with three points (1-4 FG, 1-2 FT), one rebound and one assist over 12 minutes.",
    "volta": "2027-01-02"
   },
   {
@@ -813,6 +813,15 @@
   },
   {
    "time": "21",
+   "atleta": "3907497",
+   "nome": "Dejounte Murray",
+   "status": "Day-To-Day",
+   "data": "2027-01-01",
+   "nota": "Murray (illness) is listed as out for Thursday's game versus New York, Duane Rankin of The Arizona Republic reports.",
+   "volta": "2027-01-02"
+  },
+  {
+   "time": "21",
    "atleta": "5041953",
    "nome": "Koa Peat",
    "status": "Out",
@@ -869,8 +878,8 @@
    "time": "23",
    "atleta": "4065732",
    "nome": "De'Andre Hunter",
-   "status": "Out",
-   "data": "2026-12-31",
+   "status": "Day-To-Day",
+   "data": "2027-01-01",
    "nota": "Hunter (right hip soreness) is out for Thursday's game against the Nets.",
    "volta": "2027-01-02"
   },
