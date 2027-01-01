@@ -1,5 +1,5 @@
 {
- "atualizado": "2027-01-01T08:13:56Z",
+ "atualizado": "2027-01-01T16:42:09Z",
  "lesoes": [
   {
    "time": "1",
@@ -138,6 +138,15 @@
   },
   {
    "time": "5",
+   "atleta": "5106261",
+   "nome": "Ernest Udeh Jr.",
+   "status": "Day-To-Day",
+   "data": "2027-01-01",
+   "nota": "",
+   "volta": "2027-01-02"
+  },
+  {
+   "time": "5",
    "atleta": "4683747",
    "nome": "Jaylon Tyson",
    "status": "Out",
@@ -269,7 +278,7 @@
    "status": "Day-To-Day",
    "data": "2026-12-30",
    "nota": "Onyenso agreed to a two-way contract with the Pistons on Thursday.",
-   "volta": "2026-12-31"
+   "volta": "2027-01-02"
   },
   {
    "time": "8",
@@ -854,7 +863,7 @@
    "status": "Day-To-Day",
    "data": "2026-12-30",
    "nota": "Youngblood (heel) contributed zero points (0-2 FG, 0-2 3Pt) and two rebounds over eight minutes during Thursday's 118-109 victory over the Jazz.",
-   "volta": "2026-12-31"
+   "volta": "2027-01-06"
   },
   {
    "time": "22",
@@ -935,7 +944,7 @@
    "status": "Day-To-Day",
    "data": "2026-12-22",
    "nota": "Brown (back) scored eight points (3-3 FG, 2-2 3Pt) and added a rebound across 10 minutes off the bench in Saturday's 102-98 preseason loss to the Suns.",
-   "volta": "2026-12-31"
+   "volta": "2027-01-03"
   },
   {
    "time": "24",

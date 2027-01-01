@@ -11236,3 +11236,643 @@ mes,ritmo,id,nome,jogos,elo
 2026-11,rapido,8622388,"Xiao, Tong(QD)",25,2476
 2026-11,rapido,8631891,"Meng, Yihan",7,2453
 2026-11,rapido,911925,"Indjic, Aleksandar",7,2569
+2026-12,blitz,100137,"Zarnicki, Pablo",9,2508
+2026-12,blitz,1017063,"Bok, Benjamin",26,2612
+2026-12,blitz,101966,"Spangenberg, Hugo",8,2469
+2026-12,blitz,1030108,"Beerdsen, Thomas",13,2559
+2026-12,blitz,1039784,"Van Foreest, Jorden",19,2620
+2026-12,blitz,1039792,"Van Foreest, Lucas",19,2555
+2026-12,blitz,1048104,"Warmerdam, Max",13,2574
+2026-12,blitz,1048333,"Vrolijk, Liam",12,2551
+2026-12,blitz,10601457,"Amin, Bassem",19,2520
+2026-12,blitz,1107038,"Socko, Bartosz",12,2481
+2026-12,blitz,11600454,"Fridman, Daniel",1,2478
+2026-12,blitz,116807,"Krysa, Leandro",6,2458
+2026-12,blitz,1170546,"Duda, Jan-Krzysztof",19,2718
+2026-12,blitz,117927,"Perez Ponsa, Federico",9,2546
+2026-12,blitz,1185080,"Kosakowski, Jakub",32,2531
+2026-12,blitz,1188062,"Gumularz, Szymon",13,2626
+2026-12,blitz,1199498,"Poltorak, Sebastian",19,2523
+2026-12,blitz,1207822,"Lupulescu, Constantin",13,2548
+2026-12,blitz,1226380,"Deac, Bogdan-Daniel",19,2650
+2026-12,blitz,12510130,"Idani, Pouya",19,2535
+2026-12,blitz,12521213,"Tabatabaei, M. Amin",29,2611
+2026-12,blitz,12558486,"Gholami Orimi, Mahdi",19,2523
+2026-12,blitz,12576468,"Daneshvar, Bardiya",19,2545
+2026-12,blitz,12809390,"Pultinevicius, Paulius",32,2510
+2026-12,blitz,12909572,"Kollars, Dmitrij",32,2584
+2026-12,blitz,12923044,"Svane, Frederik",19,2554
+2026-12,blitz,12940690,"Keymer, Vincent",19,2660
+2026-12,blitz,1314530,"Gaehwiler, Gabriel",32,2477
+2026-12,blitz,13300474,"Aronian, Levon",19,2752
+2026-12,blitz,13300580,"Akobian, Varuzhan",19,2519
+2026-12,blitz,13300857,"Petrosyan, Manuel",19,2536
+2026-12,blitz,13300881,"Sargissian, Gabriel",19,2574
+2026-12,blitz,13302000,"Andriasian, Zaven",13,2557
+2026-12,blitz,13302507,"Hovhannisyan, Robert",19,2557
+2026-12,blitz,13306553,"Martirosyan, Haik M.",19,2652
+2026-12,blitz,13306677,"Hakobyan, Aram",19,2595
+2026-12,blitz,13306766,"Sargsyan, Shant",32,2578
+2026-12,blitz,13401653,"Mamedov, Rauf",32,2648
+2026-12,blitz,13402390,"Rasulov, Vugar",19,2508
+2026-12,blitz,13409301,"Muradli, Mahammad",29,2559
+2026-12,blitz,13413937,"Suleymanli, Aydin",29,2566
+2026-12,blitz,13431552,"Ahmad, Khagan",19,2480
+2026-12,blitz,13507443,"Kazakouski, Valery",13,2545
+2026-12,blitz,13511173,"Tsaruk, Maksim",13,2469
+2026-12,blitz,13515110,"Lazavik, Denis",32,2644
+2026-12,blitz,13600966,"Mchedlishvili, Mikheil",19,2517
+2026-12,blitz,13601520,"Jobava, Baadur",32,2610
+2026-12,blitz,13602071,"Pantsulaia, Levan",28,2555
+2026-12,blitz,13602250,"Quparadze, Giga",32,2575
+2026-12,blitz,13602934,"Paichadze, Luka",13,2503
+2026-12,blitz,13611860,"Kacharava, Nikolozi",19,2498
+2026-12,blitz,13702661,"Jumabayev, Rinat",19,2487
+2026-12,blitz,13707647,"Makhnev, Denis",19,2504
+2026-12,blitz,13710427,"Nogerbek, Kazybek",19,2498
+2026-12,blitz,13711644,"Isanzhulov, Arystan",19,2556
+2026-12,blitz,13715658,"Ansat, Aldiyar",19,2469
+2026-12,blitz,13728911,"Sapenov, Daniyal",19,2482
+2026-12,blitz,13739980,"Mamedov, Edgar",19,2513
+2026-12,blitz,13900048,"Bologan, Victor",14,2466
+2026-12,blitz,14000571,"Atabayev, Saparmyrat",19,2478
+2026-12,blitz,1406000,"Rasmussen, Allan Stig",19,2478
+2026-12,blitz,14100010,"Ivanchuk, Vasyl",32,2621
+2026-12,blitz,14100371,"Bernadskiy, Vitaliy",19,2526
+2026-12,blitz,14103320,"Ponomariov, Ruslan",19,2625
+2026-12,blitz,14107090,"Volokitin, Andrei",19,2478
+2026-12,blitz,14112906,"Kuzubov, Yuriy",19,2531
+2026-12,blitz,14113147,"Kravtsiv, Martyn",12,2694
+2026-12,blitz,14117908,"Kovalenko, Igor",11,2615
+2026-12,blitz,14122073,"Shagbazyan, Taron",14,2486
+2026-12,blitz,14142317,"Baidetskyi, Valentin",12,2541
+2026-12,blitz,14142716,"Goroshkov, Maksym",13,2507
+2026-12,blitz,14160161,"Prokofiev, Valentyn",14,2456
+2026-12,blitz,14184001,"Dubnevych, Maksym",12,2475
+2026-12,blitz,14187086,"Samunenkov, Ihor",19,2544
+2026-12,blitz,14200937,"Gareyev, Timur",16,2462
+2026-12,blitz,14203987,"Yakubboev, Nodirbek",19,2585
+2026-12,blitz,14204118,"Abdusattorov, Nodirbek",19,2787
+2026-12,blitz,14204223,"Vokhidov, Shamsiddin",19,2551
+2026-12,blitz,14210495,"Suyarov, Mukhammadzokhid",19,2568
+2026-12,blitz,14210703,"Madaminov, Mukhiddin",19,2596
+2026-12,blitz,14403803,"Kadric, Denis",32,2492
+2026-12,blitz,14408120,"Maksimovic, Bojan",19,2484
+2026-12,blitz,1444948,"Bjerre, Jonas Buhl",32,2507
+2026-12,blitz,14505320,"Jovanovic, Zoran",13,2524
+2026-12,blitz,14506254,"Saric, Ante",12,2476
+2026-12,blitz,14506688,"Brkic, Ante",13,2552
+2026-12,blitz,14508150,"Saric, Ivan",13,2580
+2026-12,blitz,14531534,"Livaic, Leon",32,2571
+2026-12,blitz,14618583,"Subelj, Jan",13,2497
+2026-12,blitz,14632756,"Skrbec, Leon",6,2490
+2026-12,blitz,14936372,"Sahidi, Samir",32,2460
+2026-12,blitz,1503014,"Carlsen, Magnus",27,2867
+2026-12,blitz,1508083,"Holm, Kristian Stuvik",19,2552
+2026-12,blitz,1512668,"Christiansen, Johan-Sebastian",19,2546
+2026-12,blitz,1533533,"Amar, Elham",32,2584
+2026-12,blitz,1547887,"Haug, Havard",19,2590
+2026-12,blitz,1640879,"Peyrer, Konstantin",11,2522
+2026-12,blitz,1710400,"Grandelius, Nils",32,2592
+2026-12,blitz,173444,"Paveto, Kevin",8,2452
+2026-12,blitz,1734687,"Seo, Jung Min",19,2502
+2026-12,blitz,1901117,"Fernando, Diogo",12,2453
+2026-12,blitz,1917617,"Sousa, Andre Ventura",12,2453
+2026-12,blitz,2000075,"Dlugy, Maxim",19,2561
+2026-12,blitz,2020009,"Caruana, Fabiano",19,2711
+2026-12,blitz,2047640,"Xiong, Jeffery",19,2703
+2026-12,blitz,2093596,"Niemann, Hans Moke",32,2712
+2026-12,blitz,2099438,"Hong, Andrew",19,2555
+2026-12,blitz,2210622,"Perez Candelario, Manuel",9,2470
+2026-12,blitz,2226332,"Ibarra Jerez, Jose Carlos",19,2547
+2026-12,blitz,2270544,"Alonso Rosell, Alvar",13,2572
+2026-12,blitz,2285525,"Anton Guijarro, David",19,2560
+2026-12,blitz,2293307,"Santos Latasa, Jaime",13,2641
+2026-12,blitz,2308649,"Stefansson, Vignir Vatnar",44,2605
+2026-12,blitz,23718293,"Finek, Vaclav",14,2527
+2026-12,blitz,240990,"Dardha, Daniel",32,2581
+2026-12,blitz,24101605,"Artemiev, Vladislav",19,2693
+2026-12,blitz,24107581,"Predke, Alexandr",19,2587
+2026-12,blitz,24116068,"Giri, Anish",19,2693
+2026-12,blitz,24126055,"Dubov, Daniil",19,2779
+2026-12,blitz,24131423,"Yuffa, Daniil",19,2554
+2026-12,blitz,24133795,"Sarana, Alexey",19,2669
+2026-12,blitz,24171743,"Drygalov, Sergey",19,2487
+2026-12,blitz,24175439,"Esipenko, Andrey",19,2645
+2026-12,blitz,24198455,"Nesterov, Arseniy",19,2546
+2026-12,blitz,24249971,"Zemlyanskii, Ivan",19,2535
+2026-12,blitz,24250775,"Zverev, Lev",19,2516
+2026-12,blitz,24257109,"Usov, Aleksandr E.",19,2604
+2026-12,blitz,24650684,"Wagner, Dennis",19,2491
+2026-12,blitz,24651516,"Bluebaum, Matthias",19,2608
+2026-12,blitz,24692018,"Noe, Christopher",19,2554
+2026-12,blitz,25059530,Praggnanandhaa R,19,2692
+2026-12,blitz,25060783,"Pranav, V",19,2586
+2026-12,blitz,25072846,Aronyak Ghosh,19,2501
+2026-12,blitz,25092340,Nihal Sarin,19,2721
+2026-12,blitz,25849018,"Vassis, Michail",9,2474
+2026-12,blitz,25983504,Goutham Krishna H,19,2545
+2026-12,blitz,300160,"Haba, Petr",11,2474
+2026-12,blitz,302759,"Pulpan, Jakub",27,2562
+2026-12,blitz,30901561,"Jacobson, Brandon",19,2534
+2026-12,blitz,309095,"Navara, David",24,2628
+2026-12,blitz,30938279,"Putnam, Liam",19,2456
+2026-12,blitz,30941849,"Hardaway, Brewington",19,2594
+2026-12,blitz,32080190,"Gines Esteo, Pedro Antonio",13,2461
+2026-12,blitz,325740,"Plat, Vojtech",13,2571
+2026-12,blitz,34107924,"Dyachuk, Artem",11,2488
+2026-12,blitz,34189030,"Grebnev, Aleksey",19,2499
+2026-12,blitz,34254854,"Uskov, Artem",19,2529
+2026-12,blitz,35009192,Erigaisi Arjun,19,2788
+2026-12,blitz,35028561,"Mendonca, Leon Luke",19,2520
+2026-12,blitz,35028600,Pranesh M,19,2589
+2026-12,blitz,3503631,"Delgado Ramirez, Neuris",9,2551
+2026-12,blitz,35093487,"Sadhwani, Raunak",29,2678
+2026-12,blitz,3509362,"Quesada Perez, Yasser",17,2507
+2026-12,blitz,36083534,"Maurizzi, MarcAndria",32,2590
+2026-12,blitz,3805662,"Martinez Alcantara, Jose Eduardo",19,2580
+2026-12,blitz,4101286,"Petrov, Nikita",19,2534
+2026-12,blitz,4108116,"Chigaev, Maksim",19,2513
+2026-12,blitz,4108566,"Tsydypov, Zhamsaran",19,2591
+2026-12,blitz,4118987,"Najer, Evgeniy",19,2496
+2026-12,blitz,4121830,"Motylev, Alexander",13,2460
+2026-12,blitz,4125029,"Riazantsev, Alexander",19,2507
+2026-12,blitz,4126025,"Grischuk, Alexander",19,2697
+2026-12,blitz,4130804,"Grigoriants, Sergey",19,2485
+2026-12,blitz,4135539,"Alekseenko, Kirill",32,2620
+2026-12,blitz,4147103,"Goryachkina, Aleksandra",15,2469
+2026-12,blitz,4152417,"Oleksiyenko, Mykhaylo",13,2525
+2026-12,blitz,4157800,"Ponkratov, Pavel",19,2519
+2026-12,blitz,4158814,"Andreikin, Dmitry",19,2686
+2026-12,blitz,4160258,"Demchenko, Anton",13,2495
+2026-12,blitz,4165314,"Bryakin, Mikhail",19,2502
+2026-12,blitz,4168003,"Matlakov, Maxim",19,2614
+2026-12,blitz,4168119,"Nepomniachtchi, Ian",19,2734
+2026-12,blitz,4173708,"Rakhmanov, Aleksandr",19,2501
+2026-12,blitz,4189302,"Sjugirov, Sanan",19,2573
+2026-12,blitz,4194985,"Paravyan, David",19,2614
+2026-12,blitz,4198603,"Shimanov, Aleksandr",19,2558
+2026-12,blitz,4202694,"Mastrovasilis, Dimitrios",13,2518
+2026-12,blitz,42520835,"Movahed, Sina",19,2524
+2026-12,blitz,4277023,"Alexakis, Dimitris",41,2476
+2026-12,blitz,4300033,"Cheng, Bobby",19,2481
+2026-12,blitz,44105681,"Makarian, Rudik",19,2567
+2026-12,blitz,44144474,"Vetokhin, Savva",19,2529
+2026-12,blitz,44155573,"Murzin, Volodar",19,2670
+2026-12,blitz,44507356,"Gurel, Ediz",25,2599
+2026-12,blitz,44517173,"Kilic, Eray",30,2466
+2026-12,blitz,4455207,"Arrieta Hernandez, Cristian",19,2542
+2026-12,blitz,44599790,"Erdogmus, Yagiz Kaan",29,2579
+2026-12,blitz,4501950,"Volodin, Aleksandr",2,2471
+2026-12,blitz,45150451,"Materia, Marco",19,2507
+2026-12,blitz,4657101,"Svane, Rasmus",19,2620
+2026-12,blitz,46626786,Pranav Anand,19,2481
+2026-12,blitz,4663306,"Schneider, Ilja",27,2522
+2026-12,blitz,46634827,Bharath Subramaniyam H,19,2546
+2026-12,blitz,4675789,"Meier, Georg",19,2526
+2026-12,blitz,5018471,"Adhiban, B.",19,2519
+2026-12,blitz,5057000,"Mitrabha, Guha",19,2558
+2026-12,blitz,5072786,"Aravindh, Chithambaram VR.",19,2562
+2026-12,blitz,5074452,"Karthikeyan, Murali",19,2528
+2026-12,blitz,54764998,"Ilinca, Felix-Antonio",19,2459
+2026-12,blitz,5804418,"Tin, Jingyao",19,2491
+2026-12,blitz,623539,"Vachier-Lagrave, Maxime",19,2739
+2026-12,blitz,6300545,"Sanal, Vahap",19,2542
+2026-12,blitz,6302181,"Can, Emre",1,2468
+2026-12,blitz,6336760,"Gokerkan, Cem Kaan",17,2468
+2026-12,blitz,642908,"Moussard, Jules",9,2653
+2026-12,blitz,662399,"Lagarde, Maxime",36,2605
+2026-12,blitz,662569,"Sochacki, Christophe",13,2458
+2026-12,blitz,663727,"Barbot, Pierre",13,2474
+2026-12,blitz,696358,"Bellahcene, Bilel",19,2558
+2026-12,blitz,719978,"Erdos, Viktor",32,2598
+2026-12,blitz,753246,"Kozak, Adam",19,2528
+2026-12,blitz,817570,"Dvirnyy, Danyyil",12,2526
+2026-12,blitz,8601445,"Bu, Xiangzhi",17,2714
+2026-12,blitz,8602280,"Bai, Jinshi",19,2550
+2026-12,blitz,8603154,"Ma, Qun",19,2582
+2026-12,blitz,8603332,"Lu, Shanglei",19,2693
+2026-12,blitz,8603820,"Yu, Yangyi",24,2722
+2026-12,blitz,8622388,"Xiao, Tong(QD)",19,2490
+2026-12,blitz,8632200,"Kong, Xiangrui",19,2469
+2026-12,blitz,865834,"Moroni, Luca Jr",19,2559
+2026-12,blitz,884189,"Lodici, Lorenzo",19,2525
+2026-12,blitz,9301348,"Salem, A.R. Saleh",16,2608
+2026-12,blitz,932400,"Injac, Teodora",15,2460
+2026-12,classico,1019554,"Pijpers, Arthur",6,2471
+2026-12,classico,1030108,"Beerdsen, Thomas",9,2514
+2026-12,classico,1039792,"Van Foreest, Lucas",9,2558
+2026-12,classico,1046730,"Schoppen, Casper",6,2562
+2026-12,classico,105309,"Peralta, Fernando",11,2546
+2026-12,classico,108049,"Flores, Diego",20,2568
+2026-12,classico,1105680,"Markowski, Tomasz",9,2466
+2026-12,classico,1107038,"Socko, Bartosz",2,2560
+2026-12,classico,1112635,"Bartel, Mateusz",9,2554
+2026-12,classico,112275,"Mareco, Sandro",20,2544
+2026-12,classico,1141686,"Nasuta, Grzegorz",9,2490
+2026-12,classico,1159259,"Janik, Igor",5,2542
+2026-12,classico,11600454,"Fridman, Daniel",5,2575
+2026-12,classico,11602740,"Meshkovs, Nikita",1,2527
+2026-12,classico,1179250,"Licznerski, Lukasz",18,2505
+2026-12,classico,117927,"Perez Ponsa, Federico",20,2546
+2026-12,classico,1182838,"Psyk, Radoslaw",9,2487
+2026-12,classico,1184989,"Szpar, Milosz",9,2518
+2026-12,classico,1188062,"Gumularz, Szymon",14,2607
+2026-12,classico,1238175,"Ghimpu, Samuel-Timotei",9,2484
+2026-12,classico,12410853,"Nguyen, Quoc Hy",9,2466
+2026-12,classico,12942839,"Pajeken, Jakob Leon",6,2486
+2026-12,classico,13306553,"Martirosyan, Haik M.",11,2695
+2026-12,classico,13308300,"Gharibyan, Mamikon",8,2494
+2026-12,classico,13309315,"Davtyan, Arsen",7,2471
+2026-12,classico,13312022,"Ohanyan, Emin",11,2533
+2026-12,classico,13315730,"Gasparyan, Erik R.",4,2460
+2026-12,classico,13429078,"Talibov, Shiroghlan",9,2495
+2026-12,classico,13507443,"Kazakouski, Valery",11,2545
+2026-12,classico,13611216,"Petriashvili, Nikoloz",31,2517
+2026-12,classico,13707647,"Makhnev, Denis",11,2588
+2026-12,classico,13709810,"Urazayev, Arystanbek",11,2479
+2026-12,classico,13710427,"Nogerbek, Kazybek",11,2496
+2026-12,classico,13715658,"Ansat, Aldiyar",11,2504
+2026-12,classico,13728911,"Sapenov, Daniyal",11,2506
+2026-12,classico,13764594,"Smirnov, Mark",9,2468
+2026-12,classico,13905465,"Schitco, Ivan",8,2504
+2026-12,classico,13907034,"Martinovici, Ilia",15,2510
+2026-12,classico,14000571,"Atabayev, Saparmyrat",9,2505
+2026-12,classico,1406000,"Rasmussen, Allan Stig",9,2475
+2026-12,classico,14102196,"Baklan, Vladimir",6,2527
+2026-12,classico,14105500,"Sumets, Andrey",2,2488
+2026-12,classico,14107090,"Volokitin, Andrei",2,2605
+2026-12,classico,14109743,"Aveskulov, Valeriy",11,2459
+2026-12,classico,14112620,"Peng, Li Min",11,2558
+2026-12,classico,14116502,"Sivuk, Vitaly",9,2464
+2026-12,classico,14116804,"Zherebukh, Yaroslav",6,2620
+2026-12,classico,14119137,"Bogdanov, Egor",16,2505
+2026-12,classico,14120836,"Bortnyk, Mykola",7,2451
+2026-12,classico,14124890,"Bakhmatskyi, Vladyslav",5,2451
+2026-12,classico,14129558,"Roshka, Yevgeniy",6,2479
+2026-12,classico,14129850,"Matviishen, Viktor",6,2507
+2026-12,classico,14149494,"Mosesov, Danyil",4,2464
+2026-12,classico,14152894,"Larkin, Vladyslav",11,2464
+2026-12,classico,14187086,"Samunenkov, Ihor",2,2615
+2026-12,classico,14200937,"Gareyev, Timur",9,2546
+2026-12,classico,14202131,"Nigmatov, Ortik",7,2486
+2026-12,classico,14205483,"Sindarov, Javokhir",7,2782
+2026-12,classico,14500116,"Palac, Mladen",2,2451
+2026-12,classico,14502879,"Kozul, Zdenko",2,2455
+2026-12,classico,14508150,"Saric, Ivan",2,2641
+2026-12,classico,14928752,"Gazik, Viktor",8,2549
+2026-12,classico,14936372,"Sahidi, Samir",2,2507
+2026-12,classico,1510045,"Tari, Aryan",9,2650
+2026-12,classico,1601776,"Stanec, Nikolaus",10,2464
+2026-12,classico,16236432,"Deuer, Marius",9,2512
+2026-12,classico,1642561,"Horvath, Dominik",2,2566
+2026-12,classico,1666975,"Dotzer, Lukas",2,2476
+2026-12,classico,169013,"Schnaider, Ilan",11,2465
+2026-12,classico,1704060,"Berg, Emanuel",1,2469
+2026-12,classico,1709437,"Blomqvist, Erik",1,2500
+2026-12,classico,180165,"Fiorito, Francisco",5,2475
+2026-12,classico,20000197,"Oro, Faustino",20,2554
+2026-12,classico,2000024,"Kamsky, Gata",5,2586
+2026-12,classico,200930,"Gurevich, Mikhail",4,2534
+2026-12,classico,2062496,"Stearman, Josiah",6,2474
+2026-12,classico,2066149,"Bora, Safal",7,2516
+2026-12,classico,20694784,"Eugene, Floryan",4,2512
+2026-12,classico,21005303,"Raczek, Krzysztof",9,2483
+2026-12,classico,2107139,"Fier, Alexandr",11,2512
+2026-12,classico,21078882,"Cieslak, Patryk",5,2504
+2026-12,classico,21832030,"Kozak, Antoni",9,2463
+2026-12,classico,21856222,"Klimkowski, Jan",10,2514
+2026-12,classico,21864080,"Malek, Jan",9,2608
+2026-12,classico,21874697,"Seemann, Jakub",9,2511
+2026-12,classico,21881979,"Sowinski, Pawel",14,2473
+2026-12,classico,2209390,"Shirov, Alexei",9,2591
+2026-12,classico,2212943,"Lopez Martinez, Josep Manuel",2,2490
+2026-12,classico,24133795,"Sarana, Alexey",11,2684
+2026-12,classico,24175439,"Esipenko, Andrey",11,2684
+2026-12,classico,24524689,"Habans Aguerrea, Javier",9,2456
+2026-12,classico,24529133,"Macias Pino, Diego",9,2500
+2026-12,classico,24603295,"Donchenko, Alexander",9,2606
+2026-12,classico,24692018,"Noe, Christopher",5,2507
+2026-12,classico,25002767,"Iniyan, Pa",9,2590
+2026-12,classico,25012215,Vignesh N R,18,2469
+2026-12,classico,25012223,Visakh N R,5,2523
+2026-12,classico,25748580,Md Imran,11,2485
+2026-12,classico,26017962,"Laurent-Paoli, Pierre",2,2556
+2026-12,classico,26024560,"Degraeve, Remy",2,2460
+2026-12,classico,26092131,"Travadon, Loic",8,2559
+2026-12,classico,26093189,"Vlachos, Anatole",4,2514
+2026-12,classico,2613280,"Preotu, Razvan",5,2475
+2026-12,classico,26363542,"Yilmaz, Baver",6,2463
+2026-12,classico,2800802,"Kogan, Arthur",8,2465
+2026-12,classico,2804344,"Postny, Evgeny",9,2497
+2026-12,classico,2806851,"Rodshtein, Maxim",2,2580
+2026-12,classico,2815222,"Ben Ari, Yannay",2,2492
+2026-12,classico,2817247,"Lumachi, Gabriele",9,2453
+2026-12,classico,2823900,"Yaniv, Yuval",5,2455
+2026-12,classico,2824213,"Levin, Guy",15,2480
+2026-12,classico,2900017,"Georgiev, Kiril",3,2518
+2026-12,classico,2905540,"Cheparinov, Ivan",9,2609
+2026-12,classico,2908549,"Dimitrov, Radoslav",12,2468
+2026-12,classico,2921642,"Petkov, Momchil",2,2535
+2026-12,classico,304760,"Stocek, Jiri",3,2472
+2026-12,classico,30938279,"Putnam, Liam",9,2510
+2026-12,classico,30941091,"Sethuraman, Sandeep",2,2455
+2026-12,classico,30941822,"Lee, Alice",8,2473
+2026-12,classico,30941849,"Hardaway, Brewington",7,2591
+2026-12,classico,30946930,"Zhao, Erick",7,2540
+2026-12,classico,30966396,"Adewumi, Tanitoluwa",8,2491
+2026-12,classico,30987121,"Lin, Bryan Enming",14,2547
+2026-12,classico,32010311,Daniel Garcia Ramos,9,2465
+2026-12,classico,32080190,"Gines Esteo, Pedro Antonio",9,2469
+2026-12,classico,325740,"Plat, Vojtech",11,2501
+2026-12,classico,3400042,"Vasquez Schroeder, Rodrigo",9,2454
+2026-12,classico,3404650,"Castellanos Rodriguez, Renier",5,2468
+2026-12,classico,34544712,"Tarhan, Adar",17,2487
+2026-12,classico,35007394,Raja Rithvik R,9,2528
+2026-12,classico,35028561,"Mendonca, Leon Luke",2,2618
+2026-12,classico,3503313,"Almeida Quintana, Omar",14,2465
+2026-12,classico,3503631,"Delgado Ramirez, Neuris",5,2492
+2026-12,classico,35042025,Aditya Mittal,9,2606
+2026-12,classico,3517470,"Elias Reyes, Jorge Roberto",6,2486
+2026-12,classico,36083534,"Maurizzi, MarcAndria",9,2646
+2026-12,classico,3700488,"Bachmann, Axel",1,2587
+2026-12,classico,3800024,"Granda Zuniga, Julio E",9,2606
+2026-12,classico,393479,"Hrbek, Stepan",1,2480
+2026-12,classico,4101286,"Petrov, Nikita",9,2574
+2026-12,classico,4130804,"Grigoriants, Sergey",2,2545
+2026-12,classico,4157800,"Ponkratov, Pavel",8,2551
+2026-12,classico,4160258,"Demchenko, Anton",2,2571
+2026-12,classico,4189302,"Sjugirov, Sanan",9,2547
+2026-12,classico,4194985,"Paravyan, David",11,2590
+2026-12,classico,4221990,"Kourkoulos-Arditis, Stamatis",9,2530
+2026-12,classico,4229274,"Ioannidis, Evgenios",2,2483
+2026-12,classico,44517173,"Kilic, Eray",2,2507
+2026-12,classico,45015775,Ilamparthi A R,11,2523
+2026-12,classico,46616543,Gukesh D,7,2710
+2026-12,classico,46617051,Rohith Krishna S,10,2490
+2026-12,classico,46617116,Srihari L R,10,2477
+2026-12,classico,46622373,Prraneeth Vuppala,9,2489
+2026-12,classico,46626786,Pranav Anand,5,2596
+2026-12,classico,46694919,"Aswath, S",18,2539
+2026-12,classico,5010608,"Gupta, Abhijeet",9,2524
+2026-12,classico,5019141,"Shyam, Sundar M.",18,2498
+2026-12,classico,5021103,"Grover, Sahaj",9,2473
+2026-12,classico,5021596,"Sethuraman, S.P.",11,2556
+2026-12,classico,5057000,"Mitrabha, Guha",9,2535
+2026-12,classico,5058422,Narayanan S L,2,2575
+2026-12,classico,5074452,"Karthikeyan, Murali",11,2655
+2026-12,classico,5123119,"Galaviz Medina, Sion Radamantys",9,2541
+2026-12,classico,51607948,"Kuru, Atilla",15,2523
+2026-12,classico,54501091,"Villa Tornero, Alex",9,2473
+2026-12,classico,54764998,"Ilinca, Felix-Antonio",5,2485
+2026-12,classico,55730230,"Sklokin-Bagiyan, Sergey",11,2498
+2026-12,classico,6300545,"Sanal, Vahap",8,2554
+2026-12,classico,6351921,"Saraci, Nderim",9,2456
+2026-12,classico,696358,"Bellahcene, Bilel",5,2496
+2026-12,classico,700118,"Horvath, Csaba",11,2462
+2026-12,classico,705098,"Kaczur, Florian",2,2492
+2026-12,classico,705713,"Ruck, Robert",2,2459
+2026-12,classico,708020,"Acs, Peter",2,2542
+2026-12,classico,708402,"Medvegy, Zoltan Dr.",2,2506
+2026-12,classico,712779,"Gledura, Benjamin",2,2622
+2026-12,classico,716855,"Hera, Imre Jr.",6,2511
+2026-12,classico,717312,"Antal, Gergely",2,2532
+2026-12,classico,718572,"Berkes, Ferenc",2,2605
+2026-12,classico,718602,"Papp, Gabor",2,2516
+2026-12,classico,723762,"Fodor, Tamas Jr.",9,2479
+2026-12,classico,727709,"Aczel, Gergely",9,2451
+2026-12,classico,728012,"Mihok, Oliver",1,2482
+2026-12,classico,742910,"Csonka, Balazs",1,2481
+2026-12,classico,753246,"Kozak, Adam",2,2518
+2026-12,classico,8603537,"Zhou, Jianchao",7,2548
+2026-12,classico,8610550,"Peng, Xiongjian",9,2514
+2026-12,classico,8611572,"Xu, Zhihang",5,2482
+2026-12,classico,8631891,"Meng, Yihan",9,2494
+2026-12,classico,8631930,"Jiang, Haochen",9,2484
+2026-12,classico,875740,"Di Benedetto, Edoardo",6,2482
+2026-12,classico,912417,"Ivanisevic, Ivan",2,2510
+2026-12,classico,921637,"Markus, Robert",2,2530
+2026-12,classico,922412,"Djukic, Nikola",9,2465
+2026-12,classico,943746,"Cabarkapa, Novak",3,2456
+2026-12,rapido,100137,"Zarnicki, Pablo",2,2508
+2026-12,rapido,1017063,"Bok, Benjamin",20,2580
+2026-12,rapido,101966,"Spangenberg, Hugo",4,2469
+2026-12,rapido,1030108,"Beerdsen, Thomas",11,2505
+2026-12,rapido,1039784,"Van Foreest, Jorden",13,2603
+2026-12,rapido,1039792,"Van Foreest, Lucas",23,2473
+2026-12,rapido,1048104,"Warmerdam, Max",11,2509
+2026-12,rapido,1048333,"Vrolijk, Liam",10,2518
+2026-12,rapido,10601457,"Amin, Bassem",13,2582
+2026-12,rapido,1107038,"Socko, Bartosz",10,2515
+2026-12,rapido,1112635,"Bartel, Mateusz",10,2507
+2026-12,rapido,112275,"Mareco, Sandro",5,2544
+2026-12,rapido,1141686,"Nasuta, Grzegorz",11,2463
+2026-12,rapido,11600454,"Fridman, Daniel",11,2552
+2026-12,rapido,116807,"Krysa, Leandro",5,2458
+2026-12,rapido,1170546,"Duda, Jan-Krzysztof",13,2678
+2026-12,rapido,117927,"Perez Ponsa, Federico",6,2546
+2026-12,rapido,1185080,"Kosakowski, Jakub",23,2539
+2026-12,rapido,1188062,"Gumularz, Szymon",10,2541
+2026-12,rapido,1207822,"Lupulescu, Constantin",11,2521
+2026-12,rapido,1226380,"Deac, Bogdan-Daniel",13,2609
+2026-12,rapido,12510130,"Idani, Pouya",13,2526
+2026-12,rapido,12521213,"Tabatabaei, M. Amin",23,2575
+2026-12,rapido,12558486,"Gholami Orimi, Mahdi",13,2483
+2026-12,rapido,12576468,"Daneshvar, Bardiya",13,2532
+2026-12,rapido,12804444,"Stremavicius, Titas",8,2535
+2026-12,rapido,12809390,"Pultinevicius, Paulius",18,2601
+2026-12,rapido,12909572,"Kollars, Dmitrij",24,2546
+2026-12,rapido,12923044,"Svane, Frederik",13,2497
+2026-12,rapido,12940690,"Keymer, Vincent",13,2631
+2026-12,rapido,13300474,"Aronian, Levon",18,2727
+2026-12,rapido,13300580,"Akobian, Varuzhan",13,2542
+2026-12,rapido,13300857,"Petrosyan, Manuel",13,2547
+2026-12,rapido,13300881,"Sargissian, Gabriel",22,2622
+2026-12,rapido,13302000,"Andriasian, Zaven",20,2601
+2026-12,rapido,13302507,"Hovhannisyan, Robert",22,2530
+2026-12,rapido,13306553,"Martirosyan, Haik M.",22,2640
+2026-12,rapido,13306677,"Hakobyan, Aram",22,2558
+2026-12,rapido,13306766,"Sargsyan, Shant",33,2622
+2026-12,rapido,13401653,"Mamedov, Rauf",24,2630
+2026-12,rapido,13402390,"Rasulov, Vugar",13,2458
+2026-12,rapido,13409301,"Muradli, Mahammad",24,2553
+2026-12,rapido,13413937,"Suleymanli, Aydin",23,2581
+2026-12,rapido,13507443,"Kazakouski, Valery",11,2544
+2026-12,rapido,13515110,"Lazavik, Denis",24,2626
+2026-12,rapido,13600966,"Mchedlishvili, Mikheil",13,2538
+2026-12,rapido,13601520,"Jobava, Baadur",21,2631
+2026-12,rapido,13602071,"Pantsulaia, Levan",24,2549
+2026-12,rapido,13602250,"Quparadze, Giga",24,2561
+2026-12,rapido,13602934,"Paichadze, Luka",10,2496
+2026-12,rapido,13604058,"Lortkipanidze, Nodar",11,2481
+2026-12,rapido,13702661,"Jumabayev, Rinat",22,2549
+2026-12,rapido,13707647,"Makhnev, Denis",13,2515
+2026-12,rapido,13710427,"Nogerbek, Kazybek",13,2467
+2026-12,rapido,13715658,"Ansat, Aldiyar",13,2484
+2026-12,rapido,13728911,"Sapenov, Daniyal",13,2450
+2026-12,rapido,1406000,"Rasmussen, Allan Stig",13,2511
+2026-12,rapido,14100010,"Ivanchuk, Vasyl",24,2619
+2026-12,rapido,14100371,"Bernadskiy, Vitaliy",13,2520
+2026-12,rapido,14103320,"Ponomariov, Ruslan",13,2666
+2026-12,rapido,14107090,"Volokitin, Andrei",13,2513
+2026-12,rapido,14112906,"Kuzubov, Yuriy",13,2588
+2026-12,rapido,14116502,"Sivuk, Vitaly",7,2519
+2026-12,rapido,14117908,"Kovalenko, Igor",11,2604
+2026-12,rapido,14142317,"Baidetskyi, Valentin",11,2528
+2026-12,rapido,14152894,"Larkin, Vladyslav",10,2495
+2026-12,rapido,14187086,"Samunenkov, Ihor",22,2489
+2026-12,rapido,14200937,"Gareyev, Timur",13,2565
+2026-12,rapido,14203049,"Kuybokarov, Temur",10,2481
+2026-12,rapido,14203987,"Yakubboev, Nodirbek",13,2615
+2026-12,rapido,14204118,"Abdusattorov, Nodirbek",23,2701
+2026-12,rapido,14204223,"Vokhidov, Shamsiddin",13,2516
+2026-12,rapido,14210207,"Begmuratov, Khumoyun",21,2451
+2026-12,rapido,14210703,"Madaminov, Mukhiddin",13,2492
+2026-12,rapido,14403803,"Kadric, Denis",20,2531
+2026-12,rapido,14408120,"Maksimovic, Bojan",13,2547
+2026-12,rapido,1444948,"Bjerre, Jonas Buhl",24,2580
+2026-12,rapido,14505320,"Jovanovic, Zoran",11,2543
+2026-12,rapido,14506254,"Saric, Ante",10,2555
+2026-12,rapido,14506688,"Brkic, Ante",11,2534
+2026-12,rapido,14508150,"Saric, Ivan",11,2569
+2026-12,rapido,14531534,"Livaic, Leon",23,2528
+2026-12,rapido,14618583,"Subelj, Jan",11,2535
+2026-12,rapido,14926970,"Pechac, Jergus",11,2557
+2026-12,rapido,14936372,"Sahidi, Samir",24,2564
+2026-12,rapido,1503014,"Carlsen, Magnus",23,2792
+2026-12,rapido,1512668,"Christiansen, Johan-Sebastian",13,2492
+2026-12,rapido,1533533,"Amar, Elham",24,2521
+2026-12,rapido,1640879,"Peyrer, Konstantin",11,2501
+2026-12,rapido,1710400,"Grandelius, Nils",24,2611
+2026-12,rapido,173444,"Paveto, Kevin",6,2452
+2026-12,rapido,1734687,"Seo, Jung Min",14,2561
+2026-12,rapido,1900013,"Antunes, Antonio",4,2488
+2026-12,rapido,2000075,"Dlugy, Maxim",10,2476
+2026-12,rapido,2020009,"Caruana, Fabiano",13,2701
+2026-12,rapido,2031213,"Shetty, Atulya",10,2460
+2026-12,rapido,2047640,"Xiong, Jeffery",13,2694
+2026-12,rapido,2093596,"Niemann, Hans Moke",33,2694
+2026-12,rapido,2099438,"Hong, Andrew",11,2569
+2026-12,rapido,2210622,"Perez Candelario, Manuel",8,2456
+2026-12,rapido,2226332,"Ibarra Jerez, Jose Carlos",13,2551
+2026-12,rapido,2270544,"Alonso Rosell, Alvar",11,2504
+2026-12,rapido,2285525,"Anton Guijarro, David",13,2620
+2026-12,rapido,2293307,"Santos Latasa, Jaime",11,2624
+2026-12,rapido,2308649,"Stefansson, Vignir Vatnar",23,2459
+2026-12,rapido,23718293,"Finek, Vaclav",6,2475
+2026-12,rapido,240990,"Dardha, Daniel",24,2631
+2026-12,rapido,24101605,"Artemiev, Vladislav",13,2707
+2026-12,rapido,24107581,"Predke, Alexandr",13,2600
+2026-12,rapido,24116068,"Giri, Anish",23,2664
+2026-12,rapido,24126055,"Dubov, Daniil",13,2677
+2026-12,rapido,24131423,"Yuffa, Daniil",13,2514
+2026-12,rapido,24133795,"Sarana, Alexey",13,2681
+2026-12,rapido,24171743,"Drygalov, Sergey",13,2486
+2026-12,rapido,24175439,"Esipenko, Andrey",13,2658
+2026-12,rapido,24198455,"Nesterov, Arseniy",13,2588
+2026-12,rapido,24249971,"Zemlyanskii, Ivan",13,2564
+2026-12,rapido,24250775,"Zverev, Lev",13,2455
+2026-12,rapido,24257109,"Usov, Aleksandr E.",14,2475
+2026-12,rapido,24624322,"Zelbel, Patrick",10,2456
+2026-12,rapido,24651516,"Bluebaum, Matthias",13,2583
+2026-12,rapido,25006479,Karthik Venkataraman,13,2487
+2026-12,rapido,25059530,Praggnanandhaa R,13,2728
+2026-12,rapido,25060783,"Pranav, V",13,2594
+2026-12,rapido,25072846,Aronyak Ghosh,13,2473
+2026-12,rapido,25092340,Nihal Sarin,23,2712
+2026-12,rapido,25983504,Goutham Krishna H,13,2482
+2026-12,rapido,2801990,"Smirin, Ilia",10,2466
+2026-12,rapido,2816750,"Rozen, Eytan",10,2458
+2026-12,rapido,2820242,"Sokolovsky, Yahli",10,2468
+2026-12,rapido,2821125,"Aizenberg, Benny",9,2452
+2026-12,rapido,2911086,"Petrov, Martin",10,2512
+2026-12,rapido,2921642,"Petkov, Momchil",24,2467
+2026-12,rapido,302759,"Pulpan, Jakub",10,2490
+2026-12,rapido,30901561,"Jacobson, Brandon",16,2502
+2026-12,rapido,309095,"Navara, David",17,2598
+2026-12,rapido,30953499,"Woodward, Andy",10,2542
+2026-12,rapido,325740,"Plat, Vojtech",6,2553
+2026-12,rapido,34184934,"Dudin, Gleb",24,2519
+2026-12,rapido,34189030,"Grebnev, Aleksey",13,2544
+2026-12,rapido,34254854,"Uskov, Artem",13,2501
+2026-12,rapido,35009192,Erigaisi Arjun,13,2741
+2026-12,rapido,35028561,"Mendonca, Leon Luke",13,2548
+2026-12,rapido,35028600,Pranesh M,13,2552
+2026-12,rapido,3503631,"Delgado Ramirez, Neuris",7,2596
+2026-12,rapido,35093487,"Sadhwani, Raunak",22,2597
+2026-12,rapido,3509362,"Quesada Perez, Yasser",13,2498
+2026-12,rapido,36083534,"Maurizzi, MarcAndria",23,2591
+2026-12,rapido,3805662,"Martinez Alcantara, Jose Eduardo",13,2611
+2026-12,rapido,400041,"Adams, Michael",10,2607
+2026-12,rapido,400580,"Parker, Jonathan F",10,2468
+2026-12,rapido,401978,"Kumaran, Dharshan",4,2483
+2026-12,rapido,404748,"Pert, Richard G",9,2459
+2026-12,rapido,409200,"Ghasi, Ameet K",10,2494
+2026-12,rapido,4101286,"Petrov, Nikita",13,2566
+2026-12,rapido,410608,"Howell, David W L",10,2613
+2026-12,rapido,4108116,"Chigaev, Maksim",13,2587
+2026-12,rapido,4108566,"Tsydypov, Zhamsaran",13,2467
+2026-12,rapido,4118987,"Najer, Evgeniy",13,2535
+2026-12,rapido,4121830,"Motylev, Alexander",24,2524
+2026-12,rapido,4125029,"Riazantsev, Alexander",13,2496
+2026-12,rapido,4126025,"Grischuk, Alexander",13,2671
+2026-12,rapido,4130804,"Grigoriants, Sergey",5,2513
+2026-12,rapido,4135539,"Alekseenko, Kirill",24,2595
+2026-12,rapido,4147103,"Goryachkina, Aleksandra",11,2492
+2026-12,rapido,4148843,"Romanov, Evgeny",13,2517
+2026-12,rapido,4152417,"Oleksiyenko, Mykhaylo",11,2460
+2026-12,rapido,4157800,"Ponkratov, Pavel",13,2500
+2026-12,rapido,4160258,"Demchenko, Anton",11,2523
+2026-12,rapido,4165314,"Bryakin, Mikhail",14,2574
+2026-12,rapido,4168003,"Matlakov, Maxim",13,2604
+2026-12,rapido,4168119,"Nepomniachtchi, Ian",13,2731
+2026-12,rapido,4173708,"Rakhmanov, Aleksandr",9,2521
+2026-12,rapido,4189302,"Sjugirov, Sanan",13,2566
+2026-12,rapido,4194985,"Paravyan, David",13,2553
+2026-12,rapido,4198603,"Shimanov, Aleksandr",13,2589
+2026-12,rapido,4202694,"Mastrovasilis, Dimitrios",11,2530
+2026-12,rapido,4277023,"Alexakis, Dimitris",24,2560
+2026-12,rapido,4300033,"Cheng, Bobby",23,2507
+2026-12,rapido,44105681,"Makarian, Rudik",13,2566
+2026-12,rapido,44144474,"Vetokhin, Savva",13,2521
+2026-12,rapido,44155573,"Murzin, Volodar",13,2631
+2026-12,rapido,44507356,"Gurel, Ediz",13,2539
+2026-12,rapido,44599790,"Erdogmus, Yagiz Kaan",23,2536
+2026-12,rapido,4496370,"Garzon Camelo, Andres Santiago",7,2455
+2026-12,rapido,4501950,"Volodin, Aleksandr",6,2471
+2026-12,rapido,45150451,"Materia, Marco",13,2508
+2026-12,rapido,4618777,"Jussupow, Artur",6,2461
+2026-12,rapido,4657101,"Svane, Rasmus",23,2565
+2026-12,rapido,46626786,Pranav Anand,14,2464
+2026-12,rapido,46634827,Bharath Subramaniyam H,13,2475
+2026-12,rapido,4675789,"Meier, Georg",13,2567
+2026-12,rapido,5004225,"Chanda, Sandipan",13,2565
+2026-12,rapido,5018471,"Adhiban, B.",13,2523
+2026-12,rapido,5057000,"Mitrabha, Guha",11,2494
+2026-12,rapido,5072786,"Aravindh, Chithambaram VR.",13,2612
+2026-12,rapido,5074452,"Karthikeyan, Murali",13,2524
+2026-12,rapido,509825,"Keinanen, Toivo",7,2563
+2026-12,rapido,5804418,"Tin, Jingyao",13,2506
+2026-12,rapido,623539,"Vachier-Lagrave, Maxime",22,2695
+2026-12,rapido,6300545,"Sanal, Vahap",13,2539
+2026-12,rapido,6302181,"Can, Emre",13,2499
+2026-12,rapido,642908,"Moussard, Jules",9,2642
+2026-12,rapido,662399,"Lagarde, Maxime",21,2572
+2026-12,rapido,663727,"Barbot, Pierre",11,2516
+2026-12,rapido,681091,"Velten, Paul",13,2563
+2026-12,rapido,696358,"Bellahcene, Bilel",13,2571
+2026-12,rapido,719978,"Erdos, Viktor",22,2518
+2026-12,rapido,753246,"Kozak, Adam",13,2598
+2026-12,rapido,817570,"Dvirnyy, Danyyil",11,2470
+2026-12,rapido,8601445,"Bu, Xiangzhi",13,2581
+2026-12,rapido,8602280,"Bai, Jinshi",13,2556
+2026-12,rapido,8603154,"Ma, Qun",13,2597
+2026-12,rapido,8603332,"Lu, Shanglei",13,2583
+2026-12,rapido,8603642,"Tan, Zhongyi",11,2502
+2026-12,rapido,8603820,"Yu, Yangyi",13,2679
+2026-12,rapido,8605114,"Lei, Tingjie",11,2488
+2026-12,rapido,8622388,"Xiao, Tong(QD)",13,2503
+2026-12,rapido,865834,"Moroni, Luca Jr",13,2535
+2026-12,rapido,884189,"Lodici, Lorenzo",13,2510
+2026-12,rapido,901008,"Antic, Dejan",1,2464
+2026-12,rapido,9301348,"Salem, A.R. Saleh",23,2585
