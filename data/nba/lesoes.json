@@ -1,14 +1,14 @@
 {
- "atualizado": "2027-01-01T16:42:09Z",
+ "atualizado": "2027-01-01T22:43:28Z",
  "lesoes": [
   {
    "time": "1",
    "atleta": "3146557",
    "nome": "Jock Landale",
-   "status": "Day-To-Day",
-   "data": "2026-12-31",
-   "nota": "Landale (knee) has been ruled out for Thursday's game against the Bucks.",
-   "volta": "2027-01-02"
+   "status": "Out",
+   "data": "2027-01-01",
+   "nota": "Landale (knee) is listed as out ahead of Saturday's game against Dallas.",
+   "volta": "2027-01-04"
   },
   {
    "time": "1",
@@ -57,30 +57,30 @@
   },
   {
    "time": "2",
-   "atleta": "4351852",
-   "nome": "Mitchell Robinson",
-   "status": "Day-To-Day",
+   "atleta": "4433188",
+   "nome": "Devin Carter",
+   "status": "Out",
    "data": "2027-01-01",
-   "nota": "Robinson (rest) is listed as questionable for Friday's game against the Jazz, Bobby Krivitsky of Forbes.com reports.",
-   "volta": "2027-01-01"
+   "nota": "Carter (right wrist sprain) is out for Friday's game against the Jazz, Jack Simone of BostonSportsJournal.com reports.",
+   "volta": "2027-01-02"
   },
   {
    "time": "2",
-   "atleta": "4433188",
-   "nome": "Devin Carter",
-   "status": "Day-To-Day",
+   "atleta": "4351852",
+   "nome": "Mitchell Robinson",
+   "status": "Out",
    "data": "2027-01-01",
-   "nota": "Carter (wrist) is listed as doubtful for Friday's game against the Jazz, Bobby Krivitsky of Forbes.com reports.",
-   "volta": "2027-01-01"
+   "nota": "Robinson (rest) is out for Friday's game against the Jazz, Bobby Krivitsky of Forbes.com reports.",
+   "volta": "2027-01-02"
   },
   {
    "time": "2",
    "atleta": "4065648",
    "nome": "Jayson Tatum",
-   "status": "Day-To-Day",
+   "status": "Out",
    "data": "2027-01-01",
-   "nota": "Tatum (rest) is questionable for Friday's game versus Utah, Bobby Krivitsky of Forbes.com reports.",
-   "volta": "2027-01-01"
+   "nota": "Tatum (rest) is out for Friday's game against the Jazz, Bobby Krivitsky of Forbes.com reports.",
+   "volta": "2027-01-02"
   },
   {
    "time": "17",
@@ -120,6 +120,15 @@
   },
   {
    "time": "4",
+   "atleta": "4871145",
+   "nome": "Josh Giddey",
+   "status": "Day-To-Day",
+   "data": "2027-01-01",
+   "nota": "Giddey (right low back spasms) is questionable for Saturday's game against the Lakers.",
+   "volta": "2027-01-02"
+  },
+  {
+   "time": "4",
    "atleta": "5105555",
    "nome": "Tobe Awaka",
    "status": "Day-To-Day",
@@ -138,21 +147,30 @@
   },
   {
    "time": "5",
+   "atleta": "4683747",
+   "nome": "Jaylon Tyson",
+   "status": "Out",
+   "data": "2027-01-01",
+   "nota": "Tyson (right ankle injury management) is questionable for Saturday's game against the Hornets.",
+   "volta": "2027-01-02"
+  },
+  {
+   "time": "5",
+   "atleta": "4066328",
+   "nome": "Jarrett Allen",
+   "status": "Day-To-Day",
+   "data": "2027-01-01",
+   "nota": "Allen (right knee injury management) is questionable for Saturday's game against the Hornets.",
+   "volta": "2027-01-02"
+  },
+  {
+   "time": "5",
    "atleta": "5106261",
    "nome": "Ernest Udeh Jr.",
    "status": "Day-To-Day",
    "data": "2027-01-01",
    "nota": "",
    "volta": "2027-01-02"
-  },
-  {
-   "time": "5",
-   "atleta": "4683747",
-   "nome": "Jaylon Tyson",
-   "status": "Out",
-   "data": "2026-12-30",
-   "nota": "Tyson (ankle) will remain on the inactive list for Thursday's game against the Clippers.",
-   "volta": "2027-01-07"
   },
   {
    "time": "5",
@@ -327,15 +345,6 @@
   },
   {
    "time": "9",
-   "atleta": "6583",
-   "nome": "Anthony Davis",
-   "status": "Day-To-Day",
-   "data": "2026-12-31",
-   "nota": "Davis (trade pending) will not play in Wednesday's game against the Rockets, Anthony Slater of ESPN.com reports.",
-   "volta": "2027-01-02"
-  },
-  {
-   "time": "9",
    "atleta": "3975",
    "nome": "Stephen Curry",
    "status": "Day-To-Day",
@@ -360,6 +369,15 @@
    "data": "2026-12-11",
    "nota": "Butler (knee) has been gradually increasing the intensity of his on-court workouts and could be cleared for certain periods of team practice within the next few weeks.",
    "volta": "2027-01-15"
+  },
+  {
+   "time": "10",
+   "atleta": "2990992",
+   "nome": "Marcus Smart",
+   "status": "Day-To-Day",
+   "data": "2027-01-01",
+   "nota": "Smart is questionable for Friday's game against the Mavericks due to an illness.",
+   "volta": "2027-01-01"
   },
   {
    "time": "10",
@@ -410,10 +428,19 @@
    "time": "12",
    "atleta": "5075626",
    "nome": "Baba Miller",
-   "status": "Day-To-Day",
-   "data": "2026-12-31",
-   "nota": "Miller (right foot injury management) is out for Thursday's game against the Cavaliers, Danny Cunningham of Sports Radio 92.3 The Fan Cleveland reports.",
-   "volta": "2027-01-01"
+   "status": "Out",
+   "data": "2027-01-01",
+   "nota": "Miller (foot) is out for Friday's game against Toronto.",
+   "volta": "2027-01-03"
+  },
+  {
+   "time": "12",
+   "atleta": "4396907",
+   "nome": "Darius Garland",
+   "status": "Out",
+   "data": "2027-01-01",
+   "nota": "Garland has been ruled out for Friday's game against the Raptors due to a left ankle sprain, Ohm Youngmisuk of ESPN reports.",
+   "volta": "2027-01-03"
   },
   {
    "time": "12",
@@ -453,6 +480,15 @@
   },
   {
    "time": "29",
+   "atleta": "5231919",
+   "nome": "Karim Lopez",
+   "status": "Out",
+   "data": "2027-01-01",
+   "nota": "Lopez underwent successful surgery to repair a high-grade musculotendinous right hamstring injury and will miss the rest of the regular season, Michael Scotto of HoopsHype.com reports.",
+   "volta": "2027-07-01"
+  },
+  {
+   "time": "29",
    "atleta": "4594326",
    "nome": "Kris Murray",
    "status": "Day-To-Day",
@@ -467,15 +503,6 @@
    "status": "Out",
    "data": "2026-12-28",
    "nota": "Post (ankle) has been ruled out for Tuesday's game against the Spurs.",
-   "volta": "2027-01-05"
-  },
-  {
-   "time": "29",
-   "atleta": "5231919",
-   "nome": "Karim Lopez",
-   "status": "Out",
-   "data": "2026-12-21",
-   "nota": "Lopez (hamstring) has been ruled out for Monday's game at New Orleans.",
    "volta": "2027-01-05"
   },
   {
@@ -512,7 +539,7 @@
    "status": "Out",
    "data": "2026-11-07",
    "nota": "Saunders signed a two-way contract with the Grizzlies on Saturday, Shams Charania of ESPN reports.",
-   "volta": "2027-01-18"
+   "volta": "2027-01-02"
   },
   {
    "time": "14",
@@ -528,8 +555,8 @@
    "atleta": "4591725",
    "nome": "Ryan Rollins",
    "status": "Day-To-Day",
-   "data": "2026-12-31",
-   "nota": "Rollins (lumbar spine spasm) is out for Thursday's game against the Hawks.",
+   "data": "2027-01-01",
+   "nota": "Rollins (lumbar spine spasm) is questionable for Friday's game against the 76ers.",
    "volta": "2027-01-01"
   },
   {
@@ -537,9 +564,9 @@
    "atleta": "3134907",
    "nome": "Kyle Kuzma",
    "status": "Out",
-   "data": "2026-12-30",
-   "nota": "Kuzma (right external oblique muscle strain) is out for Thursday's game against the Hawks.",
-   "volta": "2027-01-01"
+   "data": "2027-01-01",
+   "nota": "Kuzma (right external oblique muscle strain) is out for Friday's game against the 76ers.",
+   "volta": "2027-01-03"
   },
   {
    "time": "15",
@@ -561,21 +588,30 @@
   },
   {
    "time": "16",
-   "atleta": "4432247",
-   "nome": "Jaylen Clark",
+   "atleta": "4432847",
+   "nome": "Terrence Shannon Jr.",
    "status": "Out",
-   "data": "2026-12-30",
-   "nota": "Clark (hamstring) is out for Thursday's game against Denver.",
-   "volta": "2027-01-05"
+   "data": "2027-01-01",
+   "nota": "Shannon (wrist) is listed as questionable for Saturday's game versus the Pacers.",
+   "volta": "2027-01-02"
   },
   {
    "time": "16",
    "atleta": "4592492",
    "nome": "Bones Hyland",
    "status": "Out",
+   "data": "2027-01-01",
+   "nota": "Hyland (ankle) is out for Saturday's game against the Pacers.",
+   "volta": "2027-01-05"
+  },
+  {
+   "time": "16",
+   "atleta": "4432247",
+   "nome": "Jaylen Clark",
+   "status": "Out",
    "data": "2026-12-30",
-   "nota": "Hyland (ankle) has been ruled out for Thursday's game against the Nuggets.",
-   "volta": "2027-01-02"
+   "nota": "Clark (hamstring) is out for Thursday's game against Denver.",
+   "volta": "2027-01-05"
   },
   {
    "time": "16",
@@ -593,15 +629,6 @@
    "status": "Out",
    "data": "2026-12-28",
    "nota": "Beringer (knee) has been ruled out for Monday's game at Denver.",
-   "volta": "2027-01-05"
-  },
-  {
-   "time": "16",
-   "atleta": "4432847",
-   "nome": "Terrence Shannon Jr.",
-   "status": "Out",
-   "data": "2026-12-28",
-   "nota": "Shannon (wrist) remains out for Monday's game against Minnesota, per Vinny Benedetto of The Denver Gazette.",
    "volta": "2027-01-05"
   },
   {
@@ -921,21 +948,39 @@
   },
   {
    "time": "24",
-   "atleta": "5101845",
-   "nome": "Jayden Quaintance",
+   "atleta": "4592479",
+   "nome": "Julian Champagnie",
    "status": "Out",
-   "data": "2026-12-30",
-   "nota": "Quaintance (knee) remains on the inactive list for Thursday's game against the Hornets.",
-   "volta": "2027-01-07"
+   "data": "2027-01-01",
+   "nota": "Champagnie is out for Friday's game against the Wizards due to rest.",
+   "volta": "2027-01-03"
   },
   {
    "time": "24",
    "atleta": "4395723",
    "nome": "Keldon Johnson",
    "status": "Out",
-   "data": "2026-12-30",
-   "nota": "Johnson (hamstring) won't play Thursday against the Hornets.",
+   "data": "2027-01-01",
+   "nota": "Johnson (hamstring) is out for Friday's game against the Wizards.",
    "volta": "2027-01-06"
+  },
+  {
+   "time": "24",
+   "atleta": "4845367",
+   "nome": "Stephon Castle",
+   "status": "Out",
+   "data": "2027-01-01",
+   "nota": "Castle is out for Friday's game against the Wizards due to rest.",
+   "volta": "2027-01-03"
+  },
+  {
+   "time": "24",
+   "atleta": "5101845",
+   "nome": "Jayden Quaintance",
+   "status": "Out",
+   "data": "2026-12-30",
+   "nota": "Quaintance (knee) remains on the inactive list for Thursday's game against the Hornets.",
+   "volta": "2027-01-07"
   },
   {
    "time": "24",
@@ -1065,6 +1110,15 @@
   },
   {
    "time": "27",
+   "atleta": "5144126",
+   "nome": "Will Riley",
+   "status": "Out",
+   "data": "2027-01-01",
+   "nota": "Riley (head) is listed as out for Friday's game against the Spurs.",
+   "volta": "2027-01-03"
+  },
+  {
+   "time": "27",
    "atleta": "6589",
    "nome": "Draymond Green",
    "status": "Out",
@@ -1089,24 +1143,6 @@
    "data": "2026-12-31",
    "nota": "Porzingis and the Wizards are working on and expected to finalize a contract buyout in the coming days, per Shams Charania of ESPN.",
    "volta": "2027-01-15"
-  },
-  {
-   "time": "27",
-   "atleta": "5144126",
-   "nome": "Will Riley",
-   "status": "Day-To-Day",
-   "data": "2026-12-31",
-   "nota": "Riley (head) is listed as questionable for Friday's game against the Spurs.",
-   "volta": "2027-01-01"
-  },
-  {
-   "time": "27",
-   "atleta": "5160992",
-   "nome": "Alex Sarr",
-   "status": "Day-To-Day",
-   "data": "2026-12-31",
-   "nota": "Sarr (thumb) is listed as questionable for Friday's game against the Spurs.",
-   "volta": "2027-01-01"
   },
   {
    "time": "27",
